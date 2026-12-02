@@ -53,7 +53,11 @@ std::string error_wsaerror(int wsa_error_number) {
 
   FormatMessageA(format, 0, wsa_error_number, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), (LPSTR)&buffer, 0, NULL);
 
-  return "(wsaerror[" + std::to_string(wsa_error_number) + "]:" + buffer + ")";
+  // The FORMAT_MESSAGE_ALLOCATE_BUFFER flag requires the buffer to be
+  // released with LocalFree.
+  std::string result = "(wsaerror[" + std::to_string(wsa_error_number) + "]:" + (buffer != NULL ? buffer : "") + ")";
+  LocalFree(buffer);
+  return result;
 }
 
 std::string error_wsaerror() { return error_wsaerror(WSAGetLastError()); }
