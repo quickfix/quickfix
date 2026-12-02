@@ -62,6 +62,10 @@ private:
       const Dictionary &settings,
       const std::string &settingsKey) EXCEPT(ConfigError);
 
+  void applyValidationSettings(
+      std::shared_ptr<DataDictionary> pDataDictionary,
+      const Dictionary &settings);
+
   void processFixtDataDictionaries(
       const SessionID &sessionID,
       const Dictionary &settings,
