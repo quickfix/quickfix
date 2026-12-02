@@ -65,6 +65,15 @@ Session *SessionFactory::create(const SessionID &sessionID, const Dictionary &se
     } else {
       processFixDataDictionary(sessionID, settings, dataDictionaryProvider);
     }
+  } else {
+    // Even without a data dictionary, the validation-related settings
+    // such as ValidateFieldsHaveValues should still be honored.
+    std::shared_ptr<DataDictionary> pDataDictionary = std::shared_ptr<DataDictionary>(new DataDictionary());
+    applyValidationSettings(pDataDictionary, settings);
+    dataDictionaryProvider.addTransportDataDictionary(sessionID.getBeginString(), pDataDictionary);
+    if (sessionID.isFIXT()) {
+      dataDictionaryProvider.addApplicationDataDictionary(ApplVerID(defaultApplVerID), pDataDictionary);
+    }
   }
 
   bool useLocalTime = false;
@@ -259,21 +268,25 @@ std::shared_ptr<DataDictionary> SessionFactory::createDataDictionary(
   }
 
   std::shared_ptr<DataDictionary> pCopyOfDD = std::shared_ptr<DataDictionary>(new DataDictionary(*pDD));
+  applyValidationSettings(pCopyOfDD, settings);
+  return pCopyOfDD;
+}
 
+void SessionFactory::applyValidationSettings(
+    std::shared_ptr<DataDictionary> pDataDictionary,
+    const Dictionary &settings) {
   if (settings.has(VALIDATE_FIELDS_OUT_OF_ORDER)) {
-    pCopyOfDD->checkFieldsOutOfOrder(settings.getBool(VALIDATE_FIELDS_OUT_OF_ORDER));
+    pDataDictionary->checkFieldsOutOfOrder(settings.getBool(VALIDATE_FIELDS_OUT_OF_ORDER));
   }
   if (settings.has(VALIDATE_FIELDS_HAVE_VALUES)) {
-    pCopyOfDD->checkFieldsHaveValues(settings.getBool(VALIDATE_FIELDS_HAVE_VALUES));
+    pDataDictionary->checkFieldsHaveValues(settings.getBool(VALIDATE_FIELDS_HAVE_VALUES));
   }
   if (settings.has(VALIDATE_USER_DEFINED_FIELDS)) {
-    pCopyOfDD->checkUserDefinedFields(settings.getBool(VALIDATE_USER_DEFINED_FIELDS));
+    pDataDictionary->checkUserDefinedFields(settings.getBool(VALIDATE_USER_DEFINED_FIELDS));
   }
   if (settings.has(ALLOW_UNKNOWN_MSG_FIELDS)) {
-    pCopyOfDD->allowUnknownMsgFields(settings.getBool(ALLOW_UNKNOWN_MSG_FIELDS));
+    pDataDictionary->allowUnknownMsgFields(settings.getBool(ALLOW_UNKNOWN_MSG_FIELDS));
   }
-
-  return pCopyOfDD;
 }
 
 void SessionFactory::processFixtDataDictionaries(
