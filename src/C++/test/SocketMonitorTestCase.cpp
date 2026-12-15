@@ -27,6 +27,10 @@
 #include <SocketMonitor.h>
 #include <Utility.h>
 
+#ifndef _MSC_VER
+#include <fcntl.h>
+#endif
+
 #include "catch_amalgamated.hpp"
 
 using namespace FIX;
@@ -70,3 +74,17 @@ TEST_CASE("SocketMonitorTests") {
     socket_close(socket);
   }
 }
+
+#ifndef _MSC_VER
+TEST_CASE("SocketMonitorDestructorTests") {
+  SECTION("destructor_ConnectPending_SocketClosed") {
+    socket_handle socket = socket_createConnector();
+    REQUIRE(socket != INVALID_SOCKET_HANDLE);
+    {
+      SocketMonitor monitor;
+      CHECK(monitor.addConnect(socket));
+    }
+    CHECK(-1 == fcntl(socket, F_GETFD));
+  }
+}
+#endif
