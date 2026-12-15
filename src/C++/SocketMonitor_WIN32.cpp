@@ -52,6 +52,12 @@ SocketMonitor::~SocketMonitor() {
   for (i = m_readSockets.begin(); i != m_readSockets.end(); ++i) {
     socket_close(*i);
   }
+  // A connect still in progress at destruction has no other owner to close it.
+  for (i = m_connectSockets.begin(); i != m_connectSockets.end(); ++i) {
+    if (m_readSockets.find(*i) == m_readSockets.end()) {
+      socket_close(*i);
+    }
+  }
 
   socket_close(m_signal);
   socket_term();

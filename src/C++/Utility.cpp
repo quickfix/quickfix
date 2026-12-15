@@ -219,10 +219,12 @@ socket_handle socket_createAcceptor(int port, bool reuse) {
   int result = bind(socket, reinterpret_cast<sockaddr *>(&address), socklen);
 
   if (result == BIND_SOCKET_ERROR) {
+    socket_close(socket);
     return INVALID_SOCKET_HANDLE;
   }
   result = listen(socket, SOMAXCONN);
   if (result == LISTEN_SOCKET_ERROR) {
+    socket_close(socket);
     return INVALID_SOCKET_HANDLE;
   }
   return socket;

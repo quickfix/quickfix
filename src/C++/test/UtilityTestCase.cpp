@@ -203,4 +203,25 @@ TEST_CASE("UtilityTests") {
     std::string unknownFile = "unknownfile.txt";
     CHECK(!file_exists(unknownFile.c_str()));
   }
+
+#ifndef _MSC_VER
+  SECTION("socketCreateAcceptor_PortInUse_SocketClosed") {
+    socket_handle listener = socket_createAcceptor(0, false);
+    REQUIRE(listener != INVALID_SOCKET_HANDLE);
+    int port = socket_hostport(listener);
+
+    // POSIX hands out the lowest free descriptor, so the descriptor the failed
+    // call allocates is free again afterwards only if the call closed it.
+    socket_handle expected = socket_createConnector();
+    socket_close(expected);
+
+    CHECK(INVALID_SOCKET_HANDLE == socket_createAcceptor(port, false));
+
+    socket_handle next = socket_createConnector();
+    CHECK(expected == next);
+
+    socket_close(next);
+    socket_close(listener);
+  }
+#endif
 }
