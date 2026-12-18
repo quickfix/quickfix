@@ -48,6 +48,7 @@ public:
         m_logonTimeout(10),
         m_logoutTimeout(2),
         m_testRequest(0),
+        m_resendChunkEnd(0),
         m_lastSentTime(now),
         m_lastReceivedTime(now),
         m_pStore(0),
@@ -88,7 +89,12 @@ public:
   typedef std::pair<SEQNUM, SEQNUM> ResendRange;
 
   ResendRange resendRange() const { return m_resendRange; }
-  void resendRange(SEQNUM begin, SEQNUM end) { m_resendRange = std::make_pair(begin, end); }
+  void resendRange(SEQNUM begin, SEQNUM end) {
+    m_resendRange = std::make_pair(begin, end);
+    m_resendChunkEnd = 0;
+  }
+  SEQNUM resendChunkEnd() const { return m_resendChunkEnd; }
+  void resendChunkEnd(SEQNUM end) { m_resendChunkEnd = end; }
 
   MessageStore *store() { return m_pStore; }
   void store(MessageStore *pValue) { m_pStore = pValue; }
@@ -249,6 +255,7 @@ private:
   int m_logoutTimeout;
   int m_testRequest;
   ResendRange m_resendRange;
+  SEQNUM m_resendChunkEnd;
   HeartBtInt m_heartBtInt;
   UtcTimeStamp m_lastSentTime;
   UtcTimeStamp m_lastReceivedTime;

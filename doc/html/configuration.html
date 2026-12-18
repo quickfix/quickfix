@@ -340,6 +340,22 @@ If set, overrrides MillisecondsInTimeStamp.</td>
         </tr>
 
         <tr align="left" valign="middle">
+          <td><b>ResendRequestChunkSize</b></td>
+
+          <td>Maximum number of messages to request in a single
+          ResendRequest. When a gap is larger than this, QuickFIX
+          requests it in chunks of this size, sending the next
+          ResendRequest once the previous chunk has been received;
+          the last chunk is open-ended. Use this with counterparties
+          that limit the range of a ResendRequest. 0 requests the
+          whole gap at once.</td>
+
+          <td>positive integer or 0</td>
+
+          <td>0</td>
+        </tr>
+
+        <tr align="left" valign="middle">
           <td><b>ResetOnLogon</b></td>
 
           <td>Determines if sequence numbers should be reset when

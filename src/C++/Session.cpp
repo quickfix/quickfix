@@ -58,6 +58,7 @@ Session::Session(
       m_senderDefaultApplVerID(ApplVerID_FIX50),
       m_targetDefaultApplVerID(ApplVerID_FIX50),
       m_sendRedundantResendRequests(false),
+      m_resendRequestChunkSize(0),
       m_checkCompId(true),
       m_checkLatency(true),
       m_maxLatency(120),
@@ -356,6 +357,8 @@ void Session::nextSequenceReset(const Message &sequenceReset, const UtcTimeStamp
     if (newSeqNo > getExpectedTargetNum()) {
       m_state.setNextTargetMsgSeqNum(MsgSeqNum(newSeqNo));
       if (isGapFill) {
+        // A GapFill can carry the session past the end of a chunk without a message landing on it.
+        nextResendChunk(sequenceReset.getHeader().getField<BeginString>(), newSeqNo - 1);
         m_state.clearQueueUpTo(newSeqNo);
         nextQueued(now);
       }
@@ -719,14 +722,27 @@ void Session::generateLogon(const Message &aLogon) {
 }
 
 void Session::generateResendRequest(const BeginString &beginString, const MsgSeqNum &msgSeqNum) {
+  sendResendRequest(beginString, msgSeqNum, getExpectedTargetNum(), msgSeqNum - 1);
+}
+
+void Session::sendResendRequest(const BeginString &beginString, SEQNUM msgSeqNum, SEQNUM begin, SEQNUM end) {
   Message resendRequest = newMessage(MsgType(MsgType_ResendRequest));
 
-  BeginSeqNo beginSeqNo((int)getExpectedTargetNum());
-  EndSeqNo endSeqNo(msgSeqNum - 1);
-  if (beginString >= FIX::BeginString_FIX42) {
-    endSeqNo = 0;
-  } else if (beginString <= FIX::BeginString_FIX41) {
-    endSeqNo = 999999;
+  // With ResendRequestChunkSize, ask for at most that many; the next chunk follows when this one
+  // has arrived (nextResendChunk). The last chunk is open-ended, as an unchunked request is.
+  SEQNUM chunkEnd = end;
+  if (m_resendRequestChunkSize > 0 && end - begin + 1 > (SEQNUM)m_resendRequestChunkSize) {
+    chunkEnd = begin + m_resendRequestChunkSize - 1;
+  }
+
+  BeginSeqNo beginSeqNo(begin);
+  EndSeqNo endSeqNo(chunkEnd);
+  if (chunkEnd == end) {
+    if (beginString >= FIX::BeginString_FIX42) {
+      endSeqNo = 0;
+    } else if (beginString <= FIX::BeginString_FIX41) {
+      endSeqNo = 999999;
+    }
   }
   resendRequest.setField(beginSeqNo);
   resendRequest.setField(endSeqNo);
@@ -737,7 +753,30 @@ void Session::generateResendRequest(const BeginString &beginString, const MsgSeq
       "Sent ResendRequest FROM: " + SEQNUM_CONVERTOR::convert(beginSeqNo)
       + " TO: " + SEQNUM_CONVERTOR::convert(endSeqNo));
 
-  m_state.resendRange(beginSeqNo, msgSeqNum - 1);
+  m_state.resendRange(begin, msgSeqNum - 1);
+  if (chunkEnd < end) {
+    m_state.resendChunkEnd(chunkEnd);
+  }
+}
+
+void Session::nextResendChunk(const BeginString &beginString, SEQNUM processedSeqNum) {
+  if (!m_state.resendRequested()) {
+    return;
+  }
+  SessionState::ResendRange range = m_state.resendRange();
+  SEQNUM chunkEnd = m_state.resendChunkEnd();
+  if (processedSeqNum >= range.second) {
+    m_state.onEvent(
+        "ResendRequest for messages FROM: " + SEQNUM_CONVERTOR::convert(range.first)
+        + " TO: " + SEQNUM_CONVERTOR::convert(range.second) + " has been satisfied.");
+    m_state.resendRange(0, 0);
+  } else if (chunkEnd > 0 && processedSeqNum >= chunkEnd) {
+    m_state.onEvent(
+        "Chunked ResendRequest for messages FROM: " + SEQNUM_CONVERTOR::convert(range.first)
+        + " TO: " + SEQNUM_CONVERTOR::convert(chunkEnd) + " has been satisfied.");
+    // A GapFill may have carried the session beyond the chunk end, so resume after what was processed.
+    sendResendRequest(beginString, range.second + 1, processedSeqNum + 1, range.second);
+  }
 }
 
 void Session::generateSequenceReset(SEQNUM beginSeqNo, SEQNUM endSeqNo) {
@@ -1014,15 +1053,8 @@ bool Session::verify(const Message &msg, bool checkTooHigh, bool checkTooLow) {
       return false;
     }
 
-    if ((checkTooHigh || checkTooLow) && m_state.resendRequested()) {
-      SessionState::ResendRange range = m_state.resendRange();
-
-      if (*pMsgSeqNum >= range.second) {
-        m_state.onEvent(
-            "ResendRequest for messages FROM: " + SEQNUM_CONVERTOR::convert(range.first)
-            + " TO: " + SEQNUM_CONVERTOR::convert(range.second) + " has been satisfied.");
-        m_state.resendRange(0, 0);
-      }
+    if (checkTooHigh || checkTooLow) {
+      nextResendChunk(FIELD_GET_REF(header, BeginString), *pMsgSeqNum);
     }
   } catch (std::exception &e) {
     m_state.onEvent(e.what());
