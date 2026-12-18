@@ -879,6 +879,13 @@ TEST_CASE_METHOD(sessionFixture, "SessionTestCase") {
     CHECK(!object->getSendRedundantResendRequests());
   }
 
+  SECTION("resendRequestChunkSize") {
+    createSession(1);
+    CHECK(0 == object->getResendRequestChunkSize());
+    object->setResendRequestChunkSize(5);
+    CHECK(5 == object->getResendRequestChunkSize());
+  }
+
   SECTION("sessionChecksCompId") {
     createSession(1);
     object->setCheckCompId(true);
@@ -2167,6 +2174,85 @@ TEST_CASE_METHOD(acceptorFixture, "AcceptorSessionTestCase") {
     object->next(gapFill, now);
     CHECK(2 == fromTestRequest);
     CHECK(7 == object->getExpectedTargetNum());
+  }
+
+  SECTION("resendRequestChunkSize_RequestsTheGapInChunks") {
+    object->setResponder(this);
+    object->setResendRequestChunkSize(5);
+    object->next(createLogon("ISLD", "TW", 1), now);
+
+    // A gap of 2-12 is requested 5 messages at a time.
+    object->next(createHeartbeat("ISLD", "TW", 13), now);
+    CHECK(1 == toResendRequest);
+    CHECK(2 == sentResendRequest.getField<BeginSeqNo>().getValue());
+    CHECK(6 == sentResendRequest.getField<EndSeqNo>().getValue());
+
+    for (int seq = 2; seq <= 5; ++seq) {
+      object->next(createHeartbeat("ISLD", "TW", seq), now);
+    }
+    CHECK(1 == toResendRequest);
+
+    // The last message of a chunk asks for the next one.
+    object->next(createHeartbeat("ISLD", "TW", 6), now);
+    CHECK(2 == toResendRequest);
+    CHECK(7 == sentResendRequest.getField<BeginSeqNo>().getValue());
+    CHECK(11 == sentResendRequest.getField<EndSeqNo>().getValue());
+
+    for (int seq = 7; seq <= 11; ++seq) {
+      object->next(createHeartbeat("ISLD", "TW", seq), now);
+    }
+
+    // The final chunk is open-ended, as an unchunked ResendRequest is.
+    CHECK(3 == toResendRequest);
+    CHECK(12 == sentResendRequest.getField<BeginSeqNo>().getValue());
+    CHECK(0 == sentResendRequest.getField<EndSeqNo>().getValue());
+
+    object->next(createHeartbeat("ISLD", "TW", 12), now);
+    CHECK(3 == toResendRequest);
+    CHECK(14 == object->getExpectedTargetNum());
+    CHECK(12 == fromHeartbeat);
+  }
+
+  SECTION("resendRequestChunkSize_GapFillPastChunkEndRequestsTheNextChunk") {
+    object->setResponder(this);
+    object->setResendRequestChunkSize(5);
+    object->next(createLogon("ISLD", "TW", 1), now);
+
+    object->next(createHeartbeat("ISLD", "TW", 13), now);
+    CHECK(1 == toResendRequest);
+    CHECK(2 == sentResendRequest.getField<BeginSeqNo>().getValue());
+    CHECK(6 == sentResendRequest.getField<EndSeqNo>().getValue());
+
+    // A GapFill from 2 to 9 passes the chunk end (6) without a message landing on it.
+    FIX42::SequenceReset gapFill = createSequenceReset("ISLD", "TW", 2, 9);
+    gapFill.set(GapFillFlag(true));
+    object->next(gapFill, now);
+    CHECK(9 == object->getExpectedTargetNum());
+    CHECK(2 == toResendRequest);
+    CHECK(9 == sentResendRequest.getField<BeginSeqNo>().getValue());
+    CHECK(0 == sentResendRequest.getField<EndSeqNo>().getValue());
+
+    for (int seq = 9; seq <= 12; ++seq) {
+      object->next(createHeartbeat("ISLD", "TW", seq), now);
+    }
+    CHECK(2 == toResendRequest);
+    CHECK(14 == object->getExpectedTargetNum());
+  }
+
+  SECTION("resendRequestChunkSize_ZeroRequestsTheWholeGap") {
+    object->setResponder(this);
+    object->next(createLogon("ISLD", "TW", 1), now);
+
+    object->next(createHeartbeat("ISLD", "TW", 13), now);
+    CHECK(1 == toResendRequest);
+    CHECK(2 == sentResendRequest.getField<BeginSeqNo>().getValue());
+    CHECK(0 == sentResendRequest.getField<EndSeqNo>().getValue());
+
+    for (int seq = 2; seq <= 12; ++seq) {
+      object->next(createHeartbeat("ISLD", "TW", seq), now);
+    }
+    CHECK(1 == toResendRequest);
+    CHECK(14 == object->getExpectedTargetNum());
   }
 
   SECTION("nextResendRequest") {
