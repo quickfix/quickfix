@@ -321,7 +321,11 @@ void Session::nextLogout(const Message &logout, const UtcTimeStamp &now) {
     m_state.onEvent("Received logout response");
   }
 
-  m_state.incrNextTargetMsgSeqNum();
+  // A Logout is processed even when its MsgSeqNum is too high (e.g. during a resend);
+  // only one at the expected number advances the expected target.
+  if (logout.getHeader().getField<MsgSeqNum>() == getExpectedTargetNum()) {
+    m_state.incrNextTargetMsgSeqNum();
+  }
   if (m_resetOnLogout) {
     m_state.reset(m_timestamper());
   }
@@ -332,7 +336,10 @@ void Session::nextReject(const Message &reject, const UtcTimeStamp &now) {
   if (!verify(reject, false, true)) {
     return;
   }
-  m_state.incrNextTargetMsgSeqNum();
+  // A Reject is processed even when its MsgSeqNum is too high; only one at the expected number advances it.
+  if (reject.getHeader().getField<MsgSeqNum>() == getExpectedTargetNum()) {
+    m_state.incrNextTargetMsgSeqNum();
+  }
   nextQueued(now);
 }
 
