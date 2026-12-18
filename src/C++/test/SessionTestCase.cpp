@@ -2028,6 +2028,53 @@ TEST_CASE_METHOD(acceptorFixture, "AcceptorSessionTestCase") {
     CHECK(0 == toResendRequest);
   }
 
+  SECTION("nextLogout_InSequenceAdvancesExpectedTarget") {
+    object->setResponder(this);
+    object->next(createLogon("ISLD", "TW", 1), now);
+
+    object->next(createLogout("ISLD", "TW", 2), now);
+    CHECK(1 == fromLogout);
+    CHECK(1 == disconnected);
+    CHECK(3 == object->getExpectedTargetNum());
+  }
+
+  SECTION("nextLogout_TooHighDoesNotAdvanceExpectedTarget") {
+    object->setResponder(this);
+    object->next(createLogon("ISLD", "TW", 1), now);
+
+    // A gap of 2-4 is being resent when the counterparty logs out.
+    object->next(createHeartbeat("ISLD", "TW", 5), now);
+    CHECK(1 == toResendRequest);
+    CHECK(2 == object->getExpectedTargetNum());
+
+    object->next(createLogout("ISLD", "TW", 6), now);
+    CHECK(1 == fromLogout);
+    CHECK(1 == disconnected);
+    // 2 was never received, so it is still the next expected message.
+    CHECK(2 == object->getExpectedTargetNum());
+  }
+
+  SECTION("nextReject_TooHighDoesNotAdvanceExpectedTarget") {
+    object->setResponder(this);
+    object->next(createLogon("ISLD", "TW", 1), now);
+
+    object->next(createHeartbeat("ISLD", "TW", 5), now);
+    CHECK(1 == toResendRequest);
+    CHECK(2 == object->getExpectedTargetNum());
+
+    object->next(createReject("ISLD", "TW", 6, 2), now);
+    CHECK(1 == fromReject);
+    CHECK(2 == object->getExpectedTargetNum());
+
+    // The resent messages are then accepted in sequence rather than rejected as too low.
+    for (int seq = 2; seq <= 4; ++seq) {
+      object->next(createHeartbeat("ISLD", "TW", seq), now);
+    }
+    CHECK(0 == toLogout);
+    CHECK(0 == disconnected);
+    CHECK(6 == object->getExpectedTargetNum());
+  }
+
   struct MsgWithBadType : public FIX42::Message {
     MsgWithBadType()
         : FIX42::Message(MsgType("*")) {}
