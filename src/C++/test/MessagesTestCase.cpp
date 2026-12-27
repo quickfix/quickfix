@@ -39,6 +39,7 @@
 #include <fix42/OrderCancelReplaceRequest.h>
 #include <fix42/OrderCancelRequest.h>
 #include <fix42/OrderStatusRequest.h>
+#include <fix42/QuoteAcknowledgement.h>
 #include <fix42/Reject.h>
 #include <fix42/ResendRequest.h>
 #include <fix42/SequenceReset.h>
@@ -1099,6 +1100,20 @@ TEST_CASE("MessageTests") {
         "394=0\00110=137\001",
         true,
         &dataDictionary);
+  }
+
+  SECTION("quoteAcknowledgementUsesFix42QuoteStatus") {
+    FIX42::QuoteAcknowledgement acknowledgement(FIX::QuoteStatus(FIX::QuoteStatus_ACCEPTED));
+    CHECK(acknowledgement.isSetField(297));
+    CHECK_FALSE(acknowledgement.isSetField(1865));
+    FIX::QuoteStatus status;
+    acknowledgement.get(status);
+    CHECK(status.getValue() == FIX::QuoteStatus_ACCEPTED);
+    CHECK(acknowledgement.toString().find("\001297=0\001") != std::string::npos);
+    CHECK(acknowledgement.toString().find("\0011865=") == std::string::npos);
+    acknowledgement.set(FIX::QuoteStatus(FIX::QuoteStatus_REJECTED));
+    CHECK(acknowledgement.get(status).getValue() == FIX::QuoteStatus_REJECTED);
+    CHECK(acknowledgement.toString().find("\001297=5\001") != std::string::npos);
   }
 
   SECTION("massQuoteParseGetString") {
