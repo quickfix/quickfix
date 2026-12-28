@@ -300,6 +300,19 @@ bool SSLSocketConnection::read(SSLSocketAcceptor &acceptor, SocketServer &server
           acceptor.getLog()->onIncoming(message);
         }
       }
+
+      // Check the address before the session is given this responder or sees the message. A denied connection must
+      // not keep the session, otherwise closing the connection would disconnect and unregister it.
+      const std::string remoteAddress = socket_peername(m_socket);
+      if (m_pSession && m_pSession->isAcceptor() && !m_pSession->getAllowedRemoteAddresses().empty()
+          && !m_pSession->inAllowedRemoteAddresses(remoteAddress)) {
+        m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
+        m_pSession = 0;
+        // SSLSocketAcceptor::onWrite ignores the result of read, so returning false alone may not close the socket.
+        server.getMonitor().drop(m_socket);
+        return false;
+      }
+
       if (m_pSession) {
         m_pSession = acceptor.getSession(message, *this);
       }
@@ -309,6 +322,10 @@ bool SSLSocketConnection::read(SSLSocketAcceptor &acceptor, SocketServer &server
       if (!m_pSession) {
         server.getMonitor().drop(m_socket);
         return false;
+      }
+
+      if (m_pSession->isAcceptor()) {
+        m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remoteAddress);
       }
 
       Session::registerSession(m_pSession->getSessionID());

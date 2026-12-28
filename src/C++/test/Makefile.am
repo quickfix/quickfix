@@ -6,6 +6,7 @@ ut_SOURCES = \
 	ut.cpp \
 	catch_amalgamated.cpp \
 	catch_amalgamated.h \
+	AllowedRemoteAddressesTestCase.cpp \
 	DataDictionaryProviderTestCase.cpp \
 	DataDictionaryTestCase.cpp \
 	DictionaryTestCase.cpp \
