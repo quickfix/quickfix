@@ -30,8 +30,8 @@
 #include "SessionSettings.h"
 #include <cstdint>
 #include <fstream>
+#include <map>
 #include <string>
-#include <unordered_map>
 
 namespace FIX {
 class Session;
@@ -101,11 +101,12 @@ public:
 
 private:
   typedef std::pair<int64_t, std::size_t> OffsetSize;
-  typedef std::unordered_map<SEQNUM, OffsetSize> NumToOffset;
+  // Ordered so that appending never pauses to rehash all entries, as an unordered_map would
+  typedef std::map<SEQNUM, OffsetSize> NumToOffset;
 
   void open(bool deleteFile);
   void populateCache();
-  bool readFromFile(int64_t offset, int size, std::string &msg);
+  int64_t seekMsgFileToEnd();
   void setSeqNum();
   void setSession();
 
@@ -124,7 +125,9 @@ private:
   FILE *m_seqNumsFile;
   FILE *m_sessionFile;
 
-  int64_t m_msgFileSize;
+  /// Offset at which the next message is appended to the body file.
+  /// Negative if the file is not known to be positioned at its end.
+  mutable int64_t m_msgAppendOffset;
 };
 } // namespace FIX
 
