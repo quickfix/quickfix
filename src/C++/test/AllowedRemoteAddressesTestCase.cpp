@@ -108,6 +108,15 @@ private:
   std::vector<std::string> m_events;
 };
 
+/// Keeps the socket library initialized, which Windows requires before any socket is created.
+class SocketLibrary {
+public:
+  SocketLibrary() { socket_init(); }
+  ~SocketLibrary() { socket_term(); }
+  SocketLibrary(const SocketLibrary &) = delete;
+  SocketLibrary &operator=(const SocketLibrary &) = delete;
+};
+
 /// SocketServer reports the configured port, so an ephemeral port (0) would never match a session.
 uint16_t findFreePort() {
   socket_handle socket = socket_createAcceptor(0, true);
@@ -222,6 +231,7 @@ struct SessionFixture {
     CHECK(application.logoutCount == 0);
   }
 
+  SocketLibrary socketLibrary; // must come first, as finding the port needs a socket
   uint16_t port;
   CountingApplication application;
   MemoryStoreFactory storeFactory;

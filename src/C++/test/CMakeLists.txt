@@ -47,6 +47,11 @@ if (QUICKFIX_TESTS)
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtilityTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtilitySSLTestCase.cpp)
 
+  if (WIN32 AND HAVE_SSL)
+    # OpenSSL needs this to read certificate files opened by the application
+    list(APPEND ut_SOURCES ${OPENSSL_INCLUDE_DIR}/openssl/applink.c)
+  endif()
+
   add_executable(ut ut.cpp ${ut_SOURCES})
   
   target_include_directories(ut PRIVATE ${PROJECT_SOURCE_DIR} 
