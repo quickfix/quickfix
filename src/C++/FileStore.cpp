@@ -161,7 +161,6 @@ void FileStore::open(bool deleteFile) {
     file_unlink(m_sessionFileName.c_str());
   }
 
-  populateCache();
   // Binary mode keeps the stored bytes, and therefore the offsets, identical on all platforms
   m_msgFile = file_fopen(m_msgFileName.c_str(), "rb+");
   if (!m_msgFile) {
@@ -170,6 +169,8 @@ void FileStore::open(bool deleteFile) {
   if (!m_msgFile) {
     throw ConfigError("Could not open body file: " + m_msgFileName + " " + error_strerror());
   }
+
+  populateCache();
 
   m_headerFile = file_fopen(m_headerFileName.c_str(), "r+");
   if (!m_headerFile) {
@@ -226,18 +227,22 @@ int64_t FileStore::seekMsgFileToEnd() {
   return offset;
 }
 
-bool FileStore::isTextModeMessage(FILE *msgFile, const StoredMessage &message, int64_t nextOffset) const {
+void FileStore::seekMsgFile(int64_t offset) const {
+  if (FILE_SEEK(m_msgFile, offset, SEEK_SET)) {
+    throw IOException("Unable to seek in file " + m_msgFileName);
+  }
+}
+
+bool FileStore::isTextModeMessage(const StoredMessage &message, int64_t nextOffset) const {
   int64_t const occupied = nextOffset - message.offset;
   if (occupied <= static_cast<int64_t>(message.size)) {
     return false;
   }
 
   std::string msg;
-  if (FILE_SEEK(msgFile, message.offset, SEEK_SET)) {
-    throw IOException("Unable to seek in file " + m_msgFileName);
-  }
-  int64_t const textModeSize = readTextModeMessage(msgFile, message.size, msg);
-  if (ferror(msgFile)) {
+  seekMsgFile(message.offset);
+  int64_t const textModeSize = readTextModeMessage(m_msgFile, message.size, msg);
+  if (ferror(m_msgFile)) {
     throw IOException("Unable to read from file " + m_msgFileName);
   }
   if (msg.size() != message.size || textModeSize == static_cast<int64_t>(message.size)) {
@@ -252,10 +257,8 @@ bool FileStore::isTextModeMessage(FILE *msgFile, const StoredMessage &message, i
   if (!endsWithCheckSum(msg)) {
     return false;
   }
-  if (FILE_SEEK(msgFile, message.offset, SEEK_SET)) {
-    throw IOException("Unable to seek in file " + m_msgFileName);
-  }
-  if (fread(&msg[0], sizeof(char), message.size, msgFile) != message.size) {
+  seekMsgFile(message.offset);
+  if (fread(&msg[0], sizeof(char), message.size, m_msgFile) != message.size) {
     throw IOException("Unable to read from file " + m_msgFileName);
   }
   return !endsWithCheckSum(msg);
@@ -264,11 +267,10 @@ bool FileStore::isTextModeMessage(FILE *msgFile, const StoredMessage &message, i
 void FileStore::populateCache() {
   FilePtr headerFile(file_fopen(m_headerFileName.c_str(), "r+"));
   if (headerFile) {
-    FilePtr msgFile(file_fopen(m_msgFileName.c_str(), "rb"));
     auto previous = m_offsets.end();
     auto const detectTextMode = [&](int64_t nextOffset) {
-      if (msgFile && previous != m_offsets.end()) {
-        previous->second.isTextMode = isTextModeMessage(msgFile.get(), previous->second, nextOffset);
+      if (previous != m_offsets.end()) {
+        previous->second.isTextMode = isTextModeMessage(previous->second, nextOffset);
       }
     };
 
@@ -280,13 +282,7 @@ void FileStore::populateCache() {
       detectTextMode(offset);
       previous = m_offsets.insert_or_assign(m_offsets.end(), msgSeqNum, StoredMessage{offset, size, false});
     }
-
-    if (msgFile) {
-      if (FILE_SEEK(msgFile.get(), 0, SEEK_END)) {
-        throw IOException("Cannot seek to end of " + m_msgFileName);
-      }
-      detectTextMode(FILE_TELL(msgFile.get()));
-    }
+    detectTextMode(seekMsgFileToEnd());
   }
 
   struct stat seqNumsFileStat;
@@ -448,9 +444,7 @@ bool FileStore::get(SEQNUM msgSeqNum, std::string &msg) const EXCEPT(IOException
   }
   const StoredMessage &message = find->second;
   m_msgAppendOffset = -1;
-  if (FILE_SEEK(m_msgFile, message.offset, SEEK_SET)) {
-    throw IOException("Unable to seek in file " + m_msgFileName);
-  }
+  seekMsgFile(message.offset);
   size_t result = 0;
   if (message.isTextMode) {
     readTextModeMessage(m_msgFile, message.size, msg);

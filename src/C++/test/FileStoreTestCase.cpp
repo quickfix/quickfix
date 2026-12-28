@@ -195,10 +195,9 @@ const std::string storePrefix = "store/FIX.4.2-SETGET-TEST.";
 
 /// Writes store files as older versions did on Windows, where '\n' was stored as "\r\n"
 struct TextModeStoreWriter {
-  void addBody(const std::string &msg) {
-    for (char c : msg) {
-      body += c == '\n' ? std::string("\r\n") : std::string(1, c);
-    }
+  void addBody(std::string msg) {
+    string_replace("\n", "\r\n", msg);
+    body += msg;
   }
 
   void add(SEQNUM msgSeqNum, const std::string &msg) {
@@ -227,8 +226,6 @@ std::vector<std::string> getMessages(const MessageStore &store, SEQNUM begin, SE
 }
 
 struct bodyFormatFileStoreFixture : resetBeforeAndAfterFileStoreFixture {
-  bodyFormatFileStoreFixture() { object->reset(UtcTimeStamp::now()); }
-
   /// Closes the store while its files are changed, as Windows does not allow writing to open files
   template <typename Function> void reopenAfter(Function changeFiles) {
     factory.destroy(object);

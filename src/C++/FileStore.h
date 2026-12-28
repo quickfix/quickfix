@@ -114,7 +114,8 @@ private:
 
   void open(bool deleteFile);
   void populateCache();
-  bool isTextModeMessage(FILE *msgFile, const StoredMessage &message, int64_t nextOffset) const;
+  bool isTextModeMessage(const StoredMessage &message, int64_t nextOffset) const;
+  void seekMsgFile(int64_t offset) const;
   int64_t seekMsgFileToEnd();
   void setSeqNum();
   void setSession();
