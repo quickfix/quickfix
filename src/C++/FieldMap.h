@@ -32,12 +32,9 @@
 #include "Utility.h"
 #include <algorithm>
 #include <map>
+#include <optional>
 #include <sstream>
 #include <vector>
-
-#ifdef HAVE_CXX17
-#include <optional>
-#endif
 
 namespace FIX {
 /**
@@ -149,12 +146,10 @@ public:
     return *reinterpret_cast<const T *>(&getFieldRef(T::tag));
   }
 
-#ifdef HAVE_CXX17
   template <typename F> std::optional<F> getFieldOptional() const {
     F field;
     return getFieldIfSet(field) ? std::optional<F>{field} : std::nullopt;
   }
-#endif
 
   /// Get a field without a field class
   const std::string &getField(int tag) const EXCEPT(FieldNotFound) { return getFieldRef(tag).getString(); }
@@ -241,6 +236,15 @@ public:
 
   int calculateTotal(int checkSumField = FIELD::CheckSum) const;
 
+  struct LengthAndTotal {
+    int length;
+    int total;
+  };
+  LengthAndTotal calculateLengthAndTotal(
+      int beginStringField = FIELD::BeginString,
+      int bodyLengthField = FIELD::BodyLength,
+      int checkSumField = FIELD::CheckSum) const;
+
   iterator begin() { return m_fields.begin(); }
   iterator end() { return m_fields.end(); }
   const_iterator begin() const { return m_fields.begin(); }
@@ -286,12 +290,7 @@ private:
   Fields::iterator findTag(int tag) { return lookup(m_fields.begin(), m_fields.end(), tag); }
 
   template <typename Iterator> Iterator lookup(Iterator begin, Iterator end, int tag) const {
-#if defined(__SUNPRO_CC)
-    std::size_t numElements;
-    std::distance(begin, end, numElements);
-#else
     std::size_t numElements = std::distance(begin, end);
-#endif
     if (numElements < 16) {
       return std::find_if(begin, end, finder(tag));
     }

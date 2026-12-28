@@ -135,6 +135,9 @@
 
 #ifdef _MSC_VER
 
+#include <winsock2.h>
+#include <ws2tcpip.h>
+
 #if !defined(snprintf)
 #define snprintf _snprintf
 #endif
@@ -708,15 +711,11 @@ STACK_OF(X509_NAME) * findCAList(const char *cpCAfile, const char *cpCApath) {
   char *cp;
   int n;
 
-/*
- * Start with a empty stack/list where new
- * entries get added in sorted order.
- */
-#ifndef __SUNPRO_CC
+  /*
+   * Start with a empty stack/list where new
+   * entries get added in sorted order.
+   */
   skCAList = sk_X509_NAME_new(caListX509NameCmp);
-#else
-  skCAList = sk_X509_NAME_new((int (*)(const X509_name_st *const *, const X509_name_st *const *))caListX509NameCmp);
-#endif
 
   /*
    * Process CA certificate bundle file

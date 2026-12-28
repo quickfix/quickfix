@@ -209,18 +209,32 @@ std::string Message::toString(int beginStringField, int bodyLengthField, int che
 }
 
 std::string &Message::toString(std::string &str, int beginStringField, int bodyLengthField, int checkSumField) const {
-  size_t length = bodyLength(beginStringField, bodyLengthField, checkSumField);
-  m_header.setField(IntField(bodyLengthField, static_cast<int>(length)));
-  m_trailer.setField(CheckSumField(checkSumField, checkSum(checkSumField)));
+  // Combined traversal: compute bodyLength and partial checksum in a single pass each (3 traversals instead of 6)
+  auto headerLengthAndTotal = m_header.calculateLengthAndTotal(beginStringField, bodyLengthField, checkSumField);
+  auto bodyLengthAndTotal = FieldMap::calculateLengthAndTotal(beginStringField, bodyLengthField, checkSumField);
+  auto trailerLengthAndTotal = m_trailer.calculateLengthAndTotal(beginStringField, bodyLengthField, checkSumField);
 
-#if defined(_MSC_VER) && _MSC_VER < 1300
-  str = "";
-#else
+  int bodyLength = headerLengthAndTotal.length + bodyLengthAndTotal.length + trailerLengthAndTotal.length;
+
+  // Add BodyLength field's own checksum contribution without allocating a string.
+  // The field wire format is "tag=value\001"; sum the ASCII values of each byte.
+  auto sumAsciiDigits = [](int number) {
+    int sum = 0;
+    do {
+      sum += '0' + (number % 10);
+      number /= 10;
+    } while (number > 0);
+    return sum;
+  };
+  int bodyLengthFieldContrib = sumAsciiDigits(bodyLengthField) + '=' + sumAsciiDigits(bodyLength) + '\001';
+  int totalChecksum = (headerLengthAndTotal.total + bodyLengthAndTotal.total + trailerLengthAndTotal.total + bodyLengthFieldContrib) % 256;
+
+  m_header.setField(IntField(bodyLengthField, bodyLength));
+  m_trailer.setField(CheckSumField(checkSumField, totalChecksum));
+
   str.clear();
-#endif
 
-  /*small speculation about the space needed for FIX string*/
-  str.reserve(length + 64);
+  str.reserve(bodyLength + 64);
 
   m_header.calculateString(str);
   FieldMap::calculateString(str);
@@ -605,11 +619,7 @@ FIX::FieldBase Message::extractField(
   }
 
   std::string::const_iterator const tagEnd = soh + 1;
-#if defined(__SUNPRO_CC)
-  std::distance(string.begin(), tagEnd, pos);
-#else
   pos = std::distance(string.begin(), tagEnd);
-#endif
 
   return FieldBase(field, valueStart, soh, tagStart, tagEnd);
 }
