@@ -71,7 +71,9 @@ private:
  *   [path]+[BeginString]-[SenderCompID]-[TargetCompID].session<br>
  *
  *
- * The messages file is a pure stream of %FIX messages.<br><br>
+ * The messages file is a pure stream of %FIX messages.  It is written in binary mode, so
+ * its format is the same on all platforms.  Files written by older versions on Windows, which
+ * stored each line feed as a carriage return and line feed, can still be read.<br><br>
  * The sequence number file is in the format of<br>
  * &nbsp;&nbsp;
  *   [SenderMsgSeqNum] : [TargetMsgSeqNum]<br><br>
@@ -100,12 +102,19 @@ public:
   void refresh() EXCEPT(IOException);
 
 private:
-  typedef std::pair<int64_t, std::size_t> OffsetSize;
+  struct StoredMessage {
+    int64_t offset;
+    /// Size of the original message, which is less than its size in the file if isTextMode is set
+    std::size_t size;
+    /// Written by an older version on Windows, which stored each '\n' as "\r\n"
+    bool isTextMode;
+  };
   // Ordered so that appending never pauses to rehash all entries, as an unordered_map would
-  typedef std::map<SEQNUM, OffsetSize> NumToOffset;
+  typedef std::map<SEQNUM, StoredMessage> NumToOffset;
 
   void open(bool deleteFile);
   void populateCache();
+  bool isTextModeMessage(FILE *msgFile, const StoredMessage &message, int64_t nextOffset) const;
   int64_t seekMsgFileToEnd();
   void setSeqNum();
   void setSession();
