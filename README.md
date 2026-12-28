@@ -3,7 +3,7 @@
 [![Build Status](https://github.com/quickfix/quickfix/actions/workflows/build_test_cmake.yml/badge.svg)](https://github.com/quickfix/quickfix/actions)
 [![License](https://img.shields.io/badge/license-QuickFIX-blue.svg)](LICENSE)
 
-QuickFIX is a free, open-source implementation of the [FIX protocol](http://www.fixprotocol.org/) (Financial Information eXchange). It is a full-featured messaging engine that supports FIX versions 4.0 through 5.0 SP2, including FIXT 1.1.
+QuickFIX is a free, open-source implementation of the [FIX protocol](https://www.fixtrading.org/) (Financial Information eXchange). It is a full-featured messaging engine that supports FIX versions 4.0 through 5.0 SP2, including FIXT 1.1.
 
 ## Features
 
@@ -185,7 +185,7 @@ QuickFIX is licensed under the [QuickFIX Software License](LICENSE). See the LIC
 
 - **Issues**: Report bugs and request features on [GitHub Issues](https://github.com/quickfix/quickfix/issues)
 - **Discussions**: Ask questions on [GitHub Discussions](https://github.com/quickfix/quickfix/discussions)
-- **Mailing List**: [quickfixengine-users](https://sourceforge.net/projects/quickfix/lists/quickfixengine-users)
+- **Mailing List**: [quickfix-developers](https://sourceforge.net/projects/quickfix/lists/quickfix-developers)
 
 ## Acknowledgments
 
