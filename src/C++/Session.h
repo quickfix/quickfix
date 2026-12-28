@@ -129,6 +129,10 @@ public:
   bool getSendRedundantResendRequests() { return m_sendRedundantResendRequests; }
   void setSendRedundantResendRequests(bool value) { m_sendRedundantResendRequests = value; }
 
+  /// Maximum number of messages asked for in one ResendRequest; 0 asks for the whole gap at once.
+  int getResendRequestChunkSize() { return m_resendRequestChunkSize; }
+  void setResendRequestChunkSize(int value) { m_resendRequestChunkSize = value; }
+
   bool getCheckCompId() { return m_checkCompId; }
   void setCheckCompId(bool value) { m_checkCompId = value; }
 
@@ -286,6 +290,8 @@ private:
   void generateLogon();
   void generateLogon(const Message &);
   void generateResendRequest(const BeginString &, const MsgSeqNum &);
+  void sendResendRequest(const BeginString &, SEQNUM msgSeqNum, SEQNUM beginSeqNo, SEQNUM endSeqNo);
+  void nextResendChunk(const BeginString &, SEQNUM processedSeqNum);
   void generateSequenceReset(SEQNUM, SEQNUM);
   void generateRetransmits(SEQNUM beginSeqNo, SEQNUM endSeqNo);
   void generateHeartbeat();
@@ -312,6 +318,7 @@ private:
   std::string m_senderDefaultApplVerID;
   std::string m_targetDefaultApplVerID;
   bool m_sendRedundantResendRequests;
+  int m_resendRequestChunkSize;
   bool m_checkCompId;
   bool m_checkLatency;
   int m_maxLatency;

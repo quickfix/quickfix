@@ -186,6 +186,9 @@ Session *SessionFactory::create(const SessionID &sessionID, const Dictionary &se
   if (settings.has(SEND_REDUNDANT_RESENDREQUESTS)) {
     pSession->setSendRedundantResendRequests(settings.getBool(SEND_REDUNDANT_RESENDREQUESTS));
   }
+  if (settings.has(RESEND_REQUEST_CHUNK_SIZE)) {
+    pSession->setResendRequestChunkSize(settings.getInt(RESEND_REQUEST_CHUNK_SIZE));
+  }
   if (settings.has(CHECK_COMPID)) {
     pSession->setCheckCompId(settings.getBool(CHECK_COMPID));
   }
