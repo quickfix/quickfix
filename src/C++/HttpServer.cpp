@@ -128,9 +128,10 @@ void HttpServer::onConnect(SocketServer &server, socket_handle a, socket_handle 
   if (!socket_isValid(s)) {
     return;
   }
+  // The connection owns the socket from here on, so the monitor must not close it as well.
+  m_pServer->getMonitor().remove(s);
   HttpConnection connection(s);
   while (connection.read()) {}
-  m_pServer->getMonitor().remove(s);
 }
 
 void HttpServer::onWrite(SocketServer &server, socket_handle s) {}

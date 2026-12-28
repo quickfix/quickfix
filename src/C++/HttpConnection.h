@@ -32,11 +32,13 @@
 namespace FIX {
 class HttpMessage;
 
-/// Encapsulates a HTTP socket file descriptor
+/// Encapsulates a HTTP socket file descriptor. Owns the socket and closes it exactly once.
 class HttpConnection {
 public:
   HttpConnection(socket_handle s);
   ~HttpConnection();
+  HttpConnection(const HttpConnection &) = delete;
+  HttpConnection &operator=(const HttpConnection &) = delete;
 
   socket_handle getSocket() const { return m_socket; }
   bool read();

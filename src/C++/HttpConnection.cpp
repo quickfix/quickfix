@@ -43,9 +43,7 @@ HttpConnection::HttpConnection(socket_handle s)
 #endif
 }
 
-HttpConnection::~HttpConnection() {
-  disconnect();
-}
+HttpConnection::~HttpConnection() { disconnect(); }
 
 bool HttpConnection::send(const std::string &msg) {
   if (!socket_isValid(m_socket)) {

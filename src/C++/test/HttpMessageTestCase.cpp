@@ -28,6 +28,11 @@
 #include <HttpMessage.h>
 #include <Utility.h>
 
+#ifndef _MSC_VER
+#include <fcntl.h>
+#include <unistd.h>
+#endif
+
 #include "catch_amalgamated.hpp"
 
 using namespace FIX;
@@ -79,19 +84,38 @@ TEST_CASE("HttpMessageTests") {
     CHECK(!conn.read());
   }
 
-  SECTION("HttpConnection_DestructorAndDisconnect_Idempotent") {
-    socket_handle pair[2];
-    std::pair<socket_handle, socket_handle> p = socket_createpair();
-    pair[0] = p.first;
-    pair[1] = p.second;
-    CHECK(pair[0] != INVALID_SOCKET_HANDLE);
-    CHECK(pair[1] != INVALID_SOCKET_HANDLE);
+  SECTION("HttpConnection_ClosesSocketExactlyOnce") {
+    std::pair<socket_handle, socket_handle> sockets = socket_createpair();
+    REQUIRE(socket_isValid(sockets.first));
+    REQUIRE(socket_isValid(sockets.second));
 
+    std::string request;
+    SECTION("valid request") { request = "GET / HTTP/1.1\r\n\r\n"; }
+    SECTION("invalid method") { request = "GEB / HTTP/1.1\r\n\r\n"; }
+    REQUIRE(socket_send(sockets.second, request.c_str(), request.length()) == (ssize_t)request.length());
+
+    socket_handle reused = INVALID_SOCKET_HANDLE;
     {
-      HttpConnection conn(pair[0]);
-      CHECK(conn.getSocket() == pair[0]);
+      HttpConnection connection(sockets.first);
+      CHECK(!connection.read());
+
+      // The response has been sent and the socket closed, so its descriptor can be handed out again.
+#ifndef _MSC_VER
+      int other = ::open("/dev/null", O_RDONLY);
+      reused = other == sockets.first ? other : ::fcntl(other, F_DUPFD, sockets.first);
+      if (other != reused) {
+        ::close(other);
+      }
+      REQUIRE(reused == sockets.first);
+#endif
+      CHECK(!connection.read());
     }
 
-    socket_close(pair[1]);
+#ifndef _MSC_VER
+    // The new owner of the descriptor must not have it closed by the connection.
+    CHECK(::fcntl(reused, F_GETFD) != -1);
+    ::close(reused);
+#endif
+    socket_close(sockets.second);
   }
 }
