@@ -33,8 +33,8 @@
 using namespace HTML;
 
 namespace FIX {
-HttpConnection::HttpConnection(socket_handle s)
-    : m_socket(s) {
+HttpConnection::HttpConnection(socket_handle socket)
+    : m_socket(socket) {
 #ifdef _MSC_VER
   FD_ZERO(&m_fds);
   if (socket_isValid(m_socket)) {

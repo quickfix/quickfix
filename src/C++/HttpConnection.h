@@ -35,7 +35,7 @@ class HttpMessage;
 /// Encapsulates a HTTP socket file descriptor. Owns the socket and closes it exactly once.
 class HttpConnection {
 public:
-  HttpConnection(socket_handle s);
+  HttpConnection(socket_handle socket);
   ~HttpConnection();
   HttpConnection(const HttpConnection &) = delete;
   HttpConnection &operator=(const HttpConnection &) = delete;

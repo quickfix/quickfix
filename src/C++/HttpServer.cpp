@@ -124,13 +124,13 @@ bool HttpServer::onPoll() {
 
 void HttpServer::onStop() {}
 
-void HttpServer::onConnect(SocketServer &server, socket_handle a, socket_handle s) {
-  if (!socket_isValid(s)) {
+void HttpServer::onConnect(SocketServer &server, socket_handle acceptSocket, socket_handle socket) {
+  if (!socket_isValid(socket)) {
     return;
   }
   // The connection owns the socket from here on, so the monitor must not close it as well.
-  m_pServer->getMonitor().remove(s);
-  HttpConnection connection(s);
+  m_pServer->getMonitor().remove(socket);
+  HttpConnection connection(socket);
   while (connection.read()) {}
 }
 

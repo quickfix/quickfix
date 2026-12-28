@@ -90,24 +90,25 @@ bool SocketMonitor::addWrite(socket_handle s) {
   return true;
 }
 
-bool SocketMonitor::drop(socket_handle s) {
-  if (remove(s)) {
-    socket_close(s);
-    m_dropped.push(s);
+bool SocketMonitor::drop(socket_handle socket) {
+  if (remove(socket)) {
+    socket_close(socket);
+    m_dropped.push(socket);
     return true;
   }
   return false;
 }
 
-bool SocketMonitor::remove(socket_handle s) {
-  Sockets::iterator i = m_readSockets.find(s);
-  Sockets::iterator j = m_writeSockets.find(s);
-  Sockets::iterator k = m_connectSockets.find(s);
+bool SocketMonitor::remove(socket_handle socket) {
+  Sockets::iterator readSocket = m_readSockets.find(socket);
+  Sockets::iterator writeSocket = m_writeSockets.find(socket);
+  Sockets::iterator connectSocket = m_connectSockets.find(socket);
 
-  if (i != m_readSockets.end() || j != m_writeSockets.end() || k != m_connectSockets.end()) {
-    m_readSockets.erase(s);
-    m_writeSockets.erase(s);
-    m_connectSockets.erase(s);
+  if (readSocket != m_readSockets.end() || writeSocket != m_writeSockets.end()
+      || connectSocket != m_connectSockets.end()) {
+    m_readSockets.erase(socket);
+    m_writeSockets.erase(socket);
+    m_connectSockets.erase(socket);
     return true;
   }
   return false;

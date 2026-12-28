@@ -79,9 +79,9 @@ TEST_CASE("HttpMessageTests") {
   }
 
   SECTION("HttpConnection_InvalidSocket_SafeNoOp") {
-    HttpConnection conn(INVALID_SOCKET_HANDLE);
-    CHECK(conn.getSocket() == INVALID_SOCKET_HANDLE);
-    CHECK(!conn.read());
+    HttpConnection connection(INVALID_SOCKET_HANDLE);
+    CHECK(connection.getSocket() == INVALID_SOCKET_HANDLE);
+    CHECK(!connection.read());
   }
 
   SECTION("HttpConnection_ClosesSocketExactlyOnce") {
@@ -94,27 +94,27 @@ TEST_CASE("HttpMessageTests") {
     SECTION("invalid method") { request = "GEB / HTTP/1.1\r\n\r\n"; }
     REQUIRE(socket_send(sockets.second, request.c_str(), request.length()) == (ssize_t)request.length());
 
-    socket_handle reused = INVALID_SOCKET_HANDLE;
+    socket_handle reusedDescriptor = INVALID_SOCKET_HANDLE;
     {
       HttpConnection connection(sockets.first);
       CHECK(!connection.read());
 
       // The response has been sent and the socket closed, so its descriptor can be handed out again.
 #ifndef _MSC_VER
-      int other = ::open("/dev/null", O_RDONLY);
-      reused = other == sockets.first ? other : ::fcntl(other, F_DUPFD, sockets.first);
-      if (other != reused) {
-        ::close(other);
+      int nullDevice = ::open("/dev/null", O_RDONLY);
+      reusedDescriptor = nullDevice == sockets.first ? nullDevice : ::fcntl(nullDevice, F_DUPFD, sockets.first);
+      if (nullDevice != reusedDescriptor) {
+        ::close(nullDevice);
       }
-      REQUIRE(reused == sockets.first);
+      REQUIRE(reusedDescriptor == sockets.first);
 #endif
       CHECK(!connection.read());
     }
 
 #ifndef _MSC_VER
     // The new owner of the descriptor must not have it closed by the connection.
-    CHECK(::fcntl(reused, F_GETFD) != -1);
-    ::close(reused);
+    CHECK(::fcntl(reusedDescriptor, F_GETFD) != -1);
+    ::close(reusedDescriptor);
 #endif
     socket_close(sockets.second);
   }
