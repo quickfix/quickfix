@@ -107,6 +107,15 @@ inline uint16_t findFreePort() {
   return port;
 }
 
+inline bool isAcceptingConnections(uint16_t port) {
+  socket_handle socket = createSocket(port, LOCAL_ADDRESS.c_str());
+  if (socket == INVALID_SOCKET_HANDLE) {
+    return false;
+  }
+  destroySocket(socket);
+  return true;
+}
+
 inline SessionSettings createSettings(uint16_t port, const std::string &additionalSettings) {
   std::stringstream stream;
   stream << "[DEFAULT]\n"

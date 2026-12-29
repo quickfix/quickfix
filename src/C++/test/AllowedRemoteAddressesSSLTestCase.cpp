@@ -35,7 +35,13 @@
 #include <chrono>
 #include <memory>
 #include <string>
+#include <thread>
 #include <type_traits>
+#include <vector>
+
+#ifndef _MSC_VER
+#include <unistd.h>
+#endif
 
 #include "catch_amalgamated.hpp"
 
@@ -122,6 +128,50 @@ private:
   std::unique_ptr<SSL, decltype(&SSL_free)> m_ssl;
 };
 
+#ifndef _MSC_VER
+std::string createSessionsOnSeparatePorts(int sessionCount) {
+  std::string sessions;
+  for (int session = 0; session < sessionCount; ++session) {
+    sessions += "[SESSION]\nBeginString=FIX.4.2\nSenderCompID=ISLD\nTargetCompID=PORT" + std::to_string(session)
+                + "\nSocketAcceptPort=" + std::to_string(findFreePort()) + "\n";
+  }
+  return sessions;
+}
+
+class DescriptorReuser {
+public:
+  DescriptorReuser()
+      : m_thread([this]() {
+          std::vector<int> descriptors(50);
+          while (!m_finished && !m_wasClosedByOtherThread) {
+            for (int &descriptor : descriptors) {
+              descriptor = dup(STDERR_FILENO);
+            }
+            for (int descriptor : descriptors) {
+              if (close(descriptor) == -1) {
+                m_wasClosedByOtherThread = true;
+              }
+            }
+          }
+        }) {}
+  ~DescriptorReuser() { finish(); }
+
+  void finish() {
+    m_finished = true;
+    if (m_thread.joinable()) {
+      m_thread.join();
+    }
+  }
+
+  bool wasClosedByOtherThread() const { return m_wasClosedByOtherThread; }
+
+private:
+  std::atomic<bool> m_finished{false};
+  std::atomic<bool> m_wasClosedByOtherThread{false};
+  std::thread m_thread;
+};
+#endif
+
 template <typename AcceptorType> struct SSLAcceptorFixture : public SessionFixture {
   explicit SSLAcceptorFixture(const std::string &additionalSettings = "")
       : SessionFixture(createExpiredCertificateSettings() + additionalSettings),
@@ -187,6 +237,27 @@ TEST_CASE("SSLSocketAcceptorTests") {
     peer.send(logon.substr(20));
     CHECK(isLogon(peer.receive()));
   }
+
+  SECTION("Stop_ClosesPort") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    REQUIRE(isAcceptingConnections(fixture.port));
+
+    fixture.acceptor.stop();
+    CHECK_FALSE(isAcceptingConnections(fixture.port));
+  }
+
+#ifndef _MSC_VER
+  SECTION("Stop_LeavesReusedDescriptorsOpen") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture(createSessionsOnSeparatePorts(50));
+    fixture.acceptor.start();
+    DescriptorReuser reuser;
+
+    fixture.acceptor.stop();
+    reuser.finish();
+    CHECK_FALSE(reuser.wasClosedByOtherThread());
+  }
+#endif
 }
 
 TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, ThreadedSSLSocketAcceptor) {
