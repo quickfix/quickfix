@@ -112,7 +112,6 @@ void SocketAcceptor::onStart() {
     }
   }
 
-  m_pServer->close();
   delete m_pServer;
   m_pServer = 0;
 }
@@ -144,7 +143,8 @@ bool SocketAcceptor::onPoll() {
 }
 
 void SocketAcceptor::onStop() {
-  if (m_pServer) {
+  const bool eventLoopClosesServer = isProcessing();
+  if (!eventLoopClosesServer && m_pServer) {
     m_pServer->close();
   }
 }

@@ -111,6 +111,10 @@ private:
   MessageStoreFactory &m_messageStoreFactory;
 
 protected:
+  /// True from the call to start() or block() until onStart() has returned.
+  /// Always false in onPoll().
+  bool isProcessing() const { return m_processing; }
+
   SessionSettings m_settings;
 
 private:

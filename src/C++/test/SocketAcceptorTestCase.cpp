@@ -24,11 +24,17 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketAcceptor.h>
 #include <Utility.h>
+#include <algorithm>
+#include <atomic>
 #include <fix42/Logon.h>
+#include <set>
 #include <sstream>
+#include <thread>
+#include <vector>
 
 #include "catch_amalgamated.hpp"
 
@@ -101,4 +107,94 @@ TEST_CASE("SocketAcceptorTests") {
 
   object.stop(true);
   destroySocket(socket);
+}
+
+namespace {
+bool isAcceptingConnections(uint16_t port) {
+  socket_handle socket = createSocket(port, LOCAL_ADDRESS.c_str());
+  if (socket == INVALID_SOCKET_HANDLE) {
+    return false;
+  }
+  destroySocket(socket);
+  return true;
+}
+
+class SocketOpener {
+public:
+  SocketOpener()
+      : m_thread([this]() {
+          while (!m_finished) {
+            m_sockets.push_back(socket_createConnector());
+            process_sleep(0.01);
+          }
+        }) {}
+  ~SocketOpener() {
+    finish();
+    for (socket_handle socket : std::set<socket_handle>(m_sockets.begin(), m_sockets.end())) {
+      socket_close(socket);
+    }
+  }
+
+  void finish() {
+    m_finished = true;
+    if (m_thread.joinable()) {
+      m_thread.join();
+    }
+  }
+
+  bool areAllSocketsStillOpen() const {
+    const std::set<socket_handle> uniqueSockets(m_sockets.begin(), m_sockets.end());
+    return uniqueSockets.size() == m_sockets.size()
+           && std::all_of(m_sockets.begin(), m_sockets.end(), [](socket_handle socket) {
+                int noDelay = 0;
+                return socket_getsockopt(socket, TCP_NODELAY, noDelay) == 0;
+              });
+  }
+
+private:
+  std::atomic<bool> m_finished{false};
+  std::vector<socket_handle> m_sockets;
+  std::thread m_thread;
+};
+} // namespace
+
+TEST_CASE("SocketAcceptorStopTests") {
+  SessionFixture fixture;
+  SocketAcceptor acceptor(fixture.application, fixture.storeFactory, fixture.settings, fixture.logFactory);
+
+  SECTION("Started_ClosesPort") {
+    acceptor.start();
+    REQUIRE(isAcceptingConnections(fixture.port));
+
+    acceptor.stop();
+    CHECK_FALSE(isAcceptingConnections(fixture.port));
+  }
+
+  SECTION("Started_LeavesSocketsOpenedDuringStopOpen") {
+    acceptor.start();
+    SocketOpener opener;
+
+    acceptor.stop();
+    opener.finish();
+    CHECK(opener.areAllSocketsStillOpen());
+  }
+
+  SECTION("Blocked_ReturnsFromBlockAndClosesPort") {
+    std::thread blockingThread([&]() { acceptor.block(); });
+    process_sleep(0.2);
+    const bool acceptedBeforeStop = isAcceptingConnections(fixture.port);
+
+    acceptor.stop();
+    blockingThread.join();
+    CHECK(acceptedBeforeStop);
+    CHECK_FALSE(isAcceptingConnections(fixture.port));
+  }
+
+  SECTION("Polled_ClosesPort") {
+    acceptor.poll();
+    REQUIRE(isAcceptingConnections(fixture.port));
+
+    acceptor.stop();
+    CHECK_FALSE(isAcceptingConnections(fixture.port));
+  }
 }
