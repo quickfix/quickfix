@@ -112,6 +112,7 @@ void SocketAcceptor::onStart() {
     }
   }
 
+  Locker locker(m_serverMutex);
   m_pServer->close();
   delete m_pServer;
   m_pServer = 0;
@@ -144,6 +145,7 @@ bool SocketAcceptor::onPoll() {
 }
 
 void SocketAcceptor::onStop() {
+  Locker locker(m_serverMutex);
   if (m_pServer) {
     m_pServer->close();
   }

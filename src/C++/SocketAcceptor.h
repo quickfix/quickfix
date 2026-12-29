@@ -67,6 +67,7 @@ private:
   void onTimeout(SocketServer &);
 
   SocketServer *m_pServer;
+  Mutex m_serverMutex;
   PortToSessions m_portToSessions;
   SessionToPort m_sessionToPort;
   SocketConnections m_connections;
