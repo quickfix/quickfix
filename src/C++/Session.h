@@ -200,6 +200,9 @@ public:
   bool inAllowedRemoteAddresses(const std::string &value) const {
     return (m_allowedRemoteAddresses.cend() != m_allowedRemoteAddresses.find(value));
   }
+  bool isRemoteAddressAllowed(const std::string &remoteAddress) const {
+    return m_state.initiate() || m_allowedRemoteAddresses.empty() || inAllowedRemoteAddresses(remoteAddress);
+  }
 
   void setResponder(Responder *pR) {
     if (m_refreshOnLogon) {

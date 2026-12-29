@@ -3,6 +3,8 @@ add_definitions(-DCATCH_AMALGAMATED_CUSTOM_MAIN)
 if (QUICKFIX_TESTS)
   set (ut_SOURCES 
   ${PROJECT_SOURCE_DIR}/src/C++/test/catch_amalgamated.cpp
+  ${PROJECT_SOURCE_DIR}/src/C++/test/AllowedRemoteAddressesSSLTestCase.cpp
+  ${PROJECT_SOURCE_DIR}/src/C++/test/AllowedRemoteAddressesTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/DataDictionaryTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/DataDictionaryTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/DictionaryTestCase.cpp
@@ -40,11 +42,17 @@ if (QUICKFIX_TESTS)
   ${PROJECT_SOURCE_DIR}/src/C++/test/SocketServerTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/StringUtilitiesTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/TestHelper.cpp
+  ${PROJECT_SOURCE_DIR}/src/C++/test/ThreadedSocketConnectionTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/TimeRangeTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtcTimeOnlyTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtcTimeStampTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtilityTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/UtilitySSLTestCase.cpp)
+
+  if (WIN32 AND HAVE_SSL)
+    set(OPENSSL_FILE_ACCESS_SOURCE ${OPENSSL_INCLUDE_DIR}/openssl/applink.c)
+    list(APPEND ut_SOURCES ${OPENSSL_FILE_ACCESS_SOURCE})
+  endif()
 
   add_executable(ut ut.cpp ${ut_SOURCES})
   

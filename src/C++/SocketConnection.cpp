@@ -167,6 +167,13 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
           acceptor.getLog()->onIncoming(message);
         }
       }
+
+      const std::string remoteAddress = socket_peername(m_socket);
+      if (m_pSession && !m_pSession->isRemoteAddressAllowed(remoteAddress)) {
+        m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
+        m_pSession = 0;
+      }
+
       if (m_pSession) {
         m_pSession = acceptor.getSession(message, *this);
       }
@@ -179,12 +186,7 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
       }
 
       if (m_pSession->isAcceptor()) {
-        std::string remote_address = socket_peername(m_socket);
-        if (!m_pSession->getAllowedRemoteAddresses().empty() && !m_pSession->inAllowedRemoteAddresses(remote_address)) {
-          m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remote_address);
-          return false;
-        }
-        m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remote_address);
+        m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remoteAddress);
       }
 
       Session::registerSession(m_pSession->getSessionID());

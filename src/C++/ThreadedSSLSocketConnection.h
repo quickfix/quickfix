@@ -165,6 +165,7 @@ private:
 
   bool readMessage(std::string &msg) EXCEPT(SocketRecvFailed);
   void processStream();
+  void disconnectWithoutWaitingForPeer();
   bool send(const std::string &);
   bool setSession(const std::string &msg);
 

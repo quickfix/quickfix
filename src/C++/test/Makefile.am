@@ -6,6 +6,9 @@ ut_SOURCES = \
 	ut.cpp \
 	catch_amalgamated.cpp \
 	catch_amalgamated.h \
+	AllowedRemoteAddressesSSLTestCase.cpp \
+	AllowedRemoteAddressesTestCase.cpp \
+	ConnectionTestHelper.h \
 	DataDictionaryProviderTestCase.cpp \
 	DataDictionaryTestCase.cpp \
 	DictionaryTestCase.cpp \
@@ -44,6 +47,7 @@ ut_SOURCES = \
 	StringUtilitiesTestCase.cpp \
 	TestHelper.cpp \
 	TestHelper.h \
+	ThreadedSocketConnectionTestCase.cpp \
 	TimeRangeTestCase.cpp \
 	UtcTimeOnlyTestCase.cpp \
 	UtcTimeStampTestCase.cpp \

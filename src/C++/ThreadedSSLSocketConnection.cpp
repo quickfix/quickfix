@@ -212,6 +212,11 @@ void ThreadedSSLSocketConnection::disconnect() {
   ssl_socket_close(m_socket, m_ssl);
 }
 
+void ThreadedSSLSocketConnection::disconnectWithoutWaitingForPeer() {
+  SSL_set_shutdown(m_ssl, SSL_RECEIVED_SHUTDOWN);
+  disconnect();
+}
+
 bool ThreadedSSLSocketConnection::read() {
   struct timeval timeout = {1, 0};
   fd_set readset = m_fds;
@@ -309,8 +314,8 @@ void ThreadedSSLSocketConnection::processStream() {
   while (readMessage(message)) {
     if (!m_pSession) {
       if (!setSession(message)) {
-        disconnect();
-        continue;
+        disconnectWithoutWaitingForPeer();
+        return;
       }
     }
     try {
@@ -325,8 +330,8 @@ void ThreadedSSLSocketConnection::processStream() {
 }
 
 bool ThreadedSSLSocketConnection::setSession(const std::string &message) {
-  m_pSession = Session::lookupSession(message, true);
-  if (!m_pSession) {
+  Session *pSession = Session::lookupSession(message, true);
+  if (!pSession) {
     if (m_pLog) {
       m_pLog->onEvent("Session not found for incoming message: " + message);
       m_pLog->onIncoming(message);
@@ -334,8 +339,16 @@ bool ThreadedSSLSocketConnection::setSession(const std::string &message) {
     return false;
   }
 
-  SessionID sessionID = m_pSession->getSessionID();
-  m_pSession = 0;
+  const SessionID sessionID = pSession->getSessionID();
+  if (m_sessions.find(sessionID) == m_sessions.end()) {
+    return false;
+  }
+
+  const std::string remoteAddress = socket_peername(m_socket);
+  if (!pSession->isRemoteAddressAllowed(remoteAddress)) {
+    pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
+    return false;
+  }
 
   // see if the session frees up within 5 seconds
   for (int i = 1; i <= 5; i++) {
@@ -351,8 +364,9 @@ bool ThreadedSSLSocketConnection::setSession(const std::string &message) {
   if (!m_pSession) {
     return false;
   }
-  if (m_sessions.find(m_pSession->getSessionID()) == m_sessions.end()) {
-    return false;
+
+  if (m_pSession->isAcceptor()) {
+    m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remoteAddress);
   }
 
   m_pSession->setResponder(this);
