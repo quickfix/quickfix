@@ -198,8 +198,7 @@ bool ThreadedSocketConnection::setSession(const std::string &msg) {
   }
 
   const std::string remoteAddress = socket_peername(m_socket);
-  if (pSession->isAcceptor() && !pSession->getAllowedRemoteAddresses().empty()
-      && !pSession->inAllowedRemoteAddresses(remoteAddress)) {
+  if (!pSession->isRemoteAddressAllowed(remoteAddress)) {
     pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
     return false;
   }

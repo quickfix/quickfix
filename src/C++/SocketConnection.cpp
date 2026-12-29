@@ -170,12 +170,9 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
 
       // Reject before touching the session, so that neither a denied connection nor closing it can disturb the session.
       const std::string remoteAddress = socket_peername(m_socket);
-      if (m_pSession && m_pSession->isAcceptor() && !m_pSession->getAllowedRemoteAddresses().empty()
-          && !m_pSession->inAllowedRemoteAddresses(remoteAddress)) {
+      if (m_pSession && !m_pSession->isRemoteAddressAllowed(remoteAddress)) {
         m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
         m_pSession = 0;
-        server.getMonitor().drop(m_socket);
-        return false;
       }
 
       if (m_pSession) {

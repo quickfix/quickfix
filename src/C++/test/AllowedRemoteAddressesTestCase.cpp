@@ -160,6 +160,12 @@ std::string createTestRequest(SEQNUM sequenceNumber) {
   return createMessage(FIX42::TestRequest(TestReqID("STILL-CONNECTED")), sequenceNumber);
 }
 
+bool isLogon(const std::string &received) { return received.find("\00135=A\001") != std::string::npos; }
+
+bool isTestRequestReply(const std::string &received) {
+  return received.find("112=STILL-CONNECTED\001") != std::string::npos;
+}
+
 class TestPeer {
 public:
   explicit TestPeer(uint16_t port)
@@ -175,20 +181,17 @@ public:
   }
 
   std::string receive() {
-    std::string received;
-    for (int attempt = 0; attempt < 20 && received.empty(); ++attempt) {
-      int available = 0;
-      if (socket_fionread(m_socket, available) && available > 0) {
-        std::vector<char> buffer(available);
-        ssize_t size = socket_recv(m_socket, buffer.data(), buffer.size());
-        if (size > 0) {
-          received.assign(buffer.data(), size);
-        }
-      } else {
-        process_sleep(0.01);
-      }
+    fd_set readSet;
+    FD_ZERO(&readSet);
+    FD_SET(m_socket, &readSet);
+    struct timeval timeout = {0, 200000};
+    if (select(static_cast<int>(m_socket) + 1, &readSet, nullptr, nullptr, &timeout) <= 0) {
+      return "";
     }
-    return received;
+
+    char buffer[4096];
+    ssize_t size = socket_recv(m_socket, buffer, sizeof(buffer));
+    return size > 0 ? std::string(buffer, size) : "";
   }
 
   bool isDisconnected() { return socket_disconnected(m_socket); }
@@ -203,16 +206,16 @@ struct SessionFixture {
         settings(createSettings(port, additionalSettings)),
         sessionID("FIX.4.2", "ISLD", "TW") {}
 
-  void setSequenceNumbers(Session &session) {
-    session.setNextSenderMsgSeqNum(7);
-    session.setNextTargetMsgSeqNum(5);
+  void setSequenceNumbers() {
+    session->setNextSenderMsgSeqNum(7);
+    session->setNextTargetMsgSeqNum(5);
   }
 
-  void checkUntouched(Session &session) {
-    CHECK(session.getExpectedSenderNum() == 7);
-    CHECK(session.getExpectedTargetNum() == 5);
-    CHECK_FALSE(session.receivedLogon());
-    CHECK_FALSE(session.sentLogon());
+  void checkUntouched() {
+    CHECK(session->getExpectedSenderNum() == 7);
+    CHECK(session->getExpectedTargetNum() == 5);
+    CHECK_FALSE(session->receivedLogon());
+    CHECK_FALSE(session->sentLogon());
     CHECK_FALSE(Session::isSessionRegistered(sessionID));
     CHECK(application.logonCount == 0);
     CHECK(application.logoutCount == 0);
@@ -220,13 +223,18 @@ struct SessionFixture {
     CHECK(application.fromAdminCount == 0);
   }
 
-  void checkStillLoggedOn(Session &session) {
-    CHECK(session.isLoggedOn());
+  void checkStillLoggedOn() {
+    CHECK(session->isLoggedOn());
     CHECK(Session::isSessionRegistered(sessionID));
-    CHECK(session.getExpectedSenderNum() == 2);
-    CHECK(session.getExpectedTargetNum() == 2);
+    CHECK(session->getExpectedSenderNum() == 2);
+    CHECK(session->getExpectedTargetNum() == 2);
     CHECK(application.logonCount == 1);
     CHECK(application.logoutCount == 0);
+  }
+
+  void checkEvents(long deniedCount, long allowedCount) {
+    CHECK(logFactory.count(DENY_EVENT) == deniedCount);
+    CHECK(logFactory.count(ALLOW_EVENT) == allowedCount);
   }
 
   SocketLibrary socketLibrary; // must come first, as finding the port needs a socket
@@ -236,6 +244,7 @@ struct SessionFixture {
   EventLogFactory logFactory;
   SessionSettings settings;
   SessionID sessionID;
+  Session *session = nullptr;
 };
 
 struct SocketAcceptorFixture : public SessionFixture {
@@ -255,7 +264,6 @@ struct SocketAcceptorFixture : public SessionFixture {
   }
 
   SocketAcceptor acceptor;
-  Session *session = nullptr;
 };
 
 /// Drives ThreadedSocketConnection on the test thread, so that each step is deterministic.
@@ -277,7 +285,6 @@ struct ThreadedConnectionFixture : public SessionFixture {
 
   ThreadedSocketAcceptor acceptor;
   socket_handle listener;
-  Session *session = nullptr;
 };
 } // namespace
 
@@ -285,7 +292,7 @@ TEST_CASE("AllowedRemoteAddressesTests") {
   SECTION("SocketAcceptor_DisallowedAddress_SessionIsUntouched") {
     SocketAcceptorFixture fixture;
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
-    fixture.setSequenceNumbers(*fixture.session);
+    fixture.setSequenceNumbers();
 
     TestPeer client(fixture.port);
     client.send(createLogon(5) + createTestRequest(6));
@@ -293,15 +300,14 @@ TEST_CASE("AllowedRemoteAddressesTests") {
 
     CHECK(client.receive().empty());
     CHECK(client.isDisconnected());
-    fixture.checkUntouched(*fixture.session);
-    CHECK(fixture.logFactory.count(DENY_EVENT) == 1);
-    CHECK(fixture.logFactory.count(ALLOW_EVENT) == 0);
+    fixture.checkUntouched();
+    fixture.checkEvents(1, 0);
 
     fixture.session->setAllowedRemoteAddresses({LOCAL_ADDRESS});
     TestPeer allowedClient(fixture.port);
     allowedClient.send(createLogon(5));
     fixture.poll();
-    CHECK(allowedClient.receive().find("\00135=A\001") != std::string::npos);
+    CHECK(isLogon(allowedClient.receive()));
     CHECK(fixture.session->isLoggedOn());
   }
 
@@ -314,10 +320,9 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     client.send(createLogon(1));
     fixture.poll();
 
-    CHECK(client.receive().find("\00135=A\001") != std::string::npos);
-    fixture.checkStillLoggedOn(*fixture.session);
-    CHECK(fixture.logFactory.count(ALLOW_EVENT) == 1);
-    CHECK(fixture.logFactory.count(DENY_EVENT) == 0);
+    CHECK(isLogon(client.receive()));
+    fixture.checkStillLoggedOn();
+    fixture.checkEvents(0, 1);
   }
 
   SECTION("SocketAcceptor_DisallowedAddress_ActiveSessionIsUndisturbed") {
@@ -326,7 +331,7 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     TestPeer activeClient(fixture.port);
     activeClient.send(createLogon(1));
     fixture.poll();
-    REQUIRE(activeClient.receive().find("\00135=A\001") != std::string::npos);
+    REQUIRE(isLogon(activeClient.receive()));
 
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
     TestPeer deniedClient(fixture.port);
@@ -335,17 +340,17 @@ TEST_CASE("AllowedRemoteAddressesTests") {
 
     CHECK(deniedClient.receive().empty());
     CHECK(deniedClient.isDisconnected());
-    fixture.checkStillLoggedOn(*fixture.session);
+    fixture.checkStillLoggedOn();
 
     activeClient.send(createTestRequest(2));
     fixture.poll();
-    CHECK(activeClient.receive().find("112=STILL-CONNECTED\001") != std::string::npos);
+    CHECK(isTestRequestReply(activeClient.receive()));
   }
 
   SECTION("ThreadedSocketConnection_DisallowedAddress_BufferedMessagesAreNotProcessed") {
     ThreadedConnectionFixture fixture;
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
-    fixture.setSequenceNumbers(*fixture.session);
+    fixture.setSequenceNumbers();
 
     TestPeer client(fixture.port);
     auto connection = fixture.accept({fixture.sessionID});
@@ -355,12 +360,11 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     CHECK(connection->getSession() == nullptr);
     CHECK(client.receive().empty());
     CHECK(client.isDisconnected());
-    fixture.checkUntouched(*fixture.session);
-    CHECK(fixture.logFactory.count(DENY_EVENT) == 1);
-    CHECK(fixture.logFactory.count(ALLOW_EVENT) == 0);
+    fixture.checkUntouched();
+    fixture.checkEvents(1, 0);
 
     connection.reset();
-    fixture.checkUntouched(*fixture.session);
+    fixture.checkUntouched();
   }
 
   SECTION("ThreadedSocketConnection_AllowedAddress_LogsOn") {
@@ -373,10 +377,9 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     client.send(createLogon(1));
 
     CHECK(connection->read());
-    CHECK(client.receive().find("\00135=A\001") != std::string::npos);
-    fixture.checkStillLoggedOn(*fixture.session);
-    CHECK(fixture.logFactory.count(ALLOW_EVENT) == 1);
-    CHECK(fixture.logFactory.count(DENY_EVENT) == 0);
+    CHECK(isLogon(client.receive()));
+    fixture.checkStillLoggedOn();
+    fixture.checkEvents(0, 1);
 
     connection.reset();
     CHECK_FALSE(Session::isSessionRegistered(fixture.sessionID));
@@ -389,7 +392,7 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     auto activeConnection = fixture.accept({fixture.sessionID});
     activeClient.send(createLogon(1));
     REQUIRE(activeConnection->read());
-    REQUIRE(activeClient.receive().find("\00135=A\001") != std::string::npos);
+    REQUIRE(isLogon(activeClient.receive()));
 
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
     TestPeer deniedClient(fixture.port);
@@ -401,16 +404,16 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     deniedConnection.reset();
     CHECK(deniedClient.receive().empty());
     CHECK(deniedClient.isDisconnected());
-    fixture.checkStillLoggedOn(*fixture.session);
+    fixture.checkStillLoggedOn();
 
     activeClient.send(createTestRequest(2));
     CHECK(activeConnection->read());
-    CHECK(activeClient.receive().find("112=STILL-CONNECTED\001") != std::string::npos);
+    CHECK(isTestRequestReply(activeClient.receive()));
   }
 
   SECTION("ThreadedSocketConnection_SessionNotOnPort_BufferedMessagesAreNotProcessed") {
     ThreadedConnectionFixture fixture;
-    fixture.setSequenceNumbers(*fixture.session);
+    fixture.setSequenceNumbers();
 
     TestPeer client(fixture.port);
     auto connection = fixture.accept({});
@@ -420,7 +423,7 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     CHECK(connection->getSession() == nullptr);
     CHECK(client.receive().empty());
     CHECK(client.isDisconnected());
-    fixture.checkUntouched(*fixture.session);
+    fixture.checkUntouched();
   }
 }
 
@@ -511,20 +514,19 @@ private:
 template <typename AcceptorType> struct SSLAcceptorFixture : public SessionFixture {
   SSLAcceptorFixture()
       : SessionFixture(createCertificateSettings()),
-        acceptor(application, storeFactory, settings, logFactory),
-        session(Session::lookupSession(sessionID)) {
+        acceptor(application, storeFactory, settings, logFactory) {
+    session = Session::lookupSession(sessionID);
     REQUIRE(session != nullptr);
   }
   ~SSLAcceptorFixture() { acceptor.stop(true); }
 
   void checkLogsOn(TestTLSPeer &peer, SEQNUM sequenceNumber) {
     peer.send(createLogon(sequenceNumber));
-    REQUIRE(peer.receive().find("\00135=A\001") != std::string::npos);
+    REQUIRE(isLogon(peer.receive()));
     REQUIRE(waitFor([&]() { return application.logonCount == 1 && Session::isSessionRegistered(sessionID); }));
   }
 
   AcceptorType acceptor;
-  Session *session;
 };
 } // namespace
 
@@ -533,7 +535,7 @@ TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, Thre
 
   SECTION("DisallowedAddress_SessionIsUntouched") {
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
-    fixture.setSequenceNumbers(*fixture.session);
+    fixture.setSequenceNumbers();
     fixture.acceptor.start();
     countFreedSSLObjects();
 
@@ -544,9 +546,8 @@ TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, Thre
       CHECK(peer.receive().empty());
       CHECK(peer.isDisconnected());
       CHECK(waitFor([]() { return freedSSLObjectCount == 1; }));
-      fixture.checkUntouched(*fixture.session);
-      CHECK(fixture.logFactory.count(DENY_EVENT) == 1);
-      CHECK(fixture.logFactory.count(ALLOW_EVENT) == 0);
+      fixture.checkUntouched();
+      fixture.checkEvents(1, 0);
     }
 
     fixture.session->setAllowedRemoteAddresses({LOCAL_ADDRESS});
@@ -563,9 +564,8 @@ TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, Thre
 
     TestTLSPeer peer(fixture.port);
     fixture.checkLogsOn(peer, 1);
-    fixture.checkStillLoggedOn(*fixture.session);
-    CHECK(fixture.logFactory.count(ALLOW_EVENT) == 1);
-    CHECK(fixture.logFactory.count(DENY_EVENT) == 0);
+    fixture.checkStillLoggedOn();
+    fixture.checkEvents(0, 1);
   }
 
   SECTION("DisallowedAddress_ActiveSessionIsUndisturbed") {
@@ -579,12 +579,12 @@ TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, Thre
     deniedPeer.send(createLogon(2));
     CHECK(deniedPeer.receive().empty());
     CHECK(deniedPeer.isDisconnected());
-    fixture.checkStillLoggedOn(*fixture.session);
+    fixture.checkStillLoggedOn();
     // The non-threaded acceptor already rejects any second connection to an active session as "Session not found".
     CHECK(fixture.logFactory.count(DENY_EVENT) == (std::is_same<TestType, ThreadedSSLSocketAcceptor>::value ? 1 : 0));
 
     activePeer.send(createTestRequest(2));
-    CHECK(activePeer.receive().find("112=STILL-CONNECTED\001") != std::string::npos);
+    CHECK(isTestRequestReply(activePeer.receive()));
   }
 }
 
