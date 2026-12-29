@@ -26,6 +26,7 @@
 
 #include "ConnectionTestHelper.h"
 #include <SocketAcceptor.h>
+#include <chrono>
 
 #include "catch_amalgamated.hpp"
 
@@ -53,6 +54,41 @@ struct SocketAcceptorFixture : public SessionFixture {
 } // namespace
 
 TEST_CASE("AllowedRemoteAddressesTests") {
+  SECTION("SocketAcceptor_DisallowedAddressSendsPartialMessage_ActiveSessionIsNotBlocked") {
+    SocketAcceptorFixture fixture;
+    fixture.session->setAllowedRemoteAddresses({LOCAL_ADDRESS});
+    TestPeer activeClient(fixture.port);
+    activeClient.send(createLogon(1));
+    fixture.poll();
+    REQUIRE(isLogon(activeClient.receive()));
+
+    fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
+    TestPeer slowClient(fixture.port);
+    slowClient.send("8=FIX.4.2");
+    activeClient.send(createTestRequest(2));
+
+    const auto start = std::chrono::steady_clock::now();
+    fixture.poll();
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::milliseconds(900));
+    CHECK(isTestRequestReply(activeClient.receive()));
+    CHECK(fixture.session->isLoggedOn());
+  }
+
+  SECTION("SocketAcceptor_FirstMessageArrivesInParts_LogsOn") {
+    SocketAcceptorFixture fixture;
+    const std::string logon = createLogon(1);
+
+    TestPeer client(fixture.port);
+    client.send(logon.substr(0, 20));
+    fixture.poll();
+    CHECK_FALSE(fixture.session->receivedLogon());
+
+    client.send(logon.substr(20));
+    fixture.poll();
+    CHECK(isLogon(client.receive()));
+    fixture.checkStillLoggedOn();
+  }
+
   SECTION("SocketAcceptor_DisallowedAddress_SessionIsUntouched") {
     SocketAcceptorFixture fixture;
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});

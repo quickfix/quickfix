@@ -25,6 +25,7 @@
 #endif
 
 #include <Utility.h>
+#include <thread>
 
 #include "catch_amalgamated.hpp"
 
@@ -185,6 +186,23 @@ TEST_CASE("UtilityTests") {
 
   SECTION("socketPeername_SocketDoesNotExist_SocketNameUnknown") {
     CHECK(std::string("UNKNOWN") == socket_peername(1000));
+  }
+
+  SECTION("socketPeername_CalledFromTwoThreads_ResultsDoNotShareStorage") {
+    socket_init();
+    socket_handle listener = socket_createAcceptor(0, true);
+    socket_handle client = socket_createConnector();
+    REQUIRE(socket_connect(client, "127.0.0.1", socket_hostport(listener)) == 0);
+
+    const char *peername = socket_peername(client);
+    const char *peernameInOtherThread = nullptr;
+    std::thread([&]() { peernameInOtherThread = socket_peername(client); }).join();
+    CHECK(std::string("127.0.0.1") == peername);
+    CHECK(peername != peernameInOtherThread);
+
+    socket_close(client);
+    socket_close(listener);
+    socket_term();
   }
 
   SECTION("spawnThread_True") {

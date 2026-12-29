@@ -123,8 +123,8 @@ private:
 };
 
 template <typename AcceptorType> struct SSLAcceptorFixture : public SessionFixture {
-  SSLAcceptorFixture()
-      : SessionFixture(createExpiredCertificateSettings()),
+  explicit SSLAcceptorFixture(const std::string &additionalSettings = "")
+      : SessionFixture(createExpiredCertificateSettings() + additionalSettings),
         acceptor(application, storeFactory, settings, logFactory) {
     session = Session::lookupSession(sessionID);
     REQUIRE(session != nullptr);
@@ -139,10 +139,58 @@ template <typename AcceptorType> struct SSLAcceptorFixture : public SessionFixtu
 
   AcceptorType acceptor;
 };
+
+const std::string UNRESTRICTED_SESSION = "[SESSION]\n"
+                                         "BeginString=FIX.4.2\n"
+                                         "SenderCompID=ISLD\n"
+                                         "TargetCompID=UNRESTRICTED\n";
 } // namespace
 
+TEST_CASE("SSLSocketAcceptorTests") {
+  SECTION("AddressDisallowedByEverySession_RejectedBeforeHandshake") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});
+    fixture.setSequenceNumbers();
+    fixture.acceptor.start();
+
+    TestPeer silentPeer(fixture.port);
+    CHECK(waitFor([&]() { return fixture.logFactory.count(DENY_EVENT) == 1; }));
+    CHECK(silentPeer.isDisconnected());
+    fixture.checkUntouched();
+  }
+
+  SECTION("PartialFirstMessage_ActiveSessionIsNotBlocked") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    TestTLSPeer activePeer(fixture.port);
+    fixture.checkLogsOn(activePeer, 1);
+
+    TestTLSPeer slowPeer(fixture.port);
+    slowPeer.send("8=FIX.4.2");
+    process_sleep(0.1);
+
+    const auto start = std::chrono::steady_clock::now();
+    activePeer.send(createTestRequest(2));
+    CHECK(isTestRequestReply(activePeer.receive()));
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::milliseconds(700));
+    CHECK(fixture.session->isLoggedOn());
+  }
+
+  SECTION("FirstMessageArrivesInParts_LogsOn") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    const std::string logon = createLogon(1);
+
+    TestTLSPeer peer(fixture.port);
+    peer.send(logon.substr(0, 20));
+    process_sleep(0.1);
+    peer.send(logon.substr(20));
+    CHECK(isLogon(peer.receive()));
+  }
+}
+
 TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, ThreadedSSLSocketAcceptor) {
-  SSLAcceptorFixture<TestType> fixture;
+  SSLAcceptorFixture<TestType> fixture(UNRESTRICTED_SESSION);
 
   SECTION("DisallowedAddress_SessionIsUntouched") {
     fixture.session->setAllowedRemoteAddresses({OTHER_ADDRESS});

@@ -29,6 +29,9 @@
 #include <stropts.h>
 #include <sys/conf.h>
 #endif
+#ifdef _MSC_VER
+#include <Ws2tcpip.h>
+#endif
 #include <algorithm>
 #include <cstdarg>
 #include <fstream>
@@ -407,6 +410,11 @@ short socket_hostport(socket_handle socket) {
   return ntohs(addr.sin_port);
 }
 
+static const char *addressToThreadLocalString(const in_addr &address) {
+  thread_local char buffer[INET_ADDRSTRLEN];
+  return inet_ntop(AF_INET, &address, buffer, sizeof(buffer));
+}
+
 const char *socket_hostname(socket_handle socket) {
   struct sockaddr_in addr;
   socklen_t len = sizeof(addr);
@@ -414,7 +422,7 @@ const char *socket_hostname(socket_handle socket) {
     return 0;
   }
 
-  return inet_ntoa(addr.sin_addr);
+  return addressToThreadLocalString(addr.sin_addr);
 }
 
 const char *socket_hostname(const char *name) {
@@ -446,7 +454,7 @@ const char *socket_hostname(const char *name) {
   }
 
   paddr = (struct in_addr **)host_ptr->h_addr_list;
-  return inet_ntoa(**paddr);
+  return addressToThreadLocalString(**paddr);
 }
 
 const char *socket_peername(socket_handle socket) {
@@ -455,7 +463,7 @@ const char *socket_peername(socket_handle socket) {
   if (getpeername(socket, (struct sockaddr *)&addr, &len) < 0) {
     return "UNKNOWN";
   }
-  char *result = inet_ntoa(addr.sin_addr);
+  const char *result = addressToThreadLocalString(addr.sin_addr);
   if (result) {
     return result;
   } else {
