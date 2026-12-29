@@ -136,7 +136,6 @@ bool ThreadedSocketConnection::read() {
     }
 
     processStream();
-    // Once disconnected the socket handle may be reused by another connection, so it must not be read again.
     return !m_disconnect;
   } catch (SocketRecvFailed &e) {
     if (m_disconnect) {
@@ -191,7 +190,6 @@ bool ThreadedSocketConnection::setSession(const std::string &msg) {
     return false;
   }
 
-  // Reject before registering, so a denied connection cannot disturb a session in use.
   const SessionID sessionID = pSession->getSessionID();
   if (m_sessions.find(sessionID) == m_sessions.end()) {
     return false;

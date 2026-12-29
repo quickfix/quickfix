@@ -212,6 +212,11 @@ void ThreadedSSLSocketConnection::disconnect() {
   ssl_socket_close(m_socket, m_ssl);
 }
 
+void ThreadedSSLSocketConnection::disconnectWithoutWaitingForPeer() {
+  SSL_set_shutdown(m_ssl, SSL_RECEIVED_SHUTDOWN);
+  disconnect();
+}
+
 bool ThreadedSSLSocketConnection::read() {
   struct timeval timeout = {1, 0};
   fd_set readset = m_fds;
@@ -309,9 +314,7 @@ void ThreadedSSLSocketConnection::processStream() {
   while (readMessage(message)) {
     if (!m_pSession) {
       if (!setSession(message)) {
-        // Do not wait for the peer to answer the TLS shutdown, or a rejected peer could keep the connection open.
-        SSL_set_shutdown(m_ssl, SSL_RECEIVED_SHUTDOWN);
-        disconnect();
+        disconnectWithoutWaitingForPeer();
         return;
       }
     }
@@ -336,7 +339,6 @@ bool ThreadedSSLSocketConnection::setSession(const std::string &message) {
     return false;
   }
 
-  // Reject before registering, so a denied connection cannot disturb a session in use.
   const SessionID sessionID = pSession->getSessionID();
   if (m_sessions.find(sessionID) == m_sessions.end()) {
     return false;

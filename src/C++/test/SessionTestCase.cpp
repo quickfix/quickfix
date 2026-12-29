@@ -1110,6 +1110,11 @@ TEST_CASE_METHOD(sessionFixture, "SessionTestCase") {
 }
 
 TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
+  SECTION("isRemoteAddressAllowed_Initiator_IgnoresList") {
+    object->setAllowedRemoteAddresses({"192.0.2.1"});
+    CHECK(object->isRemoteAddressAllowed("192.0.2.2"));
+  }
+
   SECTION("initiatorResetLogonWithResetSeqNumInResponse") {
     object->setResponder(this);
     object->next(now);
@@ -1790,6 +1795,18 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
 }
 
 TEST_CASE_METHOD(acceptorFixture, "AcceptorSessionTestCase") {
+  SECTION("isRemoteAddressAllowed_NoList_ReturnsTrue") { CHECK(object->isRemoteAddressAllowed("192.0.2.1")); }
+
+  SECTION("isRemoteAddressAllowed_AddressListed_ReturnsTrue") {
+    object->setAllowedRemoteAddresses({"192.0.2.1", "192.0.2.2"});
+    CHECK(object->isRemoteAddressAllowed("192.0.2.2"));
+  }
+
+  SECTION("isRemoteAddressAllowed_AddressNotListed_ReturnsFalse") {
+    object->setAllowedRemoteAddresses({"192.0.2.1", "192.0.2.2"});
+    CHECK_FALSE(object->isRemoteAddressAllowed("192.0.2.3"));
+  }
+
   SECTION("nextLogon") {
     // send with an incorrect SenderCompID
     object->setResponder(this);

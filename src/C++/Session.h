@@ -200,8 +200,6 @@ public:
   bool inAllowedRemoteAddresses(const std::string &value) const {
     return (m_allowedRemoteAddresses.cend() != m_allowedRemoteAddresses.find(value));
   }
-  /// Returns true if a connection from this address may use the session.
-  /// Always true for initiators and when AllowedRemoteAddresses is not configured.
   bool isRemoteAddressAllowed(const std::string &remoteAddress) const {
     return m_state.initiate() || m_allowedRemoteAddresses.empty() || inAllowedRemoteAddresses(remoteAddress);
   }
