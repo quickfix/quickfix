@@ -155,6 +155,8 @@ private:
   typedef std::map<int, Sessions> PortToSessions;
   typedef std::map<socket_handle, SSLSocketConnection *> SocketConnections;
 
+  bool isAddressAllowedByAnySession(const std::string &remoteAddress, const Sessions &sessions) const;
+
   void onConfigure(const SessionSettings &) EXCEPT(ConfigError);
   void onInitialize(const SessionSettings &) EXCEPT(RuntimeError);
 

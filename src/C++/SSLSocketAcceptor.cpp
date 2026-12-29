@@ -125,6 +125,7 @@
 #include "Session.h"
 #include "Settings.h"
 #include "Utility.h"
+#include <algorithm>
 
 namespace FIX {
 
@@ -291,6 +292,13 @@ bool SSLSocketAcceptor::onPoll() {
 
 void SSLSocketAcceptor::onStop() {}
 
+bool SSLSocketAcceptor::isAddressAllowedByAnySession(const std::string &remoteAddress, const Sessions &sessions) const {
+  return std::any_of(sessions.begin(), sessions.end(), [&](const SessionID &sessionID) {
+    const Session *pSession = getSession(sessionID);
+    return pSession && pSession->isRemoteAddressAllowed(remoteAddress);
+  });
+}
+
 void SSLSocketAcceptor::onConnect(SocketServer &server, socket_handle a, socket_handle s) {
   if (!socket_isValid(s)) {
     return;
@@ -301,6 +309,13 @@ void SSLSocketAcceptor::onConnect(SocketServer &server, socket_handle a, socket_
   }
   int port = server.socketToPort(a);
   Sessions sessions = m_portToSessions[port];
+
+  const std::string remoteAddress = socket_peername(s);
+  if (!isAddressAllowedByAnySession(remoteAddress, sessions)) {
+    getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
+    server.getMonitor().drop(s);
+    return;
+  }
 
   SSL *ssl = SSL_new(m_ctx);
   SSL_clear(ssl);
