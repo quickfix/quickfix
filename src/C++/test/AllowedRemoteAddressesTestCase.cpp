@@ -76,7 +76,6 @@ public:
   std::atomic<int> fromAdminCount{0};
 };
 
-/// Collects the events of all logs. Acceptor threads may write while the test reads.
 class EventLogFactory : public LogFactory {
 public:
   Log *create() override { return new EventLog(*this); }
@@ -175,7 +174,6 @@ public:
     REQUIRE(socket_send(m_socket, data.c_str(), data.length()) == static_cast<ssize_t>(data.length()));
   }
 
-  /// Returns whatever arrives within a short period, without blocking on a silent peer.
   std::string receive() {
     std::string received;
     for (int attempt = 0; attempt < 20 && received.empty(); ++attempt) {
@@ -299,7 +297,6 @@ TEST_CASE("AllowedRemoteAddressesTests") {
     CHECK(fixture.logFactory.count(DENY_EVENT) == 1);
     CHECK(fixture.logFactory.count(ALLOW_EVENT) == 0);
 
-    // The session stays available to an allowed peer.
     fixture.session->setAllowedRemoteAddresses({LOCAL_ADDRESS});
     TestPeer allowedClient(fixture.port);
     allowedClient.send(createLogon(5));
@@ -477,7 +474,6 @@ public:
     REQUIRE(SSL_write(m_ssl.get(), data.c_str(), static_cast<int>(data.length())) == static_cast<int>(data.length()));
   }
 
-  /// Returns the first data that arrives, or nothing if the acceptor ends the TLS session.
   std::string receive() {
     std::string received;
     waitFor([&]() {
@@ -512,7 +508,6 @@ private:
   std::unique_ptr<SSL, decltype(&SSL_free)> m_ssl;
 };
 
-/// Runs the acceptor on its own threads, as an application does.
 template <typename AcceptorType> struct SSLAcceptorFixture : public SessionFixture {
   SSLAcceptorFixture()
       : SessionFixture(createCertificateSettings()),
@@ -554,7 +549,6 @@ TEMPLATE_TEST_CASE("AllowedRemoteAddressesSSLTests", "", SSLSocketAcceptor, Thre
       CHECK(fixture.logFactory.count(ALLOW_EVENT) == 0);
     }
 
-    // The session stays available to an allowed peer.
     fixture.session->setAllowedRemoteAddresses({LOCAL_ADDRESS});
     TestTLSPeer allowedPeer(fixture.port);
     fixture.checkLogsOn(allowedPeer, 5);

@@ -191,8 +191,7 @@ bool ThreadedSocketConnection::setSession(const std::string &msg) {
     return false;
   }
 
-  // Reject the connection before registering the session, so that a session in use elsewhere is left alone and
-  // m_pSession is only ever set for an accepted connection.
+  // Reject before registering, so a denied connection cannot disturb a session in use.
   const SessionID sessionID = pSession->getSessionID();
   if (m_sessions.find(sessionID) == m_sessions.end()) {
     return false;

@@ -301,8 +301,7 @@ bool SSLSocketConnection::read(SSLSocketAcceptor &acceptor, SocketServer &server
         }
       }
 
-      // Check the address before the session is given this responder or sees the message. A denied connection must
-      // not keep the session, otherwise closing the connection would disconnect and unregister it.
+      // Reject before touching the session, so that neither a denied connection nor closing it can disturb the session.
       const std::string remoteAddress = socket_peername(m_socket);
       if (m_pSession && m_pSession->isAcceptor() && !m_pSession->getAllowedRemoteAddresses().empty()
           && !m_pSession->inAllowedRemoteAddresses(remoteAddress)) {
