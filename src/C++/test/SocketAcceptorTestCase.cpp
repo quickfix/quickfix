@@ -110,15 +110,6 @@ TEST_CASE("SocketAcceptorTests") {
 }
 
 namespace {
-bool isAcceptingConnections(uint16_t port) {
-  socket_handle socket = createSocket(port, LOCAL_ADDRESS.c_str());
-  if (socket == INVALID_SOCKET_HANDLE) {
-    return false;
-  }
-  destroySocket(socket);
-  return true;
-}
-
 class SocketOpener {
 public:
   SocketOpener()

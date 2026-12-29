@@ -259,7 +259,6 @@ void SSLSocketAcceptor::onStart() {
     }
   }
 
-  m_pServer->close();
   delete m_pServer;
   m_pServer = 0;
 }
