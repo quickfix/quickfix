@@ -247,6 +247,16 @@ TEST_CASE("SSLSocketAcceptorTests") {
     CHECK_FALSE(isAcceptingConnections(fixture.port));
   }
 
+  SECTION("StopAfterPoll_ClosesPort") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.poll();
+    REQUIRE(isAcceptingConnections(fixture.port));
+
+    fixture.acceptor.stop();
+    CHECK_FALSE(isAcceptingConnections(fixture.port));
+    CHECK_FALSE(fixture.acceptor.poll());
+  }
+
 #ifndef _MSC_VER
   SECTION("Stop_LeavesReusedDescriptorsOpen") {
     SSLAcceptorFixture<SSLSocketAcceptor> fixture(createSessionsOnSeparatePorts(50));

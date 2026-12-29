@@ -289,7 +289,12 @@ bool SSLSocketAcceptor::onPoll() {
   return true;
 }
 
-void SSLSocketAcceptor::onStop() {}
+void SSLSocketAcceptor::onStop() {
+  const bool eventLoopClosesServer = isProcessing();
+  if (!eventLoopClosesServer && m_pServer) {
+    m_pServer->close();
+  }
+}
 
 bool SSLSocketAcceptor::isAddressAllowedByAnySession(const std::string &remoteAddress, const Sessions &sessions) const {
   return std::any_of(sessions.begin(), sessions.end(), [&](const SessionID &sessionID) {
