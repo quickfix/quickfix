@@ -27,6 +27,8 @@
 #include <Mutex.h>
 #include <Utility.h>
 
+#include <chrono>
+#include <functional>
 #include <future>
 #include <thread>
 
