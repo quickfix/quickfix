@@ -266,6 +266,21 @@ bool loadCAInfo(
 
 X509_STORE *loadCRLInfo(SSL_CTX *ctx, const SessionSettings &settings, Log *log, std::string &errStr);
 
+enum SSLHandshakeStatus {
+  SSL_HANDSHAKE_FAILED = 0,
+  SSL_HANDSHAKE_SUCCEDED = 1,
+  SSL_HANDSHAKE_IN_PROGRESS = 2
+};
+
+/**
+ * Advances the server side of a handshake as far as possible without waiting
+ * for the peer, provided that the socket is non-blocking. Never closes the socket.
+ *
+ * @param result Set to 0 on success, otherwise to an SSL or certificate verification error
+ */
+SSLHandshakeStatus continueSSLAccept(socket_handle socket, SSL *ssl, Log *log, int verify, int &result);
+
+/// Waits for the handshake to finish, and closes the socket if it fails.
 int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify);
 
 /**
