@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <atomic>
 #include <fix42/Logon.h>
+#include <memory>
 #include <set>
 #include <sstream>
 #include <thread>
@@ -181,12 +182,66 @@ TEST_CASE("SocketAcceptorStopTests") {
     CHECK_FALSE(isAcceptingConnections(fixture.port));
   }
 
+  SECTION("PeerStillConnected_AcceptsConnectionsAfterRestart") {
+    for (int start = 0; start < 3; ++start) {
+      acceptor.start();
+      TestPeer peer(fixture.port);
+      peer.send(createLogon(1));
+      CHECK(waitFor([&]() { return isLogon(peer.receive()); }));
+      TestPeer idlePeer(fixture.port);
+      process_sleep(0.1);
+      acceptor.stop(true);
+    }
+  }
+
   SECTION("Polled_ClosesPort") {
     acceptor.poll();
     REQUIRE(isAcceptingConnections(fixture.port));
 
     acceptor.stop();
     CHECK_FALSE(isAcceptingConnections(fixture.port));
+  }
+}
+
+TEST_CASE("SocketAcceptorStopLoggedOnTests") {
+  SessionFixture fixture("LogoutTimeout=30\n");
+  SocketAcceptor acceptor(fixture.application, fixture.storeFactory, fixture.settings, fixture.logFactory);
+
+  SECTION("PeerIgnoresLogout_LogsSessionOut") {
+    acceptor.start();
+    TestPeer peer(fixture.port);
+    peer.send(createLogon(1));
+    REQUIRE(isLogon(peer.receive()));
+
+    acceptor.stop(true);
+    CHECK_FALSE(Session::lookupSession(fixture.sessionID)->isLoggedOn());
+    CHECK(fixture.application.logoutCount == 1);
+  }
+}
+
+TEST_CASE("SocketAcceptorDestructorTests") {
+  SessionFixture fixture;
+  auto acceptor = std::make_unique<SocketAcceptor>(
+      fixture.application,
+      fixture.storeFactory,
+      fixture.settings,
+      fixture.logFactory);
+
+  SECTION("Polled_ClosesConnections") {
+    acceptor->poll();
+    TestPeer peer(fixture.port);
+    peer.send(createLogon(1));
+    CHECK(waitFor([&]() {
+      acceptor->poll();
+      return Session::lookupSession(fixture.sessionID)->isLoggedOn();
+    }));
+    acceptor->stop(true);
+
+    acceptor.reset();
+    CHECK(waitFor([&]() {
+      peer.receive();
+      return peer.isDisconnected();
+    }));
   }
 }
 

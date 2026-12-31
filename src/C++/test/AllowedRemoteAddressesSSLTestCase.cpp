@@ -303,6 +303,19 @@ TEST_CASE("SSLSocketAcceptorTests") {
     CHECK_FALSE(isAcceptingConnections(fixture.port));
   }
 
+  SECTION("PeerStillConnected_AcceptsConnectionsAfterRestart") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    for (int start = 0; start < 3; ++start) {
+      fixture.acceptor.start();
+      TestTLSPeer peer(fixture.port);
+      peer.send(createLogon(1));
+      CHECK(isLogon(peer.receive()));
+      TestTLSPeer idlePeer(fixture.port);
+      process_sleep(0.1);
+      fixture.acceptor.stop(true);
+    }
+  }
+
   SECTION("StopAfterPoll_ClosesPort") {
     SSLAcceptorFixture<SSLSocketAcceptor> fixture;
     fixture.acceptor.poll();

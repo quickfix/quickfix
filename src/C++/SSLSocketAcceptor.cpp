@@ -165,6 +165,8 @@ SSLSocketAcceptor::~SSLSocketAcceptor() {
     delete connection.second;
   }
 
+  delete m_pServer;
+
   if (m_sslInit) {
     SSL_CTX_free(m_ctx);
     m_ctx = 0;
@@ -264,6 +266,9 @@ void SSLSocketAcceptor::onStart() {
   }
 
   disconnectPendingHandshakes(*m_pServer);
+  while (!m_connections.empty()) {
+    onDisconnect(*m_pServer, m_connections.begin()->first);
+  }
   delete m_pServer;
   m_pServer = 0;
 }
