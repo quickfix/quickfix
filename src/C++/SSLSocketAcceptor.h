@@ -157,6 +157,11 @@ private:
 
   bool isAddressAllowedByAnySession(const std::string &remoteAddress, const Sessions &sessions) const;
 
+  void continueHandshake(SocketServer &, socket_handle);
+  void disconnectPendingHandshake(SocketServer &, socket_handle);
+  void disconnectOverdueHandshakes(SocketServer &);
+  void disconnectPendingHandshakes(SocketServer &);
+
   void onConfigure(const SessionSettings &) EXCEPT(ConfigError);
   void onInitialize(const SessionSettings &) EXCEPT(RuntimeError);
 
@@ -174,6 +179,7 @@ private:
   SocketServer *m_pServer;
   PortToSessions m_portToSessions;
   SocketConnections m_connections;
+  SocketConnections m_pendingHandshakes;
 
   bool m_sslInit;
   int m_verify;

@@ -133,11 +133,6 @@
 #include "SocketConnector.h"
 
 namespace FIX {
-enum SSLHandshakeStatus {
-  SSL_HANDSHAKE_FAILED = 0,
-  SSL_HANDSHAKE_SUCCEDED = 1,
-  SSL_HANDSHAKE_IN_PROGRESS = 2
-};
 /// Socket implementation of Initiator.
 class SSLSocketInitiator : public Initiator, SocketConnector::Strategy {
 public:

@@ -161,6 +161,10 @@ SSLSocketAcceptor::~SSLSocketAcceptor() {
     delete connection.second;
   }
 
+  for (const SocketConnections::value_type &connection : m_pendingHandshakes) {
+    delete connection.second;
+  }
+
   if (m_sslInit) {
     SSL_CTX_free(m_ctx);
     m_ctx = 0;
@@ -259,6 +263,7 @@ void SSLSocketAcceptor::onStart() {
     }
   }
 
+  disconnectPendingHandshakes(*m_pServer);
   delete m_pServer;
   m_pServer = 0;
 }
@@ -307,8 +312,7 @@ void SSLSocketAcceptor::onConnect(SocketServer &server, socket_handle a, socket_
   if (!socket_isValid(s)) {
     return;
   }
-  SocketConnections::iterator i = m_connections.find(s);
-  if (i != m_connections.end()) {
+  if (m_connections.find(s) != m_connections.end() || m_pendingHandshakes.find(s) != m_pendingHandshakes.end()) {
     return;
   }
   int port = server.socketToPort(a);
@@ -329,31 +333,80 @@ void SSLSocketAcceptor::onConnect(SocketServer &server, socket_handle a, socket_
   SSL_set_app_data(ssl, m_revocationStore);
   SSL_set_verify_result(ssl, X509_V_OK);
 
-  SSLSocketConnection *sconn = new SSLSocketConnection(s, ssl, sessions, &server.getMonitor());
-  // SSL accept
-  if (acceptSSLConnection(sconn->getSocket(), sconn->sslObject(), getLog(), m_verify) != 0) {
-    std::stringstream stream;
-    stream << "Failed to accept SSL connection from " << socket_peername(s) << " on port " << port;
-    if (getLog()) {
-      getLog()->onEvent(stream.str());
-    }
+  SSLSocketConnection *pSocketConnection = new SSLSocketConnection(s, ssl, sessions, &server.getMonitor());
+  pSocketConnection->setHandshakeStartTime(::time(0));
+  m_pendingHandshakes[s] = pSocketConnection;
+  continueHandshake(server, s);
+}
 
-    server.getMonitor().drop(sconn->getSocket());
-    delete sconn;
+void SSLSocketAcceptor::continueHandshake(SocketServer &server, socket_handle s) {
+  SSLSocketConnection *pSocketConnection = m_pendingHandshakes[s];
+  SSL *ssl = pSocketConnection->sslObject();
+
+  int result = 0;
+  const SSLHandshakeStatus status = continueSSLAccept(s, ssl, getLog(), m_verify, result);
+  if (status == SSL_HANDSHAKE_FAILED) {
+    disconnectPendingHandshake(server, s);
     return;
   }
 
-  m_connections[s] = sconn;
+  if (status == SSL_HANDSHAKE_IN_PROGRESS) {
+    if (SSL_want_write(ssl)) {
+      pSocketConnection->subscribeToSocketWriteAvailableEvents();
+    }
+    return;
+  }
+
+  m_pendingHandshakes.erase(s);
+  m_connections[s] = pSocketConnection;
 
   std::stringstream stream;
-  stream << "Accepted SSL connection from " << socket_peername(s) << " on port " << port;
+  stream << "Accepted SSL connection from " << socket_peername(s) << " on port " << socket_hostport(s);
 
   if (getLog()) {
     getLog()->onEvent(stream.str());
   }
 }
 
+void SSLSocketAcceptor::disconnectPendingHandshake(SocketServer &server, socket_handle s) {
+  std::stringstream stream;
+  stream << "Failed to accept SSL connection from " << socket_peername(s) << " on port " << socket_hostport(s);
+  if (getLog()) {
+    getLog()->onEvent(stream.str());
+  }
+
+  delete m_pendingHandshakes[s];
+  m_pendingHandshakes.erase(s);
+  server.getMonitor().drop(s);
+}
+
+void SSLSocketAcceptor::disconnectOverdueHandshakes(SocketServer &server) {
+  const time_t now = ::time(0);
+  const SocketConnections pendingHandshakes = m_pendingHandshakes;
+  for (const SocketConnections::value_type &connection : pendingHandshakes) {
+    if (connection.second->getSecondsFromHandshakeStart(now) > 10) {
+      if (getLog()) {
+        getLog()->onEvent("SSL handshake took too long to complete");
+      }
+      disconnectPendingHandshake(server, connection.first);
+    }
+  }
+}
+
+void SSLSocketAcceptor::disconnectPendingHandshakes(SocketServer &server) {
+  while (!m_pendingHandshakes.empty()) {
+    disconnectPendingHandshake(server, m_pendingHandshakes.begin()->first);
+  }
+}
+
 void SSLSocketAcceptor::onWrite(SocketServer &server, socket_handle s) {
+  SocketConnections::iterator pendingHandshake = m_pendingHandshakes.find(s);
+  if (pendingHandshake != m_pendingHandshakes.end()) {
+    pendingHandshake->second->unsignal();
+    continueHandshake(server, s);
+    return;
+  }
+
   SocketConnections::iterator i = m_connections.find(s);
   if (i == m_connections.end()) {
     return;
@@ -370,6 +423,11 @@ void SSLSocketAcceptor::onWrite(SocketServer &server, socket_handle s) {
 }
 
 bool SSLSocketAcceptor::onData(SocketServer &server, socket_handle s) {
+  if (m_pendingHandshakes.find(s) != m_pendingHandshakes.end()) {
+    continueHandshake(server, s);
+    return true;
+  }
+
   SocketConnections::iterator i = m_connections.find(s);
   if (i == m_connections.end()) {
     return false;
@@ -384,7 +442,12 @@ bool SSLSocketAcceptor::onData(SocketServer &server, socket_handle s) {
   return pSocketConnection->read(*this, server);
 }
 
-void SSLSocketAcceptor::onDisconnect(SocketServer &, socket_handle s) {
+void SSLSocketAcceptor::onDisconnect(SocketServer &server, socket_handle s) {
+  if (m_pendingHandshakes.find(s) != m_pendingHandshakes.end()) {
+    disconnectPendingHandshake(server, s);
+    return;
+  }
+
   SocketConnections::iterator i = m_connections.find(s);
   if (i == m_connections.end()) {
     return;
@@ -408,7 +471,9 @@ void SSLSocketAcceptor::onError(SocketServer &) {
   }
 }
 
-void SSLSocketAcceptor::onTimeout(SocketServer &) {
+void SSLSocketAcceptor::onTimeout(SocketServer &server) {
+  disconnectOverdueHandshakes(server);
+
   SocketConnections::iterator i;
   for (i = m_connections.begin(); i != m_connections.end(); ++i) {
     i->second->onTimeout();

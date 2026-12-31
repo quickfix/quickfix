@@ -226,6 +226,78 @@ TEST_CASE("SSLSocketAcceptorTests") {
     CHECK(fixture.session->isLoggedOn());
   }
 
+  SECTION("UnfinishedHandshake_ActiveSessionIsNotBlocked") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    TestTLSPeer activePeer(fixture.port);
+    fixture.checkLogsOn(activePeer, 1);
+
+    TestPeer silentPeer(fixture.port);
+    process_sleep(0.1);
+
+    const auto start = std::chrono::steady_clock::now();
+    activePeer.send(createTestRequest(2));
+    CHECK(isTestRequestReply(activePeer.receive()));
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::milliseconds(700));
+    CHECK(fixture.session->isLoggedOn());
+  }
+
+  SECTION("UnfinishedHandshake_OtherPeerLogsOn") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    TestPeer silentPeer(fixture.port);
+    process_sleep(0.1);
+
+    const auto start = std::chrono::steady_clock::now();
+    TestTLSPeer peer(fixture.port);
+    fixture.checkLogsOn(peer, 1);
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds(2));
+  }
+
+  SECTION("UnfinishedHandshake_DoesNotDelayStop") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    TestPeer silentPeer(fixture.port);
+    process_sleep(0.1);
+
+    const auto start = std::chrono::steady_clock::now();
+    fixture.acceptor.stop();
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds(3));
+    CHECK(silentPeer.isDisconnected());
+  }
+
+  SECTION("UnfinishedHandshake_DisconnectedAfterTimeout") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    countFreedSSLObjects();
+    TestPeer silentPeer(fixture.port);
+
+    process_sleep(8);
+    CHECK(freedSSLObjectCount == 0);
+    CHECK(waitFor([]() { return freedSSLObjectCount == 1; }));
+    CHECK(silentPeer.isDisconnected());
+  }
+
+  SECTION("FailedHandshake_DisconnectsOnlyThatPeer") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture;
+    fixture.acceptor.start();
+    countFreedSSLObjects();
+    TestPeer plainTextPeer(fixture.port);
+    process_sleep(0.1);
+    plainTextPeer.send(createLogon(1));
+    CHECK(waitFor([]() { return freedSSLObjectCount == 1; }));
+
+    TestTLSPeer peer(fixture.port);
+    fixture.checkLogsOn(peer, 1);
+  }
+
+  SECTION("HandshakeLargerThanSendBuffer_LogsOn") {
+    SSLAcceptorFixture<SSLSocketAcceptor> fixture("SocketSendBufferSize=512\n");
+    fixture.acceptor.start();
+    TestTLSPeer peer(fixture.port);
+    fixture.checkLogsOn(peer, 1);
+  }
+
   SECTION("FirstMessageArrivesInParts_LogsOn") {
     SSLAcceptorFixture<SSLSocketAcceptor> fixture;
     fixture.acceptor.start();
