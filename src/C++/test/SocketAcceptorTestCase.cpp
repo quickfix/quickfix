@@ -27,7 +27,12 @@
 #include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketAcceptor.h>
+#include <ThreadedSocketAcceptor.h>
 #include <Utility.h>
+#if (HAVE_SSL > 0)
+#include <SSLSocketAcceptor.h>
+#include <ThreadedSSLSocketAcceptor.h>
+#endif
 #include <algorithm>
 #include <atomic>
 #include <fix42/Logon.h>
@@ -263,4 +268,64 @@ TEST_CASE("SocketAcceptorResetTests") {
   }
 
   acceptor.stop(true);
+}
+
+namespace {
+std::string getAddressInUseError() {
+#ifdef _MSC_VER
+  WSASetLastError(WSAEADDRINUSE);
+#else
+  errno = EADDRINUSE;
+#endif
+  return socket_error();
+}
+
+template <typename AcceptorType> void checkFailedStart(const std::string &additionalSettings = "") {
+  SocketLibrary socketLibrary;
+  socket_handle portHolder = socket_createAcceptor(0, false);
+  REQUIRE(socket_isValid(portHolder));
+  const auto usedPort = static_cast<uint16_t>(socket_hostport(portHolder));
+  const uint16_t freePort = findFreePort();
+
+  std::stringstream stream;
+  stream << "[DEFAULT]\nConnectionType=acceptor\nSocketReuseAddress=N\nStartTime=00:00:00\nEndTime=00:00:00\n"
+         << "UseDataDictionary=N\nBeginString=FIX.4.2\nSenderCompID=ISLD\n"
+         << additionalSettings << "[SESSION]\nTargetCompID=FIRST\nSocketAcceptPort=" << freePort
+         << "\n[SESSION]\nTargetCompID=SECOND\nSocketAcceptPort=" << usedPort << "\n";
+  SessionSettings settings;
+  stream >> settings;
+  CountingApplication application;
+  MemoryStoreFactory storeFactory;
+  AcceptorType acceptor(application, storeFactory, settings);
+
+  std::string error;
+  try {
+    acceptor.start();
+  } catch (RuntimeError &exception) {
+    error = exception.what();
+  }
+  CHECK_THAT(error, Catch::Matchers::ContainsSubstring(getAddressInUseError()));
+  CHECK_FALSE(isAcceptingConnections(freePort));
+
+  socket_close(portHolder);
+  CHECK_NOTHROW(acceptor.start());
+  CHECK(waitFor([&]() { return isAcceptingConnections(freePort) && isAcceptingConnections(usedPort); }));
+  acceptor.stop(true);
+}
+} // namespace
+
+TEST_CASE("AcceptorFailedStartTests") {
+  SECTION("SocketAcceptor_ClosesPortsAndStartsLater") { checkFailedStart<SocketAcceptor>(); }
+
+  SECTION("ThreadedSocketAcceptor_ClosesPortsAndStartsLater") { checkFailedStart<ThreadedSocketAcceptor>(); }
+
+#if (HAVE_SSL > 0)
+  SECTION("SSLSocketAcceptor_ClosesPortsAndStartsLater") {
+    checkFailedStart<SSLSocketAcceptor>(createExpiredCertificateSettings());
+  }
+
+  SECTION("ThreadedSSLSocketAcceptor_ClosesPortsAndStartsLater") {
+    checkFailedStart<ThreadedSSLSocketAcceptor>(createExpiredCertificateSettings());
+  }
+#endif
 }

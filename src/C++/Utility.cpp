@@ -202,6 +202,18 @@ int socket_bind(socket_handle socket, const char *hostname, int port) {
   return bind(socket, reinterpret_cast<sockaddr *>(&address), socklen);
 }
 
+static void socket_closeKeepingLastError(socket_handle socket) {
+#ifdef _MSC_VER
+  const int lastError = WSAGetLastError();
+  socket_close(socket);
+  WSASetLastError(lastError);
+#else
+  const int lastError = errno;
+  socket_close(socket);
+  errno = lastError;
+#endif
+}
+
 socket_handle socket_createAcceptor(int port, bool reuse) {
   socket_handle socket = ::socket(PF_INET, SOCK_STREAM, 0);
   if (socket == INVALID_SOCKET_HANDLE) {
@@ -222,12 +234,12 @@ socket_handle socket_createAcceptor(int port, bool reuse) {
   int result = bind(socket, reinterpret_cast<sockaddr *>(&address), socklen);
 
   if (result == BIND_SOCKET_ERROR) {
-    socket_close(socket);
+    socket_closeKeepingLastError(socket);
     return INVALID_SOCKET_HANDLE;
   }
   result = listen(socket, SOMAXCONN);
   if (result == LISTEN_SOCKET_ERROR) {
-    socket_close(socket);
+    socket_closeKeepingLastError(socket);
     return INVALID_SOCKET_HANDLE;
   }
   return socket;
