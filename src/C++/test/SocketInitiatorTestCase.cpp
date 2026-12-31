@@ -27,9 +27,13 @@
 #include "TestHelper.h"
 #include <SocketAcceptor.h>
 #include <SocketInitiator.h>
+#include <ThreadedSocketAcceptor.h>
+#include <ThreadedSocketInitiator.h>
 #if (HAVE_SSL > 0)
 #include <SSLSocketAcceptor.h>
 #include <SSLSocketInitiator.h>
+#include <ThreadedSSLSocketAcceptor.h>
+#include <ThreadedSSLSocketInitiator.h>
 #endif
 
 #include "catch_amalgamated.hpp"
@@ -89,9 +93,18 @@ void checkReconnectsAfterPeerLogsOut(const std::string &acceptorSettings = "") {
 TEST_CASE("SocketInitiatorTests") {
   SECTION("PeerLogsOut_Reconnects") { checkReconnectsAfterPeerLogsOut<SocketAcceptor, SocketInitiator>(); }
 
+  SECTION("ThreadedPeerLogsOut_Reconnects") {
+    checkReconnectsAfterPeerLogsOut<ThreadedSocketAcceptor, ThreadedSocketInitiator>();
+  }
+
 #if (HAVE_SSL > 0)
   SECTION("SSLPeerLogsOut_Reconnects") {
     checkReconnectsAfterPeerLogsOut<SSLSocketAcceptor, SSLSocketInitiator>(createExpiredCertificateSettings());
+  }
+
+  SECTION("ThreadedSSLPeerLogsOut_Reconnects") {
+    checkReconnectsAfterPeerLogsOut<ThreadedSSLSocketAcceptor, ThreadedSSLSocketInitiator>(
+        createExpiredCertificateSettings());
   }
 #endif
 }

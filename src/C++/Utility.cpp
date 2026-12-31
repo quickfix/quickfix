@@ -258,6 +258,51 @@ int socket_connect(socket_handle socket, const char *address, int port) {
   return result;
 }
 
+static bool socket_waitForConnection(socket_handle socket, const std::atomic<bool> &isCancelled) {
+  while (!isCancelled) {
+#ifdef _MSC_VER
+    fd_set writeSet;
+    FD_ZERO(&writeSet);
+    FD_SET(socket, &writeSet);
+    fd_set exceptSet = writeSet;
+    struct timeval timeout = {0, 100000};
+    const int result = select(0, 0, &writeSet, &exceptSet, &timeout);
+    if (result != 0) {
+      return result > 0 && FD_ISSET(socket, &writeSet);
+    }
+#else
+    struct pollfd pollDescriptor = {socket, POLLOUT, 0};
+    const int result = poll(&pollDescriptor, 1, 100);
+    if (result > 0) {
+      int error = 0;
+      return socket_getsockopt(socket, SO_ERROR, error) == 0 && error == 0;
+    } else if (result < 0 && errno != EINTR) {
+      return false;
+    }
+#endif
+  }
+  return false;
+}
+
+bool socket_connectUnlessCancelled(
+    socket_handle socket,
+    const char *address,
+    int port,
+    const std::atomic<bool> &isCancelled) {
+  socket_setnonblock(socket);
+  bool isConnected = socket_connect(socket, address, port) == 0;
+  if (!isConnected) {
+#ifdef _MSC_VER
+    const bool isInProgress = WSAGetLastError() == WSAEWOULDBLOCK;
+#else
+    const bool isInProgress = errno == EINPROGRESS;
+#endif
+    isConnected = isInProgress && socket_waitForConnection(socket, isCancelled);
+  }
+  socket_setblock(socket);
+  return isConnected;
+}
+
 socket_handle socket_accept(socket_handle s) {
   if (!socket_isValid(s)) {
     return INVALID_SOCKET_HANDLE;
@@ -278,6 +323,14 @@ ssize_t socket_send(socket_handle s, const char *msg, size_t length) {
   return send(s, msg, static_cast<int>(length), 0);
 #else
   return send(s, msg, length, 0);
+#endif
+}
+
+void socket_shutdown(socket_handle socket) {
+  shutdown(socket, 2);
+#ifdef _MSC_VER
+  // shutdown() does not interrupt a blocked send() on Windows
+  CancelIoEx(reinterpret_cast<HANDLE>(socket), nullptr);
 #endif
 }
 
@@ -382,6 +435,16 @@ void socket_setnonblock(socket_handle socket) {
   socket_setfcntlflag(socket, O_NONBLOCK);
 #endif
 }
+
+void socket_setblock(socket_handle socket) {
+#ifdef _MSC_VER
+  u_long opt = 0;
+  ::ioctlsocket(socket, FIONBIO, &opt);
+#else
+  socket_setfcntlflag(socket, socket_getfcntlflag(socket, 0) & ~O_NONBLOCK);
+#endif
+}
+
 bool socket_isValid(socket_handle socket) {
 #ifdef _MSC_VER
   return socket != INVALID_SOCKET_HANDLE;

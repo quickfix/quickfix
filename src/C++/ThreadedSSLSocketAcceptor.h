@@ -171,8 +171,11 @@ private:
   typedef std::set<SessionID> Sessions;
   typedef std::map<int, Sessions> PortToSessions;
   typedef std::map<socket_handle, int> SocketToPort;
-  typedef std::pair<socket_handle, SSL *> SocketKey;
-  typedef std::map<SocketKey, thread_id> SocketToThread;
+  struct ConnectionThread {
+    thread_id m_thread;
+    std::unique_ptr<ThreadedSSLSocketConnection> m_pConnection;
+  };
+  typedef std::map<socket_handle, ConnectionThread> SocketToThread;
 
   void onConfigure(const SessionSettings &) EXCEPT(ConfigError);
   void onInitialize(const SessionSettings &) EXCEPT(RuntimeError);
@@ -181,8 +184,8 @@ private:
   bool onPoll();
   void onStop();
 
-  void addThread(SocketKey s, thread_id t);
-  void removeThread(SocketKey s);
+  void addThread(socket_handle socket, thread_id thread, ThreadedSSLSocketConnection *pConnection);
+  void removeThread(socket_handle socket);
   static THREAD_PROC socketAcceptorThread(void *p);
   static THREAD_PROC socketConnectionThread(void *p);
 
