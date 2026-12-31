@@ -233,7 +233,7 @@ void ssl_init();
 
 void ssl_term();
 
-void ssl_socket_close(socket_handle socket, SSL *ssl);
+void ssl_socket_shutdown(socket_handle socket, SSL *ssl);
 
 const char *socket_error(char *tempbuf, int buflen);
 

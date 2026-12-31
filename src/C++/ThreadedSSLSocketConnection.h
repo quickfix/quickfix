@@ -162,8 +162,6 @@ public:
   SSL *sslObject() { return m_ssl; }
 
 private:
-  typedef std::pair<socket_handle, SSL *> SocketKey;
-
   bool readMessage(std::string &msg) EXCEPT(SocketRecvFailed);
   void processStream();
   void disconnectWithoutWaitingForPeer();

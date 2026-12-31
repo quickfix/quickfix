@@ -164,6 +164,8 @@ ThreadedSSLSocketConnection::~ThreadedSSLSocketConnection() {
     m_pSession->setResponder(0);
     Session::unregisterSession(m_pSession->getSessionID());
   }
+  SSL_free(m_ssl);
+  socket_close(m_socket);
 }
 
 bool ThreadedSSLSocketConnection::send(const std::string &message) {
@@ -205,11 +207,13 @@ bool ThreadedSSLSocketConnection::send(const std::string &message) {
   return true;
 }
 
-bool ThreadedSSLSocketConnection::connect() { return socket_connect(getSocket(), m_address.c_str(), m_port) >= 0; }
+bool ThreadedSSLSocketConnection::connect() {
+  return socket_connectUnlessCancelled(m_socket, m_address.c_str(), m_port, m_disconnect);
+}
 
 void ThreadedSSLSocketConnection::disconnect() {
   m_disconnect = true;
-  ssl_socket_close(m_socket, m_ssl);
+  ssl_socket_shutdown(m_socket, m_ssl);
 }
 
 void ThreadedSSLSocketConnection::disconnectWithoutWaitingForPeer() {
@@ -218,6 +222,10 @@ void ThreadedSSLSocketConnection::disconnectWithoutWaitingForPeer() {
 }
 
 bool ThreadedSSLSocketConnection::read() {
+  if (m_disconnect) {
+    return false;
+  }
+
   struct timeval timeout = {1, 0};
   fd_set readset = m_fds;
 
@@ -351,7 +359,7 @@ bool ThreadedSSLSocketConnection::setSession(const std::string &message) {
   }
 
   // see if the session frees up within 5 seconds
-  for (int i = 1; i <= 5; i++) {
+  for (int i = 1; i <= 5 && !m_disconnect; i++) {
     if (!Session::isSessionRegistered(sessionID)) {
       m_pSession = Session::registerSession(sessionID);
     }

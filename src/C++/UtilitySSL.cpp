@@ -368,13 +368,7 @@ void ssl_term() {
 #endif
 }
 
-void ssl_socket_close(socket_handle socket, SSL *ssl) {
-
-  if (ssl == 0) {
-    socket_close(socket);
-    return;
-  }
-
+void ssl_socket_shutdown(socket_handle socket, SSL *ssl) {
   int i;
   int rc = 0;
 
@@ -384,7 +378,7 @@ void ssl_socket_close(socket_handle socket, SSL *ssl) {
     }
   }
 
-  socket_close(socket);
+  socket_shutdown(socket);
 }
 
 static void thread_setup(void) {
@@ -1598,7 +1592,7 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
   }
 
   if (status == SSL_HANDSHAKE_FAILED) {
-    ssl_socket_close(socket, ssl);
+    ssl_socket_shutdown(socket, ssl);
   }
   return result;
 }

@@ -73,6 +73,7 @@ ThreadedSocketConnection::~ThreadedSocketConnection() {
     m_pSession->setResponder(0);
     Session::unregisterSession(m_pSession->getSessionID());
   }
+  socket_close(m_socket);
 }
 
 bool ThreadedSocketConnection::send(const std::string &msg) {
@@ -94,15 +95,19 @@ bool ThreadedSocketConnection::connect() {
     socket_bind(m_socket, m_sourceAddress.c_str(), m_sourcePort);
   }
 
-  return socket_connect(getSocket(), m_address.c_str(), m_port) >= 0;
+  return socket_connectUnlessCancelled(m_socket, m_address.c_str(), m_port, m_disconnect);
 }
 
 void ThreadedSocketConnection::disconnect() {
   m_disconnect = true;
-  socket_close(m_socket);
+  socket_shutdown(m_socket);
 }
 
 bool ThreadedSocketConnection::read() {
+  if (m_disconnect) {
+    return false;
+  }
+
 #if _MSC_VER
   struct timeval timeout = {1, 0};
   fd_set readset = m_fds;
@@ -202,7 +207,7 @@ bool ThreadedSocketConnection::setSession(const std::string &msg) {
   }
 
   // see if the session frees up within 5 seconds
-  for (int i = 1; i <= 5; i++) {
+  for (int i = 1; i <= 5 && !m_disconnect; i++) {
     if (!Session::isSessionRegistered(sessionID)) {
       m_pSession = Session::registerSession(sessionID);
     }
