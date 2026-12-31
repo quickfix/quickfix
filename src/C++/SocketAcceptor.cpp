@@ -48,6 +48,7 @@ SocketAcceptor::~SocketAcceptor() {
   for (iter = m_connections.begin(); iter != m_connections.end(); ++iter) {
     delete iter->second;
   }
+  delete m_pServer;
 }
 
 void SocketAcceptor::onConfigure(const SessionSettings &sessionSettings) EXCEPT(ConfigError) {
@@ -112,7 +113,9 @@ void SocketAcceptor::onStart() {
     }
   }
 
-  m_pServer->close();
+  while (!m_connections.empty()) {
+    onDisconnect(*m_pServer, m_connections.begin()->first);
+  }
   delete m_pServer;
   m_pServer = 0;
 }
@@ -144,7 +147,8 @@ bool SocketAcceptor::onPoll() {
 }
 
 void SocketAcceptor::onStop() {
-  if (m_pServer) {
+  const bool eventLoopClosesServer = isProcessing();
+  if (!eventLoopClosesServer && m_pServer) {
     m_pServer->close();
   }
 }

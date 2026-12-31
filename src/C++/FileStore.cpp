@@ -54,7 +54,8 @@ FileStore::FileStore(const UtcTimeStamp &now, std::string path, const SessionID 
       m_msgFile(0),
       m_headerFile(0),
       m_seqNumsFile(0),
-      m_sessionFile(0) {
+      m_sessionFile(0),
+      m_msgAppendOffset(-1) {
   file_mkdir(path.c_str());
 
   if (path.empty()) {
@@ -171,6 +172,22 @@ void FileStore::open(bool deleteFile) {
 
   setNextSenderMsgSeqNum(getNextSenderMsgSeqNum());
   setNextTargetMsgSeqNum(getNextTargetMsgSeqNum());
+
+  m_msgAppendOffset = seekMsgFileToEnd();
+  if (FILE_SEEK(m_headerFile, 0, SEEK_END)) {
+    throw IOException("Cannot seek to end of " + m_headerFileName);
+  }
+}
+
+int64_t FileStore::seekMsgFileToEnd() {
+  if (FILE_SEEK(m_msgFile, 0, SEEK_END)) {
+    throw IOException("Cannot seek to end of " + m_msgFileName);
+  }
+  int64_t offset = FILE_TELL(m_msgFile);
+  if (offset < 0) {
+    throw IOException("Unable to get file pointer position from " + m_msgFileName);
+  }
+  return offset;
 }
 
 void FileStore::populateCache() {
@@ -181,12 +198,7 @@ void FileStore::populateCache() {
     std::size_t size;
 
     while (FILE_FSCANF(headerFile, "%" SCNu64 ",%" SCNi64 ",%zu ", &msgSeqNum, &offset, &size) == 3) {
-      std::pair<NumToOffset::iterator, bool> it
-          = m_offsets.insert(NumToOffset::value_type(msgSeqNum, std::make_pair(offset, size)));
-
-      if (it.second == false) {
-        it.first->second = std::make_pair(offset, size);
-      }
+      m_offsets.insert_or_assign(m_offsets.end(), msgSeqNum, OffsetSize(offset, size));
     }
     fclose(headerFile);
   }
@@ -241,33 +253,28 @@ MessageStore *FileStoreFactory::create(const UtcTimeStamp &now, const SessionID 
 void FileStoreFactory::destroy(MessageStore *pStore) { delete pStore; }
 
 bool FileStore::set(SEQNUM msgSeqNum, const std::string &msg) EXCEPT(IOException) {
-  if (FILE_SEEK(m_msgFile, 0, SEEK_END)) {
-    throw IOException("Cannot seek to end of " + m_msgFileName);
-  }
-  if (FILE_SEEK(m_headerFile, 0, SEEK_END)) {
-    throw IOException("Cannot seek to end of " + m_headerFileName);
-  }
-
-  int64_t offset = FILE_TELL(m_msgFile);
-  if (offset < 0) {
-    throw IOException("Unable to get file pointer position from " + m_msgFileName);
-  }
+  int64_t offset = m_msgAppendOffset < 0 ? seekMsgFileToEnd() : m_msgAppendOffset;
   std::size_t size = msg.size();
 
   if (fprintf(m_headerFile, "%" SCNu64 ",%" PRId64 ",%zu ", msgSeqNum, offset, size) < 0) {
     throw IOException("Unable to write to file " + m_headerFileName);
   }
-  std::pair<NumToOffset::iterator, bool> it
-      = m_offsets.insert(NumToOffset::value_type(msgSeqNum, std::make_pair(offset, size)));
-  if (it.second == false) {
-    it.first->second = std::make_pair(offset, size);
-  }
-  fwrite(msg.c_str(), sizeof(char), msg.size(), m_msgFile);
+  m_offsets.insert_or_assign(m_offsets.end(), msgSeqNum, OffsetSize(offset, size));
+  // Stays unknown if the write fails, so that the next call finds the real end of the file
+  m_msgAppendOffset = -1;
+  fwrite(msg.c_str(), sizeof(char), size, m_msgFile);
   if (ferror(m_msgFile)) {
     throw IOException("Unable to write to file " + m_msgFileName);
   }
   if (fflush(m_msgFile) == EOF) {
     throw IOException("Unable to flush file " + m_msgFileName);
+  }
+#ifdef _WIN32
+  // Files are opened in text mode, where each '\n' is written as two bytes
+  if (msg.find('\n') == std::string::npos)
+#endif
+  {
+    m_msgAppendOffset = offset + static_cast<int64_t>(size);
   }
   if (fflush(m_headerFile) == EOF) {
     throw IOException("Unable to flush file " + m_headerFileName);
@@ -360,18 +367,15 @@ bool FileStore::get(SEQNUM msgSeqNum, std::string &msg) const EXCEPT(IOException
     return false;
   }
   const OffsetSize &offset = find->second;
+  m_msgAppendOffset = -1;
   if (FILE_SEEK(m_msgFile, offset.first, SEEK_SET)) {
     throw IOException("Unable to seek in file " + m_msgFileName);
   }
-  char *buffer = new char[offset.second + 1];
-  size_t result = fread(buffer, sizeof(char), offset.second, m_msgFile);
-  if (ferror(m_msgFile) || result != (size_t)offset.second) {
-    delete[] buffer;
+  msg.resize(offset.second);
+  size_t result = fread(&msg[0], sizeof(char), offset.second, m_msgFile);
+  if (ferror(m_msgFile) || result != offset.second) {
     throw IOException("Unable to read from file " + m_msgFileName);
   }
-  buffer[offset.second] = 0;
-  msg = buffer;
-  delete[] buffer;
   return true;
 }
 

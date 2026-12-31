@@ -128,7 +128,6 @@ git diff --name-only | grep -E '\.(cpp|h)$' | xargs clang-format -i
   3. Third-party libraries
   4. QuickFIX headers
 - **Comments**:
-  - Use Doxygen-style comments for public APIs
   - Explain "why" not "what" in implementation comments
 - **Error Handling**: Use exceptions appropriately
 - **Memory Management**: Use RAII, smart pointers when appropriate
@@ -144,17 +143,11 @@ git diff --name-only | grep -E '\.(cpp|h)$' | xargs clang-format -i
 namespace FIX
 {
 
-/// @brief Represents a FIX session
 class Session
 {
 public:
-    /// @brief Constructor
-    /// @param sessionID The session identifier
     explicit Session(const SessionID& sessionID);
 
-    /// @brief Send a message
-    /// @param message The message to send
-    /// @return true if sent successfully
     bool sendMessage(const Message& message);
 
 private:
@@ -198,9 +191,7 @@ We aim for high test coverage. When adding new features:
 
 ### Code Documentation
 
-- Use Doxygen comments for public APIs
 - Keep comments up-to-date with code changes
-- Document parameters, return values, and exceptions
 
 ### User Documentation
 

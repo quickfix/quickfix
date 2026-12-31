@@ -108,7 +108,6 @@ void HttpServer::onStart() {
     return;
   }
 
-  m_pServer->close();
   delete m_pServer;
   m_pServer = 0;
 }
