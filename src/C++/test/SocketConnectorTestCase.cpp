@@ -24,6 +24,7 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketConnector.h>
 #include <SocketServer.h>
@@ -93,10 +94,10 @@ TEST_CASE("SocketConnectorDisconnectTests") {
   auto connect = [&]() {
     const int expectedConnects = strategy.connect + 1;
     socket_handle socket = connector.connect("127.0.0.1", port, false, 1024, 1024);
-    for (int attempt = 0; attempt < 5 && strategy.connect < expectedConnects; ++attempt) {
-      connector.block(strategy);
-    }
-    REQUIRE(strategy.connect == expectedConnects);
+    REQUIRE(waitFor([&]() {
+      connector.block(strategy, true);
+      return strategy.connect == expectedConnects;
+    }));
     return socket;
   };
   socket_handle socket = connect();
@@ -105,31 +106,29 @@ TEST_CASE("SocketConnectorDisconnectTests") {
     CHECK(connector.getMonitor().drop(socket));
 
     connector.block(strategy, true);
-    CHECK(strategy.disconnect == 1);
-    connector.block(strategy, true);
-    CHECK(strategy.disconnect == 1);
   }
 
   SECTION("ClosedByPeer_ReportedOnce") {
-    process_sleep(0.1);
-    socket_close(server.accept(serverSocket));
+    socket_handle acceptedSocket = INVALID_SOCKET_HANDLE;
+    REQUIRE(waitFor([&]() {
+      acceptedSocket = server.accept(serverSocket);
+      return acceptedSocket != INVALID_SOCKET_HANDLE;
+    }));
+    CHECK(server.getMonitor().drop(acceptedSocket));
 
-    for (int attempt = 0; attempt < 5 && strategy.disconnect == 0; ++attempt) {
-      connector.block(strategy);
-    }
-    CHECK(strategy.disconnect == 1);
-    connector.block(strategy, true);
-    CHECK(strategy.disconnect == 1);
+    CHECK(waitFor([&]() {
+      connector.block(strategy, true);
+      return strategy.disconnect == 1;
+    }));
   }
 
   SECTION("ConnectedBeforeDropIsReported_NewConnectionIsKept") {
     CHECK(connector.getMonitor().drop(socket));
 
     CHECK(connect() != socket);
-    CHECK(strategy.disconnect == 1);
-    connector.block(strategy, true);
-    CHECK(strategy.disconnect == 1);
   }
 
-  server.close();
+  CHECK(strategy.disconnect == 1);
+  connector.block(strategy, true);
+  CHECK(strategy.disconnect == 1);
 }

@@ -147,6 +147,11 @@ inline SessionSettings createSettings(uint16_t port, const std::string &addition
   return settings;
 }
 
+inline std::string createExpiredCertificateSettings() {
+  const std::string certificatePath = TestSettings::specPath + "/../bin/cfg/certs/127_0_0_1_server";
+  return "ServerCertificateFile=" + certificatePath + ".crt\nServerCertificateKeyFile=" + certificatePath + ".key\n";
+}
+
 inline std::string createMessage(Message &&message, SEQNUM sequenceNumber) {
   message.getHeader().setField(SenderCompID("TW"));
   message.getHeader().setField(TargetCompID("ISLD"));

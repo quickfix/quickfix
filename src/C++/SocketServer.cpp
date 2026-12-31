@@ -49,10 +49,8 @@ private:
   void onEvent(SocketMonitor &monitor, socket_handle socket) {
     if (m_sockets.find(socket) != m_sockets.end()) {
       m_strategy.onConnect(m_server, socket, m_server.accept(socket));
-    } else {
-      if (!m_strategy.onData(m_server, socket)) {
-        monitor.drop(socket);
-      }
+    } else if (!m_strategy.onData(m_server, socket)) {
+      monitor.drop(socket);
     }
   }
 

@@ -60,7 +60,8 @@ private:
   typedef std::set<socket_handle> Sockets;
   typedef std::queue<socket_handle> Queue;
 
-  void processDropRequests(Strategy &);
+  bool isMonitored(socket_handle socket) const;
+  void processDropRequests();
   void processDropped(Strategy &);
   void setsockopt();
   bool bind();

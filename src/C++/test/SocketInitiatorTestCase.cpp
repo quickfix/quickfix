@@ -64,7 +64,7 @@ template <typename AcceptorType, typename InitiatorType>
 void checkReconnectsAfterPeerLogsOut(const std::string &acceptorSettings = "") {
   SessionFixture fixture(acceptorSettings);
   AcceptorType acceptor(fixture.application, fixture.storeFactory, fixture.settings, fixture.logFactory);
-  TestApplication initiatorApplication;
+  NullApplication initiatorApplication;
   InitiatorType initiator(initiatorApplication, fixture.storeFactory, createInitiatorSettings(fixture.port));
   Session *acceptorSession = Session::lookupSession(fixture.sessionID);
   Session *initiatorSession = Session::lookupSession(SessionID("FIX.4.2", "TW", "ISLD"));
@@ -91,9 +91,7 @@ TEST_CASE("SocketInitiatorTests") {
 
 #if (HAVE_SSL > 0)
   SECTION("SSLPeerLogsOut_Reconnects") {
-    const std::string certificatePath = TestSettings::specPath + "/../bin/cfg/certs/127_0_0_1_server";
-    checkReconnectsAfterPeerLogsOut<SSLSocketAcceptor, SSLSocketInitiator>(
-        "ServerCertificateFile=" + certificatePath + ".crt\nServerCertificateKeyFile=" + certificatePath + ".key\n");
+    checkReconnectsAfterPeerLogsOut<SSLSocketAcceptor, SSLSocketInitiator>(createExpiredCertificateSettings());
   }
 #endif
 }

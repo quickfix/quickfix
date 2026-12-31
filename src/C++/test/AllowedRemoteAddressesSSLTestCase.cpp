@@ -58,11 +58,6 @@ void countFreedSSLObjects() {
   freedSSLObjectCount = 0;
 }
 
-std::string createExpiredCertificateSettings() {
-  const std::string certificatePath = TestSettings::specPath + "/../bin/cfg/certs/127_0_0_1_server";
-  return "ServerCertificateFile=" + certificatePath + ".crt\nServerCertificateKeyFile=" + certificatePath + ".key\n";
-}
-
 void clearErrorsLeftByOtherPeers() { ERR_clear_error(); }
 
 class TestTLSPeer {
