@@ -140,6 +140,32 @@ bool SocketMonitor::sleepIfEmpty(bool poll) {
   }
 }
 
+void SocketMonitor::requestDrop(socket_handle s) {
+  if (m_blockingThread == std::this_thread::get_id()) {
+    drop(s);
+  } else {
+    {
+      Locker locker(m_dropRequestsMutex);
+      m_dropRequests.insert(s);
+    }
+    signal(INVALID_SOCKET_HANDLE);
+  }
+}
+
+void SocketMonitor::processDropRequests(Strategy &strategy) {
+  Sockets requests;
+  {
+    Locker locker(m_dropRequestsMutex);
+    requests.swap(m_dropRequests);
+  }
+
+  for (socket_handle s : requests) {
+    if (m_readSockets.count(s) || m_connectSockets.count(s)) {
+      strategy.onError(*this, s);
+    }
+  }
+}
+
 void SocketMonitor::signal(socket_handle socket) { socket_send(m_signal, (char *)&socket, sizeof(socket)); }
 
 void SocketMonitor::unsignal(socket_handle s) {
@@ -152,6 +178,9 @@ void SocketMonitor::unsignal(socket_handle s) {
 }
 
 void SocketMonitor::block(Strategy &strategy, bool should_poll, double timeout) {
+  m_blockingThread = std::this_thread::get_id();
+  processDropRequests(strategy);
+
   while (m_dropped.size()) {
     strategy.onError(*this, m_dropped.front());
     m_dropped.pop();

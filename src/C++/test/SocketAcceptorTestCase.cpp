@@ -189,3 +189,23 @@ TEST_CASE("SocketAcceptorStopTests") {
     CHECK_FALSE(isAcceptingConnections(fixture.port));
   }
 }
+
+TEST_CASE("SocketAcceptorResetTests") {
+  SessionFixture fixture;
+  SocketAcceptor acceptor(fixture.application, fixture.storeFactory, fixture.settings, fixture.logFactory);
+  Session *session = Session::lookupSession(fixture.sessionID);
+  REQUIRE(session != nullptr);
+  acceptor.start();
+
+  SECTION("ResetByOtherThread_PeerCanLogOnAgain") {
+    for (int connection = 0; connection < 20; ++connection) {
+      TestPeer peer(fixture.port);
+      peer.send(createLogon(1));
+      REQUIRE(isLogon(peer.receive()));
+
+      session->reset();
+    }
+  }
+
+  acceptor.stop(true);
+}
