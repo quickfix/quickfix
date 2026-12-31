@@ -24,6 +24,7 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketServer.h>
 #include <memory>
@@ -69,6 +70,7 @@ struct SocketServerTestStrategy : public SocketServer::Strategy {
 };
 
 TEST_CASE("SocketServerTests") {
+  SocketLibrary socketLibrary;
   SocketServerTestStrategy strategy;
 
   SECTION("accept") {

@@ -24,6 +24,7 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
 #include <Mutex.h>
 #include <Utility.h>
 #include <thread>
@@ -125,6 +126,8 @@ TEST_CASE("MutexTests") {
 }
 
 TEST_CASE("UtilityTests") {
+  SocketLibrary socketLibrary;
+
   SECTION("error_strerror") {
     std::string expected = "(errno[5]:Input/output error)";
 
@@ -278,7 +281,6 @@ TEST_CASE("UtilityTests") {
   }
 
   SECTION("socketPeername_CalledFromTwoThreads_ResultsDoNotShareStorage") {
-    socket_init();
     socket_handle listener = socket_createAcceptor(0, true);
     socket_handle client = socket_createConnector();
     REQUIRE(socket_connect(client, "127.0.0.1", socket_hostport(listener)) == 0);
@@ -291,7 +293,6 @@ TEST_CASE("UtilityTests") {
 
     socket_close(client);
     socket_close(listener);
-    socket_term();
   }
 
   SECTION("spawnThread_True") {
