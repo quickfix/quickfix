@@ -30,6 +30,9 @@
 #include "Mutex.h"
 #include "SessionSettings.h"
 #include "SocketServer.h"
+#include <atomic>
+#include <memory>
+#include <set>
 
 namespace FIX {
 /// Basic HTTP Server
@@ -37,8 +40,8 @@ class HttpServer : public SocketServer::Strategy {
 public:
   HttpServer(const SessionSettings &) EXCEPT(ConfigError);
 
-  static void startGlobal(const SessionSettings &) EXCEPT(ConfigError, RuntimeError);
-  static void stopGlobal();
+  static void startGlobal(const SessionSettings &, const void *pUser) EXCEPT(ConfigError, RuntimeError);
+  static void stopGlobal(const void *pUser);
 
   void start() EXCEPT(ConfigError, RuntimeError);
   void stop();
@@ -60,14 +63,14 @@ private:
 
   static THREAD_PROC startThread(void *p);
 
-  SocketServer *m_pServer;
+  std::unique_ptr<SocketServer> m_pServer;
   SessionSettings m_settings;
   thread_id m_threadid;
   int m_port;
-  bool m_stop;
+  std::atomic<bool> m_stop;
 
   static Mutex s_mutex;
-  static int s_count;
+  static std::set<const void *> s_users;
   static HttpServer *s_pServer;
 };
 /*! @} */

@@ -153,17 +153,16 @@ void Acceptor::start() EXCEPT(ConfigError, RuntimeError) {
 
   try {
     onConfigure(m_settings);
+    HttpServer::startGlobal(m_settings, this);
     onInitialize(m_settings);
 
-    HttpServer::startGlobal(m_settings);
+    if (!thread_spawn(&startThread, this, m_threadid)) {
+      throw RuntimeError("Unable to spawn thread");
+    }
   } catch (...) {
+    HttpServer::stopGlobal(this);
     m_processing = false;
     throw;
-  }
-
-  if (!thread_spawn(&startThread, this, m_threadid)) {
-    m_processing = false;
-    throw RuntimeError("Unable to spawn thread");
   }
 }
 
@@ -205,7 +204,7 @@ void Acceptor::stop(bool force) {
     return;
   }
 
-  HttpServer::stopGlobal();
+  HttpServer::stopGlobal(this);
 
   std::vector<Session *> enabledSessions;
 
