@@ -143,8 +143,9 @@ TEST_CASE("SocketServerTests") {
   SECTION("close") {
     SocketServer object(0);
     object.add(0, true, true);
+    CHECK(object.block(strategy, true));
     object.close();
-    object.block(strategy);
+    CHECK_FALSE(object.block(strategy));
   }
 
   SECTION("close_SocketNumberReused_NewSocketStaysOpen") {

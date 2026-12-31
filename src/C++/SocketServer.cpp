@@ -137,15 +137,13 @@ bool SocketServer::block(Strategy &strategy, bool poll, double timeout) {
 
   std::set<socket_handle> sockets;
   for (const SocketToInfo::value_type &socketWithInfo : m_socketToInfo) {
-    if (!socket_isValid(socketWithInfo.first)) {
-      return false;
-    }
     sockets.insert(socketWithInfo.first);
   }
 
+  const bool isListening = !sockets.empty();
   ServerWrapper wrapper(sockets, *this, strategy);
-  m_monitor.block(wrapper, poll, timeout);
-  return true;
+  m_monitor.block(wrapper, poll || !isListening, timeout);
+  return isListening;
 }
 
 int SocketServer::socketToPort(socket_handle socket) {
