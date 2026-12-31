@@ -42,6 +42,7 @@ ut_SOURCES = \
 	SocketAcceptorTestCase.cpp \
 	SocketConnectionTestCase.cpp \
 	SocketConnectorTestCase.cpp \
+	SocketInitiatorTestCase.cpp \
 	SocketMonitorTestCase.cpp \
 	SocketServerTestCase.cpp \
 	StringUtilitiesTestCase.cpp \

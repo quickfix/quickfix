@@ -38,6 +38,7 @@ if (QUICKFIX_TESTS)
   ${PROJECT_SOURCE_DIR}/src/C++/test/SocketAcceptorTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SocketConnectionTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SocketConnectorTestCase.cpp
+  ${PROJECT_SOURCE_DIR}/src/C++/test/SocketInitiatorTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SocketMonitorTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/SocketServerTestCase.cpp
   ${PROJECT_SOURCE_DIR}/src/C++/test/StringUtilitiesTestCase.cpp

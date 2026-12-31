@@ -29,6 +29,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <memory>
 #include <mutex>
 #include <set>
@@ -99,6 +100,17 @@ public:
   SocketLibrary &operator=(const SocketLibrary &) = delete;
 };
 
+template <typename Condition> bool waitFor(Condition condition) {
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+  while (!condition()) {
+    if (std::chrono::steady_clock::now() > deadline) {
+      return false;
+    }
+    process_sleep(0.01);
+  }
+  return true;
+}
+
 inline uint16_t findFreePort() {
   socket_handle socket = socket_createAcceptor(0, true);
   REQUIRE(socket != INVALID_SOCKET_HANDLE);
@@ -133,6 +145,11 @@ inline SessionSettings createSettings(uint16_t port, const std::string &addition
   SessionSettings settings;
   stream >> settings;
   return settings;
+}
+
+inline std::string createExpiredCertificateSettings() {
+  const std::string certificatePath = TestSettings::specPath + "/../bin/cfg/certs/127_0_0_1_server";
+  return "ServerCertificateFile=" + certificatePath + ".crt\nServerCertificateKeyFile=" + certificatePath + ".key\n";
 }
 
 inline std::string createMessage(Message &&message, SEQNUM sequenceNumber) {

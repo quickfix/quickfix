@@ -58,22 +58,6 @@ void countFreedSSLObjects() {
   freedSSLObjectCount = 0;
 }
 
-template <typename Condition> bool waitFor(Condition condition) {
-  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
-  while (!condition()) {
-    if (std::chrono::steady_clock::now() > deadline) {
-      return false;
-    }
-    process_sleep(0.01);
-  }
-  return true;
-}
-
-std::string createExpiredCertificateSettings() {
-  const std::string certificatePath = TestSettings::specPath + "/../bin/cfg/certs/127_0_0_1_server";
-  return "ServerCertificateFile=" + certificatePath + ".crt\nServerCertificateKeyFile=" + certificatePath + ".key\n";
-}
-
 void clearErrorsLeftByOtherPeers() { ERR_clear_error(); }
 
 class TestTLSPeer {

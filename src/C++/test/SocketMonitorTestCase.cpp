@@ -39,8 +39,14 @@ namespace {
 class DroppingStrategy : public SocketMonitor::Strategy {
 public:
   void onConnect(SocketMonitor &, socket_handle) override {}
-  void onEvent(SocketMonitor &, socket_handle) override {}
-  void onWrite(SocketMonitor &, socket_handle) override {}
+  void onEvent(SocketMonitor &monitor, socket_handle socket) override {
+    ++eventCount;
+    monitor.drop(socket);
+  }
+  void onWrite(SocketMonitor &monitor, socket_handle socket) override {
+    ++eventCount;
+    monitor.drop(socket);
+  }
   void onError(SocketMonitor &monitor, socket_handle socket) override {
     monitor.drop(socket);
     droppedSocket = socket;
@@ -48,6 +54,7 @@ public:
   }
   void onError(SocketMonitor &) override {}
 
+  int eventCount = 0;
   std::atomic<socket_handle> droppedSocket{INVALID_SOCKET_HANDLE};
   std::atomic<std::thread::id> droppingThread{};
 };
@@ -58,7 +65,7 @@ bool isClosedByPeer(socket_handle socket) {
 }
 } // namespace
 
-TEST_CASE("SocketMonitorDropRequestTests") {
+TEST_CASE("SocketMonitorDropTests") {
   SocketMonitor monitor(1);
   DroppingStrategy strategy;
   const std::pair<socket_handle, socket_handle> sockets = socket_createpair();
@@ -89,6 +96,15 @@ TEST_CASE("SocketMonitorDropRequestTests") {
     monitor.requestDrop(sockets.first);
     CHECK(monitor.numSockets() == 0);
     CHECK(isClosedByPeer(sockets.second));
+  }
+
+  SECTION("DroppedWhileHandlingEvent_NoFurtherEvents") {
+    REQUIRE(monitor.addWrite(sockets.first));
+    REQUIRE(socket_send(sockets.second, "x", 1) == 1);
+
+    monitor.block(strategy);
+    CHECK(strategy.eventCount == 1);
+    CHECK(strategy.droppedSocket == sockets.first);
   }
 
   socket_close(sockets.second);

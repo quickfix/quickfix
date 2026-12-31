@@ -49,18 +49,17 @@ private:
   void onEvent(SocketMonitor &monitor, socket_handle socket) {
     if (m_sockets.find(socket) != m_sockets.end()) {
       m_strategy.onConnect(m_server, socket, m_server.accept(socket));
-    } else {
-      if (!m_strategy.onData(m_server, socket)) {
-        onError(monitor, socket);
-      }
+    } else if (!m_strategy.onData(m_server, socket)) {
+      monitor.drop(socket);
     }
   }
 
   void onWrite(SocketMonitor &, socket_handle socket) { m_strategy.onWrite(m_server, socket); }
 
   void onError(SocketMonitor &monitor, socket_handle socket) {
-    m_strategy.onDisconnect(m_server, socket);
-    monitor.drop(socket);
+    if (!monitor.drop(socket)) {
+      m_strategy.onDisconnect(m_server, socket);
+    }
   }
 
   void onError(SocketMonitor &) { m_strategy.onError(m_server); }
