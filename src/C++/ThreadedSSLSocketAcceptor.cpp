@@ -124,6 +124,7 @@
 #include "Settings.h"
 #include "ThreadedSSLSocketAcceptor.h"
 #include "Utility.h"
+#include "scope_guard.hpp"
 
 namespace FIX {
 
@@ -218,6 +219,12 @@ void ThreadedSSLSocketAcceptor::onInitialize(const SessionSettings &s) EXCEPT(Ru
 
   m_sockets.clear();
   m_socketToPort.clear();
+  auto closeSocketsOnFailure = sg::make_scope_guard([this]() {
+    for (socket_handle socket : m_sockets) {
+      socket_close(socket);
+    }
+    m_sockets.clear();
+  });
 
   std::set<SessionID> sessions = s.getSessions();
   std::set<SessionID>::iterator i = sessions.begin();
@@ -243,7 +250,6 @@ void ThreadedSSLSocketAcceptor::onInitialize(const SessionSettings &s) EXCEPT(Ru
     socket_handle socket = socket_createAcceptor(port, reuseAddress);
     if (socket == INVALID_SOCKET_HANDLE) {
       SocketException e;
-      socket_close(socket);
       throw RuntimeError(
           "Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)port) + " (" + e.what()
           + ")");
@@ -261,6 +267,8 @@ void ThreadedSSLSocketAcceptor::onInitialize(const SessionSettings &s) EXCEPT(Ru
     m_socketToPort[socket] = port;
     m_sockets.insert(socket);
   }
+
+  closeSocketsOnFailure.dismiss();
 }
 
 void ThreadedSSLSocketAcceptor::onStart() {

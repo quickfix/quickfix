@@ -222,7 +222,7 @@ void SSLSocketAcceptor::onInitialize(const SessionSettings &sessionSettings) EXC
   short port = 0;
 
   try {
-    m_pServer = new SocketServer(1);
+    auto pServer = std::make_unique<SocketServer>(1);
 
     std::set<SessionID> sessions = sessionSettings.getSessions();
     for (const SessionID &sessionID : sessions) {
@@ -238,8 +238,10 @@ void SSLSocketAcceptor::onInitialize(const SessionSettings &sessionSettings) EXC
       const int rcvBufSize = settings.has(SOCKET_RECEIVE_BUFFER_SIZE) ? settings.getInt(SOCKET_RECEIVE_BUFFER_SIZE) : 0;
 
       m_portToSessions[port].insert(sessionID);
-      m_pServer->add(port, reuseAddress, noDelay, sendBufSize, rcvBufSize);
+      pServer->add(port, reuseAddress, noDelay, sendBufSize, rcvBufSize);
     }
+
+    m_pServer = pServer.release();
   } catch (SocketException &e) {
     throw RuntimeError(
         "Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)port) + " (" + e.what()

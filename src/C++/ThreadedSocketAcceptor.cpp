@@ -27,6 +27,7 @@
 #include "Settings.h"
 #include "ThreadedSocketAcceptor.h"
 #include "Utility.h"
+#include "scope_guard.hpp"
 
 namespace FIX {
 ThreadedSocketAcceptor::ThreadedSocketAcceptor(
@@ -67,6 +68,12 @@ void ThreadedSocketAcceptor::onInitialize(const SessionSettings &sessionSettings
 
   m_sockets.clear();
   m_socketToPort.clear();
+  auto closeSocketsOnFailure = sg::make_scope_guard([this]() {
+    for (socket_handle socket : m_sockets) {
+      socket_close(socket);
+    }
+    m_sockets.clear();
+  });
 
   for (const SessionID &sessionID : sessionSettings.getSessions()) {
     const Dictionary &settings = sessionSettings.get(sessionID);
@@ -90,7 +97,6 @@ void ThreadedSocketAcceptor::onInitialize(const SessionSettings &sessionSettings
     socket_handle socket = socket_createAcceptor(port, reuseAddress);
     if (socket == INVALID_SOCKET_HANDLE) {
       SocketException e;
-      socket_close(socket);
       throw RuntimeError(
           "Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)port) + " (" + e.what()
           + ")");
@@ -108,6 +114,8 @@ void ThreadedSocketAcceptor::onInitialize(const SessionSettings &sessionSettings
     m_socketToPort[socket] = port;
     m_sockets.insert(socket);
   }
+
+  closeSocketsOnFailure.dismiss();
 }
 
 void ThreadedSocketAcceptor::onStart() {
