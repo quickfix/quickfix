@@ -27,6 +27,7 @@
 #include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketAcceptor.h>
+#include <SocketInitiator.h>
 #include <ThreadedSocketAcceptor.h>
 #include <Utility.h>
 #if (HAVE_SSL > 0)
@@ -328,4 +329,131 @@ TEST_CASE("AcceptorFailedStartTests") {
     checkFailedStart<ThreadedSSLSocketAcceptor>(createExpiredCertificateSettings());
   }
 #endif
+}
+
+namespace {
+class PortHolder {
+public:
+  PortHolder()
+      : m_socket(socket_createConnector()) {
+#ifdef _MSC_VER
+    socket_setsockopt(m_socket, SO_EXCLUSIVEADDRUSE);
+#endif
+    REQUIRE(socket_bind(m_socket, "0.0.0.0", 0) == 0);
+    REQUIRE(::listen(m_socket, 1) == 0);
+    m_port = static_cast<uint16_t>(socket_hostport(m_socket));
+  }
+  ~PortHolder() { release(); }
+
+  void release() {
+    if (socket_isValid(m_socket)) {
+      socket_close(m_socket);
+      socket_invalidate(m_socket);
+    }
+  }
+
+  uint16_t port() const { return m_port; }
+
+private:
+  SocketLibrary m_socketLibrary;
+  socket_handle m_socket;
+  uint16_t m_port = 0;
+};
+
+std::string createHttpSettings(uint16_t port) { return "HttpAcceptPort=" + std::to_string(port) + "\n"; }
+
+template <typename AcceptorType> void checkFailedHttpStart(const std::string &additionalSettings = "") {
+  PortHolder httpPortHolder;
+  const uint16_t httpPort = httpPortHolder.port();
+  SessionFixture fixture(createHttpSettings(httpPort) + additionalSettings);
+  AcceptorType acceptor(fixture.application, fixture.storeFactory, fixture.settings);
+
+  CHECK_THROWS_AS(acceptor.start(), RuntimeError);
+  CHECK_FALSE(isAcceptingConnections(fixture.port));
+
+  httpPortHolder.release();
+  CHECK_NOTHROW(acceptor.start());
+  CHECK(waitFor([&]() { return isAcceptingConnections(fixture.port); }));
+  CHECK(isAcceptingConnections(httpPort));
+
+  acceptor.stop(true);
+  CHECK_FALSE(isAcceptingConnections(fixture.port));
+  CHECK_FALSE(isAcceptingConnections(httpPort));
+}
+} // namespace
+
+TEST_CASE("HttpServerStartTests") {
+  SECTION("SocketAcceptor_HttpPortInUse_StartsLater") { checkFailedHttpStart<SocketAcceptor>(); }
+
+  SECTION("ThreadedSocketAcceptor_HttpPortInUse_StartsLater") { checkFailedHttpStart<ThreadedSocketAcceptor>(); }
+
+#if (HAVE_SSL > 0)
+  SECTION("SSLSocketAcceptor_HttpPortInUse_StartsLater") {
+    checkFailedHttpStart<SSLSocketAcceptor>(createExpiredCertificateSettings());
+  }
+
+  SECTION("ThreadedSSLSocketAcceptor_HttpPortInUse_StartsLater") {
+    checkFailedHttpStart<ThreadedSSLSocketAcceptor>(createExpiredCertificateSettings());
+  }
+#endif
+
+  SECTION("SocketInitiator_HttpPortInUse_StartsLater") {
+    PortHolder httpPortHolder;
+    const uint16_t httpPort = httpPortHolder.port();
+    std::stringstream stream;
+    stream << "[DEFAULT]\nConnectionType=initiator\nSocketConnectHost=127.0.0.1\nSocketConnectPort=" << findFreePort()
+           << "\nHeartBtInt=30\nStartTime=00:00:00\nEndTime=00:00:00\nUseDataDictionary=N\n"
+           << createHttpSettings(httpPort) << "[SESSION]\nBeginString=FIX.4.2\nSenderCompID=TW\nTargetCompID=ISLD\n";
+    SessionSettings settings;
+    stream >> settings;
+    CountingApplication application;
+    MemoryStoreFactory storeFactory;
+    SocketInitiator initiator(application, storeFactory, settings);
+    CHECK_THROWS_AS(initiator.start(), RuntimeError);
+
+    httpPortHolder.release();
+    CHECK_NOTHROW(initiator.start());
+    CHECK(isAcceptingConnections(httpPort));
+
+    initiator.stop(true);
+    CHECK_FALSE(isAcceptingConnections(httpPort));
+  }
+
+  SECTION("FixPortInUse_ClosesHttpPort") {
+    PortHolder fixPortHolder;
+    SocketLibrary socketLibrary;
+    const uint16_t httpPort = findFreePort();
+    SessionFixture fixture(createHttpSettings(httpPort));
+    fixture.settings = createSettings(fixPortHolder.port(), createHttpSettings(httpPort));
+    SocketAcceptor acceptor(fixture.application, fixture.storeFactory, fixture.settings);
+
+    CHECK_THROWS_AS(acceptor.start(), RuntimeError);
+    CHECK_FALSE(isAcceptingConnections(httpPort));
+  }
+
+  SECTION("OtherAcceptorWithoutHttpStops_KeepsHttpPortOpen") {
+    SocketLibrary socketLibrary;
+    const uint16_t httpPort = findFreePort();
+    SessionFixture fixture(createHttpSettings(httpPort));
+    SocketAcceptor acceptor(fixture.application, fixture.storeFactory, fixture.settings);
+    acceptor.start();
+    REQUIRE(isAcceptingConnections(httpPort));
+
+    {
+      SessionFixture otherFixture;
+      std::stringstream stream;
+      stream << "[DEFAULT]\nConnectionType=acceptor\nSocketAcceptPort=" << otherFixture.port
+             << "\nStartTime=00:00:00\nEndTime=00:00:00\nUseDataDictionary=N\n"
+             << "[SESSION]\nBeginString=FIX.4.2\nSenderCompID=ISLD\nTargetCompID=OTHER\n";
+      SessionSettings otherSettings;
+      stream >> otherSettings;
+      SocketAcceptor otherAcceptor(otherFixture.application, otherFixture.storeFactory, otherSettings);
+      otherAcceptor.start();
+      otherAcceptor.stop(true);
+    }
+    CHECK(isAcceptingConnections(httpPort));
+
+    acceptor.stop(true);
+    CHECK_FALSE(isAcceptingConnections(httpPort));
+  }
 }

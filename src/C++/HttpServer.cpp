@@ -30,28 +30,29 @@
 
 namespace FIX {
 Mutex HttpServer::s_mutex;
-int HttpServer::s_count = 0;
+std::set<const void *> HttpServer::s_users;
 HttpServer *HttpServer::s_pServer = 0;
 
-void HttpServer::startGlobal(const SessionSettings &s) EXCEPT(ConfigError, RuntimeError) {
+void HttpServer::startGlobal(const SessionSettings &s, const void *pUser) EXCEPT(ConfigError, RuntimeError) {
   Locker l(s_mutex);
 
   if (!s.get().has(HTTP_ACCEPT_PORT)) {
     return;
   }
 
-  s_count += 1;
   if (!s_pServer) {
-    s_pServer = new HttpServer(s);
-    s_pServer->start();
+    auto pServer = std::make_unique<HttpServer>(s);
+    pServer->start();
+    s_pServer = pServer.release();
   }
+  s_users.insert(pUser);
 }
 
-void HttpServer::stopGlobal() {
+void HttpServer::stopGlobal(const void *pUser) {
   Locker l(s_mutex);
 
-  s_count -= 1;
-  if (!s_count && s_pServer) {
+  s_users.erase(pUser);
+  if (s_users.empty() && s_pServer) {
     s_pServer->stop();
     delete s_pServer;
     s_pServer = 0;
@@ -59,8 +60,7 @@ void HttpServer::stopGlobal() {
 }
 
 HttpServer::HttpServer(const SessionSettings &settings) EXCEPT(ConfigError)
-    : m_pServer(0),
-      m_settings(settings),
+    : m_settings(settings),
       m_threadid(0),
       m_port(0),
       m_stop(false) {}
@@ -71,7 +71,7 @@ void HttpServer::onConfigure(const SessionSettings &s) EXCEPT(ConfigError) {
 
 void HttpServer::onInitialize(const SessionSettings &s) EXCEPT(RuntimeError) {
   try {
-    m_pServer = new SocketServer(1);
+    m_pServer = std::make_unique<SocketServer>(1);
     m_pServer->add(m_port, true, false, 0, 0);
   } catch (std::exception &) {
     throw RuntimeError("Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)m_port));
@@ -104,12 +104,7 @@ void HttpServer::stop() {
 void HttpServer::onStart() {
   while (!m_stop && m_pServer && m_pServer->block(*this)) {}
 
-  if (!m_pServer) {
-    return;
-  }
-
-  delete m_pServer;
-  m_pServer = 0;
+  m_pServer.reset();
 }
 
 bool HttpServer::onPoll() {
