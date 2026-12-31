@@ -61,6 +61,7 @@ private:
   typedef std::queue<socket_handle> Queue;
 
   void processDropRequests(Strategy &);
+  void processDropped(Strategy &);
   void setsockopt();
   bool bind();
   bool listen();

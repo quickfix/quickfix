@@ -52,6 +52,13 @@ SocketMonitor::~SocketMonitor() {
   for (i = m_readSockets.begin(); i != m_readSockets.end(); ++i) {
     socket_close(*i);
   }
+  for (socket_handle s : m_connectSockets) {
+    socket_close(s);
+  }
+  while (!m_dropped.empty()) {
+    socket_close(m_dropped.front());
+    m_dropped.pop();
+  }
 
   socket_close(m_signal);
   socket_term();
@@ -100,7 +107,7 @@ bool SocketMonitor::drop(socket_handle s) {
   Sockets::iterator k = m_connectSockets.find(s);
 
   if (i != m_readSockets.end() || j != m_writeSockets.end() || k != m_connectSockets.end()) {
-    socket_close(s);
+    shutdown(s, 2);
     m_readSockets.erase(s);
     m_writeSockets.erase(s);
     m_connectSockets.erase(s);
@@ -180,6 +187,14 @@ void SocketMonitor::processDropRequests(Strategy &strategy) {
   }
 }
 
+void SocketMonitor::processDropped(Strategy &strategy) {
+  while (!m_dropped.empty()) {
+    strategy.onError(*this, m_dropped.front());
+    socket_close(m_dropped.front());
+    m_dropped.pop();
+  }
+}
+
 void SocketMonitor::signal(socket_handle socket) { socket_send(m_signal, (char *)&socket, sizeof(socket)); }
 
 void SocketMonitor::unsignal(socket_handle s) {
@@ -195,12 +210,9 @@ void SocketMonitor::block(Strategy &strategy, bool poll, double timeout) {
   m_blockingThread = std::this_thread::get_id();
   processDropRequests(strategy);
 
-  while (m_dropped.size()) {
-    strategy.onError(*this, m_dropped.front());
-    m_dropped.pop();
-    if (m_dropped.size() == 0) {
-      return;
-    }
+  if (!m_dropped.empty()) {
+    processDropped(strategy);
+    return;
   }
 
   fd_set readSet;
@@ -228,6 +240,7 @@ void SocketMonitor::block(Strategy &strategy, bool poll, double timeout) {
     processExceptSet(strategy, exceptSet);
     processWriteSet(strategy, writeSet);
     processReadSet(strategy, readSet);
+    processDropped(strategy);
   } else {
     strategy.onError(*this);
   }

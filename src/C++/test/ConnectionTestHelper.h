@@ -29,6 +29,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <memory>
 #include <mutex>
 #include <set>
@@ -98,6 +99,17 @@ public:
   SocketLibrary(const SocketLibrary &) = delete;
   SocketLibrary &operator=(const SocketLibrary &) = delete;
 };
+
+template <typename Condition> bool waitFor(Condition condition) {
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+  while (!condition()) {
+    if (std::chrono::steady_clock::now() > deadline) {
+      return false;
+    }
+    process_sleep(0.01);
+  }
+  return true;
+}
 
 inline uint16_t findFreePort() {
   socket_handle socket = socket_createAcceptor(0, true);
