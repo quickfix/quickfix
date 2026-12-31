@@ -216,7 +216,7 @@ public:
     if (pR) {
       m_pResponder = pR;
     } else {
-      Locker l(m_mutex);
+      Locker locker(m_mutex);
       m_pResponder = nullptr;
     }
   }

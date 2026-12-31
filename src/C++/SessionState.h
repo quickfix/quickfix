@@ -89,11 +89,11 @@ public:
   typedef std::pair<SEQNUM, SEQNUM> ResendRange;
 
   ResendRange resendRange() const {
-    Locker l(m_mutex);
+    Locker locker(m_mutex);
     return m_resendRange;
   }
   void resendRange(SEQNUM begin, SEQNUM end) {
-    Locker l(m_mutex);
+    Locker locker(m_mutex);
     m_resendRange = std::make_pair(begin, end);
   }
 
@@ -107,20 +107,20 @@ public:
   const HeartBtInt &heartBtInt() const { return m_heartBtInt; }
 
   void lastSentTime(const UtcTimeStamp &value) {
-    Locker l(m_mutex);
+    Locker locker(m_mutex);
     m_lastSentTime = value;
   }
   UtcTimeStamp lastSentTime() const {
-    Locker l(m_mutex);
+    Locker locker(m_mutex);
     return m_lastSentTime;
   }
 
   void lastReceivedTime(const UtcTimeStamp &value) {
-    Locker l(m_mutex);
+    Locker locker(m_mutex);
     m_lastReceivedTime = value;
   }
   UtcTimeStamp lastReceivedTime() const {
-    Locker l(m_mutex);
+    Locker locker(m_mutex);
     return m_lastReceivedTime;
   }
 
