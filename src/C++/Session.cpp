@@ -136,7 +136,7 @@ void Session::next(const UtcTimeStamp &now) {
 
     if (!m_state.receivedLogon()) {
       if (m_state.shouldSendLogon() && isLogonTime(now)) {
-        Locker l(m_mutex);
+        Locker locker(m_mutex);
         if (m_pResponder) {
           generateLogon();
           m_state.onEvent("Initiated logon request");

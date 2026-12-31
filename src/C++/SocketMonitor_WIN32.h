@@ -49,6 +49,7 @@ public:
   bool addRead(socket_handle socket);
   bool addWrite(socket_handle socket);
   bool drop(socket_handle socket);
+  void close(socket_handle socket);
   void requestDrop(socket_handle socket);
   void signal(socket_handle socket);
   void unsignal(socket_handle socket);

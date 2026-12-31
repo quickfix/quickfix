@@ -116,6 +116,15 @@ bool SocketMonitor::drop(socket_handle socket) {
   return false;
 }
 
+void SocketMonitor::close(socket_handle socket) {
+  if (isMonitored(socket)) {
+    m_readSockets.erase(socket);
+    m_writeSockets.erase(socket);
+    m_connectSockets.erase(socket);
+    socket_close(socket);
+  }
+}
+
 inline timeval *SocketMonitor::getTimeval(bool poll, double timeout) {
   if (poll) {
     m_timeval.tv_sec = 0;
