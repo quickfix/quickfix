@@ -246,7 +246,7 @@ bool SSLSocketConnection::didProcessQueueRequestToRead() const {
 
 void SSLSocketConnection::disconnect() {
   if (m_pMonitor) {
-    m_pMonitor->drop(m_socket);
+    m_pMonitor->requestDrop(m_socket);
   }
 }
 

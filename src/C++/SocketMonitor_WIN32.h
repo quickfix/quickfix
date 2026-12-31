@@ -24,14 +24,17 @@
 
 #ifdef _MSC_VER
 
+#include "Mutex.h"
 #include "Utility.h"
 
 #include <Winsock2.h>
 typedef int socklen_t;
 
+#include <atomic>
 #include <chrono>
 #include <queue>
 #include <set>
+#include <thread>
 
 namespace FIX {
 /// Monitors events on a collection of sockets.
@@ -46,6 +49,7 @@ public:
   bool addRead(socket_handle socket);
   bool addWrite(socket_handle socket);
   bool drop(socket_handle socket);
+  void requestDrop(socket_handle socket);
   void signal(socket_handle socket);
   void unsignal(socket_handle socket);
   void block(Strategy &strategy, bool poll = 0, double timeout = 0.0);
@@ -56,6 +60,7 @@ private:
   typedef std::set<socket_handle> Sockets;
   typedef std::queue<socket_handle> Queue;
 
+  void processDropRequests(Strategy &);
   void setsockopt();
   bool bind();
   bool listen();
@@ -80,6 +85,10 @@ private:
   Sockets m_readSockets;
   Sockets m_writeSockets;
   Queue m_dropped;
+
+  std::atomic<std::thread::id> m_blockingThread;
+  Sockets m_dropRequests;
+  Mutex m_dropRequestsMutex;
 
 public:
   class Strategy {

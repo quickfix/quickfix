@@ -1126,6 +1126,7 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     CHECK(3 == object->getExpectedSenderNum());
     CHECK(3 == object->getExpectedTargetNum());
 
+    object->setResponder(this);
     object->setResetOnLogon(true);
     object->next(now);
     FIX42::Logon logon = createLogon("ISLD", "TW", 1);
@@ -1145,11 +1146,22 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     CHECK(3 == object->getExpectedSenderNum());
     CHECK(3 == object->getExpectedTargetNum());
 
+    object->setResponder(this);
     object->setResetOnLogon(true);
     object->next(now);
     FIX42::Logon logon = createLogon("ISLD", "TW", 1);
     object->next(logon, now);
     CHECK(object->isLoggedOn());
+  }
+
+  SECTION("next_DisconnectedBeforeLogon_LogonSentOnNextConnection") {
+    object->setResponder(nullptr);
+    object->next(now);
+    CHECK_FALSE(object->sentLogon());
+
+    object->setResponder(this);
+    object->next(now);
+    CHECK(object->sentLogon());
   }
 
   SECTION("logoutInitiator") {
@@ -1317,6 +1329,7 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     provider.addTransportDataDictionary(sessionID.getBeginString(), pDataDictionary);
 
     object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionTime, 1, 0);
+    object->setResponder(this);
 
     FIX::Message sentLogon = createLogon("TW", "ISLD", 1);
     object->send(sentLogon);
@@ -1353,6 +1366,7 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     provider.addApplicationDataDictionary(ApplVerID("20"), pDataDictionary);
 
     object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionTime, 1, 0);
+    object->setResponder(this);
     object->setSenderDefaultApplVerID(ApplVerID("20"));
     object->setTargetDefaultApplVerID(ApplVerID("20"));
 
@@ -1423,6 +1437,7 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     provider.addApplicationDataDictionary(ApplVerID("20"), pDataDictionary);
 
     object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionTime, 1, 0);
+    object->setResponder(this);
     object->setSenderDefaultApplVerID(ApplVerID("20"));
     object->setTargetDefaultApplVerID(ApplVerID("20"));
 
@@ -1475,6 +1490,7 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     provider.addApplicationDataDictionary(ApplVerID("20"), pDataDictionary);
 
     object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionTime, 1, 0);
+    object->setResponder(this);
     object->setSenderDefaultApplVerID(ApplVerID("20"));
     object->setTargetDefaultApplVerID(ApplVerID("20"));
 
@@ -1564,6 +1580,7 @@ TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
     provider.addTransportDataDictionary(sessionID.getBeginString(), pDataDictionary);
 
     object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionTime, 1, 0);
+    object->setResponder(this);
 
     FIX::Message sentLogon = createLogon("TW", "ISLD", 1);
     object->send(sentLogon);
@@ -2469,6 +2486,7 @@ TEST_CASE_METHOD(initiatorT11Fixture, "InitiatorT11TestCase") {
     object->next(createT11Heartbeat("ISLD", "TW", 3), now);
     object->next(createT11Logout("ISLD", "TW", 4), now);
 
+    object->setResponder(this);
     object->next(now);
     CHECK(5 == sentLogon.getField<NextExpectedMsgSeqNum>());
     logon = createT11Logon("ISLD", "TW", 10); // acceptor pretends to have sent SeqNum 5-9 before
@@ -2484,12 +2502,13 @@ TEST_CASE_METHOD(initiatorT11Fixture, "InitiatorT11TestCase") {
 
     object->next(createT11Logout("ISLD", "TW", 11), now);
     CHECK(2 == toLogout);
+    object->setResponder(this);
     object->next(now);
     logon = createT11Logon("ISLD", "TW", 12);
     logon.set(NextExpectedMsgSeqNum(20)); // too high
     object->next(logon, now);
     CHECK(3 == toLogout);
-    CHECK(1 == disconnected);
+    CHECK(3 == disconnected);
   }
 }
 

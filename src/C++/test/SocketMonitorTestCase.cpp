@@ -27,9 +27,72 @@
 #include <SocketMonitor.h>
 #include <Utility.h>
 
+#include <atomic>
+#include <thread>
+#include <utility>
+
 #include "catch_amalgamated.hpp"
 
 using namespace FIX;
+
+namespace {
+class DroppingStrategy : public SocketMonitor::Strategy {
+public:
+  void onConnect(SocketMonitor &, socket_handle) override {}
+  void onEvent(SocketMonitor &, socket_handle) override {}
+  void onWrite(SocketMonitor &, socket_handle) override {}
+  void onError(SocketMonitor &monitor, socket_handle socket) override {
+    monitor.drop(socket);
+    droppedSocket = socket;
+    droppingThread = std::this_thread::get_id();
+  }
+  void onError(SocketMonitor &) override {}
+
+  std::atomic<socket_handle> droppedSocket{INVALID_SOCKET_HANDLE};
+  std::atomic<std::thread::id> droppingThread{};
+};
+
+bool isClosedByPeer(socket_handle socket) {
+  char buffer = 0;
+  return socket_recv(socket, &buffer, sizeof(buffer)) == 0;
+}
+} // namespace
+
+TEST_CASE("SocketMonitorDropRequestTests") {
+  SocketMonitor monitor(1);
+  DroppingStrategy strategy;
+  const std::pair<socket_handle, socket_handle> sockets = socket_createpair();
+  REQUIRE(monitor.addRead(sockets.first));
+
+  SECTION("RequestedByOtherThread_DroppedByBlockingThread") {
+    std::atomic<bool> finished{false};
+    std::thread blockingThread([&]() {
+      while (!finished) {
+        monitor.block(strategy);
+      }
+    });
+    const std::thread::id blockingThreadID = blockingThread.get_id();
+    process_sleep(0.1);
+
+    monitor.requestDrop(sockets.first);
+    CHECK(isClosedByPeer(sockets.second));
+    finished = true;
+    blockingThread.join();
+    CHECK(strategy.droppedSocket == sockets.first);
+    CHECK(strategy.droppingThread.load() == blockingThreadID);
+    CHECK(monitor.numSockets() == 0);
+  }
+
+  SECTION("RequestedByBlockingThread_DroppedImmediately") {
+    monitor.block(strategy, true);
+
+    monitor.requestDrop(sockets.first);
+    CHECK(monitor.numSockets() == 0);
+    CHECK(isClosedByPeer(sockets.second));
+  }
+
+  socket_close(sockets.second);
+}
 
 TEST_CASE("SocketMonitorTests") {
   SocketMonitor monitor;
