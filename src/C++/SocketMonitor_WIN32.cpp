@@ -48,11 +48,11 @@ SocketMonitor::SocketMonitor(int timeout)
 }
 
 SocketMonitor::~SocketMonitor() {
-  for (socket_handle s : m_readSockets) {
-    socket_close(s);
+  for (socket_handle socket : m_readSockets) {
+    socket_close(socket);
   }
-  for (socket_handle s : m_connectSockets) {
-    socket_close(s);
+  for (socket_handle socket : m_connectSockets) {
+    socket_close(socket);
   }
   while (!m_dropped.empty()) {
     socket_close(m_dropped.front());
@@ -100,17 +100,17 @@ bool SocketMonitor::addWrite(socket_handle s) {
   return true;
 }
 
-bool SocketMonitor::isMonitored(socket_handle s) const {
-  return m_readSockets.count(s) || m_writeSockets.count(s) || m_connectSockets.count(s);
+bool SocketMonitor::isMonitored(socket_handle socket) const {
+  return m_readSockets.count(socket) || m_writeSockets.count(socket) || m_connectSockets.count(socket);
 }
 
-bool SocketMonitor::drop(socket_handle s) {
-  if (isMonitored(s)) {
-    shutdown(s, 2);
-    m_readSockets.erase(s);
-    m_writeSockets.erase(s);
-    m_connectSockets.erase(s);
-    m_dropped.push(s);
+bool SocketMonitor::drop(socket_handle socket) {
+  if (isMonitored(socket)) {
+    shutdown(socket, 2);
+    m_readSockets.erase(socket);
+    m_writeSockets.erase(socket);
+    m_connectSockets.erase(socket);
+    m_dropped.push(socket);
     return true;
   }
   return false;
@@ -160,13 +160,13 @@ bool SocketMonitor::sleepIfEmpty(bool poll) {
   }
 }
 
-void SocketMonitor::requestDrop(socket_handle s) {
+void SocketMonitor::requestDrop(socket_handle socket) {
   if (m_blockingThread == std::this_thread::get_id()) {
-    drop(s);
+    drop(socket);
   } else {
     {
       Locker locker(m_dropRequestsMutex);
-      m_dropRequests.insert(s);
+      m_dropRequests.insert(socket);
     }
     signal(INVALID_SOCKET_HANDLE);
   }
@@ -179,8 +179,8 @@ void SocketMonitor::processDropRequests() {
     requests.swap(m_dropRequests);
   }
 
-  for (socket_handle s : requests) {
-    drop(s);
+  for (socket_handle socket : requests) {
+    drop(socket);
   }
 }
 
@@ -245,35 +245,35 @@ void SocketMonitor::block(Strategy &strategy, bool poll, double timeout) {
 
 void SocketMonitor::processReadSet(Strategy &strategy, fd_set &readSet) {
   for (unsigned i = 0; i < readSet.fd_count; ++i) {
-    socket_handle s = readSet.fd_array[i];
-    if (s == m_interrupt) {
+    socket_handle readSocket = readSet.fd_array[i];
+    if (readSocket == m_interrupt) {
       socket_handle socket = 0;
-      socket_recv(s, (char *)&socket, sizeof(socket));
+      socket_recv(readSocket, (char *)&socket, sizeof(socket));
       addWrite(socket);
-    } else if (isMonitored(s)) {
-      strategy.onEvent(*this, s);
+    } else if (isMonitored(readSocket)) {
+      strategy.onEvent(*this, readSocket);
     }
   }
 }
 
 void SocketMonitor::processWriteSet(Strategy &strategy, fd_set &writeSet) {
   for (unsigned i = 0; i < writeSet.fd_count; ++i) {
-    socket_handle s = writeSet.fd_array[i];
-    if (m_connectSockets.find(s) != m_connectSockets.end()) {
-      m_connectSockets.erase(s);
-      m_readSockets.insert(s);
-      strategy.onConnect(*this, s);
-    } else if (isMonitored(s)) {
-      strategy.onWrite(*this, s);
+    socket_handle writeSocket = writeSet.fd_array[i];
+    if (m_connectSockets.find(writeSocket) != m_connectSockets.end()) {
+      m_connectSockets.erase(writeSocket);
+      m_readSockets.insert(writeSocket);
+      strategy.onConnect(*this, writeSocket);
+    } else if (isMonitored(writeSocket)) {
+      strategy.onWrite(*this, writeSocket);
     }
   }
 }
 
 void SocketMonitor::processExceptSet(Strategy &strategy, fd_set &exceptSet) {
   for (unsigned i = 0; i < exceptSet.fd_count; ++i) {
-    socket_handle s = exceptSet.fd_array[i];
-    if (isMonitored(s)) {
-      strategy.onError(*this, s);
+    socket_handle exceptSocket = exceptSet.fd_array[i];
+    if (isMonitored(exceptSocket)) {
+      strategy.onError(*this, exceptSocket);
     }
   }
 }
