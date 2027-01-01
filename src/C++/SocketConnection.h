@@ -32,6 +32,8 @@
 #include "SessionID.h"
 #include "SocketMonitor.h"
 #include "Utility.h"
+#include <chrono>
+#include <optional>
 #include <set>
 
 namespace FIX {
@@ -76,7 +78,11 @@ public:
 private:
   typedef std::deque<std::string, ALLOCATOR<std::string>> Queue;
 
+  static constexpr std::chrono::seconds FIRST_MESSAGE_TIMEOUT{10};
+
   bool isValidSession();
+  void startFirstMessageDeadline();
+  bool isFirstMessageOverdue() const;
   void readFromSocket() EXCEPT(SocketRecvFailed);
   bool readMessage(std::string &msg);
   void readMessages(SocketMonitor &s);
@@ -91,6 +97,7 @@ private:
   ssize_t m_sendLength;
   Sessions m_sessions;
   Session *m_pSession;
+  std::optional<std::chrono::steady_clock::time_point> m_firstMessageDeadline;
   SocketMonitor *m_pMonitor;
   Mutex m_mutex;
 #ifdef _MSC_VER

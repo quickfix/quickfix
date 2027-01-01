@@ -368,13 +368,7 @@ void ssl_term() {
 #endif
 }
 
-void ssl_socket_close(socket_handle socket, SSL *ssl) {
-
-  if (ssl == 0) {
-    socket_close(socket);
-    return;
-  }
-
+void ssl_socket_shutdown(socket_handle socket, SSL *ssl) {
   int i;
   int rc = 0;
 
@@ -384,7 +378,7 @@ void ssl_socket_close(socket_handle socket, SSL *ssl) {
     }
   }
 
-  socket_close(socket);
+  socket_shutdown(socket);
 }
 
 static void thread_setup(void) {
@@ -1421,26 +1415,17 @@ int doAccept(SSL *ssl, int &result) {
   return rc;
 }
 
-int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
-  int rc;
-  int result = -1;
+SSLHandshakeStatus continueSSLAccept(socket_handle socket, SSL *ssl, Log *log, int verify, int &result) {
   char *subjName = 0;
-  time_t timeout = time(0) + 10;
-#ifdef __TOS_AIX__
-  int retries = 0;
-#endif
   /*
    * Now enter the SSL Handshake Phase
    */
-  while (!SSL_is_init_finished(ssl)) {
+  if (!SSL_is_init_finished(ssl)) {
     ERR_clear_error();
-    while ((rc = doAccept(ssl, result)) <= 0) {
-
-      if (result == SSL_ERROR_WANT_READ)
-        ;
-      else if (result == SSL_ERROR_WANT_WRITE)
-        ;
-      else if (result == SSL_ERROR_ZERO_RETURN) {
+    if (doAccept(ssl, result) <= 0) {
+      if (result == SSL_ERROR_WANT_READ || result == SSL_ERROR_WANT_WRITE) {
+        return SSL_HANDSHAKE_IN_PROGRESS;
+      } else if (result == SSL_ERROR_ZERO_RETURN) {
         /*
          * The case where the connection was closed before any data
          * was transferred. That's not a real error and can occur
@@ -1450,8 +1435,7 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
           log->onEvent("SSL handshake stopped: connection was closed");
         }
         SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
-        ssl_socket_close(socket, ssl);
-        return result;
+        return SSL_HANDSHAKE_FAILED;
       } else if (ERR_GET_REASON(ERR_peek_error()) == SSL_R_HTTP_REQUEST) {
         /*
          * The case where OpenSSL has recognized a HTTP request:
@@ -1486,25 +1470,14 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
         } while (rv > 0 && ca[0] != '\012' /*LF*/);
 
         SSL_set_shutdown(ssl, SSL_SENT_SHUTDOWN | SSL_RECEIVED_SHUTDOWN);
-        ssl_socket_close(socket, ssl);
-        ;
-        return result;
+        return SSL_HANDSHAKE_FAILED;
       } else if (result == SSL_ERROR_SYSCALL) {
 #ifdef __TOS_AIX__
-        if (errno == EINTR) {
-          continue;
-        } else if (errno == EAGAIN) {
-          // Please refer:
-          // http://community.emailogy.com/scripts/wa-COMMUNITY.exe?A2=ind0303&L=lstsrv-l&O=A&P=19558
-          // http://mirt.net/pipermail/stunnel-users/2007-May/001570.html
-          ++retries;
-          if (retries <= 100) {
-            if (log) {
-              log->onEvent("EAGAIN received during SSL handshake, trying again");
-            }
-            process_sleep(0.005);
-            continue;
-          }
+        // Please refer:
+        // http://community.emailogy.com/scripts/wa-COMMUNITY.exe?A2=ind0303&L=lstsrv-l&O=A&P=19558
+        // http://mirt.net/pipermail/stunnel-users/2007-May/001570.html
+        if (errno == EINTR || errno == EAGAIN) {
+          return SSL_HANDSHAKE_IN_PROGRESS;
         }
         if (errno > 0) {
           if (log) {
@@ -1517,7 +1490,7 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
         // MS Windows will not set errno, but WSEGetLastError() must be queried
         int lastSocketError = WSAGetLastError();
         if ((lastSocketError == WSAEINTR) || (lastSocketError == WSAEWOULDBLOCK)) {
-          continue;
+          return SSL_HANDSHAKE_IN_PROGRESS;
         }
         if (log) {
           log->onEvent(
@@ -1527,7 +1500,7 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
 
 #else
         if (errno == EINTR) {
-          continue;
+          return SSL_HANDSHAKE_IN_PROGRESS;
         }
         if (errno > 0) {
           if (log) {
@@ -1538,8 +1511,7 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
         }
 #endif
         SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
-        ssl_socket_close(socket, ssl);
-        return result;
+        return SSL_HANDSHAKE_FAILED;
       } else {
         /*
          * Ok, anything else is a fatal error
@@ -1563,18 +1535,8 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
          * - kick away the SSL stuff immediately
          */
         SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
-        ssl_socket_close(socket, ssl);
-        return result;
+        return SSL_HANDSHAKE_FAILED;
       }
-      if (time(0) > timeout) {
-        if (log) {
-          log->onEvent("SSL handshake stopped: connection was closed");
-        }
-        SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
-        ssl_socket_close(socket, ssl);
-        return result;
-      }
-      process_sleep(0.01);
     }
 
     X509 *xs = 0;
@@ -1587,8 +1549,7 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
         log->onEvent("SSL client authentication failed: ");
       }
       SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
-      ssl_socket_close(socket, ssl);
-      return result;
+      return SSL_HANDSHAKE_FAILED;
     } else {
       if ((xs = SSL_get_peer_certificate(ssl)) != 0) {
         subjName = X509_NAME_oneline(X509_get_subject_name(xs), 0, 0);
@@ -1601,14 +1562,38 @@ int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
       log->onEvent("No acceptable peer certificate available");
     }
     SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
-    ssl_socket_close(socket, ssl);
     result = 2;
+    return SSL_HANDSHAKE_FAILED;
   }
 
   if (subjName) {
     free(subjName);
   }
 
+  result = 0;
+  return SSL_HANDSHAKE_SUCCEDED;
+}
+
+int acceptSSLConnection(socket_handle socket, SSL *ssl, Log *log, int verify) {
+  const time_t timeout = time(0) + 10;
+  int result = -1;
+  SSLHandshakeStatus status = SSL_HANDSHAKE_IN_PROGRESS;
+
+  while ((status = continueSSLAccept(socket, ssl, log, verify, result)) == SSL_HANDSHAKE_IN_PROGRESS) {
+    if (time(0) > timeout) {
+      if (log) {
+        log->onEvent("SSL handshake stopped: connection was closed");
+      }
+      SSL_set_shutdown(ssl, SSL_RECEIVED_SHUTDOWN);
+      status = SSL_HANDSHAKE_FAILED;
+      break;
+    }
+    process_sleep(0.01);
+  }
+
+  if (status == SSL_HANDSHAKE_FAILED) {
+    ssl_socket_shutdown(socket, ssl);
+  }
   return result;
 }
 

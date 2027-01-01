@@ -30,6 +30,7 @@
 #include <cstdint>
 #include <fstream>
 #include <inttypes.h>
+#include <memory>
 #include <sys/stat.h>
 
 #ifdef _MSC_VER
@@ -47,6 +48,40 @@ auto const seqNumFileFormat = "%" + std::to_string(std::numeric_limits<uint64_t>
 auto const seqNumPairFileFormat = (seqNumFileFormat + " : " + seqNumFileFormat);
 
 auto constexpr sizeOf64BitSeqNumFile = 43;
+
+struct FileCloser {
+  void operator()(FILE *file) const { fclose(file); }
+};
+using FilePointer = std::unique_ptr<FILE, FileCloser>;
+
+/// Reads a message of the given size that was written in Windows text mode, where each '\n' is
+/// stored as "\r\n". Returns the number of bytes the message occupies in the file.
+int64_t readTextModeMessage(FILE *file, std::size_t size, std::string &message) {
+  int64_t bytesRead = 0;
+  message.clear();
+  int next = getc(file);
+  while (message.size() < size && next != EOF) {
+    int const current = next;
+    next = getc(file);
+    ++bytesRead;
+    if (current != '\r' || next != '\n') {
+      message += static_cast<char>(current);
+    }
+  }
+  return bytesRead;
+}
+
+/// Checks for a trailing CheckSum field, which is the end of every complete FIX message.
+bool endsWithCheckSum(const std::string &message) {
+  auto constexpr length = 8; // <SOH>10=nnn<SOH>
+  if (message.size() < length) {
+    return false;
+  }
+  auto const isDigit = [](char character) { return character >= '0' && character <= '9'; };
+  const char *field = message.data() + message.size() - length;
+  return std::string(field, 4) == "\00110=" && isDigit(field[4]) && isDigit(field[5]) && isDigit(field[6])
+         && field[7] == '\001';
+}
 } // namespace
 namespace FIX {
 FileStore::FileStore(const UtcTimeStamp &now, std::string path, const SessionID &sessionID)
@@ -54,7 +89,8 @@ FileStore::FileStore(const UtcTimeStamp &now, std::string path, const SessionID 
       m_msgFile(0),
       m_headerFile(0),
       m_seqNumsFile(0),
-      m_sessionFile(0) {
+      m_sessionFile(0),
+      m_msgAppendOffset(-1) {
   file_mkdir(path.c_str());
 
   if (path.empty()) {
@@ -125,14 +161,16 @@ void FileStore::open(bool deleteFile) {
     file_unlink(m_sessionFileName.c_str());
   }
 
-  populateCache();
-  m_msgFile = file_fopen(m_msgFileName.c_str(), "r+");
+  // Binary mode keeps the stored bytes, and therefore the offsets, identical on all platforms
+  m_msgFile = file_fopen(m_msgFileName.c_str(), "rb+");
   if (!m_msgFile) {
-    m_msgFile = file_fopen(m_msgFileName.c_str(), "w+");
+    m_msgFile = file_fopen(m_msgFileName.c_str(), "wb+");
   }
   if (!m_msgFile) {
     throw ConfigError("Could not open body file: " + m_msgFileName + " " + error_strerror());
   }
+
+  populateCache();
 
   m_headerFile = file_fopen(m_headerFileName.c_str(), "r+");
   if (!m_headerFile) {
@@ -171,24 +209,80 @@ void FileStore::open(bool deleteFile) {
 
   setNextSenderMsgSeqNum(getNextSenderMsgSeqNum());
   setNextTargetMsgSeqNum(getNextTargetMsgSeqNum());
+
+  m_msgAppendOffset = seekMsgFileToEnd();
+  if (FILE_SEEK(m_headerFile, 0, SEEK_END)) {
+    throw IOException("Cannot seek to end of " + m_headerFileName);
+  }
+}
+
+int64_t FileStore::seekMsgFileToEnd() {
+  if (FILE_SEEK(m_msgFile, 0, SEEK_END)) {
+    throw IOException("Cannot seek to end of " + m_msgFileName);
+  }
+  int64_t offset = FILE_TELL(m_msgFile);
+  if (offset < 0) {
+    throw IOException("Unable to get file pointer position from " + m_msgFileName);
+  }
+  return offset;
+}
+
+void FileStore::seekMsgFile(int64_t offset) const {
+  if (FILE_SEEK(m_msgFile, offset, SEEK_SET)) {
+    throw IOException("Unable to seek in file " + m_msgFileName);
+  }
+}
+
+bool FileStore::isTextModeMessage(const StoredMessage &message, int64_t nextOffset) const {
+  int64_t const occupied = nextOffset - message.offset;
+  if (occupied <= static_cast<int64_t>(message.size)) {
+    return false;
+  }
+
+  std::string contents;
+  seekMsgFile(message.offset);
+  int64_t const textModeSize = readTextModeMessage(m_msgFile, message.size, contents);
+  if (ferror(m_msgFile)) {
+    throw IOException("Unable to read from file " + m_msgFileName);
+  }
+  if (contents.size() != message.size || textModeSize == static_cast<int64_t>(message.size)) {
+    return false;
+  }
+  if (textModeSize == occupied) {
+    return true;
+  }
+
+  // The message is followed by bytes that are not in the header file, which happens if the process
+  // stopped between writing the two files. Only the correct interpretation ends with a CheckSum.
+  if (!endsWithCheckSum(contents)) {
+    return false;
+  }
+  seekMsgFile(message.offset);
+  if (fread(&contents[0], sizeof(char), message.size, m_msgFile) != message.size) {
+    throw IOException("Unable to read from file " + m_msgFileName);
+  }
+  return !endsWithCheckSum(contents);
 }
 
 void FileStore::populateCache() {
-  FILE *headerFile = file_fopen(m_headerFileName.c_str(), "r+");
+  FilePointer headerFile(file_fopen(m_headerFileName.c_str(), "r+"));
   if (headerFile) {
+    auto previous = m_offsets.end();
+    auto const detectTextMode = [&](int64_t nextOffset) {
+      if (previous != m_offsets.end()) {
+        previous->second.isTextMode = isTextModeMessage(previous->second, nextOffset);
+      }
+    };
+
     SEQNUM msgSeqNum;
     int64_t offset;
     std::size_t size;
 
-    while (FILE_FSCANF(headerFile, "%" SCNu64 ",%" SCNi64 ",%zu ", &msgSeqNum, &offset, &size) == 3) {
-      std::pair<NumToOffset::iterator, bool> it
-          = m_offsets.insert(NumToOffset::value_type(msgSeqNum, std::make_pair(offset, size)));
-
-      if (it.second == false) {
-        it.first->second = std::make_pair(offset, size);
-      }
+    while (FILE_FSCANF(headerFile.get(), "%" SCNu64 ",%" SCNi64 ",%zu ", &msgSeqNum, &offset, &size) == 3) {
+      detectTextMode(offset);
+      previous = m_offsets.insert_or_assign(m_offsets.end(), msgSeqNum, StoredMessage{offset, size, false});
     }
-    fclose(headerFile);
+    detectTextMode(seekMsgFileToEnd());
   }
 
   struct stat seqNumsFileStat;
@@ -241,34 +335,23 @@ MessageStore *FileStoreFactory::create(const UtcTimeStamp &now, const SessionID 
 void FileStoreFactory::destroy(MessageStore *pStore) { delete pStore; }
 
 bool FileStore::set(SEQNUM msgSeqNum, const std::string &msg) EXCEPT(IOException) {
-  if (FILE_SEEK(m_msgFile, 0, SEEK_END)) {
-    throw IOException("Cannot seek to end of " + m_msgFileName);
-  }
-  if (FILE_SEEK(m_headerFile, 0, SEEK_END)) {
-    throw IOException("Cannot seek to end of " + m_headerFileName);
-  }
-
-  int64_t offset = FILE_TELL(m_msgFile);
-  if (offset < 0) {
-    throw IOException("Unable to get file pointer position from " + m_msgFileName);
-  }
+  int64_t offset = m_msgAppendOffset < 0 ? seekMsgFileToEnd() : m_msgAppendOffset;
   std::size_t size = msg.size();
 
   if (fprintf(m_headerFile, "%" SCNu64 ",%" PRId64 ",%zu ", msgSeqNum, offset, size) < 0) {
     throw IOException("Unable to write to file " + m_headerFileName);
   }
-  std::pair<NumToOffset::iterator, bool> it
-      = m_offsets.insert(NumToOffset::value_type(msgSeqNum, std::make_pair(offset, size)));
-  if (it.second == false) {
-    it.first->second = std::make_pair(offset, size);
-  }
-  fwrite(msg.c_str(), sizeof(char), msg.size(), m_msgFile);
+  m_offsets.insert_or_assign(m_offsets.end(), msgSeqNum, StoredMessage{offset, size, false});
+  // Stays unknown if the write fails, so that the next call finds the real end of the file
+  m_msgAppendOffset = -1;
+  fwrite(msg.c_str(), sizeof(char), size, m_msgFile);
   if (ferror(m_msgFile)) {
     throw IOException("Unable to write to file " + m_msgFileName);
   }
   if (fflush(m_msgFile) == EOF) {
     throw IOException("Unable to flush file " + m_msgFileName);
   }
+  m_msgAppendOffset = offset + static_cast<int64_t>(size);
   if (fflush(m_headerFile) == EOF) {
     throw IOException("Unable to flush file " + m_headerFileName);
   }
@@ -359,19 +442,20 @@ bool FileStore::get(SEQNUM msgSeqNum, std::string &msg) const EXCEPT(IOException
   if (find == m_offsets.end()) {
     return false;
   }
-  const OffsetSize &offset = find->second;
-  if (FILE_SEEK(m_msgFile, offset.first, SEEK_SET)) {
-    throw IOException("Unable to seek in file " + m_msgFileName);
+  const StoredMessage &message = find->second;
+  m_msgAppendOffset = -1;
+  seekMsgFile(message.offset);
+  size_t result = 0;
+  if (message.isTextMode) {
+    readTextModeMessage(m_msgFile, message.size, msg);
+    result = msg.size();
+  } else {
+    msg.resize(message.size);
+    result = fread(&msg[0], sizeof(char), message.size, m_msgFile);
   }
-  char *buffer = new char[offset.second + 1];
-  size_t result = fread(buffer, sizeof(char), offset.second, m_msgFile);
-  if (ferror(m_msgFile) || result != (size_t)offset.second) {
-    delete[] buffer;
+  if (ferror(m_msgFile) || result != message.size) {
     throw IOException("Unable to read from file " + m_msgFileName);
   }
-  buffer[offset.second] = 0;
-  msg = buffer;
-  delete[] buffer;
   return true;
 }
 

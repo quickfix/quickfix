@@ -30,11 +30,14 @@
 #include <sys/time.h>
 #include <sys/types.h>
 
+#include <atomic>
 #include <chrono>
 #include <poll.h>
 #include <queue>
 #include <set>
+#include <thread>
 
+#include "Mutex.h"
 #include "Utility.h"
 
 namespace FIX {
@@ -50,6 +53,8 @@ public:
   bool addRead(socket_handle socket);
   bool addWrite(socket_handle socket);
   bool drop(socket_handle socket);
+  void close(socket_handle socket);
+  void requestDrop(socket_handle socket);
   void signal(socket_handle socket);
   void unsignal(socket_handle socket);
   void block(Strategy &strategy, bool poll = 0, double timeout = 0.0);
@@ -60,6 +65,9 @@ private:
   typedef std::set<socket_handle> Sockets;
   typedef std::queue<socket_handle> Queue;
 
+  bool isMonitored(socket_handle socket) const;
+  void processDropRequests();
+  void processDropped(Strategy &);
   void setsockopt();
   bool bind();
   bool listen();
@@ -82,6 +90,10 @@ private:
   Sockets m_readSockets;
   Sockets m_writeSockets;
   Queue m_dropped;
+
+  std::atomic<std::thread::id> m_blockingThread;
+  Sockets m_dropRequests;
+  Mutex m_dropRequestsMutex;
 
 public:
   class Strategy {

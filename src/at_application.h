@@ -21,6 +21,7 @@
 
 #include "Application.h"
 #include "MessageCracker.h"
+#include "Mutex.h"
 #include "Session.h"
 #include "fix40/NewOrderSingle.h"
 #include "fix41/NewOrderSingle.h"
@@ -49,12 +50,13 @@ public:
 
     std::pair<FIX::ClOrdID, FIX::SessionID> pair = std::make_pair(clOrdID, sessionID);
 
-    if (possResend == true) {
-      if (m_orderIDs.find(pair) != m_orderIDs.end()) {
+    {
+      FIX::Locker locker(m_mutex);
+      bool isNewOrder = m_orderIDs.insert(pair).second;
+      if (possResend == true && !isNewOrder) {
         return;
       }
     }
-    m_orderIDs.insert(pair);
     FIX::Session::sendToTarget(echo, sessionID);
   }
 
@@ -108,10 +110,13 @@ public:
 
   void onMessage(const FIX40::NewOrderSingle &message, const FIX::SessionID &sessionID) { process(message, sessionID); }
 
+  // The threaded acceptor calls into this object from one thread per session.
+  FIX::Mutex m_mutex;
   std::set<std::pair<FIX::ClOrdID, FIX::SessionID>> m_orderIDs;
 
 public:
   void reset(const FIX::SessionID &sessionID) {
+    FIX::Locker locker(m_mutex);
     for (auto it = m_orderIDs.begin(); it != m_orderIDs.end();) {
       if (it->second == sessionID) {
         it = m_orderIDs.erase(it);

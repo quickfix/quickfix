@@ -110,7 +110,7 @@ void fromApp( const FIX::Message&amp; message, const FIX::SessionID&amp; session
 void fromApp( const FIX::Message&amp; message, const FIX::SessionID&amp; sessionID )
   throw( FIX::FieldNotFound&amp;, FIX::IncorrectDataFormat&amp;, FIX::IncorrectTagValue&amp;, FIX::UnsupportedMessageType&amp; )
 {
-  // retreive value into string with integer field ID
+  // retrieve value into string with integer field ID
   std::string value;
   value = message.getField(44);
 
@@ -118,7 +118,7 @@ void fromApp( const FIX::Message&amp; message, const FIX::SessionID&amp; session
   FIX::FieldBase field(44, "");
   message.getField(field);
 
-  // retreive value with an enumeration, a little better
+  // retrieve value with an enumeration, a little better
   message.getField(FIX::FIELD::Price);
 }
 </pre>

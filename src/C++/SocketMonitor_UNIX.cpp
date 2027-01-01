@@ -44,9 +44,15 @@ SocketMonitor::SocketMonitor(int timeout)
 }
 
 SocketMonitor::~SocketMonitor() {
-  Sockets::iterator i;
-  for (i = m_readSockets.begin(); i != m_readSockets.end(); ++i) {
-    socket_close(*i);
+  for (socket_handle socket : m_readSockets) {
+    socket_close(socket);
+  }
+  for (socket_handle socket : m_connectSockets) {
+    socket_close(socket);
+  }
+  while (!m_dropped.empty()) {
+    socket_close(m_dropped.front());
+    m_dropped.pop();
   }
 
   socket_close(m_signal);
@@ -90,20 +96,29 @@ bool SocketMonitor::addWrite(socket_handle s) {
   return true;
 }
 
-bool SocketMonitor::drop(socket_handle s) {
-  Sockets::iterator i = m_readSockets.find(s);
-  Sockets::iterator j = m_writeSockets.find(s);
-  Sockets::iterator k = m_connectSockets.find(s);
+bool SocketMonitor::isMonitored(socket_handle socket) const {
+  return m_readSockets.count(socket) || m_writeSockets.count(socket) || m_connectSockets.count(socket);
+}
 
-  if (i != m_readSockets.end() || j != m_writeSockets.end() || k != m_connectSockets.end()) {
-    socket_close(s);
-    m_readSockets.erase(s);
-    m_writeSockets.erase(s);
-    m_connectSockets.erase(s);
-    m_dropped.push(s);
+bool SocketMonitor::drop(socket_handle socket) {
+  if (isMonitored(socket)) {
+    shutdown(socket, 2);
+    m_readSockets.erase(socket);
+    m_writeSockets.erase(socket);
+    m_connectSockets.erase(socket);
+    m_dropped.push(socket);
     return true;
   }
   return false;
+}
+
+void SocketMonitor::close(socket_handle socket) {
+  if (isMonitored(socket)) {
+    m_readSockets.erase(socket);
+    m_writeSockets.erase(socket);
+    m_connectSockets.erase(socket);
+    socket_close(socket);
+  }
 }
 
 inline int SocketMonitor::getTimeval(bool poll, double timeout) {
@@ -140,6 +155,38 @@ bool SocketMonitor::sleepIfEmpty(bool poll) {
   }
 }
 
+void SocketMonitor::requestDrop(socket_handle socket) {
+  if (m_blockingThread == std::this_thread::get_id()) {
+    drop(socket);
+  } else {
+    {
+      Locker locker(m_dropRequestsMutex);
+      m_dropRequests.insert(socket);
+    }
+    signal(INVALID_SOCKET_HANDLE);
+  }
+}
+
+void SocketMonitor::processDropRequests() {
+  Sockets requests;
+  {
+    Locker locker(m_dropRequestsMutex);
+    requests.swap(m_dropRequests);
+  }
+
+  for (socket_handle socket : requests) {
+    drop(socket);
+  }
+}
+
+void SocketMonitor::processDropped(Strategy &strategy) {
+  while (!m_dropped.empty()) {
+    strategy.onError(*this, m_dropped.front());
+    socket_close(m_dropped.front());
+    m_dropped.pop();
+  }
+}
+
 void SocketMonitor::signal(socket_handle socket) { socket_send(m_signal, (char *)&socket, sizeof(socket)); }
 
 void SocketMonitor::unsignal(socket_handle s) {
@@ -152,12 +199,12 @@ void SocketMonitor::unsignal(socket_handle s) {
 }
 
 void SocketMonitor::block(Strategy &strategy, bool should_poll, double timeout) {
-  while (m_dropped.size()) {
-    strategy.onError(*this, m_dropped.front());
-    m_dropped.pop();
-    if (m_dropped.size() == 0) {
-      return;
-    }
+  m_blockingThread = std::this_thread::get_id();
+  processDropRequests();
+
+  if (!m_dropped.empty()) {
+    processDropped(strategy);
+    return;
   }
 
   int pfds_size = m_readSockets.size() + m_connectSockets.size() + m_writeSockets.size();
@@ -181,34 +228,37 @@ void SocketMonitor::block(Strategy &strategy, bool should_poll, double timeout) 
     return;
   } else if (result > 0) {
     processPollList(strategy, pfds, pfds_size);
+    processDropped(strategy);
   } else {
     strategy.onError(*this);
   }
 }
 
 void SocketMonitor::processRead(Strategy &strategy, socket_handle socket_fd) {
-  int s = socket_fd;
-  if (s == m_interrupt) {
+  if (socket_fd == m_interrupt) {
     socket_handle socket = 0;
-    recv(s, (char *)&socket, sizeof(socket), 0);
+    recv(socket_fd, (char *)&socket, sizeof(socket), 0);
     addWrite(socket);
-  } else {
-    strategy.onEvent(*this, s);
+  } else if (isMonitored(socket_fd)) {
+    strategy.onEvent(*this, socket_fd);
   }
 }
 
 void SocketMonitor::processWrite(Strategy &strategy, socket_handle socket_fd) {
-  socket_handle s = socket_fd;
-  if (m_connectSockets.find(s) != m_connectSockets.end()) {
-    m_connectSockets.erase(s);
-    m_readSockets.insert(s);
-    strategy.onConnect(*this, s);
-  } else {
-    strategy.onWrite(*this, s);
+  if (m_connectSockets.find(socket_fd) != m_connectSockets.end()) {
+    m_connectSockets.erase(socket_fd);
+    m_readSockets.insert(socket_fd);
+    strategy.onConnect(*this, socket_fd);
+  } else if (isMonitored(socket_fd)) {
+    strategy.onWrite(*this, socket_fd);
   }
 }
 
-void SocketMonitor::processError(Strategy &strategy, socket_handle socket_fd) { strategy.onError(*this, socket_fd); }
+void SocketMonitor::processError(Strategy &strategy, socket_handle socket_fd) {
+  if (isMonitored(socket_fd)) {
+    strategy.onError(*this, socket_fd);
+  }
+}
 
 void SocketMonitor::processPollList(Strategy &strategy, struct pollfd *pfds, unsigned pfds_size) {
   for (unsigned i = 0; i < pfds_size; ++i) {

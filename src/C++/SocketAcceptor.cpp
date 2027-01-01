@@ -48,6 +48,7 @@ SocketAcceptor::~SocketAcceptor() {
   for (iter = m_connections.begin(); iter != m_connections.end(); ++iter) {
     delete iter->second;
   }
+  delete m_pServer;
 }
 
 void SocketAcceptor::onConfigure(const SessionSettings &sessionSettings) EXCEPT(ConfigError) {
@@ -67,7 +68,7 @@ void SocketAcceptor::onInitialize(const SessionSettings &sessionSettings) EXCEPT
   uint16_t port = 0;
 
   try {
-    m_pServer = new SocketServer(1);
+    auto pServer = std::make_unique<SocketServer>(1);
 
     for (const SessionID &sessionID : sessionSettings.getSessions()) {
       const Dictionary &settings = sessionSettings.get(sessionID);
@@ -81,13 +82,13 @@ void SocketAcceptor::onInitialize(const SessionSettings &sessionSettings) EXCEPT
 
       const int rcvBufSize = settings.has(SOCKET_RECEIVE_BUFFER_SIZE) ? settings.getInt(SOCKET_RECEIVE_BUFFER_SIZE) : 0;
 
-      socket_handle acceptSocket = m_pServer->add(port, reuseAddress, noDelay, sendBufSize, rcvBufSize);
+      socket_handle acceptSocket = pServer->add(port, reuseAddress, noDelay, sendBufSize, rcvBufSize);
       m_portToSessions[socket_hostport(acceptSocket)].insert(sessionID);
       m_sessionToPort[sessionID] = socket_hostport(acceptSocket);
     }
+
+    m_pServer = pServer.release();
   } catch (SocketException &e) {
-    delete m_pServer;
-    m_pServer = 0;
     throw RuntimeError(
         "Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)port) + " (" + e.what()
         + ")");
@@ -112,7 +113,9 @@ void SocketAcceptor::onStart() {
     }
   }
 
-  m_pServer->close();
+  while (!m_connections.empty()) {
+    onDisconnect(*m_pServer, m_connections.begin()->first);
+  }
   delete m_pServer;
   m_pServer = 0;
 }
@@ -144,7 +147,8 @@ bool SocketAcceptor::onPoll() {
 }
 
 void SocketAcceptor::onStop() {
-  if (m_pServer) {
+  const bool eventLoopClosesServer = isProcessing();
+  if (!eventLoopClosesServer && m_pServer) {
     m_pServer->close();
   }
 }

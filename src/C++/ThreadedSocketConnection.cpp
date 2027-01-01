@@ -73,12 +73,13 @@ ThreadedSocketConnection::~ThreadedSocketConnection() {
     m_pSession->setResponder(0);
     Session::unregisterSession(m_pSession->getSessionID());
   }
+  socket_close(m_socket);
 }
 
 bool ThreadedSocketConnection::send(const std::string &msg) {
   ssize_t totalSent = 0;
   while (totalSent < (int)msg.length()) {
-    ssize_t sent = socket_send(m_socket, msg.c_str() + totalSent, msg.length());
+    ssize_t sent = socket_send(m_socket, msg.c_str() + totalSent, msg.length() - totalSent);
     if (sent < 0) {
       return false;
     }
@@ -94,15 +95,19 @@ bool ThreadedSocketConnection::connect() {
     socket_bind(m_socket, m_sourceAddress.c_str(), m_sourcePort);
   }
 
-  return socket_connect(getSocket(), m_address.c_str(), m_port) >= 0;
+  return socket_connectUnlessCancelled(m_socket, m_address.c_str(), m_port, m_disconnect);
 }
 
 void ThreadedSocketConnection::disconnect() {
   m_disconnect = true;
-  socket_close(m_socket);
+  socket_shutdown(m_socket);
 }
 
 bool ThreadedSocketConnection::read() {
+  if (m_disconnect) {
+    return false;
+  }
+
 #if _MSC_VER
   struct timeval timeout = {1, 0};
   fd_set readset = m_fds;
@@ -136,7 +141,7 @@ bool ThreadedSocketConnection::read() {
     }
 
     processStream();
-    return true;
+    return !m_disconnect;
   } catch (SocketRecvFailed &e) {
     if (m_disconnect) {
       return false;
@@ -166,7 +171,7 @@ void ThreadedSocketConnection::processStream() {
     if (!m_pSession) {
       if (!setSession(msg)) {
         disconnect();
-        continue;
+        return;
       }
     }
     try {
@@ -181,8 +186,8 @@ void ThreadedSocketConnection::processStream() {
 }
 
 bool ThreadedSocketConnection::setSession(const std::string &msg) {
-  m_pSession = Session::lookupSession(msg, true);
-  if (!m_pSession) {
+  Session *pSession = Session::lookupSession(msg, true);
+  if (!pSession) {
     if (m_pLog) {
       m_pLog->onEvent("Session not found for incoming message: " + msg);
       m_pLog->onIncoming(msg);
@@ -190,11 +195,19 @@ bool ThreadedSocketConnection::setSession(const std::string &msg) {
     return false;
   }
 
-  SessionID sessionID = m_pSession->getSessionID();
-  m_pSession = 0;
+  const SessionID sessionID = pSession->getSessionID();
+  if (m_sessions.find(sessionID) == m_sessions.end()) {
+    return false;
+  }
+
+  const std::string remoteAddress = socket_peername(m_socket);
+  if (!pSession->isRemoteAddressAllowed(remoteAddress)) {
+    pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
+    return false;
+  }
 
   // see if the session frees up within 5 seconds
-  for (int i = 1; i <= 5; i++) {
+  for (int i = 1; i <= 5 && !m_disconnect; i++) {
     if (!Session::isSessionRegistered(sessionID)) {
       m_pSession = Session::registerSession(sessionID);
     }
@@ -207,17 +220,9 @@ bool ThreadedSocketConnection::setSession(const std::string &msg) {
   if (!m_pSession) {
     return false;
   }
-  if (m_sessions.find(m_pSession->getSessionID()) == m_sessions.end()) {
-    return false;
-  }
 
   if (m_pSession->isAcceptor()) {
-    std::string remote_address = socket_peername(m_socket);
-    if (!m_pSession->getAllowedRemoteAddresses().empty() && !m_pSession->inAllowedRemoteAddresses(remote_address)) {
-      m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remote_address);
-      return false;
-    }
-    m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remote_address);
+    m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remoteAddress);
   }
 
   m_pSession->setResponder(this);
