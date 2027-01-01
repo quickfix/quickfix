@@ -120,9 +120,11 @@
 
 #if (HAVE_SSL > 0)
 
+#include "Session.h"
 #include "Settings.h"
 #include "ThreadedSSLSocketAcceptor.h"
 #include "Utility.h"
+#include "scope_guard.hpp"
 
 namespace FIX {
 
@@ -215,6 +217,15 @@ void ThreadedSSLSocketAcceptor::onInitialize(const SessionSettings &s) EXCEPT(Ru
   short port = 0;
   std::set<int> ports;
 
+  m_sockets.clear();
+  m_socketToPort.clear();
+  auto closeSocketsOnFailure = sg::make_scope_guard([this]() {
+    for (socket_handle socket : m_sockets) {
+      socket_close(socket);
+    }
+    m_sockets.clear();
+  });
+
   std::set<SessionID> sessions = s.getSessions();
   std::set<SessionID>::iterator i = sessions.begin();
   for (; i != sessions.end(); ++i) {
@@ -239,7 +250,6 @@ void ThreadedSSLSocketAcceptor::onInitialize(const SessionSettings &s) EXCEPT(Ru
     socket_handle socket = socket_createAcceptor(port, reuseAddress);
     if (socket == INVALID_SOCKET_HANDLE) {
       SocketException e;
-      socket_close(socket);
       throw RuntimeError(
           "Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)port) + " (" + e.what()
           + ")");
@@ -257,6 +267,8 @@ void ThreadedSSLSocketAcceptor::onInitialize(const SessionSettings &s) EXCEPT(Ru
     m_socketToPort[socket] = port;
     m_sockets.insert(socket);
   }
+
+  closeSocketsOnFailure.dismiss();
 }
 
 void ThreadedSSLSocketAcceptor::onStart() {
@@ -267,7 +279,7 @@ void ThreadedSSLSocketAcceptor::onStart() {
     AcceptorThreadInfo *info = new AcceptorThreadInfo(this, *i, port);
     thread_id thread;
     thread_spawn(&socketAcceptorThread, info, thread);
-    addThread(SocketKey(*i, 0), thread);
+    addThread(*i, thread, nullptr);
   }
 }
 
@@ -290,34 +302,44 @@ void ThreadedSSLSocketAcceptor::onStop() {
       }
     }
 
-    threads = m_threads;
-    m_threads.clear();
+    threads.swap(m_threads);
   }
 
   for (i = threads.begin(); i != threads.end(); ++i) {
-    ssl_socket_close(i->first.first, i->first.second);
+    if (i->second.m_pConnection) {
+      i->second.m_pConnection->disconnect();
+    } else {
+      socket_close(i->first);
+    }
   }
+
   for (i = threads.begin(); i != threads.end(); ++i) {
-    thread_join(i->second);
-    if (i->first.second != 0) {
-      SSL_free(i->first.second);
+    thread_join(i->second.m_thread);
+    if (i->second.m_pConnection) {
+      if (Session *pSession = i->second.m_pConnection->getSession()) {
+        pSession->disconnect();
+      }
+      i->second.m_pConnection.reset();
     }
   }
 }
 
-void ThreadedSSLSocketAcceptor::addThread(SocketKey s, thread_id t) {
-  Locker l(m_mutex);
+void ThreadedSSLSocketAcceptor::addThread(
+    socket_handle socket,
+    thread_id thread,
+    ThreadedSSLSocketConnection *pConnection) {
+  Locker locker(m_mutex);
 
-  m_threads[s] = t;
+  m_threads[socket] = {thread, std::unique_ptr<ThreadedSSLSocketConnection>(pConnection)};
 }
 
-void ThreadedSSLSocketAcceptor::removeThread(SocketKey s) {
-  Locker l(m_mutex);
-  SocketToThread::iterator i = m_threads.find(s);
+void ThreadedSSLSocketAcceptor::removeThread(socket_handle socket) {
+  Locker locker(m_mutex);
+  SocketToThread::iterator i = m_threads.find(socket);
   if (i != m_threads.end()) {
-    thread_detach(i->second);
-    if (i->first.second != 0) {
-      SSL_free(i->first.second);
+    thread_detach(i->second.m_thread);
+    if (!i->second.m_pConnection) {
+      socket_close(socket);
     }
     m_threads.erase(i);
   }
@@ -356,7 +378,7 @@ THREAD_PROC ThreadedSSLSocketAcceptor::socketAcceptorThread(void *p) {
     ThreadedSSLSocketConnection *pConnection
         = new ThreadedSSLSocketConnection(socket, ssl, sessions, pAcceptor->getLog());
     SSL_clear(ssl);
-    BIO *sBio = BIO_new_socket(socket, BIO_CLOSE); // unfortunately OpenSSL uses int as socket handle
+    BIO *sBio = BIO_new_socket(socket, BIO_NOCLOSE); // unfortunately OpenSSL uses int as socket handle
     SSL_set_bio(ssl, sBio, sBio);
     // TODO - check this
     SSL_set_app_data(ssl, pAcceptor->revocationStore());
@@ -375,18 +397,17 @@ THREAD_PROC ThreadedSSLSocketAcceptor::socketAcceptorThread(void *p) {
       }
 
       thread_id thread;
-      if (!thread_spawn(&socketConnectionThread, info, thread)) {
+      if (pAcceptor->isStopped() || !thread_spawn(&socketConnectionThread, info, thread)) {
         delete info;
         delete pConnection;
-        SSL_free(ssl);
       } else {
-        pAcceptor->addThread(SocketKey(socket, ssl), thread);
+        pAcceptor->addThread(socket, thread, pConnection);
       }
     }
   }
 
   if (!pAcceptor->isStopped()) {
-    pAcceptor->removeThread(SocketKey(s, 0));
+    pAcceptor->removeThread(s);
   }
 
   return 0;
@@ -406,19 +427,15 @@ THREAD_PROC ThreadedSSLSocketAcceptor::socketConnectionThread(void *p) {
     if (pAcceptor->getLog()) {
       pAcceptor->getLog()->onEvent("Failed to accept new SSL connection");
     }
-    SSL *ssl = pConnection->sslObject();
-    delete pConnection;
     if (!pAcceptor->isStopped()) {
-      pAcceptor->removeThread(SocketKey(socket, ssl));
+      pAcceptor->removeThread(socket);
     }
     return 0;
   }
 
   while (pConnection->read()) {}
-  SSL *ssl = pConnection->sslObject();
-  delete pConnection;
   if (!pAcceptor->isStopped()) {
-    pAcceptor->removeThread(SocketKey(socket, ssl));
+    pAcceptor->removeThread(socket);
   }
   return 0;
 }

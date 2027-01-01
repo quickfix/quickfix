@@ -23,9 +23,11 @@
 #include "config.h"
 #endif
 
+#include "Session.h"
 #include "Settings.h"
 #include "ThreadedSocketAcceptor.h"
 #include "Utility.h"
+#include "scope_guard.hpp"
 
 namespace FIX {
 ThreadedSocketAcceptor::ThreadedSocketAcceptor(
@@ -64,6 +66,15 @@ void ThreadedSocketAcceptor::onInitialize(const SessionSettings &sessionSettings
   short port = 0;
   std::set<int> ports;
 
+  m_sockets.clear();
+  m_socketToPort.clear();
+  auto closeSocketsOnFailure = sg::make_scope_guard([this]() {
+    for (socket_handle socket : m_sockets) {
+      socket_close(socket);
+    }
+    m_sockets.clear();
+  });
+
   for (const SessionID &sessionID : sessionSettings.getSessions()) {
     const Dictionary &settings = sessionSettings.get(sessionID);
     port = (short)settings.getInt(SOCKET_ACCEPT_PORT);
@@ -86,7 +97,6 @@ void ThreadedSocketAcceptor::onInitialize(const SessionSettings &sessionSettings
     socket_handle socket = socket_createAcceptor(port, reuseAddress);
     if (socket == INVALID_SOCKET_HANDLE) {
       SocketException e;
-      socket_close(socket);
       throw RuntimeError(
           "Unable to create, bind, or listen to port " + IntConvertor::convert((unsigned short)port) + " (" + e.what()
           + ")");
@@ -104,6 +114,8 @@ void ThreadedSocketAcceptor::onInitialize(const SessionSettings &sessionSettings
     m_socketToPort[socket] = port;
     m_sockets.insert(socket);
   }
+
+  closeSocketsOnFailure.dismiss();
 }
 
 void ThreadedSocketAcceptor::onStart() {
@@ -113,7 +125,7 @@ void ThreadedSocketAcceptor::onStart() {
     AcceptorThreadInfo *info = new AcceptorThreadInfo(this, socket, port);
     thread_id thread;
     thread_spawn(&socketAcceptorThread, info, thread);
-    addThread(socket, thread);
+    addThread(socket, thread, nullptr);
   }
 }
 
@@ -136,29 +148,42 @@ void ThreadedSocketAcceptor::onStop() {
       }
     }
 
-    threads = m_threads;
-    m_threads.clear();
+    threads.swap(m_threads);
   }
 
   for (i = threads.begin(); i != threads.end(); ++i) {
-    socket_close(i->first);
+    if (i->second.m_pConnection) {
+      i->second.m_pConnection->disconnect();
+    } else {
+      socket_close(i->first);
+    }
   }
+
   for (i = threads.begin(); i != threads.end(); ++i) {
-    thread_join(i->second);
+    thread_join(i->second.m_thread);
+    if (i->second.m_pConnection) {
+      if (Session *pSession = i->second.m_pConnection->getSession()) {
+        pSession->disconnect();
+      }
+      i->second.m_pConnection.reset();
+    }
   }
 }
 
-void ThreadedSocketAcceptor::addThread(socket_handle s, thread_id t) {
-  Locker l(m_mutex);
+void ThreadedSocketAcceptor::addThread(socket_handle socket, thread_id thread, ThreadedSocketConnection *pConnection) {
+  Locker locker(m_mutex);
 
-  m_threads[s] = t;
+  m_threads[socket] = {thread, std::unique_ptr<ThreadedSocketConnection>(pConnection)};
 }
 
-void ThreadedSocketAcceptor::removeThread(socket_handle s) {
-  Locker l(m_mutex);
-  SocketToThread::iterator i = m_threads.find(s);
+void ThreadedSocketAcceptor::removeThread(socket_handle socket) {
+  Locker locker(m_mutex);
+  SocketToThread::iterator i = m_threads.find(socket);
   if (i != m_threads.end()) {
-    thread_detach(i->second);
+    thread_detach(i->second.m_thread);
+    if (!i->second.m_pConnection) {
+      socket_close(socket);
+    }
     m_threads.erase(i);
   }
 }
@@ -207,11 +232,11 @@ THREAD_PROC ThreadedSocketAcceptor::socketAcceptorThread(void *p) {
       }
 
       thread_id thread;
-      if (!thread_spawn(&socketConnectionThread, info, thread)) {
+      if (pAcceptor->isStopped() || !thread_spawn(&socketConnectionThread, info, thread)) {
         delete info;
         delete pConnection;
       } else {
-        pAcceptor->addThread(socket, thread);
+        pAcceptor->addThread(socket, thread, pConnection);
       }
     }
   }
@@ -233,7 +258,6 @@ THREAD_PROC ThreadedSocketAcceptor::socketConnectionThread(void *p) {
   socket_handle socket = pConnection->getSocket();
 
   while (pConnection->read()) {}
-  delete pConnection;
   if (!pAcceptor->isStopped()) {
     pAcceptor->removeThread(socket);
   }

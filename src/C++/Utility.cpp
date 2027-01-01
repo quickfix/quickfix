@@ -29,6 +29,9 @@
 #include <stropts.h>
 #include <sys/conf.h>
 #endif
+#ifdef _MSC_VER
+#include <Ws2tcpip.h>
+#endif
 #include <algorithm>
 #include <cstdarg>
 #include <fstream>
@@ -199,6 +202,18 @@ int socket_bind(socket_handle socket, const char *hostname, int port) {
   return bind(socket, reinterpret_cast<sockaddr *>(&address), socklen);
 }
 
+static void socket_closeKeepingLastError(socket_handle socket) {
+#ifdef _MSC_VER
+  const int lastError = WSAGetLastError();
+  socket_close(socket);
+  WSASetLastError(lastError);
+#else
+  const int lastError = errno;
+  socket_close(socket);
+  errno = lastError;
+#endif
+}
+
 socket_handle socket_createAcceptor(int port, bool reuse) {
   socket_handle socket = ::socket(PF_INET, SOCK_STREAM, 0);
   if (socket == INVALID_SOCKET_HANDLE) {
@@ -219,10 +234,12 @@ socket_handle socket_createAcceptor(int port, bool reuse) {
   int result = bind(socket, reinterpret_cast<sockaddr *>(&address), socklen);
 
   if (result == BIND_SOCKET_ERROR) {
+    socket_closeKeepingLastError(socket);
     return INVALID_SOCKET_HANDLE;
   }
   result = listen(socket, SOMAXCONN);
   if (result == LISTEN_SOCKET_ERROR) {
+    socket_closeKeepingLastError(socket);
     return INVALID_SOCKET_HANDLE;
   }
   return socket;
@@ -255,6 +272,51 @@ int socket_connect(socket_handle socket, const char *address, int port) {
   return result;
 }
 
+static bool socket_waitForConnection(socket_handle socket, const std::atomic<bool> &isCancelled) {
+  while (!isCancelled) {
+#ifdef _MSC_VER
+    fd_set writeSet;
+    FD_ZERO(&writeSet);
+    FD_SET(socket, &writeSet);
+    fd_set exceptSet = writeSet;
+    struct timeval timeout = {0, 100000};
+    const int result = select(0, 0, &writeSet, &exceptSet, &timeout);
+    if (result != 0) {
+      return result > 0 && FD_ISSET(socket, &writeSet);
+    }
+#else
+    struct pollfd pollDescriptor = {socket, POLLOUT, 0};
+    const int result = poll(&pollDescriptor, 1, 100);
+    if (result > 0) {
+      int error = 0;
+      return socket_getsockopt(socket, SO_ERROR, error) == 0 && error == 0;
+    } else if (result < 0 && errno != EINTR) {
+      return false;
+    }
+#endif
+  }
+  return false;
+}
+
+bool socket_connectUnlessCancelled(
+    socket_handle socket,
+    const char *address,
+    int port,
+    const std::atomic<bool> &isCancelled) {
+  socket_setnonblock(socket);
+  bool isConnected = socket_connect(socket, address, port) == 0;
+  if (!isConnected) {
+#ifdef _MSC_VER
+    const bool isInProgress = WSAGetLastError() == WSAEWOULDBLOCK;
+#else
+    const bool isInProgress = errno == EINPROGRESS;
+#endif
+    isConnected = isInProgress && socket_waitForConnection(socket, isCancelled);
+  }
+  socket_setblock(socket);
+  return isConnected;
+}
+
 socket_handle socket_accept(socket_handle s) {
   if (!socket_isValid(s)) {
     return INVALID_SOCKET_HANDLE;
@@ -275,6 +337,14 @@ ssize_t socket_send(socket_handle s, const char *msg, size_t length) {
   return send(s, msg, static_cast<int>(length), 0);
 #else
   return send(s, msg, length, 0);
+#endif
+}
+
+void socket_shutdown(socket_handle socket) {
+  shutdown(socket, 2);
+#ifdef _MSC_VER
+  // shutdown() does not interrupt a blocked send() on Windows
+  CancelIoEx(reinterpret_cast<HANDLE>(socket), nullptr);
 #endif
 }
 
@@ -379,6 +449,16 @@ void socket_setnonblock(socket_handle socket) {
   socket_setfcntlflag(socket, O_NONBLOCK);
 #endif
 }
+
+void socket_setblock(socket_handle socket) {
+#ifdef _MSC_VER
+  u_long opt = 0;
+  ::ioctlsocket(socket, FIONBIO, &opt);
+#else
+  socket_setfcntlflag(socket, socket_getfcntlflag(socket, 0) & ~O_NONBLOCK);
+#endif
+}
+
 bool socket_isValid(socket_handle socket) {
 #ifdef _MSC_VER
   return socket != INVALID_SOCKET_HANDLE;
@@ -407,6 +487,11 @@ short socket_hostport(socket_handle socket) {
   return ntohs(addr.sin_port);
 }
 
+static const char *addressToThreadLocalString(const in_addr &address) {
+  thread_local char buffer[INET_ADDRSTRLEN];
+  return inet_ntop(AF_INET, &address, buffer, sizeof(buffer));
+}
+
 const char *socket_hostname(socket_handle socket) {
   struct sockaddr_in addr;
   socklen_t len = sizeof(addr);
@@ -414,7 +499,7 @@ const char *socket_hostname(socket_handle socket) {
     return 0;
   }
 
-  return inet_ntoa(addr.sin_addr);
+  return addressToThreadLocalString(addr.sin_addr);
 }
 
 const char *socket_hostname(const char *name) {
@@ -446,7 +531,7 @@ const char *socket_hostname(const char *name) {
   }
 
   paddr = (struct in_addr **)host_ptr->h_addr_list;
-  return inet_ntoa(**paddr);
+  return addressToThreadLocalString(**paddr);
 }
 
 const char *socket_peername(socket_handle socket) {
@@ -455,7 +540,7 @@ const char *socket_peername(socket_handle socket) {
   if (getpeername(socket, (struct sockaddr *)&addr, &len) < 0) {
     return "UNKNOWN";
   }
-  char *result = inet_ntoa(addr.sin_addr);
+  const char *result = addressToThreadLocalString(addr.sin_addr);
   if (result) {
     return result;
   } else {

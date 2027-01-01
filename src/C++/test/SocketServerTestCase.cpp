@@ -24,8 +24,10 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketServer.h>
+#include <memory>
 #ifdef _MSC_VER
 #include <stdlib.h>
 #endif
@@ -68,6 +70,7 @@ struct SocketServerTestStrategy : public SocketServer::Strategy {
 };
 
 TEST_CASE("SocketServerTests") {
+  SocketLibrary socketLibrary;
   SocketServerTestStrategy strategy;
 
   SECTION("accept") {
@@ -142,7 +145,32 @@ TEST_CASE("SocketServerTests") {
   SECTION("close") {
     SocketServer object(0);
     object.add(0, true, true);
+    CHECK(object.block(strategy, true));
     object.close();
-    object.block(strategy);
+    CHECK_FALSE(object.block(strategy));
+  }
+
+  SECTION("close_SocketNumberReused_NewSocketStaysOpen") {
+    auto object = std::make_unique<SocketServer>(0);
+    object->add(0, true, true);
+    object->close();
+    socket_handle newSocket = socket_createAcceptor(0, true);
+    CHECK(socket_hostport(newSocket) != 0);
+    object.reset();
+    CHECK(socket_hostport(newSocket) != 0);
+    socket_close(newSocket);
+  }
+
+  SECTION("close_AddSamePort_ListensAgain") {
+    SocketServer object(0);
+    const int port = socket_hostport(object.add(0, true, true));
+    object.close();
+    object.add(port, true, true);
+    object.close();
+    CHECK(object.numConnections() == 0);
+    object.add(port, true, true);
+    socket_handle clientSocket = createSocket(port, "127.0.0.1");
+    CHECK(clientSocket != INVALID_SOCKET_HANDLE);
+    destroySocket(clientSocket);
   }
 }

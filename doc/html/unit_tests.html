@@ -27,36 +27,29 @@
     verifies the Parser object can correctly extract messages from
     a stream.</p>
     <pre class='fragment'>
-struct readFixMessageFixture
-{
-  readFixMessageFixture()
-  {
-    fixMsg1 = "8=FIX.4.2\0019=12\00135=A\001108=30\00110=31\001";
-    fixMsg2 = "8=FIX.4.2\0019=17\00135=4\00136=88\001123=Y\00110=34\001";
-    fixMsg3 = "8=FIX.4.2\0019=19\00135=A\001108=30\0019710=8\00110=31\001";
-
-    object.addToStream( fixMsg1 + fixMsg2 + fixMsg3 );
-  }
-
-  std::string fixMsg1;
-  std::string fixMsg2;
-  std::string fixMsg3;
+TEST_CASE("ParserTests") {
   Parser object;
-};
 
-TEST_FIXTURE(readFixMessageFixture, readFixMessage)
-{
-  std::string readFixMsg1;
-  CHECK( object.readFixMessage( readFixMsg1 ) );
-  CHECK_EQUAL( fixMsg1, readFixMsg1 );
+  SECTION("readFixMessage") {
+    std::string fixMsg1 = "8=FIX.4.2\0019=12\00135=A\001108=30\00110=31\001";
+    std::string fixMsg2 = "8=FIX.4.2\0019=17\00135=4\00136=88\001123=Y\00110=34\001";
+    std::string fixMsg3 = "8=FIX.4.2\0019=19\00135=A\001108=30\0019710=8\00110=31\001";
+    std::string badLength = "8=FIX.4.2\0019=200A\00135=A\001108=30\00110=31\001";
 
-  std::string readFixMsg2;
-  CHECK( object.readFixMessage( readFixMsg2 ) );
-  CHECK_EQUAL( fixMsg2, readFixMsg2 );
+    object.addToStream(fixMsg1 + fixMsg2 + fixMsg3 + badLength);
 
-  std::string readFixMsg3;
-  CHECK( object.readFixMessage( readFixMsg3 ) );
-  CHECK_EQUAL( fixMsg3, readFixMsg3 );
+    std::string readFixMsg;
+    CHECK(object.readFixMessage(readFixMsg));
+    CHECK(fixMsg1 == readFixMsg);
+
+    CHECK(object.readFixMessage(readFixMsg));
+    CHECK(fixMsg2 == readFixMsg);
+
+    CHECK(object.readFixMessage(readFixMsg));
+    CHECK(fixMsg3 == readFixMsg);
+
+    CHECK_THROWS_AS(object.readFixMessage(readFixMsg), MessageParseError);
+  }
 }
 </pre>
   </div>

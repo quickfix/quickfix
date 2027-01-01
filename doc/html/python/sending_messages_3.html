@@ -16,7 +16,7 @@ def sendOrderCancelRequest:
         header.setField(quickfix.BeginString("FIX.4.2"))
         header.setField(quickfix.SenderCompID(TW))
         header.setField(quickfix.TargetCompID("TARGET"))
-        header.setField(quickfix.MsgType("D"))
+        header.setField(quickfix.MsgType("F"))
         message.setField(quickfix.OrigClOrdID("123"))
         message.setField(quickfix.ClOrdID("321"))
         message.setField(quickfix.Symbol("LNUX"))

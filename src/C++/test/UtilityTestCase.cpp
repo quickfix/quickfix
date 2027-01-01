@@ -24,7 +24,15 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
+#include <Mutex.h>
 #include <Utility.h>
+#include <thread>
+
+#include <chrono>
+#include <functional>
+#include <future>
+#include <thread>
 
 #include "catch_amalgamated.hpp"
 
@@ -34,7 +42,92 @@ namespace {
 THREAD_PROC startTestThread(void *p) { return 0; }
 } // namespace
 
+TEST_CASE("MutexTests") {
+  Mutex mutex;
+
+  SECTION("recursiveConcurrentIncrements") {
+    int counter = 0;
+    std::promise<void> start;
+    auto started = start.get_future().share();
+    std::promise<void> firstReady;
+    std::promise<void> secondReady;
+    auto increment = [&](std::promise<void> &ready) {
+      ready.set_value();
+      started.wait();
+      for (int i = 0; i < 20000; ++i) {
+        mutex.lock();
+        mutex.lock();
+        ++counter;
+        mutex.unlock();
+        mutex.unlock();
+      }
+    };
+
+    std::thread first(increment, std::ref(firstReady));
+    std::thread second(increment, std::ref(secondReady));
+    firstReady.get_future().wait();
+    secondReady.get_future().wait();
+    start.set_value();
+    first.join();
+    second.join();
+
+    CHECK(counter == 40000);
+  }
+
+  SECTION("recursiveLockerReleasesAfterFinalUnlock") {
+    std::promise<void> attempting;
+    std::promise<void> acquired;
+    auto entered = acquired.get_future();
+    std::thread contender;
+    {
+      Locker outer(mutex);
+      {
+        Locker inner(mutex);
+        contender = std::thread([&] {
+          attempting.set_value();
+          Locker lock(mutex);
+          acquired.set_value();
+        });
+        attempting.get_future().wait();
+      }
+      CHECK(entered.wait_for(std::chrono::milliseconds(100)) == std::future_status::timeout);
+    }
+    CHECK(entered.wait_for(std::chrono::seconds(5)) == std::future_status::ready);
+    contender.join();
+  }
+
+#ifndef _MSC_VER
+  SECTION("copiesHaveIndependentLockState") {
+    Locker sourceLock(mutex);
+    Mutex copy(mutex);
+    Mutex assigned;
+    assigned.lock();
+    assigned.lock();
+    CHECK(&(assigned = mutex) == &assigned);
+
+    std::promise<void> copyAcquired;
+    std::promise<void> assignedAcquired;
+    auto entered = assignedAcquired.get_future();
+    std::thread contender([&] {
+      Locker first(copy);
+      Locker second(copy);
+      copyAcquired.set_value();
+      Locker third(assigned);
+      assignedAcquired.set_value();
+    });
+    CHECK(copyAcquired.get_future().wait_for(std::chrono::seconds(5)) == std::future_status::ready);
+    assigned.unlock();
+    CHECK(entered.wait_for(std::chrono::milliseconds(100)) == std::future_status::timeout);
+    assigned.unlock();
+    CHECK(entered.wait_for(std::chrono::seconds(5)) == std::future_status::ready);
+    contender.join();
+  }
+#endif
+}
+
 TEST_CASE("UtilityTests") {
+  SocketLibrary socketLibrary;
+
   SECTION("error_strerror") {
     std::string expected = "(errno[5]:Input/output error)";
 
@@ -187,6 +280,21 @@ TEST_CASE("UtilityTests") {
     CHECK(std::string("UNKNOWN") == socket_peername(1000));
   }
 
+  SECTION("socketPeername_CalledFromTwoThreads_ResultsDoNotShareStorage") {
+    socket_handle listener = socket_createAcceptor(0, true);
+    socket_handle client = socket_createConnector();
+    REQUIRE(socket_connect(client, "127.0.0.1", socket_hostport(listener)) == 0);
+
+    const char *peername = socket_peername(client);
+    const char *peernameInOtherThread = nullptr;
+    std::thread([&]() { peernameInOtherThread = socket_peername(client); }).join();
+    CHECK(std::string("127.0.0.1") == peername);
+    CHECK(peername != peernameInOtherThread);
+
+    socket_close(client);
+    socket_close(listener);
+  }
+
   SECTION("spawnThread_True") {
     std::string test = "test";
     CHECK(thread_spawn(&startTestThread, &test));
@@ -202,5 +310,60 @@ TEST_CASE("UtilityTests") {
   SECTION("fileExists_FileDoesNotExist") {
     std::string unknownFile = "unknownfile.txt";
     CHECK(!file_exists(unknownFile.c_str()));
+  }
+
+#ifndef _MSC_VER
+  SECTION("socketCreateAcceptor_PortInUse_SocketClosed") {
+    socket_handle listener = socket_createAcceptor(0, false);
+    REQUIRE(listener != INVALID_SOCKET_HANDLE);
+    int port = socket_hostport(listener);
+
+    // POSIX hands out the lowest free descriptor, so the descriptor the failed
+    // call allocates is free again afterwards only if the call closed it.
+    socket_handle expected = socket_createConnector();
+    socket_close(expected);
+
+    CHECK(INVALID_SOCKET_HANDLE == socket_createAcceptor(port, false));
+
+    socket_handle next = socket_createConnector();
+    CHECK(expected == next);
+
+    socket_close(next);
+    socket_close(listener);
+  }
+#endif
+}
+
+TEST_CASE("Mutex locker lifetime") {
+  Mutex mutex;
+  int count = 0;
+
+  SECTION("ExceptionUnwindsEveryRecursiveLock") {
+    try {
+      Locker outer(mutex);
+      Locker inner(mutex);
+      throw 1;
+    } catch (int) {}
+    std::thread worker([&] {
+      Locker lock(mutex);
+      ++count;
+    });
+    worker.join();
+    CHECK(count == 1);
+  }
+
+  SECTION("ReverseLockerReleasesAndReacquires") {
+    Locker outer(mutex);
+    {
+      ReverseLocker release(mutex);
+      std::thread worker([&] {
+        Locker lock(mutex);
+        ++count;
+      });
+      worker.join();
+    }
+    Locker inner(mutex);
+    CHECK(count == 1);
+    ++count;
   }
 }

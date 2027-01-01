@@ -69,7 +69,7 @@ public:
   void close();
   bool block(Strategy &strategy, bool poll = 0, double timeout = 0.0);
 
-  size_t numConnections() { return m_monitor.numSockets() - 1; }
+  size_t numConnections() { return m_monitor.numSockets() - m_socketToInfo.size(); }
   SocketMonitor &getMonitor() { return m_monitor; }
 
   int socketToPort(socket_handle socket);
@@ -82,6 +82,7 @@ private:
   SocketToInfo m_socketToInfo;
   PortToInfo m_portToInfo;
   SocketMonitor m_monitor;
+  Mutex m_mutex;
 
 public:
   class Strategy {

@@ -49,18 +49,17 @@ private:
   void onEvent(SocketMonitor &monitor, socket_handle socket) {
     if (m_sockets.find(socket) != m_sockets.end()) {
       m_strategy.onConnect(m_server, socket, m_server.accept(socket));
-    } else {
-      if (!m_strategy.onData(m_server, socket)) {
-        onError(monitor, socket);
-      }
+    } else if (!m_strategy.onData(m_server, socket)) {
+      monitor.drop(socket);
     }
   }
 
   void onWrite(SocketMonitor &, socket_handle socket) { m_strategy.onWrite(m_server, socket); }
 
   void onError(SocketMonitor &monitor, socket_handle socket) {
-    m_strategy.onDisconnect(m_server, socket);
-    monitor.drop(socket);
+    if (!monitor.drop(socket)) {
+      m_strategy.onDisconnect(m_server, socket);
+    }
   }
 
   void onError(SocketMonitor &) { m_strategy.onError(m_server); }
@@ -124,25 +123,27 @@ socket_handle SocketServer::accept(socket_handle socket) {
 }
 
 void SocketServer::close() {
+  Locker locker(m_mutex);
+
   for (const SocketToInfo::value_type &socketWithInfo : m_socketToInfo) {
-    socket_handle socket = socketWithInfo.first;
-    socket_close(socket);
-    socket_invalidate(socket);
+    m_monitor.close(socketWithInfo.first);
   }
+  m_socketToInfo.clear();
+  m_portToInfo.clear();
 }
 
 bool SocketServer::block(Strategy &strategy, bool poll, double timeout) {
+  Locker locker(m_mutex);
+
   std::set<socket_handle> sockets;
   for (const SocketToInfo::value_type &socketWithInfo : m_socketToInfo) {
-    if (!socket_isValid(socketWithInfo.first)) {
-      return false;
-    }
     sockets.insert(socketWithInfo.first);
   }
 
+  const bool isListening = !sockets.empty();
   ServerWrapper wrapper(sockets, *this, strategy);
-  m_monitor.block(wrapper, poll, timeout);
-  return true;
+  m_monitor.block(wrapper, poll || !isListening, timeout);
+  return isListening;
 }
 
 int SocketServer::socketToPort(socket_handle socket) {

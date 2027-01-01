@@ -113,7 +113,7 @@ bool SocketConnection::processQueue() {
 
 void SocketConnection::disconnect() {
   if (m_pMonitor) {
-    m_pMonitor->drop(m_socket);
+    m_pMonitor->requestDrop(m_socket);
   }
 }
 
@@ -136,27 +136,10 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
   std::string message;
   try {
     if (!m_pSession) {
-#if _MSC_VER
-      struct timeval timeout = {1, 0};
-      fd_set readset = m_fds;
-#else
-      int timeout = 1000; // 1000ms = 1 second
-      struct pollfd pfd = {m_socket, POLLIN | POLLPRI, 0};
-#endif
-
-      while (!readMessage(message)) {
-#if _MSC_VER
-        int result = select(0, &readset, 0, 0, &timeout);
-#else
-        int result = poll(&pfd, 1, timeout);
-#endif
-        if (result > 0) {
-          readFromSocket();
-        } else if (result == 0) {
-          return false;
-        } else if (result < 0) {
-          return false;
-        }
+      readFromSocket();
+      if (!readMessage(message)) {
+        startFirstMessageDeadline();
+        return !isFirstMessageOverdue();
       }
 
       m_pSession = Session::lookupSession(message, true);
@@ -167,6 +150,13 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
           acceptor.getLog()->onIncoming(message);
         }
       }
+
+      const std::string remoteAddress = socket_peername(m_socket);
+      if (m_pSession && !m_pSession->isRemoteAddressAllowed(remoteAddress)) {
+        m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remoteAddress);
+        m_pSession = 0;
+      }
+
       if (m_pSession) {
         m_pSession = acceptor.getSession(message, *this);
       }
@@ -179,12 +169,7 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
       }
 
       if (m_pSession->isAcceptor()) {
-        std::string remote_address = socket_peername(m_socket);
-        if (!m_pSession->getAllowedRemoteAddresses().empty() && !m_pSession->inAllowedRemoteAddresses(remote_address)) {
-          m_pSession->getLog()->onEvent("Deny connections to the acceptor from " + remote_address);
-          return false;
-        }
-        m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remote_address);
+        m_pSession->getLog()->onEvent("Allows connections to the acceptor from " + remoteAddress);
       }
 
       Session::registerSession(m_pSession->getSessionID());
@@ -203,6 +188,16 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
     server.getMonitor().drop(m_socket);
   }
   return false;
+}
+
+void SocketConnection::startFirstMessageDeadline() {
+  if (!m_firstMessageDeadline) {
+    m_firstMessageDeadline = std::chrono::steady_clock::now() + FIRST_MESSAGE_TIMEOUT;
+  }
+}
+
+bool SocketConnection::isFirstMessageOverdue() const {
+  return !m_pSession && m_firstMessageDeadline && std::chrono::steady_clock::now() > *m_firstMessageDeadline;
 }
 
 bool SocketConnection::isValidSession() {
@@ -251,6 +246,8 @@ void SocketConnection::readMessages(SocketMonitor &socketMonitor) {
 void SocketConnection::onTimeout() {
   if (m_pSession) {
     m_pSession->next(UtcTimeStamp::now());
+  } else if (isFirstMessageOverdue()) {
+    disconnect();
   }
 }
 } // namespace FIX

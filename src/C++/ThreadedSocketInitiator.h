@@ -45,7 +45,11 @@ public:
   virtual ~ThreadedSocketInitiator();
 
 private:
-  typedef std::map<socket_handle, thread_id> SocketToThread;
+  struct ConnectionThread {
+    thread_id m_thread;
+    std::unique_ptr<ThreadedSocketConnection> m_pConnection;
+  };
+  typedef std::map<socket_handle, ConnectionThread> SocketToThread;
   typedef std::pair<ThreadedSocketInitiator *, ThreadedSocketConnection *> ThreadPair;
 
   void onConfigure(const SessionSettings &) EXCEPT(ConfigError);
@@ -57,8 +61,8 @@ private:
 
   void doConnect(const SessionID &s, const Dictionary &d);
 
-  void addThread(socket_handle s, thread_id t);
-  void removeThread(socket_handle s);
+  void addThread(socket_handle socket, thread_id thread, ThreadedSocketConnection *pConnection);
+  void removeThread(socket_handle socket);
   void lock() { Locker l(m_mutex); }
   static THREAD_PROC socketThread(void *p);
 
