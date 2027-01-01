@@ -134520,51 +134520,6 @@ fail:
 }
 
 
-SWIGINTERN PyObject *_wrap_Session_setIsNonStopSession(PyObject *self, PyObject *args) {
-  PyObject *resultobj = 0;
-  FIX::Session *arg1 = (FIX::Session *) 0 ;
-  bool arg2 ;
-  void *argp1 = 0 ;
-  int res1 = 0 ;
-  bool val2 ;
-  int ecode2 = 0 ;
-  PyObject *swig_obj[2] ;
-  
-  (void)self;
-  if (!SWIG_Python_UnpackTuple(args, "Session_setIsNonStopSession", 2, 2, swig_obj)) SWIG_fail;
-  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__Session, 0 |  0 );
-  if (!SWIG_IsOK(res1)) {
-    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "Session_setIsNonStopSession" "', argument " "1"" of type '" "FIX::Session *""'"); 
-  }
-  arg1 = reinterpret_cast< FIX::Session * >(argp1);
-  ecode2 = SWIG_AsVal_bool(swig_obj[1], &val2);
-  if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), "in method '" "Session_setIsNonStopSession" "', argument " "2"" of type '" "bool""'");
-  } 
-  arg2 = static_cast< bool >(val2);
-  {
-    if(!tryPythonException([&]() mutable 
-        {
-      {
-        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
-            (arg1)->setIsNonStopSession(arg2);
-            SWIG_PYTHON_THREAD_END_ALLOW;
-          }
-          return true;
-        fail:
-          return false;
-        })) 
-    {
-      SWIG_fail;
-    }
-  }
-  resultobj = SWIG_Py_Void();
-  return resultobj;
-fail:
-  return NULL;
-}
-
-
 SWIGINTERN PyObject *_wrap_Session_getAllowedRemoteAddresses(PyObject *self, PyObject *args) {
   PyObject *resultobj = 0;
   FIX::Session *arg1 = (FIX::Session *) 0 ;
@@ -159498,7 +159453,6 @@ static PyMethodDef SwigMethods[] = {
 	 { "Session_getSendNextExpectedMsgSeqNum", _wrap_Session_getSendNextExpectedMsgSeqNum, METH_O, NULL},
 	 { "Session_setSendNextExpectedMsgSeqNum", _wrap_Session_setSendNextExpectedMsgSeqNum, METH_VARARGS, NULL},
 	 { "Session_getIsNonStopSession", _wrap_Session_getIsNonStopSession, METH_O, NULL},
-	 { "Session_setIsNonStopSession", _wrap_Session_setIsNonStopSession, METH_VARARGS, NULL},
 	 { "Session_getAllowedRemoteAddresses", _wrap_Session_getAllowedRemoteAddresses, METH_O, NULL},
 	 { "Session_setAllowedRemoteAddresses", _wrap_Session_setAllowedRemoteAddresses, METH_VARARGS, NULL},
 	 { "Session_inAllowedRemoteAddresses", _wrap_Session_inAllowedRemoteAddresses, METH_VARARGS, NULL},

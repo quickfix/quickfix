@@ -7774,9 +7774,6 @@ class Session(object):
     def getIsNonStopSession(self):
         return _quickfix.Session_getIsNonStopSession(self)
 
-    def setIsNonStopSession(self, value):
-        return _quickfix.Session_setIsNonStopSession(self, value)
-
     def getAllowedRemoteAddresses(self):
         return _quickfix.Session_getAllowedRemoteAddresses(self)
 
