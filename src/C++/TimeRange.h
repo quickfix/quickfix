@@ -28,6 +28,8 @@
 
 #include "FieldTypes.h"
 
+#include <variant>
+
 namespace FIX {
 /// Keeps track of when session is active
 class TimeRange {
@@ -35,6 +37,9 @@ public:
   TimeRange(const UtcTimeOnly &startTime, const UtcTimeOnly &endTime, int startDay = -1, int endDay = -1);
 
   TimeRange(const LocalTimeOnly &startTime, const LocalTimeOnly &endTime, int startDay = -1, int endDay = -1);
+
+  /// Range that starts again every day at midnight UTC
+  static TimeRange midnightToMidnight() { return TimeRange(UtcTimeOnly(0, 0, 0), UtcTimeOnly(0, 0, 0)); }
 
   static bool isInRange(const UtcTimeOnly &start, const UtcTimeOnly &end, const DateTime &time) {
     return isInRange((DateTime)start, (DateTime)end, (DateTime)time);
@@ -149,7 +154,7 @@ private:
       const DateTime &time2);
 
 public:
-  bool isInRange(const DateTime &dateTime, int day) {
+  bool isInRange(const DateTime &dateTime, int day) const {
     if (m_startDay < 0 && m_endDay < 0) {
       return isInRange(m_startTime, m_endTime, dateTime);
     } else {
@@ -157,7 +162,7 @@ public:
     }
   }
 
-  bool isInRange(const UtcTimeStamp &dateTime) {
+  bool isInRange(const UtcTimeStamp &dateTime) const {
     if (m_useLocalTime) {
       LocalTimeStamp localDateTime(dateTime.getTimeT());
       return isInRange(localDateTime, localDateTime.getWeekDay());
@@ -166,7 +171,7 @@ public:
     return isInRange(dateTime, dateTime.getWeekDay());
   }
 
-  bool isInRange(const LocalTimeStamp &dateTime) {
+  bool isInRange(const LocalTimeStamp &dateTime) const {
     if (!m_useLocalTime) {
       LocalTimeStamp utcDateTime(dateTime.getTimeT());
       return isInRange(utcDateTime, utcDateTime.getWeekDay());
@@ -175,7 +180,7 @@ public:
     return isInRange(dateTime, dateTime.getWeekDay());
   }
 
-  bool isInSameRange(const UtcTimeStamp &time1, const UtcTimeStamp &time2) {
+  bool isInSameRange(const UtcTimeStamp &time1, const UtcTimeStamp &time2) const {
     if (m_useLocalTime) {
       LocalTimeStamp localTime1(time1.getTimeT());
       LocalTimeStamp localTime2(time2.getTimeT());
@@ -185,7 +190,7 @@ public:
     return isInSameRange((DateTime)time1, (DateTime)time2);
   }
 
-  bool isInSameRange(const LocalTimeStamp &time1, const LocalTimeStamp &time2) {
+  bool isInSameRange(const LocalTimeStamp &time1, const LocalTimeStamp &time2) const {
     if (!m_useLocalTime) {
       UtcTimeStamp utcTime1(time1.getTimeT());
       UtcTimeStamp utcTime2(time2.getTimeT());
@@ -196,7 +201,7 @@ public:
   }
 
 private:
-  bool isInSameRange(const DateTime &time1, const DateTime &time2) {
+  bool isInSameRange(const DateTime &time1, const DateTime &time2) const {
     if (m_startDay < 0 && m_endDay < 0) {
       return isInSameRange(m_startTime, m_endTime, time1, time2);
     } else {
@@ -210,6 +215,12 @@ private:
   int m_endDay;
   bool m_useLocalTime;
 };
+
+/// Schedule of a session that is always active and never resets based on time
+struct NonStop {};
+
+/// When a session is active: during a time range, or always
+using SessionSchedule = std::variant<TimeRange, NonStop>;
 } // namespace FIX
 
 #endif

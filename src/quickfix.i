@@ -419,6 +419,7 @@ typedef FIX::Session Session;
 typedef FIX::Application Application;
 typedef FIX::DateTime DateTime;
 typedef FIX::TimeRange TimeRange;
+typedef FIX::SessionSchedule SessionSchedule;
 typedef FIX::Responder Responder;
 typedef FIX::Log Log;
 typedef FIX::LogFactory LogFactory;

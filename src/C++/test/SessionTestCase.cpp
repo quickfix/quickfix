@@ -498,16 +498,19 @@ struct sessionFixture : public TestCallback {
   }
 
   virtual void createSession(int heartBtInt, int startDay = -1, int endDay = -1) {
+    createSession(heartBtInt, TimeRange(startTime, endTime, startDay, endDay));
+  }
+
+  void createSession(int heartBtInt, const SessionSchedule &sessionSchedule) {
     if (object) {
       delete object;
     }
 
     SessionID sessionID(BeginString("FIX.4.2"), SenderCompID("TW"), TargetCompID("ISLD"));
-    TimeRange sessionTime(startTime, endTime, startDay, endDay);
 
     DataDictionaryProvider provider;
     provider.addTransportDataDictionary(sessionID.getBeginString(), FIX::TestSettings::pathForSpec("FIX42"));
-    object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionTime, heartBtInt, 0);
+    object = new Session([this]() { return now; }, *this, factory, sessionID, provider, sessionSchedule, heartBtInt, 0);
     object->setResponder(this);
   }
 
@@ -2731,11 +2734,8 @@ TEST_CASE_METHOD(sessionFixture, "sessionPeriodicallyDisconnects") {
 
 TEST_CASE_METHOD(sessionFixture, "sessionNonStop") {
   now = UtcTimeStamp(23, 59, 58, 2024, 3, 31);
-  startTime = UtcTimeOnly(0, 0, 0);
-  endTime = UtcTimeOnly(0, 0, 0);
-  createSession(0);
+  createSession(0, NonStop{});
   object->setCheckLatency(false);
-  object->setIsNonStopSession(true);
 
   object->next(createLogon("ISLD", "TW", 1), now);
   CHECK(1 == toLogon);

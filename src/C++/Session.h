@@ -52,7 +52,7 @@ public:
       MessageStoreFactory &,
       const SessionID &,
       const DataDictionaryProvider &,
-      const TimeRange &,
+      const SessionSchedule &,
       int heartBtInt,
       LogFactory *pLogFactory);
   virtual ~Session();
@@ -109,7 +109,10 @@ public:
 
   static size_t numSessions();
 
-  bool isSessionTime(const UtcTimeStamp &now) { return m_sessionTime.isInRange(now); }
+  bool isSessionTime(const UtcTimeStamp &now) {
+    const TimeRange *sessionTime = std::get_if<TimeRange>(&m_sessionSchedule);
+    return !sessionTime || sessionTime->isInRange(now);
+  }
   bool isLogonTime(const UtcTimeStamp &now) { return m_logonTime.isInRange(now); }
   bool isInitiator() { return m_state.initiate(); }
   bool isAcceptor() { return !m_state.initiate(); }
@@ -193,8 +196,7 @@ public:
   bool getSendNextExpectedMsgSeqNum() { return m_sendNextExpectedMsgSeqNum; }
   void setSendNextExpectedMsgSeqNum(bool value) { m_sendNextExpectedMsgSeqNum = value; }
 
-  bool getIsNonStopSession() const { return m_isNonStopSession; }
-  void setIsNonStopSession(bool value) { m_isNonStopSession = value; }
+  bool getIsNonStopSession() const { return std::holds_alternative<NonStop>(m_sessionSchedule); }
 
   const std::set<std::string> &getAllowedRemoteAddresses() const { return m_allowedRemoteAddresses; }
   void setAllowedRemoteAddresses(const std::set<std::string> &value) { m_allowedRemoteAddresses = value; }
@@ -256,11 +258,8 @@ private:
     return labs(m_timestamper() - sendingTime) <= m_maxLatency;
   }
   bool checkSessionTime(const UtcTimeStamp &now) {
-    if (getIsNonStopSession()) {
-      return true;
-    }
-    UtcTimeStamp creationTime = m_state.getCreationTime();
-    return m_sessionTime.isInSameRange(now, creationTime);
+    const TimeRange *sessionTime = std::get_if<TimeRange>(&m_sessionSchedule);
+    return !sessionTime || sessionTime->isInSameRange(now, m_state.getCreationTime());
   }
   bool isTargetTooHigh(const MsgSeqNum &msgSeqNum) { return msgSeqNum > (m_state.getNextTargetMsgSeqNum()); }
   bool isTargetTooLow(const MsgSeqNum &msgSeqNum) { return msgSeqNum < (m_state.getNextTargetMsgSeqNum()); }
@@ -316,7 +315,7 @@ private:
   std::function<UtcTimeStamp()> m_timestamper;
   Application &m_application;
   SessionID m_sessionID;
-  TimeRange m_sessionTime;
+  const SessionSchedule m_sessionSchedule;
   TimeRange m_logonTime;
 
   std::string m_senderDefaultApplVerID;
@@ -333,7 +332,6 @@ private:
   bool m_persistMessages;
   bool m_validateLengthAndChecksum;
   bool m_sendNextExpectedMsgSeqNum;
-  bool m_isNonStopSession;
   std::set<std::string> m_allowedRemoteAddresses;
 
   SessionState m_state;

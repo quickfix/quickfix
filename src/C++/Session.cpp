@@ -47,14 +47,16 @@ Session::Session(
     MessageStoreFactory &messageStoreFactory,
     const SessionID &sessionID,
     const DataDictionaryProvider &dataDictionaryProvider,
-    const TimeRange &sessionTime,
+    const SessionSchedule &sessionSchedule,
     int heartBtInt,
     LogFactory *pLogFactory)
     : m_timestamper(std::move(timestamper)),
       m_application(application),
       m_sessionID(sessionID),
-      m_sessionTime(sessionTime),
-      m_logonTime(sessionTime),
+      m_sessionSchedule(sessionSchedule),
+      m_logonTime(
+          std::holds_alternative<TimeRange>(sessionSchedule) ? std::get<TimeRange>(sessionSchedule)
+                                                             : TimeRange::midnightToMidnight()),
       m_senderDefaultApplVerID(ApplVerID_FIX50),
       m_targetDefaultApplVerID(ApplVerID_FIX50),
       m_sendRedundantResendRequests(false),
@@ -69,7 +71,6 @@ Session::Session(
       m_persistMessages(true),
       m_validateLengthAndChecksum(true),
       m_sendNextExpectedMsgSeqNum(false),
-      m_isNonStopSession(false),
       m_state(m_timestamper()),
       m_dataDictionaryProvider(dataDictionaryProvider),
       m_messageStoreFactory(messageStoreFactory),
