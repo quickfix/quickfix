@@ -27,6 +27,8 @@
 #include "MessageStoreTestCase.h"
 #include "TestHelper.h"
 #include <FileStore.h>
+#include <fstream>
+#include <iterator>
 
 #include "catch_amalgamated.hpp"
 
@@ -132,6 +134,180 @@ TEST_CASE_METHOD(resetBeforeAndAfterFileStoreFixture, "FileStoreTests_5") {
     // Should be 0 messages after reset
     object->reset(UtcTimeStamp::now());
     object->get(1, 10, messages);
+  }
+}
+
+TEST_CASE_METHOD(resetBeforeAndAfterFileStoreFixture, "FileStoreInterleavedReadWriteTests") {
+  SECTION("setAfterGet_DoesNotOverwriteStoredMessages") {
+    // The body file must be larger than the stdio buffer. Otherwise a single read consumes the
+    // whole file, which leaves it positioned at the end and hides a missing seek.
+    const SEQNUM storedCount = 100;
+    const SEQNUM totalCount = 110;
+    std::vector<std::string> expected;
+    for (SEQNUM i = 1; i <= totalCount; ++i) {
+      expected.push_back("message " + std::to_string(i) + " " + std::string(10000, static_cast<char>('a' + i % 26)));
+    }
+
+    for (SEQNUM i = 1; i <= storedCount; ++i) {
+      object->set(i, expected[i - 1]);
+    }
+
+    std::vector<std::string> messages;
+    for (SEQNUM i = storedCount + 1; i <= totalCount; ++i) {
+      object->get(1, 1, messages);
+      REQUIRE(messages.size() == 1);
+      CHECK((messages[0] == expected[0]));
+      object->set(i, expected[i - 1]);
+    }
+
+    object->get(1, totalCount, messages);
+    CHECK((messages == expected));
+
+    // Offsets are re-read from the header file
+    object->refresh();
+    object->get(1, totalCount, messages);
+    CHECK((messages == expected));
+  }
+
+  SECTION("setAfterRefresh_AppendsToExistingMessages") {
+    object->set(1, "first message");
+    object->refresh();
+    object->set(2, "second message");
+
+    std::vector<std::string> messages;
+    object->get(1, 2, messages);
+    CHECK(messages == std::vector<std::string>{"first message", "second message"});
+  }
+
+  SECTION("setAfterMessageWithNewLines_UsesCorrectOffset") {
+    object->set(1, "first\nmessage\n");
+    object->set(2, "second message");
+    object->set(3, "third message");
+
+    std::vector<std::string> messages;
+    object->get(1, 3, messages);
+    CHECK(messages == std::vector<std::string>{"first\nmessage\n", "second message", "third message"});
+  }
+}
+
+namespace {
+const std::string storePrefix = "store/FIX.4.2-SETGET-TEST.";
+
+/// Writes store files as older versions did on Windows, where '\n' was stored as "\r\n"
+struct TextModeStoreWriter {
+  void addBody(std::string message) {
+    string_replace("\n", "\r\n", message);
+    body += message;
+  }
+
+  void add(SEQNUM msgSeqNum, const std::string &message) {
+    header
+        += std::to_string(msgSeqNum) + "," + std::to_string(body.size()) + "," + std::to_string(message.size()) + " ";
+    addBody(message);
+  }
+
+  void write() const {
+    std::ofstream(storePrefix + "body", std::ios::binary | std::ios::trunc) << body;
+    std::ofstream(storePrefix + "header", std::ios::binary | std::ios::trunc) << header;
+  }
+
+  std::string body;
+  std::string header;
+};
+
+std::string readBody() {
+  std::ifstream stream(storePrefix + "body", std::ios::binary);
+  return std::string(std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>());
+}
+
+std::vector<std::string> getMessages(const MessageStore &store, SEQNUM begin, SEQNUM end) {
+  std::vector<std::string> messages;
+  store.get(begin, end, messages);
+  return messages;
+}
+
+struct bodyFormatFileStoreFixture : resetBeforeAndAfterFileStoreFixture {
+  /// Closes the store while its files are changed, as Windows does not allow writing to open files
+  template <typename Function> void reopenAfter(Function changeFiles) {
+    factory.destroy(object);
+    changeFiles();
+    object = factory.create(
+        UtcTimeStamp::now(),
+        SessionID(BeginString("FIX.4.2"), SenderCompID("SETGET"), TargetCompID("TEST")));
+  }
+};
+} // namespace
+
+TEST_CASE_METHOD(bodyFormatFileStoreFixture, "FileStoreBodyFormatTests") {
+  SECTION("set_WritesMessagesUnmodified") {
+    const std::vector<std::string> expected{"lf\n", "crlf\r\n", std::string("ctrl-z\x1a nul\0 end", 16), "last"};
+    std::string body;
+    for (std::size_t index = 0; index < expected.size(); ++index) {
+      object->set(index + 1, expected[index]);
+      body += expected[index];
+    }
+    CHECK(readBody() == body);
+    CHECK(getMessages(*object, 1, 4) == expected);
+
+    object->refresh();
+    CHECK(getMessages(*object, 1, 4) == expected);
+  }
+
+  SECTION("textModeFile_MessagesAreReadAndAppendedTo") {
+    std::vector<std::string> expected{"plain", "a\nb\n", "\n\n", "crlf\r\nend", "cr\rend", "\r\r\n", "last\n"};
+    TextModeStoreWriter writer;
+    for (std::size_t index = 0; index < expected.size(); ++index) {
+      writer.add(index + 1, expected[index]);
+    }
+    reopenAfter([&] { writer.write(); });
+    CHECK(getMessages(*object, 1, 7) == expected);
+
+    // New messages are stored unmodified after the existing ones
+    expected.push_back("new\nmessage\r\n");
+    expected.push_back("another\n");
+    object->set(8, expected[7]);
+    object->set(9, expected[8]);
+    CHECK(readBody() == writer.body + expected[7] + expected[8]);
+    CHECK(getMessages(*object, 1, 9) == expected);
+
+    object->refresh();
+    CHECK(getMessages(*object, 1, 9) == expected);
+  }
+
+  SECTION("textModeFile_ReplacedSequenceNumberUsesLatestMessage") {
+    TextModeStoreWriter writer;
+    writer.add(1, "old\n");
+    writer.add(1, "new\nmessage");
+    writer.add(2, "second\n");
+    reopenAfter([&] { writer.write(); });
+    CHECK(getMessages(*object, 1, 2) == std::vector<std::string>{"new\nmessage", "second\n"});
+  }
+
+  SECTION("textModeFile_MessageMissingFromHeader") {
+    const std::string first = "8=FIX.4.2\00158=a\nb\nc\00110=123\001";
+    const std::string last = "8=FIX.4.2\00158=d\ne\00110=045\001";
+    TextModeStoreWriter writer;
+    writer.add(1, first);
+    writer.addBody("8=FIX.4.2\00158=lost\n\00110=001\001");
+    writer.add(2, last);
+    writer.addBody("8=FIX.4.2\00158=lost");
+    reopenAfter([&] { writer.write(); });
+    CHECK(getMessages(*object, 1, 2) == std::vector<std::string>{first, last});
+  }
+
+  SECTION("binaryFile_MessageMissingFromHeader") {
+    const std::string first = "8=FIX.4.2\00158=a\r\nb\00110=123\001";
+    const std::string second = "not a FIX message\r\n";
+    object->set(1, first);
+    object->set(2, second);
+    reopenAfter(
+        [] { std::ofstream(storePrefix + "body", std::ios::binary | std::ios::app) << "8=FIX.4.2\00158=lost"; });
+    CHECK(getMessages(*object, 1, 2) == std::vector<std::string>{first, second});
+
+    object->set(3, "third");
+    CHECK(getMessages(*object, 1, 3) == std::vector<std::string>{first, second, "third"});
+    object->refresh();
+    CHECK(getMessages(*object, 1, 3) == std::vector<std::string>{first, second, "third"});
   }
 }
 

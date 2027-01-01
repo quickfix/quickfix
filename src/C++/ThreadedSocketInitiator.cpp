@@ -111,18 +111,20 @@ void ThreadedSocketInitiator::onStop() {
       }
     }
 
-    threads = m_threads;
-    m_threads.clear();
+    threads.swap(m_threads);
   }
 
   for (i = threads.begin(); i != threads.end(); ++i) {
-    socket_close(i->first);
+    i->second.m_pConnection->disconnect();
   }
 
   for (i = threads.begin(); i != threads.end(); ++i) {
-    thread_join(i->second);
+    thread_join(i->second.m_thread);
+    if (Session *pSession = i->second.m_pConnection->getSession()) {
+      pSession->disconnect();
+    }
+    i->second.m_pConnection.reset();
   }
-  threads.clear();
 }
 
 void ThreadedSocketInitiator::doConnect(const SessionID &s, const Dictionary &d) {
@@ -171,8 +173,8 @@ void ThreadedSocketInitiator::doConnect(const SessionID &s, const Dictionary &d)
     {
       Locker l(m_mutex);
       thread_id thread;
-      if (thread_spawn(&socketThread, pair, thread)) {
-        addThread(socket, thread);
+      if (!isStopped() && thread_spawn(&socketThread, pair, thread)) {
+        addThread(socket, thread, pConnection);
       } else {
         delete pair;
         pConnection->disconnect();
@@ -183,18 +185,17 @@ void ThreadedSocketInitiator::doConnect(const SessionID &s, const Dictionary &d)
   } catch (std::exception &) {}
 }
 
-void ThreadedSocketInitiator::addThread(socket_handle s, thread_id t) {
-  Locker l(m_mutex);
+void ThreadedSocketInitiator::addThread(socket_handle socket, thread_id thread, ThreadedSocketConnection *pConnection) {
+  Locker locker(m_mutex);
 
-  m_threads[s] = t;
+  m_threads[socket] = {thread, std::unique_ptr<ThreadedSocketConnection>(pConnection)};
 }
 
-void ThreadedSocketInitiator::removeThread(socket_handle s) {
-  Locker l(m_mutex);
-  SocketToThread::iterator i = m_threads.find(s);
-
+void ThreadedSocketInitiator::removeThread(socket_handle socket) {
+  Locker locker(m_mutex);
+  SocketToThread::iterator i = m_threads.find(socket);
   if (i != m_threads.end()) {
-    thread_detach(i->second);
+    thread_detach(i->second.m_thread);
     m_threads.erase(i);
   }
 }
@@ -214,7 +215,6 @@ THREAD_PROC ThreadedSocketInitiator::socketThread(void *p) {
   if (!pConnection->connect()) {
     pInitiator->getLog()->onEvent("Connection failed");
     pConnection->disconnect();
-    delete pConnection;
     pInitiator->removeThread(socket);
     pInitiator->setDisconnected(sessionID);
     return 0;
@@ -227,7 +227,6 @@ THREAD_PROC ThreadedSocketInitiator::socketThread(void *p) {
 
   while (pConnection->read()) {}
 
-  delete pConnection;
   if (!pInitiator->isStopped()) {
     pInitiator->removeThread(socket);
   }

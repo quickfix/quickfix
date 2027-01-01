@@ -36,6 +36,7 @@
 #include "SessionState.h"
 #include "TimeRange.h"
 
+#include <atomic>
 #include <functional>
 #include <map>
 #include <queue>
@@ -210,6 +211,9 @@ public:
   bool inAllowedRemoteAddresses(const std::string &value) const {
     return (m_allowedRemoteAddresses.cend() != m_allowedRemoteAddresses.find(value));
   }
+  bool isRemoteAddressAllowed(const std::string &remoteAddress) const {
+    return m_state.initiate() || m_allowedRemoteAddresses.empty() || inAllowedRemoteAddresses(remoteAddress);
+  }
 
   void setResponder(Responder *pR) {
     if (m_refreshOnLogon) {
@@ -218,7 +222,13 @@ public:
     if (!checkSessionTime(m_timestamper())) {
       reset();
     }
-    m_pResponder = pR;
+
+    if (pR) {
+      m_pResponder = pR;
+    } else {
+      Locker locker(m_mutex);
+      m_pResponder = nullptr;
+    }
   }
 
   bool send(Message &);
@@ -340,7 +350,7 @@ private:
   DataDictionaryProvider m_dataDictionaryProvider;
   MessageStoreFactory &m_messageStoreFactory;
   LogFactory *m_pLogFactory;
-  Responder *m_pResponder;
+  std::atomic<Responder *> m_pResponder;
   Mutex m_mutex;
 
   static Sessions s_sessions;

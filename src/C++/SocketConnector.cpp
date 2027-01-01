@@ -46,14 +46,14 @@ private:
 
   virtual void onWrite(SocketMonitor &, socket_handle socket) override { m_strategy.onWrite(m_connector, socket); }
 
-  virtual void onEvent(SocketMonitor &, socket_handle socket) override {
+  virtual void onEvent(SocketMonitor &monitor, socket_handle socket) override {
     if (!m_strategy.onData(m_connector, socket)) {
-      m_strategy.onDisconnect(m_connector, socket);
+      monitor.drop(socket);
     }
   }
 
   virtual void onError(SocketMonitor &monitor, socket_handle socket) override {
-    if (monitor.drop(socket)) {
+    if (!monitor.drop(socket)) {
       m_strategy.onDisconnect(m_connector, socket);
     }
   }

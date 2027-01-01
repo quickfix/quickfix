@@ -73,7 +73,7 @@ BeginString=FIX.4.2
 TargetCompID=INCA
 StartTime=12:30:00
 EndTime=21:30:00
-# overide default setting for RecconnectInterval
+# override default setting for ReconnectInterval
 ReconnectInterval=30
 HeartBtInt=30
 SocketConnectPort=6523
@@ -404,10 +404,12 @@ If set, overrrides MillisecondsInTimeStamp.</td>
         <tr align="left" valign="middle">
           <td><b>NonStopSession</b></td>
 
-          <td>When set to Y, the session will never stop based on
-          time (StartTime/EndTime are ignored). The session will
-          remain active 24/7. Useful for sessions that need to
-          run continuously.</td>
+          <td>If set to Y, the session is always active and never resets
+          based on time.<br><br> StartTime
+          and EndTime are not required. Setting
+          NonStopSession together with StartTime, EndTime,
+          StartDay or EndDay is a configuration error.<br><br>
+          LogonTime and LogoutTime still apply if they are set.</td>
 
           <td>Y<br>
           N</td>
@@ -478,7 +480,7 @@ If set, overrrides MillisecondsInTimeStamp.</td>
           <td>valid XML data dictionary file, QuickFIX comes with
           the following defaults in the spec directory<br>
           <br>
-          FIXT1.1.xml</td>
+          FIXT11.xml</td>
 
           <td></td>
         </tr>
@@ -578,6 +580,24 @@ AppDataDictionary.FIX.4.4=FIX44.xml
           N</td>
 
           <td>Y</td>
+        </tr>
+
+        <tr align="left" valign="middle">
+          <td><b>AllowUnknownMsgFields</b></td>
+
+          <td>If set to Y, fields that are not user defined (tags below
+          5000) will not be rejected if they are not defined
+          in the data dictionary, or are present in messages
+          they do not belong to.<br><br> This also turns off the
+          repeating group count check for these tags, including
+          fields the data dictionary defines.<br><br> Use
+          ValidateUserDefinedFields to control the same
+          check for user defined fields.</td>
+
+          <td>Y<br>
+          N</td>
+
+          <td>N</td>
         </tr>
         
         <tr align="left" valign="middle">
@@ -769,14 +789,18 @@ AppDataDictionary.FIX.4.4=FIX44.xml
         <tr align="left" valign="middle">
           <td><b>HostSelectionPolicy</b></td>
 
-          <td>Determines how QuickFIX selects between multiple
-          configured hosts when failover addresses are configured.
-          When set to PRIORITY, QuickFIX will prioritize hosts in
-          the order they are configured and periodically try to
-          reconnect to higher priority hosts.</td>
+          <td>Determines which host is used for each connection attempt
+          when alternate hosts are configured with
+          SocketConnectHost&lt;n&gt;.<br><br> ROUNDROBIN
+          tries each host in turn. PRIORITY also tries them
+          in order, but starts over from SocketConnectHost
+          once HostSelectionPolicyPriorityStartOverInterval
+          has passed since the last connection
+          attempt.<br><br> An established connection is not
+          dropped in order to switch hosts.</td>
 
-          <td>PRIORITY<br>
-          ROUNDROBIN</td>
+          <td>ROUNDROBIN<br>
+          PRIORITY</td>
 
           <td>ROUNDROBIN</td>
         </tr>
@@ -784,13 +808,46 @@ AppDataDictionary.FIX.4.4=FIX44.xml
         <tr align="left" valign="middle">
           <td><b>HostSelectionPolicyPriorityStartOverInterval</b></td>
 
-          <td>When HostSelectionPolicy is set to PRIORITY, this
-          defines the interval (in seconds) at which QuickFIX will
-          attempt to reconnect to a higher priority host.</td>
+          <td>Number of seconds since the last connection attempt after
+          which the next attempt starts over from
+          SocketConnectHost. Only used when
+          HostSelectionPolicy is PRIORITY.<br><br> Should be
+          longer than ReconnectInterval, otherwise the
+          alternate hosts are never tried.</td>
 
           <td>positive integer</td>
 
           <td>120</td>
+        </tr>
+
+        <tr align="left" valign="middle">
+          <td><b>SocketConnectSourceHost</b></td>
+
+          <td>Local IP address to connect from. Useful on machines with
+          more than one network interface.<br><br> For
+          alternate hosts, use
+          SocketConnectSourceHost&lt;n&gt; with the same
+          number as the matching
+          SocketConnectHost&lt;n&gt;.<br><br> Not used by
+          ThreadedSSLSocketInitiator.</td>
+
+          <td>valid IP address in the format of x.x.x.x</td>
+
+          <td>Chosen by the operating system</td>
+        </tr>
+
+        <tr align="left" valign="middle">
+          <td><b>SocketConnectSourcePort</b></td>
+
+          <td>Local port to connect from.<br><br> For alternate hosts, use
+          SocketConnectSourcePort&lt;n&gt; with the same
+          number as the matching
+          SocketConnectPort&lt;n&gt;.<br><br> Not used by
+          ThreadedSSLSocketInitiator.</td>
+
+          <td>positive integer</td>
+
+          <td>Chosen by the operating system</td>
         </tr>
 
         <tr align="left" valign="middle">
@@ -882,14 +939,13 @@ AppDataDictionary.FIX.4.4=FIX44.xml
         <tr align="left" valign="middle">
           <td><b>AllowedRemoteAddresses</b></td>
 
-          <td>Comma-separated list of IP addresses from which
-          connections will be accepted. This provides an IP
-          whitelist for additional security. Only applicable to
-          acceptor sessions. If not specified, connections from
-          any IP address are allowed.</td>
+          <td>Comma-separated list of IP addresses that may connect to
+          this session. If not specified, connections from
+          any address are allowed. Only used with
+          acceptors.<br><br> Do not put spaces between the
+          addresses.</td>
 
-          <td>Comma-separated list of IP addresses<br>
-          Example: 192.168.1.100,10.0.0.5</td>
+          <td>Comma-separated list of IP addresses, e.g. 192.168.1.100,10.0.0.5</td>
 
           <td></td>
         </tr>
@@ -1365,7 +1421,7 @@ AppDataDictionary.FIX.4.4=FIX44.xml
         </tr>
 
         <tr align="left" valign="middle">
-          <td><b>PostgresSQLLogIncomingTable</b></td>
+          <td><b>PostgreSQLLogIncomingTable</b></td>
 
           <td>Name of table where incoming messages will be
           logged.</td>
@@ -1376,7 +1432,7 @@ AppDataDictionary.FIX.4.4=FIX44.xml
         </tr>
 
         <tr align="left" valign="middle">
-          <td><b>PostgresSQLLogOutgoingTable</b></td>
+          <td><b>PostgreSQLLogOutgoingTable</b></td>
 
           <td>Name of table where outgoing messages will be
           logged.</td>
@@ -1387,7 +1443,7 @@ AppDataDictionary.FIX.4.4=FIX44.xml
         </tr>
 
         <tr align="left" valign="middle">
-          <td><b>PostgresSQLLogEventTable</b></td>
+          <td><b>PostgreSQLLogEventTable</b></td>
 
           <td>Name of table where events will be logged.</td>
 
@@ -1564,6 +1620,19 @@ AppDataDictionary.FIX.4.4=FIX44.xml
           <td></td>
 
           <td>HIGH:!RC4</td>
+        </tr>
+
+        <tr align="left" valign="middle">
+          <td><b>TLSCipherSuites</b></td>
+
+          <td>Colon-separated list of the TLS 1.3 cipher suites that may
+          be negotiated. SSLCipherSuite only applies to TLS
+          1.2 and earlier.<br><br> Requires OpenSSL 1.1.1 or
+          later.</td>
+
+          <td>OpenSSL TLS 1.3 cipher suite names, e.g. TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256</td>
+
+          <td>OpenSSL default</td>
         </tr>
         <tr align="left" valign="middle">
           <td><b>CertificationAuthoritiesFile</b></td>

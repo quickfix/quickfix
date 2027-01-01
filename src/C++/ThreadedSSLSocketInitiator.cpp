@@ -272,21 +272,20 @@ void ThreadedSSLSocketInitiator::onStop() {
       }
     }
 
-    threads = m_threads;
-    m_threads.clear();
+    threads.swap(m_threads);
   }
 
   for (i = threads.begin(); i != threads.end(); ++i) {
-    ssl_socket_close(i->first.first, i->first.second);
+    i->second.m_pConnection->disconnect();
   }
 
   for (i = threads.begin(); i != threads.end(); ++i) {
-    thread_join(i->second);
-    if (i->first.second != 0) {
-      SSL_free(i->first.second);
+    thread_join(i->second.m_thread);
+    if (Session *pSession = i->second.m_pConnection->getSession()) {
+      pSession->disconnect();
     }
+    i->second.m_pConnection.reset();
   }
-  threads.clear();
 }
 
 void ThreadedSSLSocketInitiator::doConnect(const SessionID &s, const Dictionary &d) {
@@ -326,7 +325,7 @@ void ThreadedSSLSocketInitiator::doConnect(const SessionID &s, const Dictionary 
       return;
     }
     SSL_clear(ssl);
-    BIO *sbio = BIO_new_socket(socket, BIO_CLOSE); // unfortunately OpenSSL uses int for socket handles
+    BIO *sbio = BIO_new_socket(socket, BIO_NOCLOSE); // unfortunately OpenSSL uses int for socket handles
     SSL_set_bio(ssl, sbio, sbio);
 
     // Set SNI hostname for TLS connections
@@ -340,34 +339,32 @@ void ThreadedSSLSocketInitiator::doConnect(const SessionID &s, const Dictionary 
     {
       Locker l(m_mutex);
       thread_id thread;
-      if (thread_spawn(&socketThread, pair, thread)) {
-        addThread(SocketKey(socket, ssl), thread);
+      if (!isStopped() && thread_spawn(&socketThread, pair, thread)) {
+        addThread(socket, thread, pConnection);
       } else {
         delete pair;
         pConnection->disconnect();
         delete pConnection;
-        SSL_free(ssl);
         setDisconnected(s);
       }
     }
   } catch (std::exception &) {}
 }
 
-void ThreadedSSLSocketInitiator::addThread(SocketKey s, thread_id t) {
-  Locker l(m_mutex);
+void ThreadedSSLSocketInitiator::addThread(
+    socket_handle socket,
+    thread_id thread,
+    ThreadedSSLSocketConnection *pConnection) {
+  Locker locker(m_mutex);
 
-  m_threads[s] = t;
+  m_threads[socket] = {thread, std::unique_ptr<ThreadedSSLSocketConnection>(pConnection)};
 }
 
-void ThreadedSSLSocketInitiator::removeThread(SocketKey s) {
-  Locker l(m_mutex);
-  SocketToThread::iterator i = m_threads.find(s);
-
+void ThreadedSSLSocketInitiator::removeThread(socket_handle socket) {
+  Locker locker(m_mutex);
+  SocketToThread::iterator i = m_threads.find(socket);
   if (i != m_threads.end()) {
-    thread_detach(i->second);
-    if (i->first.second != 0) {
-      SSL_free(i->first.second);
-    }
+    thread_detach(i->second.m_thread);
     m_threads.erase(i);
   }
 }
@@ -387,9 +384,7 @@ THREAD_PROC ThreadedSSLSocketInitiator::socketThread(void *p) {
   if (!pConnection->connect()) {
     pInitiator->getLog()->onEvent("Connection failed");
     pConnection->disconnect();
-    SSL *ssl = pConnection->sslObject();
-    delete pConnection;
-    pInitiator->removeThread(SocketKey(socket, ssl));
+    pInitiator->removeThread(socket);
     pInitiator->setDisconnected(sessionID);
     return 0;
   }
@@ -400,9 +395,7 @@ THREAD_PROC ThreadedSSLSocketInitiator::socketThread(void *p) {
     int err = SSL_get_error(pConnection->sslObject(), rc);
     pInitiator->getLog()->onEvent("SSL_connect failed with SSL error " + IntConvertor::convert(err));
     pConnection->disconnect();
-    SSL *ssl = pConnection->sslObject();
-    delete pConnection;
-    pInitiator->removeThread(SocketKey(socket, ssl));
+    pInitiator->removeThread(socket);
     pInitiator->setDisconnected(sessionID);
     return 0;
   }
@@ -414,10 +407,8 @@ THREAD_PROC ThreadedSSLSocketInitiator::socketThread(void *p) {
 
   while (pConnection->read()) {}
 
-  SSL *ssl = pConnection->sslObject();
-  delete pConnection;
   if (!pInitiator->isStopped()) {
-    pInitiator->removeThread(SocketKey(socket, ssl));
+    pInitiator->removeThread(socket);
   }
 
   pInitiator->setDisconnected(sessionID);

@@ -157,8 +157,11 @@ void Session::next(const UtcTimeStamp &now) {
 
     if (!m_state.receivedLogon()) {
       if (m_state.shouldSendLogon() && isLogonTime(now)) {
-        generateLogon();
-        m_state.onEvent("Initiated logon request");
+        Locker locker(m_mutex);
+        if (m_pResponder) {
+          generateLogon();
+          m_state.onEvent("Initiated logon request");
+        }
       } else if (m_state.alreadySentLogon() && m_state.logonTimedOut(m_timestamper())) {
         m_state.onEvent("Timed out waiting for logon response");
         disconnect();
@@ -632,21 +635,22 @@ bool Session::sendRaw(Message &message, SEQNUM num) {
 }
 
 bool Session::send(const std::string &string) {
-  if (!m_pResponder) {
+  Responder *pResponder = m_pResponder;
+  if (!pResponder) {
     return false;
   }
   m_state.onOutgoing(string);
-  return m_pResponder->send(string);
+  return pResponder->send(string);
 }
 
 void Session::disconnect() {
   Locker l(m_mutex);
 
-  if (m_pResponder) {
+  if (Responder *pResponder = m_pResponder) {
     m_state.onEvent("Disconnecting");
 
-    m_pResponder->disconnect();
-    m_pResponder = 0;
+    pResponder->disconnect();
+    m_pResponder = nullptr;
   }
 
   if (m_state.receivedLogon() || m_state.sentLogon()) {
@@ -1374,7 +1378,10 @@ bool Session::sendToTarget(
   return sendToTarget(message, SenderCompID(sender), TargetCompID(target), qualifier);
 }
 
-std::set<SessionID> Session::getSessions() { return s_sessionIDs; }
+std::set<SessionID> Session::getSessions() {
+  Locker locker(s_mutex);
+  return s_sessionIDs;
+}
 
 bool Session::doesSessionExist(const SessionID &sessionID) {
   Locker locker(s_mutex);
