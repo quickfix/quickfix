@@ -1103,7 +1103,7 @@ TEST_CASE("MessageTests") {
   }
 
   SECTION("quoteAcknowledgementUsesFix42QuoteStatus") {
-    FIX42::QuoteAcknowledgement acknowledgement(FIX::QuoteStatus(FIX::QuoteStatus_ACCEPTED));
+    FIX42::QuoteAcknowledgement acknowledgement{FIX::QuoteStatus(FIX::QuoteStatus_ACCEPTED)};
     CHECK(acknowledgement.isSetField(297));
     CHECK_FALSE(acknowledgement.isSetField(1865));
     FIX::QuoteStatus status;
