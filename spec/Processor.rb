@@ -274,6 +274,17 @@ class Processor
     }
   end
 
+  def fieldValues(name, field)
+    values = Hash.new
+    field.elements.each("value") { |value|
+      enum = value.attributes["enum"]
+      description = value.attributes["description"]
+      NameClash.check("#{name}_#{description}", values[description], enum)
+      values[description] = enum
+    }
+    values
+  end
+
   def fields
     @generators.each { |generator|
       generator.fieldsStart
@@ -286,12 +297,7 @@ class Processor
         number = field.attributes["number"]
         type = field.attributes["type"]
 
-        values = Hash.new
-        field.elements.each("value") { |value|
-          enum = value.attributes["enum"]
-          description = value.attributes["description"]
-          values[description] = enum
-        }
+        values = fieldValues(name, field)
 
         if (number == "35")
           if (@aggregator == nil)
@@ -311,12 +317,7 @@ class Processor
       number = field.attributes["number"]
       type = field.attributes["type"]
 
-      values = Hash.new
-      field.elements.each("value") { |value|
-        enum = value.attributes["enum"]
-        description = value.attributes["description"]
-        values[description] = enum
-      }
+      values = fieldValues(name, field)
 
       if (number == "35")
         if (@aggregator == nil)

@@ -559,6 +559,12 @@ typedef FIX::SessionSettings SessionSettings;
 %include "../C++/SocketMonitor.h"
 %include "../C++/SSLSocketAcceptor.h"
 %include "../C++/SSLSocketInitiator.h"
+
+// Declared in UtilitySSL.h, which is not wrapped
+%constant int SSL_HANDSHAKE_FAILED = FIX::SSL_HANDSHAKE_FAILED;
+%constant int SSL_HANDSHAKE_SUCCEDED = FIX::SSL_HANDSHAKE_SUCCEDED;
+%constant int SSL_HANDSHAKE_IN_PROGRESS = FIX::SSL_HANDSHAKE_IN_PROGRESS;
+
 %include "../C++/DatabaseConnectionID.h"
 %include "../C++/DatabaseConnectionPool.h"
 %include "../C++/MySQLConnection.h"

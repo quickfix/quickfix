@@ -1,0 +1,26 @@
+name: Generated Code Check
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  generated-code-check:
+    name: Generated Code Check
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Install generator tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y xsltproc
+        pipx install clang-format==22.1.5
+    - name: Regenerate from the specs
+      run: bash generate.sh
+      working-directory: spec
+    - name: Check that the committed files are up to date
+      run: |
+        git add --all
+        git diff --cached --stat --exit-code || {
+          echo "::error::Run spec/generate.sh and commit the result. Do not edit generated files by hand."
+          exit 1
+        }

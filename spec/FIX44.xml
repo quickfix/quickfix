@@ -4587,7 +4587,7 @@
    <value enum='TAXEQUIV' description='TAX_EQUIVALENT_YIELD' />
    <value enum='TENDER' description='YIELD_TO_TENDER_DATE' />
    <value enum='TRUE' description='TRUE_YIELD' />
-   <value enum='VALUE1/32' description='YIELD_VALUE_OF132' />
+   <value enum='VALUE1/32' description='FIX4n_YIELD_VALUE_OF32NDS' />
    <value enum='WORST' description='YIELD_TO_WORST' />
   </field>
   <field number='236' name='Yield' type='PERCENTAGE' />
