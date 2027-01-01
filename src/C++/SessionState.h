@@ -30,6 +30,7 @@
 #include "Log.h"
 #include "MessageStore.h"
 #include "Mutex.h"
+#include <atomic>
 
 namespace FIX {
 /// Maintains all of state for the Session class.
@@ -83,12 +84,18 @@ public:
   int testRequest() const { return m_testRequest; }
   void testRequest(int value) { m_testRequest = value; }
 
-  bool resendRequested() const { return !(m_resendRange.first == 0 && m_resendRange.second == 0); }
+  bool resendRequested() const { return resendRange() != ResendRange(0, 0); }
 
   typedef std::pair<SEQNUM, SEQNUM> ResendRange;
 
-  ResendRange resendRange() const { return m_resendRange; }
-  void resendRange(SEQNUM begin, SEQNUM end) { m_resendRange = std::make_pair(begin, end); }
+  ResendRange resendRange() const {
+    Locker locker(m_mutex);
+    return m_resendRange;
+  }
+  void resendRange(SEQNUM begin, SEQNUM end) {
+    Locker locker(m_mutex);
+    m_resendRange = std::make_pair(begin, end);
+  }
 
   MessageStore *store() { return m_pStore; }
   void store(MessageStore *pValue) { m_pStore = pValue; }
@@ -99,13 +106,23 @@ public:
   HeartBtInt &heartBtInt() { return m_heartBtInt; }
   const HeartBtInt &heartBtInt() const { return m_heartBtInt; }
 
-  void lastSentTime(const UtcTimeStamp &value) { m_lastSentTime = value; }
-  UtcTimeStamp &lastSentTime() { return m_lastSentTime; }
-  const UtcTimeStamp &lastSentTime() const { return m_lastSentTime; }
+  void lastSentTime(const UtcTimeStamp &value) {
+    Locker locker(m_mutex);
+    m_lastSentTime = value;
+  }
+  UtcTimeStamp lastSentTime() const {
+    Locker locker(m_mutex);
+    return m_lastSentTime;
+  }
 
-  void lastReceivedTime(const UtcTimeStamp &value) { m_lastReceivedTime = value; }
-  UtcTimeStamp &lastReceivedTime() { return m_lastReceivedTime; }
-  const UtcTimeStamp &lastReceivedTime() const { return m_lastReceivedTime; }
+  void lastReceivedTime(const UtcTimeStamp &value) {
+    Locker locker(m_mutex);
+    m_lastReceivedTime = value;
+  }
+  UtcTimeStamp lastReceivedTime() const {
+    Locker locker(m_mutex);
+    return m_lastReceivedTime;
+  }
 
   bool shouldSendLogon() const { return initiate() && !sentLogon(); }
   bool alreadySentLogon() const { return initiate() && sentLogon(); }
@@ -238,16 +255,16 @@ public:
   }
 
 private:
-  bool m_enabled;
-  bool m_receivedLogon;
-  bool m_sentLogout;
-  bool m_sentLogon;
-  bool m_sentReset;
-  bool m_receivedReset;
-  bool m_initiate;
-  int m_logonTimeout;
-  int m_logoutTimeout;
-  int m_testRequest;
+  std::atomic<bool> m_enabled;
+  std::atomic<bool> m_receivedLogon;
+  std::atomic<bool> m_sentLogout;
+  std::atomic<bool> m_sentLogon;
+  std::atomic<bool> m_sentReset;
+  std::atomic<bool> m_receivedReset;
+  std::atomic<bool> m_initiate;
+  std::atomic<int> m_logonTimeout;
+  std::atomic<int> m_logoutTimeout;
+  std::atomic<int> m_testRequest;
   ResendRange m_resendRange;
   HeartBtInt m_heartBtInt;
   UtcTimeStamp m_lastSentTime;

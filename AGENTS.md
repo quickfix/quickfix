@@ -104,7 +104,6 @@ doc/                Doxygen-generated HTML documentation
 
 ## Documentation
 
-Public API changes must include Doxygen-style comments (`///` or `/** */`).
 User-visible changes (new settings, new features) require updates to the relevant
 files in `doc/html/` — particularly `configuration.html` and `building.html`.
 

@@ -153,8 +153,11 @@ public:
   static int passwordHandleCB(char *buf, int bufsize, int verify, void *instance);
 
 private:
-  typedef std::pair<socket_handle, SSL *> SocketKey;
-  typedef std::map<SocketKey, thread_id> SocketToThread;
+  struct ConnectionThread {
+    thread_id m_thread;
+    std::unique_ptr<ThreadedSSLSocketConnection> m_pConnection;
+  };
+  typedef std::map<socket_handle, ConnectionThread> SocketToThread;
   typedef std::pair<ThreadedSSLSocketInitiator *, ThreadedSSLSocketConnection *> ThreadPair;
 
   void onConfigure(const SessionSettings &) EXCEPT(ConfigError);
@@ -166,8 +169,8 @@ private:
 
   void doConnect(const SessionID &s, const Dictionary &d);
 
-  void addThread(SocketKey s, thread_id t);
-  void removeThread(SocketKey s);
+  void addThread(socket_handle socket, thread_id thread, ThreadedSSLSocketConnection *pConnection);
+  void removeThread(socket_handle socket);
   void lock() { Locker l(m_mutex); }
   static THREAD_PROC socketThread(void *p);
 

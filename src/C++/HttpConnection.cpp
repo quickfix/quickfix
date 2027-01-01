@@ -48,7 +48,7 @@ void HttpConnection::disconnect(int error) {
     send(HttpMessage::createResponse(error));
   }
 
-  socket_close(m_socket);
+  shutdown(m_socket, 2);
 }
 
 bool HttpConnection::read() {

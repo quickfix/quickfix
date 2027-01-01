@@ -24,6 +24,7 @@
 #include "config.h"
 #endif
 
+#include "ConnectionTestHelper.h"
 #include "TestHelper.h"
 #include <SocketConnector.h>
 #include <SocketServer.h>
@@ -38,7 +39,10 @@ using namespace FIX;
 struct SocketConnectorTestStrategy : public SocketConnector::Strategy {
   void onConnect(SocketConnector &, socket_handle) { connect++; }
   void onWrite(SocketConnector &, socket_handle) {}
-  bool onData(SocketConnector &, socket_handle) { return true; }
+  bool onData(SocketConnector &, socket_handle socket) {
+    char buffer[64];
+    return socket_recv(socket, buffer, sizeof(buffer)) > 0;
+  }
   void onDisconnect(SocketConnector &, socket_handle) { disconnect++; }
   void onError(SocketConnector &) {}
 
@@ -78,4 +82,53 @@ TEST_CASE("SocketConnectorTests") {
     CHECK(1 == strategy.disconnect);
   }
 #endif
+}
+
+TEST_CASE("SocketConnectorDisconnectTests") {
+  SocketServer server(0);
+  socket_handle serverSocket = server.add(0, true, true);
+  const uint16_t port = socket_hostport(serverSocket);
+
+  SocketConnector connector(1);
+  SocketConnectorTestStrategy strategy;
+  auto connect = [&]() {
+    const int expectedConnects = strategy.connect + 1;
+    socket_handle socket = connector.connect("127.0.0.1", port, false, 1024, 1024);
+    REQUIRE(waitFor([&]() {
+      connector.block(strategy, true);
+      return strategy.connect == expectedConnects;
+    }));
+    return socket;
+  };
+  socket_handle socket = connect();
+
+  SECTION("DroppedByOwner_ReportedOnce") {
+    CHECK(connector.getMonitor().drop(socket));
+
+    connector.block(strategy, true);
+  }
+
+  SECTION("ClosedByPeer_ReportedOnce") {
+    socket_handle acceptedSocket = INVALID_SOCKET_HANDLE;
+    REQUIRE(waitFor([&]() {
+      acceptedSocket = server.accept(serverSocket);
+      return acceptedSocket != INVALID_SOCKET_HANDLE;
+    }));
+    CHECK(server.getMonitor().drop(acceptedSocket));
+
+    CHECK(waitFor([&]() {
+      connector.block(strategy, true);
+      return strategy.disconnect == 1;
+    }));
+  }
+
+  SECTION("ConnectedBeforeDropIsReported_NewConnectionIsKept") {
+    CHECK(connector.getMonitor().drop(socket));
+
+    CHECK(connect() != socket);
+  }
+
+  CHECK(strategy.disconnect == 1);
+  connector.block(strategy, true);
+  CHECK(strategy.disconnect == 1);
 }

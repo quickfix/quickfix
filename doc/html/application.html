@@ -69,7 +69,7 @@ namespace FIX
       engine to the counter party. This is normally not useful for
       an application however it is provided for any logging you may
       wish to do. Notice that the FIX::Message is not const. This
-      allows you to add fields to an adminstrative message before
+      allows you to add fields to an administrative message before
       it is sent out.<br>
       <br>
       <u><b>toApp</b></u> is a callback for application messages
@@ -89,7 +89,7 @@ namespace FIX
       <br>
       <u><b>fromAdmin</b></u> notifies you when an administrative
       message is sent from a counterparty to your FIX engine. This
-      can be usefull for doing extra validation on logon messages
+      can be useful for doing extra validation on logon messages
       like validating passwords. Throwing a <i>RejectLogon</i>
       exception will disconnect the counterparty.<br>
       <br>
