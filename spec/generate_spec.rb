@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
+# Builds the FIX*.xml specs from two FIX Repositories, which are not part of this
+# repository. Download the most recent ones from https://fixtrading.org and put
+# the FixRepository.xml file of each in this directory:
+#
+#   Unified/FixRepository.xml  FIX 4.0 - FIX 5.0 SP2 Unified Repository
+#   Latest/FixRepository.xml   FIX Latest Unified Repository, used for FIX 5.0 SP2
+#
+# Then run this script, generate.sh and the swig.sh scripts in src.
 require "rexml/document"
 require "rexml/xpath"
+require_relative "SpecCorrections"
 
 class String
   def camel_to_snake_case
@@ -31,15 +40,22 @@ end
 class DataDictionary
   def initialize()
     @fieldOrGroupOrComponentXPath = '*[self::fieldRef or self::repeatingGroup or self::componentRef]'
-    @repositoryDoc = REXML::Document.new(File.new("Unified/FixRepository.xml"))
-
-    @repositoryDoc.root.elements.each do |inputFixElement|
-      processSpec(inputFixElement)  
+    unified = versions("Unified/FixRepository.xml").reject { |version, _| version == "FIX.5.0SP2" }
+    latest = versions("Latest/FixRepository.xml")
+    if (latest.size != 1 || !latest[0][0].start_with?("FIX.Latest"))
+      raise "Latest/FixRepository.xml must contain FIX Latest only"
     end
+    puts "FIX 5.0 SP2 is #{latest[0][0]}"
+
+    unified.each { |version, inputFixElement| processSpec(version, inputFixElement) }
+    processSpec("FIX.5.0SP2", latest[0][1])
   end
 
-  def processSpec(inputFixElement)
-    version = inputFixElement['version']
+  def versions(filename)
+    REXML::Document.new(File.new(filename)).root.get_elements("fix").map { |element| [element["version"], element] }
+  end
+
+  def processSpec(version, inputFixElement)
     print version
 
     decomposedVersion = version.split('.')
@@ -49,7 +65,8 @@ class DataDictionary
     minor = minorAndMaybeServicePack[0].to_i
     servicepack = minorAndMaybeServicePack[1] != nil ? minorAndMaybeServicePack[1].to_i : 0
 
-    filename = "#{type}#{major}#{minor}#{servicepack == 0 ? "" : "SP" + servicepack.to_s}.xml"
+    spec = "#{type}#{major}#{minor}#{servicepack == 0 ? "" : "SP" + servicepack.to_s}"
+    filename = "#{spec}.xml"
     file = File.new(filename, File::CREAT | File::TRUNC | File::RDWR)
 
     specDoc = REXML::Document.new()
@@ -64,6 +81,8 @@ class DataDictionary
     if(major = 5 && minor == 0)
       outputFixElement.elements.delete_all("components/component[@name = 'InstrmtLegExecGrp']/group[@name = 'NoLegs']/field[@name = 'LegPrice']")
     end
+
+    SpecCorrections.apply(spec, outputFixElement)
 
     format = OrderedAttributes.new(indentation = 1, true)
     puts " -> #{file.path}"
