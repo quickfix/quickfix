@@ -3,6 +3,6 @@
 
 /* #undef HAVE_MYSQL */
 /* #undef HAVE_POSTGRESQL */
-#define HAVE_SSL 1
+/* #undef HAVE_SSL */
 
 #endif
