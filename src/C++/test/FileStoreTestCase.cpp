@@ -195,14 +195,15 @@ const std::string storePrefix = "store/FIX.4.2-SETGET-TEST.";
 
 /// Writes store files as older versions did on Windows, where '\n' was stored as "\r\n"
 struct TextModeStoreWriter {
-  void addBody(std::string msg) {
-    string_replace("\n", "\r\n", msg);
-    body += msg;
+  void addBody(std::string message) {
+    string_replace("\n", "\r\n", message);
+    body += message;
   }
 
-  void add(SEQNUM msgSeqNum, const std::string &msg) {
-    header += std::to_string(msgSeqNum) + "," + std::to_string(body.size()) + "," + std::to_string(msg.size()) + " ";
-    addBody(msg);
+  void add(SEQNUM msgSeqNum, const std::string &message) {
+    header
+        += std::to_string(msgSeqNum) + "," + std::to_string(body.size()) + "," + std::to_string(message.size()) + " ";
+    addBody(message);
   }
 
   void write() const {
@@ -241,9 +242,9 @@ TEST_CASE_METHOD(bodyFormatFileStoreFixture, "FileStoreBodyFormatTests") {
   SECTION("set_WritesMessagesUnmodified") {
     const std::vector<std::string> expected{"lf\n", "crlf\r\n", std::string("ctrl-z\x1a nul\0 end", 16), "last"};
     std::string body;
-    for (std::size_t i = 0; i < expected.size(); ++i) {
-      object->set(i + 1, expected[i]);
-      body += expected[i];
+    for (std::size_t index = 0; index < expected.size(); ++index) {
+      object->set(index + 1, expected[index]);
+      body += expected[index];
     }
     CHECK(readBody() == body);
     CHECK(getMessages(*object, 1, 4) == expected);
@@ -255,8 +256,8 @@ TEST_CASE_METHOD(bodyFormatFileStoreFixture, "FileStoreBodyFormatTests") {
   SECTION("textModeFile_MessagesAreReadAndAppendedTo") {
     std::vector<std::string> expected{"plain", "a\nb\n", "\n\n", "crlf\r\nend", "cr\rend", "\r\r\n", "last\n"};
     TextModeStoreWriter writer;
-    for (std::size_t i = 0; i < expected.size(); ++i) {
-      writer.add(i + 1, expected[i]);
+    for (std::size_t index = 0; index < expected.size(); ++index) {
+      writer.add(index + 1, expected[index]);
     }
     reopenAfter([&] { writer.write(); });
     CHECK(getMessages(*object, 1, 7) == expected);

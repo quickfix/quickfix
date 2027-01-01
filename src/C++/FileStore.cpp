@@ -52,33 +52,33 @@ auto constexpr sizeOf64BitSeqNumFile = 43;
 struct FileCloser {
   void operator()(FILE *file) const { fclose(file); }
 };
-using FilePtr = std::unique_ptr<FILE, FileCloser>;
+using FilePointer = std::unique_ptr<FILE, FileCloser>;
 
 /// Reads a message of the given size that was written in Windows text mode, where each '\n' is
 /// stored as "\r\n". Returns the number of bytes the message occupies in the file.
-int64_t readTextModeMessage(FILE *file, std::size_t size, std::string &msg) {
+int64_t readTextModeMessage(FILE *file, std::size_t size, std::string &message) {
   int64_t bytesRead = 0;
-  msg.clear();
+  message.clear();
   int next = getc(file);
-  while (msg.size() < size && next != EOF) {
+  while (message.size() < size && next != EOF) {
     int const current = next;
     next = getc(file);
     ++bytesRead;
     if (current != '\r' || next != '\n') {
-      msg += static_cast<char>(current);
+      message += static_cast<char>(current);
     }
   }
   return bytesRead;
 }
 
 /// Checks for a trailing CheckSum field, which is the end of every complete FIX message.
-bool endsWithCheckSum(const std::string &msg) {
+bool endsWithCheckSum(const std::string &message) {
   auto constexpr length = 8; // <SOH>10=nnn<SOH>
-  if (msg.size() < length) {
+  if (message.size() < length) {
     return false;
   }
-  auto const isDigit = [](char c) { return c >= '0' && c <= '9'; };
-  const char *field = msg.data() + msg.size() - length;
+  auto const isDigit = [](char character) { return character >= '0' && character <= '9'; };
+  const char *field = message.data() + message.size() - length;
   return std::string(field, 4) == "\00110=" && isDigit(field[4]) && isDigit(field[5]) && isDigit(field[6])
          && field[7] == '\001';
 }
@@ -239,13 +239,13 @@ bool FileStore::isTextModeMessage(const StoredMessage &message, int64_t nextOffs
     return false;
   }
 
-  std::string msg;
+  std::string contents;
   seekMsgFile(message.offset);
-  int64_t const textModeSize = readTextModeMessage(m_msgFile, message.size, msg);
+  int64_t const textModeSize = readTextModeMessage(m_msgFile, message.size, contents);
   if (ferror(m_msgFile)) {
     throw IOException("Unable to read from file " + m_msgFileName);
   }
-  if (msg.size() != message.size || textModeSize == static_cast<int64_t>(message.size)) {
+  if (contents.size() != message.size || textModeSize == static_cast<int64_t>(message.size)) {
     return false;
   }
   if (textModeSize == occupied) {
@@ -254,18 +254,18 @@ bool FileStore::isTextModeMessage(const StoredMessage &message, int64_t nextOffs
 
   // The message is followed by bytes that are not in the header file, which happens if the process
   // stopped between writing the two files. Only the correct interpretation ends with a CheckSum.
-  if (!endsWithCheckSum(msg)) {
+  if (!endsWithCheckSum(contents)) {
     return false;
   }
   seekMsgFile(message.offset);
-  if (fread(&msg[0], sizeof(char), message.size, m_msgFile) != message.size) {
+  if (fread(&contents[0], sizeof(char), message.size, m_msgFile) != message.size) {
     throw IOException("Unable to read from file " + m_msgFileName);
   }
-  return !endsWithCheckSum(msg);
+  return !endsWithCheckSum(contents);
 }
 
 void FileStore::populateCache() {
-  FilePtr headerFile(file_fopen(m_headerFileName.c_str(), "r+"));
+  FilePointer headerFile(file_fopen(m_headerFileName.c_str(), "r+"));
   if (headerFile) {
     auto previous = m_offsets.end();
     auto const detectTextMode = [&](int64_t nextOffset) {
