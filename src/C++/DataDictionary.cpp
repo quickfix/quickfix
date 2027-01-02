@@ -156,6 +156,23 @@ void DataDictionary::validate(
   }
 }
 
+void DataDictionary::addFieldValuesFrom(int field, int otherField) {
+  for (const std::string &value : m_fieldValues[otherField]) {
+    addFieldValue(field, value);
+    std::string name;
+    if (getValueName(otherField, value, name)) {
+      m_valueNames[std::make_pair(field, value)] = name;
+    }
+  }
+
+  // A value can have more than one name
+  for (auto i = m_nameValues.lower_bound(std::make_pair(otherField, std::string()));
+       i != m_nameValues.end() && i->first.first == otherField;
+       ++i) {
+    m_nameValues[std::make_pair(field, i->first.second)] = i->second;
+  }
+}
+
 void DataDictionary::iterate(const FieldMap &map, const MsgType &msgType) const {
   int lastField = 0;
 
@@ -243,6 +260,7 @@ void DataDictionary::readFromDocument(const DOMDocumentPtr &pDoc) EXCEPT(ConfigE
     throw ConfigError("No fields defined");
   }
 
+  std::map<int, std::string> valuesFrom;
   while (pFieldNode.get()) {
     if (pFieldNode->getName() == "field") {
       DOMAttributesPtr attrs = pFieldNode->getAttributes();
@@ -262,6 +280,10 @@ void DataDictionary::readFromDocument(const DOMDocumentPtr &pDoc) EXCEPT(ConfigE
       addField(num);
       addFieldType(num, XMLTypeToType(type));
       addFieldName(num, name);
+      std::string valuesFromName;
+      if (attrs->get("valuesfrom", valuesFromName)) {
+        valuesFrom[num] = valuesFromName;
+      }
 
       DOMNodePtr pFieldValueNode = pFieldNode->getFirstChildNode();
       while (pFieldValueNode.get()) {
@@ -281,6 +303,16 @@ void DataDictionary::readFromDocument(const DOMDocumentPtr &pDoc) EXCEPT(ConfigE
       }
     }
     RESET_AUTO_PTR(pFieldNode, pFieldNode->getNextSiblingNode());
+  }
+
+  // The other field can be defined later, so this needs all fields
+  for (const auto &[field, otherName] : valuesFrom) {
+    int otherField = 0;
+    if (!getFieldTag(otherName, otherField) || valuesFrom.count(otherField) || !hasFieldValue(otherField)) {
+      throw ConfigError(
+          "<field> " + m_fieldNames[field] + " has valuesfrom " + otherName + ", which does not list values");
+    }
+    addFieldValuesFrom(field, otherField);
   }
 
   // HEADER

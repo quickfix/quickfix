@@ -347,6 +347,9 @@ public:
   DataDictionary &operator=(const DataDictionary &rhs);
 
 private:
+  /// Give a field the same values and value names as another field
+  void addFieldValuesFrom(int field, int otherField);
+
   /// Iterate through fields while applying checks.
   void iterate(const FieldMap &map, const MsgType &msgType) const;
 

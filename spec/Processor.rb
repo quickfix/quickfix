@@ -274,9 +274,15 @@ class Processor
     }
   end
 
-  def fieldValues(name, field)
+  def fieldsByName(fields)
+    fields.get_elements("field").to_h { |field| [field.attributes["name"], field] }
+  end
+
+  def fieldValues(name, field, fieldsByName)
     values = Hash.new
-    field.elements.each("value") { |value|
+    list = field.attributes["valuesfrom"]
+    listField = list ? fieldsByName.fetch(list) : field
+    listField.elements.each("value") { |value|
       enum = value.attributes["enum"]
       description = NameClash.constantName(name, enum, value.attributes["description"])
       NameClash.check("#{name}_#{description}", values[description], enum)
@@ -292,12 +298,13 @@ class Processor
     fixTTFields = Hash.new
 
     if (@major == "5")
+      fieldsTByName = fieldsByName(@fieldsT)
       @fieldsT.elements.each("field") { |field|
         name = field.attributes["name"]
         number = field.attributes["number"]
         type = field.attributes["type"]
 
-        values = fieldValues(name, field)
+        values = fieldValues(name, field, fieldsTByName)
 
         if (number == "35")
           if (@aggregator == nil)
@@ -308,16 +315,17 @@ class Processor
         @generators.each { |generator|
           generator.fields(name, number, type, values)
         }
-        fixTTFields[name] = name
+        fixTTFields[name] = type
       }
     end
 
+    applicationFieldsByName = fieldsByName(@fields)
     @fields.elements.each("field") { |field|
       name = field.attributes["name"]
       number = field.attributes["number"]
       type = field.attributes["type"]
 
-      values = fieldValues(name, field)
+      values = fieldValues(name, field, applicationFieldsByName)
 
       if (number == "35")
         if (@aggregator == nil)
@@ -325,11 +333,16 @@ class Processor
         end
       end
 
-      if (!fixTTFields.has_key?(name))
-        @generators.each { |generator|
-          generator.fields(name, number, type, values)
-        }
+      # Values.h defines the BeginString constants
+      if (number == "8")
+        values = Hash.new
       end
+
+      # FIXT 1.1 decides the type of a field, but later versions can add values
+      type = fixTTFields.fetch(name, type)
+      @generators.each { |generator|
+        generator.fields(name, number, type, values)
+      }
     }
 
     @generators.each { |generator|

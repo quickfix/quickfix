@@ -5712,9 +5712,9 @@
   <field number='307' name='UnderlyingSecurityDesc' type='STRING' />
   <field number='308' name='UnderlyingSecurityExchange' type='EXCHANGE' />
   <field number='309' name='UnderlyingSecurityID' type='STRING' />
-  <field number='310' name='UnderlyingSecurityType' type='STRING' />
+  <field number='310' name='UnderlyingSecurityType' type='STRING' valuesfrom='SecurityType' />
   <field number='311' name='UnderlyingSymbol' type='STRING' />
-  <field number='312' name='UnderlyingSymbolSfx' type='STRING' />
+  <field number='312' name='UnderlyingSymbolSfx' type='STRING' valuesfrom='SymbolSfx' />
   <field number='313' name='UnderlyingMaturityMonthYear' type='MONTHYEAR' />
   <field number='315' name='UnderlyingPutOrCall' type='INT' />
   <field number='316' name='UnderlyingStrikePrice' type='PRICE' />
@@ -6200,7 +6200,7 @@
    <value enum='13' description='FINANCING' />
   </field>
   <field number='461' name='CFICode' type='STRING' />
-  <field number='462' name='UnderlyingProduct' type='INT' />
+  <field number='462' name='UnderlyingProduct' type='INT' valuesfrom='Product' />
   <field number='463' name='UnderlyingCFICode' type='STRING' />
   <field number='464' name='TestMessageIndicator' type='BOOLEAN'>
    <value enum='N' description='NO' />
@@ -6423,7 +6423,7 @@
   </field>
   <field number='523' name='PartySubID' type='STRING' />
   <field number='524' name='NestedPartyID' type='STRING' />
-  <field number='525' name='NestedPartyIDSource' type='CHAR' />
+  <field number='525' name='NestedPartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
   <field number='526' name='SecondaryClOrdID' type='STRING' />
   <field number='527' name='SecondaryExecID' type='STRING' />
   <field number='528' name='OrderCapacity' type='CHAR'>
@@ -6485,7 +6485,7 @@
    <value enum='2' description='RESTRICTED_TRADEABLE' />
    <value enum='3' description='COUNTER' />
   </field>
-  <field number='538' name='NestedPartyRole' type='INT' />
+  <field number='538' name='NestedPartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='539' name='NoNestedPartyIDs' type='NUMINGROUP' />
   <field number='540' name='TotalAccruedInterestAmt' type='AMT' />
   <field number='541' name='MaturityDate' type='LOCALMKTDATE' />
@@ -6551,8 +6551,8 @@
    <value enum='1' description='REPORT_BY_MULTILEG_SECURITY_AND_INSTRUMENT_LEGS' />
    <value enum='2' description='REPORT_BY_INSTRUMENT_LEGS_ONLY' />
   </field>
-  <field number='564' name='LegPositionEffect' type='CHAR' />
-  <field number='565' name='LegCoveredOrUncovered' type='INT' />
+  <field number='564' name='LegPositionEffect' type='CHAR' valuesfrom='PositionEffect' />
+  <field number='565' name='LegCoveredOrUncovered' type='INT' valuesfrom='CoveredOrUncovered' />
   <field number='566' name='LegPrice' type='PRICE' />
   <field number='567' name='TradSesStatusRejReason' type='INT'>
    <value enum='1' description='UNKNOWN_OR_INVALID_TRADING_SESSION_ID' />
@@ -6687,15 +6687,15 @@
   <field number='598' name='LegLocaleOfIssue' type='STRING' />
   <field number='599' name='LegInstrRegistry' type='STRING' />
   <field number='600' name='LegSymbol' type='STRING' />
-  <field number='601' name='LegSymbolSfx' type='STRING' />
+  <field number='601' name='LegSymbolSfx' type='STRING' valuesfrom='SymbolSfx' />
   <field number='602' name='LegSecurityID' type='STRING' />
   <field number='603' name='LegSecurityIDSource' type='STRING' />
   <field number='604' name='NoLegSecurityAltID' type='NUMINGROUP' />
   <field number='605' name='LegSecurityAltID' type='STRING' />
   <field number='606' name='LegSecurityAltIDSource' type='STRING' />
-  <field number='607' name='LegProduct' type='INT' />
+  <field number='607' name='LegProduct' type='INT' valuesfrom='Product' />
   <field number='608' name='LegCFICode' type='STRING' />
-  <field number='609' name='LegSecurityType' type='STRING' />
+  <field number='609' name='LegSecurityType' type='STRING' valuesfrom='SecurityType' />
   <field number='610' name='LegMaturityMonthYear' type='MONTHYEAR' />
   <field number='611' name='LegMaturityDate' type='LOCALMKTDATE' />
   <field number='612' name='LegStrikePrice' type='PRICE' />
@@ -6710,7 +6710,7 @@
   <field number='621' name='EncodedLegSecurityDescLen' type='LENGTH' />
   <field number='622' name='EncodedLegSecurityDesc' type='DATA' />
   <field number='623' name='LegRatioQty' type='FLOAT' />
-  <field number='624' name='LegSide' type='CHAR' />
+  <field number='624' name='LegSide' type='CHAR' valuesfrom='Side' />
   <field number='625' name='TradingSessionSubID' type='STRING' />
   <field number='626' name='AllocType' type='INT'>
    <value enum='1' description='CALCULATED' />
@@ -6807,7 +6807,7 @@
   </field>
   <field number='661' name='AllocAcctIDSource' type='INT' />
   <field number='662' name='BenchmarkPrice' type='PRICE' />
-  <field number='663' name='BenchmarkPriceType' type='INT' />
+  <field number='663' name='BenchmarkPriceType' type='INT' valuesfrom='PriceType' />
   <field number='664' name='ConfirmID' type='STRING' />
   <field number='665' name='ConfirmStatus' type='INT'>
    <value enum='1' description='RECEIVED' />
@@ -6834,7 +6834,7 @@
   <field number='674' name='LegAllocAcctIDSource' type='STRING' />
   <field number='675' name='LegSettlCurrency' type='CURRENCY' />
   <field number='676' name='LegBenchmarkCurveCurrency' type='CURRENCY' />
-  <field number='677' name='LegBenchmarkCurveName' type='STRING' />
+  <field number='677' name='LegBenchmarkCurveName' type='STRING' valuesfrom='BenchmarkCurveName' />
   <field number='678' name='LegBenchmarkCurvePoint' type='STRING' />
   <field number='679' name='LegBenchmarkPrice' type='PRICE' />
   <field number='680' name='LegBenchmarkPriceType' type='INT' />
@@ -6843,9 +6843,9 @@
   <field number='683' name='NoLegStipulations' type='NUMINGROUP' />
   <field number='684' name='LegOfferPx' type='PRICE' />
   <field number='685' name='LegOrderQty' type='QTY' />
-  <field number='686' name='LegPriceType' type='INT' />
+  <field number='686' name='LegPriceType' type='INT' valuesfrom='PriceType' />
   <field number='687' name='LegQty' type='QTY' />
-  <field number='688' name='LegStipulationType' type='STRING' />
+  <field number='688' name='LegStipulationType' type='STRING' valuesfrom='StipulationType' />
   <field number='689' name='LegStipulationValue' type='STRING' />
   <field number='690' name='LegSwapType' type='INT'>
    <value enum='1' description='PAR_FOR_PAR' />
@@ -6875,10 +6875,10 @@
    <value enum='5' description='DONE_AWAY' />
    <value enum='6' description='PASS' />
   </field>
-  <field number='695' name='QuoteQualifier' type='CHAR' />
+  <field number='695' name='QuoteQualifier' type='CHAR' valuesfrom='IOIQualifier' />
   <field number='696' name='YieldRedemptionDate' type='LOCALMKTDATE' />
   <field number='697' name='YieldRedemptionPrice' type='PRICE' />
-  <field number='698' name='YieldRedemptionPriceType' type='INT' />
+  <field number='698' name='YieldRedemptionPriceType' type='INT' valuesfrom='PriceType' />
   <field number='699' name='BenchmarkSecurityID' type='STRING' />
   <field number='700' name='ReversalIndicator' type='BOOLEAN' />
   <field number='701' name='YieldCalcDate' type='LOCALMKTDATE' />
@@ -7007,7 +7007,7 @@
    <value enum='2' description='THEORETICAL' />
   </field>
   <field number='732' name='UnderlyingSettlPrice' type='PRICE' />
-  <field number='733' name='UnderlyingSettlPriceType' type='INT' />
+  <field number='733' name='UnderlyingSettlPriceType' type='INT' valuesfrom='SettlPriceType' />
   <field number='734' name='PriorSettlPrice' type='PRICE' />
   <field number='735' name='NoQuoteQualifiers' type='NUMINGROUP' />
   <field number='736' name='AllocSettlCurrency' type='CURRENCY' />
@@ -7063,8 +7063,8 @@
   <field number='755' name='AllocReportID' type='STRING' />
   <field number='756' name='NoNested2PartyIDs' type='NUMINGROUP' />
   <field number='757' name='Nested2PartyID' type='STRING' />
-  <field number='758' name='Nested2PartyIDSource' type='CHAR' />
-  <field number='759' name='Nested2PartyRole' type='INT' />
+  <field number='758' name='Nested2PartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
+  <field number='759' name='Nested2PartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='760' name='Nested2PartySubID' type='STRING' />
   <field number='761' name='BenchmarkSecurityIDSource' type='STRING' />
   <field number='762' name='SecuritySubType' type='STRING' />
@@ -7113,8 +7113,8 @@
   </field>
   <field number='781' name='NoSettlPartyIDs' type='NUMINGROUP' />
   <field number='782' name='SettlPartyID' type='STRING' />
-  <field number='783' name='SettlPartyIDSource' type='CHAR' />
-  <field number='784' name='SettlPartyRole' type='INT' />
+  <field number='783' name='SettlPartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
+  <field number='784' name='SettlPartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='785' name='SettlPartySubID' type='STRING' />
   <field number='786' name='SettlPartySubIDType' type='INT' />
   <field number='787' name='DlvyInstType' type='CHAR'>
@@ -7514,7 +7514,7 @@
   <field number='885' name='UnderlyingCurrentValue' type='AMT' />
   <field number='886' name='UnderlyingEndValue' type='AMT' />
   <field number='887' name='NoUnderlyingStips' type='NUMINGROUP' />
-  <field number='888' name='UnderlyingStipType' type='STRING' />
+  <field number='888' name='UnderlyingStipType' type='STRING' valuesfrom='StipulationType' />
   <field number='889' name='UnderlyingStipValue' type='STRING' />
   <field number='890' name='MaturityNetMoney' type='AMT' />
   <field number='891' name='MiscFeeBasis' type='INT'>
@@ -7689,8 +7689,8 @@
   <field number='947' name='StrikeCurrency' type='CURRENCY' />
   <field number='948' name='NoNested3PartyIDs' type='NUMINGROUP' />
   <field number='949' name='Nested3PartyID' type='STRING' />
-  <field number='950' name='Nested3PartyIDSource' type='CHAR' />
-  <field number='951' name='Nested3PartyRole' type='INT' />
+  <field number='950' name='Nested3PartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
+  <field number='951' name='Nested3PartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='952' name='NoNested3PartySubIDs' type='NUMINGROUP' />
   <field number='953' name='Nested3PartySubID' type='STRING' />
   <field number='954' name='Nested3PartySubIDType' type='INT' />
@@ -7805,10 +7805,10 @@
    <value enum='Mo' description='MONTH' />
    <value enum='Yr' description='YEAR' />
   </field>
-  <field number='998' name='UnderlyingUnitofMeasure' type='STRING' />
-  <field number='999' name='LegUnitofMeasure' type='STRING' />
-  <field number='1000' name='UnderlyingTimeUnit' type='STRING' />
-  <field number='1001' name='LegTimeUnit' type='STRING' />
+  <field number='998' name='UnderlyingUnitofMeasure' type='STRING' valuesfrom='UnitofMeasure' />
+  <field number='999' name='LegUnitofMeasure' type='STRING' valuesfrom='UnitofMeasure' />
+  <field number='1000' name='UnderlyingTimeUnit' type='STRING' valuesfrom='TimeUnit' />
+  <field number='1001' name='LegTimeUnit' type='STRING' valuesfrom='TimeUnit' />
   <field number='1002' name='AllocMethod' type='INT'>
    <value enum='1' description='AUTOMATIC' />
    <value enum='2' description='GUARANTOR' />
@@ -7954,8 +7954,8 @@
    <value enum='R' description='RANDOM' />
    <value enum='P' description='PRO_RATA' />
   </field>
-  <field number='1050' name='InstrumentPartyIDSource' type='CHAR' />
-  <field number='1051' name='InstrumentPartyRole' type='INT' />
+  <field number='1050' name='InstrumentPartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
+  <field number='1051' name='InstrumentPartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='1052' name='NoInstrumentPartySubIDs' type='NUMINGROUP' />
   <field number='1053' name='InstrumentPartySubID' type='STRING' />
   <field number='1054' name='InstrumentPartySubIDType' type='INT' />
@@ -7967,8 +7967,8 @@
   </field>
   <field number='1058' name='NoUndlyInstrumentParties' type='NUMINGROUP' />
   <field number='1059' name='UndlyInstrumentPartyID' type='STRING' />
-  <field number='1060' name='UndlyInstrumentPartyIDSource' type='CHAR' />
-  <field number='1061' name='UndlyInstrumentPartyRole' type='INT' />
+  <field number='1060' name='UndlyInstrumentPartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
+  <field number='1061' name='UndlyInstrumentPartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='1062' name='NoUndlyInstrumentPartySubIDs' type='NUMINGROUP' />
   <field number='1063' name='UndlyInstrumentPartySubID' type='STRING' />
   <field number='1064' name='UndlyInstrumentPartySubIDType' type='INT' />
@@ -8095,8 +8095,8 @@
   </field>
   <field number='1116' name='NoRootPartyIDs' type='NUMINGROUP' />
   <field number='1117' name='RootPartyID' type='STRING' />
-  <field number='1118' name='RootPartyIDSource' type='CHAR' />
-  <field number='1119' name='RootPartyRole' type='INT' />
+  <field number='1118' name='RootPartyIDSource' type='CHAR' valuesfrom='PartyIDSource' />
+  <field number='1119' name='RootPartyRole' type='INT' valuesfrom='PartyRole' />
   <field number='1120' name='NoRootPartySubIDs' type='NUMINGROUP' />
   <field number='1121' name='RootPartySubID' type='STRING' />
   <field number='1122' name='RootPartySubIDType' type='INT' />
@@ -8107,7 +8107,7 @@
    <value enum='3' description='ONE_PARTY_REPORT_FOR_PASS_THROUGH' />
    <value enum='4' description='AUTOMATED_FLOOR_ORDER_ROUTING' />
   </field>
-  <field number='1124' name='OrigTradeHandlingInstr' type='CHAR' />
+  <field number='1124' name='OrigTradeHandlingInstr' type='CHAR' valuesfrom='TradeHandlingInstr' />
   <field number='1125' name='OrigTradeDate' type='LOCALMKTDATE' />
   <field number='1126' name='OrigTradeID' type='STRING' />
   <field number='1127' name='OrigSecondaryTradeID' type='STRING' />
@@ -8122,7 +8122,7 @@
    <value enum='7' description='FIX50' />
   </field>
   <field number='1129' name='CstmApplVerID' type='STRING' />
-  <field number='1130' name='RefApplVerID' type='STRING' />
+  <field number='1130' name='RefApplVerID' type='STRING' valuesfrom='ApplVerID' />
   <field number='1131' name='RefCstmApplVerID' type='STRING' />
   <field number='1132' name='TZTransactTime' type='TZTIMESTAMP' />
   <field number='1133' name='ExDestinationIDSource' type='CHAR'>
@@ -8135,7 +8135,7 @@
   <field number='1134' name='ReportedPxDiff' type='BOOLEAN' />
   <field number='1135' name='RptSys' type='STRING' />
   <field number='1136' name='AllocClearingFeeIndicator' type='STRING' />
-  <field number='1137' name='DefaultApplVerID' type='STRING' />
+  <field number='1137' name='DefaultApplVerID' type='STRING' valuesfrom='ApplVerID' />
   <field number='1138' name='DisplayQty' type='QTY' />
   <field number='1139' name='ExchangeSpecialInstructions' type='STRING' />
  </fields>

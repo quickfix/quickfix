@@ -21,7 +21,9 @@ module SpecCorrections
     { spec: "FIX50", field: "276", value: "f ", enum: ["f ", "f"], reason: TRAILING_SPACE },
     { spec: "FIX50SP1", field: "276", value: "f ", enum: ["f ", "f"], reason: TRAILING_SPACE },
     { spec: "FIXT11", field: "1128", addValue: { "enum" => "9", "description" => "FIX50_SP2" },
-      reason: "The repository does not list FIX 5.0 SP2 as an application version of FIXT 1.1" }
+      reason: "The repository does not list FIX 5.0 SP2 as an application version of FIXT 1.1" },
+    { spec: "FIXT11", field: "1128", addValue: { "enum" => "10", "description" => "FIX_LATEST" },
+      reason: "The repository does not list FIX Latest as an application version of FIXT 1.1" }
   ]
 
   def self.apply(spec, fixElement)
