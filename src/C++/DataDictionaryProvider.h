@@ -43,8 +43,9 @@ public:
   DataDictionaryProvider() {}
   DataDictionaryProvider(const DataDictionaryProvider &copy);
 
+  /// Use the given dictionary when there is none for a BeginString or ApplVerID
   explicit DataDictionaryProvider(const DataDictionary &defaultDataDictionary)
-      : emptyDataDictionary(defaultDataDictionary) {}
+      : m_defaultDataDictionary(defaultDataDictionary) {}
 
   const DataDictionary &getSessionDataDictionary(const BeginString &beginString) const EXCEPT(DataDictionaryNotFound);
 
@@ -63,7 +64,7 @@ public:
 private:
   std::map<std::string, std::shared_ptr<DataDictionary>> m_transportDictionaries;
   std::map<std::string, std::shared_ptr<DataDictionary>> m_applicationDictionaries;
-  DataDictionary emptyDataDictionary;
+  DataDictionary m_defaultDataDictionary;
 };
 } // namespace FIX
 

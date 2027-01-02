@@ -38,7 +38,7 @@ const DataDictionary &DataDictionaryProvider::getSessionDataDictionary(const Beg
     return *find->second;
   }
 
-  return emptyDataDictionary;
+  return m_defaultDataDictionary;
 }
 
 const DataDictionary &DataDictionaryProvider::getApplicationDataDictionary(const ApplVerID &applVerID) const
@@ -49,7 +49,7 @@ const DataDictionary &DataDictionaryProvider::getApplicationDataDictionary(const
     return *find->second;
   }
 
-  return emptyDataDictionary;
+  return m_defaultDataDictionary;
 }
 
 void DataDictionaryProvider::addTransportDataDictionary(
