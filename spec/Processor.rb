@@ -278,7 +278,7 @@ class Processor
     values = Hash.new
     field.elements.each("value") { |value|
       enum = value.attributes["enum"]
-      description = value.attributes["description"]
+      description = NameClash.constantName(name, enum, value.attributes["description"])
       NameClash.check("#{name}_#{description}", values[description], enum)
       values[description] = enum
     }

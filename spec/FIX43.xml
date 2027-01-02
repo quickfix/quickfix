@@ -3047,7 +3047,7 @@
    <value enum='SHORTEST' description='YIELD_TO_SHORTEST_AVERAGE' />
    <value enum='SIMPLE' description='SIMPLE_YIELD' />
    <value enum='TENDER' description='YIELD_TO_TENDER_DATE' />
-   <value enum='VALUE1/32' description='FIX4n_YIELD_VALUE_OF32NDS' />
+   <value enum='VALUE1/32' description='YIELD_VALUE_OF32NDS' />
    <value enum='WORST' description='YIELD_TO_WORST' />
    <value enum='TAXEQUIV' description='TAX_EQUIVALENT_YIELD' />
    <value enum='ANNUAL' description='ANNUAL_YIELD' />

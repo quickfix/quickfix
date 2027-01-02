@@ -6578,12 +6578,12 @@
    <value enum='2' description='ADVISORY_OR_ALERT' />
   </field>
   <field number='574' name='MatchType' type='STRING'>
-   <value enum='60' description='FIX50ONLY_ONE_PARTY_PRIVATELY_NEGOTIATED_TRADE_REPORT' />
-   <value enum='61' description='FIX50ONLY_TWO_PARTY_PRIVATELY_NEGOTIATED_TRADE_REPORT' />
-   <value enum='62' description='FIX50ONLY_CONTINUOUS_AUTO_MATCH' />
-   <value enum='63' description='FIX50ONLY_CROSS_AUCTION' />
-   <value enum='64' description='FIX50ONLY_COUNTER_ORDER_SELECTION' />
-   <value enum='65' description='FIX50ONLY_CALL_AUCTION' />
+   <value enum='60' description='ONE_PARTY_PRIVATELY_NEGOTIATED_TRADE_REPORT' />
+   <value enum='61' description='TWO_PARTY_PRIVATELY_NEGOTIATED_TRADE_REPORT' />
+   <value enum='62' description='CONTINUOUS_AUTO_MATCH' />
+   <value enum='63' description='CROSS_AUCTION' />
+   <value enum='64' description='COUNTER_ORDER_SELECTION' />
+   <value enum='65' description='CALL_AUCTION' />
    <value enum='M3' description='ACT_ACCEPTED_TRADE' />
    <value enum='M4' description='ACT_DEFAULT_TRADE' />
    <value enum='M5' description='ACT_DEFAULT_AFTER_M2' />
