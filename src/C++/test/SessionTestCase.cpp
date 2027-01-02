@@ -639,6 +639,29 @@ struct acceptorFixture : public sessionFixture {
       : sessionFixture(0) {}
 };
 
+struct withoutDataDictionaryFixture : public TestCallback {
+  void createSession(int heartBtInt) {
+    SessionID sessionID(BeginString("FIX.4.2"), SenderCompID("TW"), TargetCompID("ISLD"));
+
+    auto dataDictionary = std::make_shared<DataDictionary>();
+    dataDictionary->checkFieldsHaveValues(false);
+    DataDictionaryProvider provider;
+    provider.addTransportDataDictionary(sessionID.getBeginString(), dataDictionary);
+
+    object = std::make_unique<
+        Session>([this]() { return now; }, *this, factory, sessionID, provider, NonStop{}, heartBtInt, nullptr);
+    object->setResponder(this);
+  }
+
+  FIX::Message createLogonWithHeartBtInt(const std::string &heartBtInt) {
+    FIX::Message logon = createLogon("ISLD", "TW", 1);
+    logon.setField(FIELD::HeartBtInt, heartBtInt);
+    return logon;
+  }
+
+  std::unique_ptr<Session> object;
+};
+
 struct initiatorT11Fixture : public sessionT11Fixture {
   initiatorT11Fixture()
       : sessionT11Fixture(1) {}
@@ -1110,6 +1133,71 @@ TEST_CASE_METHOD(sessionFixture, "SessionTestCase") {
 
     CHECK(!sessionObject.isLoggedOn());
   }
+}
+
+TEST_CASE_METHOD(withoutDataDictionaryFixture, "LogonHeartBtIntWithoutDataDictionaryTestCase") {
+  const std::string invalidHeartBtInt = GENERATE("abc", "", "1.5", "99999999999999999999");
+
+  SECTION("acceptor_InvalidHeartBtInt_LogonNotAccepted") {
+    createSession(0);
+
+    CHECK_NOTHROW(object->next(createLogonWithHeartBtInt(invalidHeartBtInt), now));
+    CHECK(!object->receivedLogon());
+    CHECK(!object->isLoggedOn());
+    CHECK(0 == toLogon);
+    CHECK_NOTHROW(object->next(now));
+
+    object->next(createLogonWithHeartBtInt("30"), now);
+    CHECK(object->isLoggedOn());
+    CHECK(1 == toLogon);
+  }
+
+  SECTION("acceptor_InvalidHeartBtIntWithResetSeqNumFlag_SequenceNumbersNotReset") {
+    createSession(0);
+    object->setNextSenderMsgSeqNum(7);
+    object->setNextTargetMsgSeqNum(5);
+
+    FIX::Message logon = createLogonWithHeartBtInt(invalidHeartBtInt);
+    logon.setField(ResetSeqNumFlag(true));
+    CHECK_NOTHROW(object->next(logon, now));
+    CHECK(!object->isLoggedOn());
+    CHECK(7 == object->getExpectedSenderNum());
+    CHECK(5 == object->getExpectedTargetNum());
+  }
+
+  SECTION("initiator_InvalidHeartBtIntWithResetSeqNumFlag_LogonNotAccepted") {
+    createSession(30);
+    object->next(now);
+    CHECK(1 == toLogon);
+
+    FIX::Message logon = createLogonWithHeartBtInt(invalidHeartBtInt);
+    logon.setField(ResetSeqNumFlag(true));
+    CHECK_NOTHROW(object->next(logon, now));
+    CHECK(!object->isLoggedOn());
+  }
+
+  SECTION("initiator_InvalidHeartBtIntInResponse_OwnHeartBtIntUsed") {
+    createSession(30);
+    object->next(now);
+
+    CHECK_NOTHROW(object->next(createLogonWithHeartBtInt(invalidHeartBtInt), now));
+    CHECK(object->isLoggedOn());
+    CHECK_NOTHROW(object->next(now));
+  }
+}
+
+TEST_CASE_METHOD(withoutDataDictionaryFixture, "LogonMissingHeartBtIntWithoutDataDictionaryTestCase") {
+  createSession(0);
+  object->setNextTargetMsgSeqNum(5);
+
+  FIX::Message logon = createLogon("ISLD", "TW", 1);
+  logon.removeField(FIELD::HeartBtInt);
+  logon.setField(ResetSeqNumFlag(true));
+  CHECK_NOTHROW(object->next(logon, now));
+  CHECK(!object->receivedLogon());
+  CHECK(0 == toLogon);
+  CHECK(1 == disconnected);
+  CHECK(5 == object->getExpectedTargetNum());
 }
 
 TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {

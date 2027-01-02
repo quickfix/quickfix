@@ -84,6 +84,81 @@ TEST_CASE("SessionFactoryTests") {
     object.destroy(object.create(sessionID, settings));
   }
 
+  SECTION("validationSettingsWithoutDataDictionary") {
+    NullApplication application;
+    MemoryStoreFactory messageStoreFactory;
+    SessionFactory object(application, messageStoreFactory, 0);
+
+    SessionID sessionID("FIX.4.2", "SENDER", "TARGET");
+    Dictionary settings;
+    settings.setString(CONNECTION_TYPE, "initiator");
+    settings.setString(USE_DATA_DICTIONARY, "N");
+    settings.setString(START_TIME, "12:00:00");
+    settings.setString(END_TIME, "12:00:00");
+    settings.setString(HEARTBTINT, "30");
+
+    Message message;
+    message.getHeader().setField(MsgType("A"));
+    message.getHeader().setField(BeginString("FIX.4.2"));
+    message.getHeader().setField(SenderCompID("SENDER"));
+    message.getHeader().setField(TargetCompID("TARGET"));
+    message.setField(11, "");
+
+    // Default behavior when UseDataDictionary=N: ValidateFieldsHaveValues defaults to Y
+    Session *defaultSession = object.create(sessionID, settings);
+    const DataDictionaryProvider &defaultProvider = defaultSession->getDataDictionaryProvider();
+    const DataDictionary &defaultDataDictionary = defaultProvider.getSessionDataDictionary(BeginString("FIX.4.2"));
+    CHECK_THROWS_AS(defaultDataDictionary.validate(message), NoTagValue);
+    object.destroy(defaultSession);
+
+    // When ValidateFieldsHaveValues=N is explicitly configured
+    settings.setString(VALIDATE_FIELDS_HAVE_VALUES, "N");
+    Session *disabledSession = object.create(sessionID, settings);
+    const DataDictionaryProvider &disabledProvider = disabledSession->getDataDictionaryProvider();
+    const DataDictionary &disabledDataDictionary = disabledProvider.getSessionDataDictionary(BeginString("FIX.4.2"));
+    CHECK_NOTHROW(disabledDataDictionary.validate(message));
+    object.destroy(disabledSession);
+  }
+
+  SECTION("validationSettingsWithoutDataDictionary_FIXT") {
+    NullApplication application;
+    MemoryStoreFactory messageStoreFactory;
+    SessionFactory object(application, messageStoreFactory, 0);
+
+    SessionID sessionID("FIXT.1.1", "SENDER", "TARGET");
+    Dictionary settings;
+    settings.setString(CONNECTION_TYPE, "initiator");
+    settings.setString(USE_DATA_DICTIONARY, "N");
+    settings.setString(DEFAULT_APPLVERID, "FIX.5.0SP2");
+    settings.setString(START_TIME, "12:00:00");
+    settings.setString(END_TIME, "12:00:00");
+    settings.setString(HEARTBTINT, "30");
+
+    Message message;
+    message.getHeader().setField(MsgType("D"));
+    message.getHeader().setField(BeginString("FIXT.1.1"));
+    message.setField(ClOrdID(""));
+
+    // The settings also apply to a message that has another version than DefaultApplVerID
+    const std::string applVerID = GENERATE(as<std::string>{}, ApplVerID_FIX50_SP2, ApplVerID_FIX50);
+    const auto validate = [&](const Session &session) {
+      const DataDictionaryProvider &provider = session.getDataDictionaryProvider();
+      DataDictionary::validate(
+          message,
+          &provider.getSessionDataDictionary(BeginString("FIXT.1.1")),
+          &provider.getApplicationDataDictionary(ApplVerID(applVerID)));
+    };
+
+    Session *defaultSession = object.create(sessionID, settings);
+    CHECK_THROWS_AS(validate(*defaultSession), NoTagValue);
+    object.destroy(defaultSession);
+
+    settings.setString(VALIDATE_FIELDS_HAVE_VALUES, "N");
+    Session *disabledSession = object.create(sessionID, settings);
+    CHECK_NOTHROW(validate(*disabledSession));
+    object.destroy(disabledSession);
+  }
+
   SECTION("nonStopSession") {
     NullApplication application;
     MemoryStoreFactory messageStoreFactory;
