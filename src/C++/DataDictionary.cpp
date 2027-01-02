@@ -281,7 +281,7 @@ void DataDictionary::readFromDocument(const DOMDocumentPtr &pDoc) EXCEPT(ConfigE
       addFieldType(num, XMLTypeToType(type));
       addFieldName(num, name);
       std::string valuesFromName;
-      if (attrs->get("valuesFrom", valuesFromName)) {
+      if (attrs->get("valuesfrom", valuesFromName)) {
         valuesFrom[num] = valuesFromName;
       }
 
@@ -310,7 +310,7 @@ void DataDictionary::readFromDocument(const DOMDocumentPtr &pDoc) EXCEPT(ConfigE
     int otherField = 0;
     if (!getFieldTag(otherName, otherField) || valuesFrom.count(otherField) || !hasFieldValue(otherField)) {
       throw ConfigError(
-          "<field> " + m_fieldNames[field] + " has valuesFrom " + otherName + ", which does not list values");
+          "<field> " + m_fieldNames[field] + " has valuesfrom " + otherName + ", which does not list values");
     }
     addFieldValuesFrom(field, otherField);
   }

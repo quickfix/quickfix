@@ -280,7 +280,7 @@ class Processor
 
   def fieldValues(name, field, fieldsByName)
     values = Hash.new
-    list = field.attributes["valuesFrom"]
+    list = field.attributes["valuesfrom"]
     listField = list ? fieldsByName.fetch(list) : field
     listField.elements.each("value") { |value|
       enum = value.attributes["enum"]

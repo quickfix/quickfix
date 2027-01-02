@@ -1712,7 +1712,7 @@ TEST_CASE("DataDictionaryTests") {
     CHECK(TYPE::String == actualType);
   }
 
-  SECTION("readFromStream_valuesFrom") {
+  SECTION("readFromStream_valuesfrom") {
     const auto read = [](const std::string &fields) {
       std::istringstream stream(
           "<fix type='FIX' major='4' minor='4'>"
@@ -1731,7 +1731,7 @@ TEST_CASE("DataDictionaryTests") {
 
     SECTION("valuesAndNamesOfOtherFieldUsed") {
       const std::string quoteTypeReference
-          = "<field number='1070' name='MDQuoteType' type='INT' valuesFrom='QuoteType' />";
+          = "<field number='1070' name='MDQuoteType' type='INT' valuesfrom='QuoteType' />";
       const auto dictionary = read(GENERATE_COPY(quoteTypeReference + quoteType, quoteType + quoteTypeReference));
       CHECK(dictionary->isFieldValue(1070, "0"));
       CHECK(dictionary->isFieldValue(1070, "4"));
@@ -1749,7 +1749,7 @@ TEST_CASE("DataDictionaryTests") {
     SECTION("ownValuesAlsoValid") {
       const auto dictionary = read(
           quoteType
-          + "<field number='1070' name='MDQuoteType' type='INT' valuesFrom='QuoteType'>"
+          + "<field number='1070' name='MDQuoteType' type='INT' valuesfrom='QuoteType'>"
             "<value enum='100' description='CUSTOM' /></field>");
       CHECK(dictionary->isFieldValue(1070, "0"));
       CHECK(dictionary->isFieldValue(1070, "100"));
@@ -1760,8 +1760,8 @@ TEST_CASE("DataDictionaryTests") {
       const std::string otherField = GENERATE("Unknown", "CheckSum", "MDQuoteType", "QuoteTypeReference");
       CHECK_THROWS_AS(
           read(
-              quoteType + "<field number='5000' name='QuoteTypeReference' type='INT' valuesFrom='QuoteType' />"
-              + "<field number='1070' name='MDQuoteType' type='INT' valuesFrom='" + otherField + "' />"),
+              quoteType + "<field number='5000' name='QuoteTypeReference' type='INT' valuesfrom='QuoteType' />"
+              + "<field number='1070' name='MDQuoteType' type='INT' valuesfrom='" + otherField + "' />"),
           ConfigError);
     }
   }

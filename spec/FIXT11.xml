@@ -226,9 +226,9 @@
    <value enum='10' description='FIX_LATEST' />
   </field>
   <field number='1129' name='CstmApplVerID' type='STRING' />
-  <field number='1130' name='RefApplVerID' type='STRING' valuesFrom='ApplVerID' />
+  <field number='1130' name='RefApplVerID' type='STRING' valuesfrom='ApplVerID' />
   <field number='1131' name='RefCstmApplVerID' type='STRING' />
-  <field number='1137' name='DefaultApplVerID' type='STRING' valuesFrom='ApplVerID' />
+  <field number='1137' name='DefaultApplVerID' type='STRING' valuesfrom='ApplVerID' />
   <field number='1156' name='ApplExtID' type='INT' />
   <field number='1400' name='EncryptedPasswordMethod' type='INT' />
   <field number='1401' name='EncryptedPasswordLen' type='LENGTH' />

@@ -1,6 +1,6 @@
 # The FIX Repository can list the values of a field once and let other fields
 # refer to that list with enumDatatype. Adds the reference to those fields as
-# valuesFrom, unless a value that is not in the list can be valid.
+# valuesfrom, unless a value that is not in the list can be valid.
 class SharedValues
   # MsgType can be user defined, and RefMsgType is also used to reject message
   # types that are unknown.
@@ -23,7 +23,7 @@ class SharedValues
       list = inputField.attributes["enumDatatype"]
       field = outputFields.fetch(number)
       next if @open.include?(number) || @open.include?(list) || field.has_elements?
-      field.attributes["valuesFrom"] = outputFields.fetch(list).attributes["name"]
+      field.attributes["valuesfrom"] = outputFields.fetch(list).attributes["name"]
     }
   end
 end
