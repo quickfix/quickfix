@@ -451,6 +451,12 @@ If set, overrrides MillisecondsInTimeStamp.</td>
           messages. If no DataDictionary is supplied, only basic
           message validation will be done<br>
           <br>
+          A field in this file can use the list of values of another
+          field, for example: &lt;field number='310'
+          name='UnderlyingSecurityType' type='STRING'
+          valuesFrom='SecurityType' /&gt;. Any values that the field
+          lists itself are valid too.<br>
+          <br>
           This setting should only be used with FIX transport
           versions older than FIXT.1.1. See TransportDataDictionary
           and AppDataDictionary for FIXT.1.1 settings.</td>

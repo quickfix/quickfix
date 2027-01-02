@@ -1711,4 +1711,58 @@ TEST_CASE("DataDictionaryTests") {
     object.getFieldType(55, actualType);
     CHECK(TYPE::String == actualType);
   }
+
+  SECTION("readFromStream_valuesFrom") {
+    const auto read = [](const std::string &fields) {
+      std::istringstream stream(
+          "<fix type='FIX' major='4' minor='4'>"
+          "<header><field name='BeginString' required='Y' /></header>"
+          "<trailer><field name='CheckSum' required='Y' /></trailer>"
+          "<messages><message name='Quote' msgtype='S' msgcat='app'><field name='QuoteType' required='N' /></message>"
+          "</messages><fields><field number='8' name='BeginString' type='STRING' />"
+          "<field number='10' name='CheckSum' type='STRING' />"
+          + fields + "</fields></fix>");
+      return std::make_unique<DataDictionary>(stream);
+    };
+    const std::string quoteType = "<field number='537' name='QuoteType' type='INT'>"
+                                  "<value enum='0' description='INDICATIVE' />"
+                                  "<value enum='4' description='INDICATIVE_AND_TRADEABLE' />"
+                                  "<value enum='4' description='INITIALLY_TRADEABLE' /></field>";
+
+    SECTION("valuesAndNamesOfOtherFieldUsed") {
+      const std::string quoteTypeReference
+          = "<field number='1070' name='MDQuoteType' type='INT' valuesFrom='QuoteType' />";
+      const auto dictionary = read(GENERATE_COPY(quoteTypeReference + quoteType, quoteType + quoteTypeReference));
+      CHECK(dictionary->isFieldValue(1070, "0"));
+      CHECK(dictionary->isFieldValue(1070, "4"));
+      CHECK(!dictionary->isFieldValue(1070, "9"));
+      std::string name;
+      CHECK(dictionary->getValueName(1070, "0", name));
+      CHECK("INDICATIVE" == name);
+      std::string value;
+      CHECK(dictionary->getNameValue(1070, "INDICATIVE_AND_TRADEABLE", value));
+      CHECK("4" == value);
+      CHECK(dictionary->getNameValue(1070, "INITIALLY_TRADEABLE", value));
+      CHECK("4" == value);
+    }
+
+    SECTION("ownValuesAlsoValid") {
+      const auto dictionary = read(
+          quoteType
+          + "<field number='1070' name='MDQuoteType' type='INT' valuesFrom='QuoteType'>"
+            "<value enum='100' description='CUSTOM' /></field>");
+      CHECK(dictionary->isFieldValue(1070, "0"));
+      CHECK(dictionary->isFieldValue(1070, "100"));
+      CHECK(!dictionary->isFieldValue(537, "100"));
+    }
+
+    SECTION("otherFieldWithoutValues_throwsConfigError") {
+      const std::string otherField = GENERATE("Unknown", "CheckSum", "MDQuoteType", "QuoteTypeReference");
+      CHECK_THROWS_AS(
+          read(
+              quoteType + "<field number='5000' name='QuoteTypeReference' type='INT' valuesFrom='QuoteType' />"
+              + "<field number='1070' name='MDQuoteType' type='INT' valuesFrom='" + otherField + "' />"),
+          ConfigError);
+    }
+  }
 }
