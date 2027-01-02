@@ -146,6 +146,13 @@ public:
     return *reinterpret_cast<const T *>(&getFieldRef(T::tag));
   }
 
+  /// Get a field whose value has the correct format for its type
+  template <typename T> const T &getValidField() const EXCEPT(FieldNotFound, IncorrectDataFormat) {
+    const T &field = getField<T>();
+    static_cast<void>(field.getValue()); // throws if the format is incorrect
+    return field;
+  }
+
   template <typename F> std::optional<F> getFieldOptional() const {
     F field;
     return getFieldIfSet(field) ? std::optional<F>{field} : std::nullopt;

@@ -203,13 +203,9 @@ void Session::nextLogon(const Message &logon, const UtcTimeStamp &now) {
   ResetSeqNumFlag resetSeqNumFlag(false);
   logon.getFieldIfSet(resetSeqNumFlag);
 
-  // Without a data dictionary the value has not been validated. Convert it before the logon changes any state, so that
-  // an invalid value is rejected here and does not throw later, when the session checks its timeouts.
-  const bool useReceivedHeartBtInt = !m_state.initiate() || (resetSeqNumFlag && !m_state.sentReset());
-  HeartBtInt receivedHeartBtInt;
-  if (useReceivedHeartBtInt && logon.getFieldIfSet(receivedHeartBtInt)) {
-    receivedHeartBtInt.getValue();
-  }
+  // Get the field before the logon changes any state, because an invalid logon must not reset the sequence numbers
+  const bool isLogonRequest = !m_state.initiate() || (resetSeqNumFlag && !m_state.sentReset());
+  const HeartBtInt &heartBtInt = isLogonRequest ? logon.getValidField<HeartBtInt>() : m_state.heartBtInt();
 
   m_state.receivedReset(resetSeqNumFlag);
 
@@ -251,8 +247,8 @@ void Session::nextLogon(const Message &logon, const UtcTimeStamp &now) {
     }
   }
 
-  if (!m_state.initiate() || (m_state.receivedReset() && !m_state.sentReset())) {
-    logon.getFieldIfSet(m_state.heartBtInt());
+  if (isLogonRequest) {
+    m_state.heartBtInt(heartBtInt);
     m_state.onEvent("Received logon request");
     generateLogon(logon);
     m_state.onEvent("Responding to logon request");

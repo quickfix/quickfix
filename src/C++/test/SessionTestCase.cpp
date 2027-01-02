@@ -1186,6 +1186,20 @@ TEST_CASE_METHOD(withoutDataDictionaryFixture, "LogonHeartBtIntWithoutDataDictio
   }
 }
 
+TEST_CASE_METHOD(withoutDataDictionaryFixture, "LogonMissingHeartBtIntWithoutDataDictionaryTestCase") {
+  createSession(0);
+  object->setNextTargetMsgSeqNum(5);
+
+  FIX::Message logon = createLogon("ISLD", "TW", 1);
+  logon.removeField(FIELD::HeartBtInt);
+  logon.setField(ResetSeqNumFlag(true));
+  CHECK_NOTHROW(object->next(logon, now));
+  CHECK(!object->receivedLogon());
+  CHECK(0 == toLogon);
+  CHECK(1 == disconnected);
+  CHECK(5 == object->getExpectedTargetNum());
+}
+
 TEST_CASE_METHOD(initiatorFixture, "InitiatorSessionTestCase") {
   SECTION("isRemoteAddressAllowed_Initiator_IgnoresList") {
     object->setAllowedRemoteAddresses({"192.0.2.1"});
