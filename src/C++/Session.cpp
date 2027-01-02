@@ -202,6 +202,15 @@ void Session::nextLogon(const Message &logon, const UtcTimeStamp &now) {
 
   ResetSeqNumFlag resetSeqNumFlag(false);
   logon.getFieldIfSet(resetSeqNumFlag);
+
+  // Without a data dictionary the value has not been validated. Convert it before the logon changes any state, so that
+  // an invalid value is rejected here and does not throw later, when the session checks its timeouts.
+  const bool useReceivedHeartBtInt = !m_state.initiate() || (resetSeqNumFlag && !m_state.sentReset());
+  HeartBtInt receivedHeartBtInt;
+  if (useReceivedHeartBtInt && logon.getFieldIfSet(receivedHeartBtInt)) {
+    receivedHeartBtInt.getValue();
+  }
+
   m_state.receivedReset(resetSeqNumFlag);
 
   if (m_state.receivedReset()) {
