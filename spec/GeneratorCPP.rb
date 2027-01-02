@@ -220,6 +220,28 @@ class GeneratorCPP
     @fv.close
   end
 
+  # Windows headers define a ReplaceText macro, which would rename the field
+  def replaceTextStart(f)
+    f.puts "#ifdef ReplaceText"
+    f.puts "#ifdef _MSC_VER"
+    f.puts '#pragma push_macro("ReplaceText")'
+    f.puts "#else"
+    f.puts '#pragma push("ReplaceText")'
+    f.puts "#endif"
+    f.puts "#undef ReplaceText"
+    f.puts "#endif"
+  end
+
+  def replaceTextEnd(f)
+    f.puts "#ifdef ReplaceText"
+    f.puts "#ifdef _MSC_VER"
+    f.puts '#pragma pop_macro("ReplaceText")'
+    f.puts "#else"
+    f.puts '#pragma pop("ReplaceText")'
+    f.puts "#endif"
+    f.puts "#endif"
+  end
+
   def fixCommonFieldsStart(f)
     f.puts "#ifndef FIX_COMMON_FIELDS_H"
     f.puts "#define FIX_COMMON_FIELDS_H"
@@ -242,10 +264,7 @@ class GeneratorCPP
     f.puts
     f.puts "#undef Yield"
     f.puts
-    f.puts "#ifdef ReplaceText"
-    f.puts '#pragma push("ReplaceText")'
-    f.puts "#undef ReplaceText"
-    f.puts "#endif"
+    replaceTextStart(f)
     f.puts
     f.puts "namespace FIX"
     f.puts "{"
@@ -270,9 +289,7 @@ class GeneratorCPP
     f.dedent
     f.puts "}"
     f.puts
-    f.puts "#ifdef ReplaceText"
-    f.puts '#pragma pop("ReplaceText")'
-    f.puts "#endif"
+    replaceTextEnd(f)
     f.puts
     f.puts "#endif //FIX_FIELDS_H"
   end
@@ -280,6 +297,8 @@ class GeneratorCPP
   def fixFieldNumbersStart(f)
     f.puts "#ifndef FIX_FIELD_NUMBERS_H"
     f.puts "#define FIX_FIELD_NUMBERS_H"
+    f.puts
+    replaceTextStart(f)
     f.puts
     f.puts "namespace FIX"
     f.puts "{"
@@ -296,6 +315,8 @@ class GeneratorCPP
   def fixFieldNumbersEnd(f)
     f.dedent
     f.puts "}"
+    f.puts
+    replaceTextEnd(f)
     f.dedent
     f.puts "}"
     f.puts "#endif //FIX_FIELDNUMBERS_H"

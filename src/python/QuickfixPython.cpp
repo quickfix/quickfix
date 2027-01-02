@@ -3676,163 +3676,166 @@ namespace Swig {
 #define SWIGTYPE_p_FIX__FieldBase swig_types[27]
 #define SWIGTYPE_p_FIX__FieldConvertError swig_types[28]
 #define SWIGTYPE_p_FIX__FieldMap swig_types[29]
-#define SWIGTYPE_p_FIX__FieldNotFound swig_types[30]
-#define SWIGTYPE_p_FIX__FileLog swig_types[31]
-#define SWIGTYPE_p_FIX__FileLogFactory swig_types[32]
-#define SWIGTYPE_p_FIX__FileStore swig_types[33]
-#define SWIGTYPE_p_FIX__FileStoreFactory swig_types[34]
-#define SWIGTYPE_p_FIX__Group swig_types[35]
-#define SWIGTYPE_p_FIX__Header swig_types[36]
-#define SWIGTYPE_p_FIX__IOException swig_types[37]
-#define SWIGTYPE_p_FIX__IncorrectDataFormat swig_types[38]
-#define SWIGTYPE_p_FIX__IncorrectMessageStructure swig_types[39]
-#define SWIGTYPE_p_FIX__IncorrectTagValue swig_types[40]
-#define SWIGTYPE_p_FIX__Initiator swig_types[41]
-#define SWIGTYPE_p_FIX__Int64Field swig_types[42]
-#define SWIGTYPE_p_FIX__IntField swig_types[43]
-#define SWIGTYPE_p_FIX__InvalidMessage swig_types[44]
-#define SWIGTYPE_p_FIX__InvalidMessageType swig_types[45]
-#define SWIGTYPE_p_FIX__InvalidTagNumber swig_types[46]
-#define SWIGTYPE_p_FIX__LocalDate swig_types[47]
-#define SWIGTYPE_p_FIX__LocalTimeOnly swig_types[48]
-#define SWIGTYPE_p_FIX__LocalTimeStamp swig_types[49]
-#define SWIGTYPE_p_FIX__Log swig_types[50]
-#define SWIGTYPE_p_FIX__LogFactory swig_types[51]
-#define SWIGTYPE_p_FIX__MemoryStore swig_types[52]
-#define SWIGTYPE_p_FIX__MemoryStoreFactory swig_types[53]
-#define SWIGTYPE_p_FIX__Message swig_types[54]
-#define SWIGTYPE_p_FIX__MessageParseError swig_types[55]
-#define SWIGTYPE_p_FIX__MessageStore swig_types[56]
-#define SWIGTYPE_p_FIX__MessageStoreExceptionWrapper swig_types[57]
-#define SWIGTYPE_p_FIX__MessageStoreFactory swig_types[58]
-#define SWIGTYPE_p_FIX__MessageStoreFactoryExceptionWrapper swig_types[59]
-#define SWIGTYPE_p_FIX__MySQLConnection swig_types[60]
-#define SWIGTYPE_p_FIX__MySQLLog swig_types[61]
-#define SWIGTYPE_p_FIX__MySQLLogFactory swig_types[62]
-#define SWIGTYPE_p_FIX__MySQLQuery swig_types[63]
-#define SWIGTYPE_p_FIX__MySQLStore swig_types[64]
-#define SWIGTYPE_p_FIX__MySQLStoreFactory swig_types[65]
-#define SWIGTYPE_p_FIX__NoTagValue swig_types[66]
-#define SWIGTYPE_p_FIX__NullApplication swig_types[67]
-#define SWIGTYPE_p_FIX__NullLog swig_types[68]
-#define SWIGTYPE_p_FIX__NullStore swig_types[69]
-#define SWIGTYPE_p_FIX__NullStoreFactory swig_types[70]
-#define SWIGTYPE_p_FIX__PostgreSQLConnection swig_types[71]
-#define SWIGTYPE_p_FIX__PostgreSQLLog swig_types[72]
-#define SWIGTYPE_p_FIX__PostgreSQLLogFactory swig_types[73]
-#define SWIGTYPE_p_FIX__PostgreSQLQuery swig_types[74]
-#define SWIGTYPE_p_FIX__PostgreSQLStore swig_types[75]
-#define SWIGTYPE_p_FIX__PostgreSQLStoreFactory swig_types[76]
-#define SWIGTYPE_p_FIX__RejectLogon swig_types[77]
-#define SWIGTYPE_p_FIX__RepeatedTag swig_types[78]
-#define SWIGTYPE_p_FIX__RepeatingGroupCountMismatch swig_types[79]
-#define SWIGTYPE_p_FIX__RequiredTagMissing swig_types[80]
-#define SWIGTYPE_p_FIX__RuntimeError swig_types[81]
-#define SWIGTYPE_p_FIX__SSLSocketAcceptor swig_types[82]
-#define SWIGTYPE_p_FIX__SSLSocketInitiator swig_types[83]
-#define SWIGTYPE_p_FIX__ScreenLog swig_types[84]
-#define SWIGTYPE_p_FIX__ScreenLogFactory swig_types[85]
-#define SWIGTYPE_p_FIX__SenderCompID swig_types[86]
-#define SWIGTYPE_p_FIX__Session swig_types[87]
-#define SWIGTYPE_p_FIX__SessionID swig_types[88]
-#define SWIGTYPE_p_FIX__SessionNotFound swig_types[89]
-#define SWIGTYPE_p_FIX__SessionSettings swig_types[90]
-#define SWIGTYPE_p_FIX__SocketAcceptor swig_types[91]
-#define SWIGTYPE_p_FIX__SocketCloseFailed swig_types[92]
-#define SWIGTYPE_p_FIX__SocketException swig_types[93]
-#define SWIGTYPE_p_FIX__SocketInitiator swig_types[94]
-#define SWIGTYPE_p_FIX__SocketRecvFailed swig_types[95]
-#define SWIGTYPE_p_FIX__SocketSendFailed swig_types[96]
-#define SWIGTYPE_p_FIX__StringField swig_types[97]
-#define SWIGTYPE_p_FIX__SynchronizedApplication swig_types[98]
-#define SWIGTYPE_p_FIX__TYPE__Type swig_types[99]
-#define SWIGTYPE_p_FIX__TagNotDefinedForMessage swig_types[100]
-#define SWIGTYPE_p_FIX__TagOutOfOrder swig_types[101]
-#define SWIGTYPE_p_FIX__TargetCompID swig_types[102]
-#define SWIGTYPE_p_FIX__ThreadedSocketAcceptor swig_types[103]
-#define SWIGTYPE_p_FIX__ThreadedSocketInitiator swig_types[104]
-#define SWIGTYPE_p_FIX__Trailer swig_types[105]
-#define SWIGTYPE_p_FIX__UInt64Field swig_types[106]
-#define SWIGTYPE_p_FIX__UnsupportedMessageType swig_types[107]
-#define SWIGTYPE_p_FIX__UnsupportedVersion swig_types[108]
-#define SWIGTYPE_p_FIX__UtcDate swig_types[109]
-#define SWIGTYPE_p_FIX__UtcDateField swig_types[110]
-#define SWIGTYPE_p_FIX__UtcTimeOnly swig_types[111]
-#define SWIGTYPE_p_FIX__UtcTimeOnlyField swig_types[112]
-#define SWIGTYPE_p_FIX__UtcTimeStamp swig_types[113]
-#define SWIGTYPE_p_FIX__UtcTimeStampField swig_types[114]
-#define SWIGTYPE_p_Fields swig_types[115]
-#define SWIGTYPE_p_Group swig_types[116]
-#define SWIGTYPE_p_Groups swig_types[117]
-#define SWIGTYPE_p_IntArray swig_types[118]
-#define SWIGTYPE_p_IntField swig_types[119]
-#define SWIGTYPE_p_Log swig_types[120]
-#define SWIGTYPE_p_LogFactory swig_types[121]
-#define SWIGTYPE_p_MYSQL swig_types[122]
-#define SWIGTYPE_p_MessageStore swig_types[123]
-#define SWIGTYPE_p_MessageStoreFactory swig_types[124]
-#define SWIGTYPE_p_MsgType swig_types[125]
-#define SWIGTYPE_p_Mutex swig_types[126]
-#define SWIGTYPE_p_PGconn swig_types[127]
-#define SWIGTYPE_p_RSA swig_types[128]
-#define SWIGTYPE_p_Responder swig_types[129]
-#define SWIGTYPE_p_SessionID swig_types[130]
-#define SWIGTYPE_p_SessionToPort swig_types[131]
-#define SWIGTYPE_p_StringField swig_types[132]
-#define SWIGTYPE_p_TimeRange swig_types[133]
-#define SWIGTYPE_p_UtcDateField swig_types[134]
-#define SWIGTYPE_p_X509 swig_types[135]
-#define SWIGTYPE_p_allocator_type swig_types[136]
-#define SWIGTYPE_p_bool swig_types[137]
-#define SWIGTYPE_p_char swig_types[138]
-#define SWIGTYPE_p_const_iterator swig_types[139]
-#define SWIGTYPE_p_difference_type swig_types[140]
-#define SWIGTYPE_p_double swig_types[141]
-#define SWIGTYPE_p_g_const_iterator swig_types[142]
-#define SWIGTYPE_p_g_iterator swig_types[143]
-#define SWIGTYPE_p_g_value_type swig_types[144]
-#define SWIGTYPE_p_int swig_types[145]
-#define SWIGTYPE_p_iterator swig_types[146]
-#define SWIGTYPE_p_key_type swig_types[147]
-#define SWIGTYPE_p_long_long swig_types[148]
-#define SWIGTYPE_p_message_order swig_types[149]
-#define SWIGTYPE_p_p_FIX__DataDictionary swig_types[150]
-#define SWIGTYPE_p_p_PyObject swig_types[151]
-#define SWIGTYPE_p_short swig_types[152]
-#define SWIGTYPE_p_signed_char swig_types[153]
-#define SWIGTYPE_p_size_type swig_types[154]
-#define SWIGTYPE_p_ssize_t swig_types[155]
-#define SWIGTYPE_p_std__allocatorT_std__string_t swig_types[156]
-#define SWIGTYPE_p_std__functionT_FIX__UtcTimeStamp_fF_t swig_types[157]
-#define SWIGTYPE_p_std__invalid_argument swig_types[158]
-#define SWIGTYPE_p_std__istream swig_types[159]
-#define SWIGTYPE_p_std__lessT_FIX__SessionID_t swig_types[160]
-#define SWIGTYPE_p_std__logic_error swig_types[161]
-#define SWIGTYPE_p_std__mapT_FIX__SessionID_unsigned_short_t swig_types[162]
-#define SWIGTYPE_p_std__mapT_int_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_std__lessT_int_t_ALLOCATORT_std__pairT_int_const_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_t_t_t swig_types[163]
-#define SWIGTYPE_p_std__mapT_int_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_std__lessT_int_t_ALLOCATORT_std__pairT_int_const_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_t_t_t__const_iterator swig_types[164]
-#define SWIGTYPE_p_std__mapT_int_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_std__lessT_int_t_ALLOCATORT_std__pairT_int_const_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_t_t_t__iterator swig_types[165]
-#define SWIGTYPE_p_std__mapT_std__string_std__string_t__const_iterator swig_types[166]
-#define SWIGTYPE_p_std__ostream swig_types[167]
-#define SWIGTYPE_p_std__setT_FIX__SessionID_t swig_types[168]
-#define SWIGTYPE_p_std__setT_std__string_std__lessT_std__string_t_std__allocatorT_std__string_t_t swig_types[169]
-#define SWIGTYPE_p_std__string swig_types[170]
-#define SWIGTYPE_p_std__string__size_type swig_types[171]
-#define SWIGTYPE_p_std__unique_ptrT_FIX__DatabaseConnectionPoolT_FIX__MySQLConnection_t_t swig_types[172]
-#define SWIGTYPE_p_std__unique_ptrT_FIX__DatabaseConnectionPoolT_FIX__PostgreSQLConnection_t_t swig_types[173]
-#define SWIGTYPE_p_std__vectorT_FIX__FieldBase_ALLOCATORT_FIX__FieldBase_t_t__const_iterator swig_types[174]
-#define SWIGTYPE_p_std__vectorT_FIX__FieldBase_ALLOCATORT_FIX__FieldBase_t_t__iterator swig_types[175]
-#define SWIGTYPE_p_std__vectorT_std__string_t swig_types[176]
-#define SWIGTYPE_p_swig__SwigPyIterator swig_types[177]
-#define SWIGTYPE_p_time_t swig_types[178]
-#define SWIGTYPE_p_tm swig_types[179]
-#define SWIGTYPE_p_unsigned_char swig_types[180]
-#define SWIGTYPE_p_unsigned_int swig_types[181]
-#define SWIGTYPE_p_unsigned_long_long swig_types[182]
-#define SWIGTYPE_p_unsigned_short swig_types[183]
-#define SWIGTYPE_p_value_type swig_types[184]
-static swig_type_info *swig_types[186];
-static swig_module_info swig_module = {swig_types, 185, 0, 0, 0, 0};
+#define SWIGTYPE_p_FIX__FieldMap__LengthAndTotal swig_types[30]
+#define SWIGTYPE_p_FIX__FieldNotFound swig_types[31]
+#define SWIGTYPE_p_FIX__FileLog swig_types[32]
+#define SWIGTYPE_p_FIX__FileLogFactory swig_types[33]
+#define SWIGTYPE_p_FIX__FileStore swig_types[34]
+#define SWIGTYPE_p_FIX__FileStoreFactory swig_types[35]
+#define SWIGTYPE_p_FIX__Group swig_types[36]
+#define SWIGTYPE_p_FIX__Header swig_types[37]
+#define SWIGTYPE_p_FIX__IOException swig_types[38]
+#define SWIGTYPE_p_FIX__IncorrectDataFormat swig_types[39]
+#define SWIGTYPE_p_FIX__IncorrectMessageStructure swig_types[40]
+#define SWIGTYPE_p_FIX__IncorrectTagValue swig_types[41]
+#define SWIGTYPE_p_FIX__Initiator swig_types[42]
+#define SWIGTYPE_p_FIX__Int64Field swig_types[43]
+#define SWIGTYPE_p_FIX__IntField swig_types[44]
+#define SWIGTYPE_p_FIX__InvalidMessage swig_types[45]
+#define SWIGTYPE_p_FIX__InvalidMessageType swig_types[46]
+#define SWIGTYPE_p_FIX__InvalidTagNumber swig_types[47]
+#define SWIGTYPE_p_FIX__LocalDate swig_types[48]
+#define SWIGTYPE_p_FIX__LocalTimeOnly swig_types[49]
+#define SWIGTYPE_p_FIX__LocalTimeStamp swig_types[50]
+#define SWIGTYPE_p_FIX__Log swig_types[51]
+#define SWIGTYPE_p_FIX__LogFactory swig_types[52]
+#define SWIGTYPE_p_FIX__MemoryStore swig_types[53]
+#define SWIGTYPE_p_FIX__MemoryStoreFactory swig_types[54]
+#define SWIGTYPE_p_FIX__Message swig_types[55]
+#define SWIGTYPE_p_FIX__MessageParseError swig_types[56]
+#define SWIGTYPE_p_FIX__MessageStore swig_types[57]
+#define SWIGTYPE_p_FIX__MessageStoreExceptionWrapper swig_types[58]
+#define SWIGTYPE_p_FIX__MessageStoreFactory swig_types[59]
+#define SWIGTYPE_p_FIX__MessageStoreFactoryExceptionWrapper swig_types[60]
+#define SWIGTYPE_p_FIX__MySQLConnection swig_types[61]
+#define SWIGTYPE_p_FIX__MySQLLog swig_types[62]
+#define SWIGTYPE_p_FIX__MySQLLogFactory swig_types[63]
+#define SWIGTYPE_p_FIX__MySQLQuery swig_types[64]
+#define SWIGTYPE_p_FIX__MySQLStore swig_types[65]
+#define SWIGTYPE_p_FIX__MySQLStoreFactory swig_types[66]
+#define SWIGTYPE_p_FIX__NoTagValue swig_types[67]
+#define SWIGTYPE_p_FIX__NullApplication swig_types[68]
+#define SWIGTYPE_p_FIX__NullLog swig_types[69]
+#define SWIGTYPE_p_FIX__NullStore swig_types[70]
+#define SWIGTYPE_p_FIX__NullStoreFactory swig_types[71]
+#define SWIGTYPE_p_FIX__PostgreSQLConnection swig_types[72]
+#define SWIGTYPE_p_FIX__PostgreSQLLog swig_types[73]
+#define SWIGTYPE_p_FIX__PostgreSQLLogFactory swig_types[74]
+#define SWIGTYPE_p_FIX__PostgreSQLQuery swig_types[75]
+#define SWIGTYPE_p_FIX__PostgreSQLStore swig_types[76]
+#define SWIGTYPE_p_FIX__PostgreSQLStoreFactory swig_types[77]
+#define SWIGTYPE_p_FIX__RejectLogon swig_types[78]
+#define SWIGTYPE_p_FIX__RepeatedTag swig_types[79]
+#define SWIGTYPE_p_FIX__RepeatingGroupCountMismatch swig_types[80]
+#define SWIGTYPE_p_FIX__RequiredTagMissing swig_types[81]
+#define SWIGTYPE_p_FIX__RuntimeError swig_types[82]
+#define SWIGTYPE_p_FIX__SSLSocketAcceptor swig_types[83]
+#define SWIGTYPE_p_FIX__SSLSocketInitiator swig_types[84]
+#define SWIGTYPE_p_FIX__ScreenLog swig_types[85]
+#define SWIGTYPE_p_FIX__ScreenLogFactory swig_types[86]
+#define SWIGTYPE_p_FIX__SenderCompID swig_types[87]
+#define SWIGTYPE_p_FIX__Session swig_types[88]
+#define SWIGTYPE_p_FIX__SessionID swig_types[89]
+#define SWIGTYPE_p_FIX__SessionNotFound swig_types[90]
+#define SWIGTYPE_p_FIX__SessionSettings swig_types[91]
+#define SWIGTYPE_p_FIX__SocketAcceptor swig_types[92]
+#define SWIGTYPE_p_FIX__SocketCloseFailed swig_types[93]
+#define SWIGTYPE_p_FIX__SocketException swig_types[94]
+#define SWIGTYPE_p_FIX__SocketInitiator swig_types[95]
+#define SWIGTYPE_p_FIX__SocketRecvFailed swig_types[96]
+#define SWIGTYPE_p_FIX__SocketSendFailed swig_types[97]
+#define SWIGTYPE_p_FIX__StringField swig_types[98]
+#define SWIGTYPE_p_FIX__SynchronizedApplication swig_types[99]
+#define SWIGTYPE_p_FIX__TYPE__Type swig_types[100]
+#define SWIGTYPE_p_FIX__TagNotDefinedForMessage swig_types[101]
+#define SWIGTYPE_p_FIX__TagOutOfOrder swig_types[102]
+#define SWIGTYPE_p_FIX__TargetCompID swig_types[103]
+#define SWIGTYPE_p_FIX__ThreadedSocketAcceptor swig_types[104]
+#define SWIGTYPE_p_FIX__ThreadedSocketInitiator swig_types[105]
+#define SWIGTYPE_p_FIX__Trailer swig_types[106]
+#define SWIGTYPE_p_FIX__UInt64Field swig_types[107]
+#define SWIGTYPE_p_FIX__UnsupportedMessageType swig_types[108]
+#define SWIGTYPE_p_FIX__UnsupportedVersion swig_types[109]
+#define SWIGTYPE_p_FIX__UtcDate swig_types[110]
+#define SWIGTYPE_p_FIX__UtcDateField swig_types[111]
+#define SWIGTYPE_p_FIX__UtcTimeOnly swig_types[112]
+#define SWIGTYPE_p_FIX__UtcTimeOnlyField swig_types[113]
+#define SWIGTYPE_p_FIX__UtcTimeStamp swig_types[114]
+#define SWIGTYPE_p_FIX__UtcTimeStampField swig_types[115]
+#define SWIGTYPE_p_Fields swig_types[116]
+#define SWIGTYPE_p_Group swig_types[117]
+#define SWIGTYPE_p_Groups swig_types[118]
+#define SWIGTYPE_p_IntArray swig_types[119]
+#define SWIGTYPE_p_IntField swig_types[120]
+#define SWIGTYPE_p_Log swig_types[121]
+#define SWIGTYPE_p_LogFactory swig_types[122]
+#define SWIGTYPE_p_MYSQL swig_types[123]
+#define SWIGTYPE_p_MessageStore swig_types[124]
+#define SWIGTYPE_p_MessageStoreFactory swig_types[125]
+#define SWIGTYPE_p_MsgType swig_types[126]
+#define SWIGTYPE_p_Mutex swig_types[127]
+#define SWIGTYPE_p_PGconn swig_types[128]
+#define SWIGTYPE_p_RSA swig_types[129]
+#define SWIGTYPE_p_Responder swig_types[130]
+#define SWIGTYPE_p_SessionID swig_types[131]
+#define SWIGTYPE_p_SessionSchedule swig_types[132]
+#define SWIGTYPE_p_SessionToPort swig_types[133]
+#define SWIGTYPE_p_StringField swig_types[134]
+#define SWIGTYPE_p_TimeRange swig_types[135]
+#define SWIGTYPE_p_UtcDateField swig_types[136]
+#define SWIGTYPE_p_X509 swig_types[137]
+#define SWIGTYPE_p_allocator_type swig_types[138]
+#define SWIGTYPE_p_bool swig_types[139]
+#define SWIGTYPE_p_char swig_types[140]
+#define SWIGTYPE_p_const_iterator swig_types[141]
+#define SWIGTYPE_p_difference_type swig_types[142]
+#define SWIGTYPE_p_double swig_types[143]
+#define SWIGTYPE_p_g_const_iterator swig_types[144]
+#define SWIGTYPE_p_g_iterator swig_types[145]
+#define SWIGTYPE_p_g_value_type swig_types[146]
+#define SWIGTYPE_p_int swig_types[147]
+#define SWIGTYPE_p_iterator swig_types[148]
+#define SWIGTYPE_p_key_type swig_types[149]
+#define SWIGTYPE_p_long_long swig_types[150]
+#define SWIGTYPE_p_message_order swig_types[151]
+#define SWIGTYPE_p_p_FIX__DataDictionary swig_types[152]
+#define SWIGTYPE_p_p_PyObject swig_types[153]
+#define SWIGTYPE_p_short swig_types[154]
+#define SWIGTYPE_p_signed_char swig_types[155]
+#define SWIGTYPE_p_size_type swig_types[156]
+#define SWIGTYPE_p_ssize_t swig_types[157]
+#define SWIGTYPE_p_std__allocatorT_std__string_t swig_types[158]
+#define SWIGTYPE_p_std__chrono__system_clock__time_point swig_types[159]
+#define SWIGTYPE_p_std__functionT_FIX__UtcTimeStamp_fF_t swig_types[160]
+#define SWIGTYPE_p_std__invalid_argument swig_types[161]
+#define SWIGTYPE_p_std__istream swig_types[162]
+#define SWIGTYPE_p_std__lessT_FIX__SessionID_t swig_types[163]
+#define SWIGTYPE_p_std__logic_error swig_types[164]
+#define SWIGTYPE_p_std__mapT_FIX__SessionID_unsigned_short_t swig_types[165]
+#define SWIGTYPE_p_std__mapT_int_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_std__lessT_int_t_ALLOCATORT_std__pairT_int_const_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_t_t_t swig_types[166]
+#define SWIGTYPE_p_std__mapT_int_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_std__lessT_int_t_ALLOCATORT_std__pairT_int_const_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_t_t_t__const_iterator swig_types[167]
+#define SWIGTYPE_p_std__mapT_int_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_std__lessT_int_t_ALLOCATORT_std__pairT_int_const_std__vectorT_FIX__FieldMap_p_std__allocatorT_FIX__FieldMap_p_t_t_t_t_t__iterator swig_types[168]
+#define SWIGTYPE_p_std__mapT_std__string_std__string_t__const_iterator swig_types[169]
+#define SWIGTYPE_p_std__ostream swig_types[170]
+#define SWIGTYPE_p_std__setT_FIX__SessionID_t swig_types[171]
+#define SWIGTYPE_p_std__setT_std__string_std__lessT_std__string_t_std__allocatorT_std__string_t_t swig_types[172]
+#define SWIGTYPE_p_std__string swig_types[173]
+#define SWIGTYPE_p_std__string__size_type swig_types[174]
+#define SWIGTYPE_p_std__unique_ptrT_FIX__DatabaseConnectionPoolT_FIX__MySQLConnection_t_t swig_types[175]
+#define SWIGTYPE_p_std__unique_ptrT_FIX__DatabaseConnectionPoolT_FIX__PostgreSQLConnection_t_t swig_types[176]
+#define SWIGTYPE_p_std__vectorT_FIX__FieldBase_ALLOCATORT_FIX__FieldBase_t_t__const_iterator swig_types[177]
+#define SWIGTYPE_p_std__vectorT_FIX__FieldBase_ALLOCATORT_FIX__FieldBase_t_t__iterator swig_types[178]
+#define SWIGTYPE_p_std__vectorT_std__string_t swig_types[179]
+#define SWIGTYPE_p_swig__SwigPyIterator swig_types[180]
+#define SWIGTYPE_p_time_t swig_types[181]
+#define SWIGTYPE_p_tm swig_types[182]
+#define SWIGTYPE_p_unsigned_char swig_types[183]
+#define SWIGTYPE_p_unsigned_int swig_types[184]
+#define SWIGTYPE_p_unsigned_long_long swig_types[185]
+#define SWIGTYPE_p_unsigned_short swig_types[186]
+#define SWIGTYPE_p_value_type swig_types[187]
+static swig_type_info *swig_types[189];
+static swig_module_info swig_module = {swig_types, 188, 0, 0, 0, 0};
 #define SWIG_TypeQuery(name) SWIG_TypeQueryModule(&swig_module, &swig_module, name)
 #define SWIG_MangledTypeQuery(name) SWIG_MangledTypeQueryModule(&swig_module, &swig_module, name)
 
@@ -6271,6 +6274,7 @@ typedef FIX::Session Session;
 typedef FIX::Application Application;
 typedef FIX::DateTime DateTime;
 typedef FIX::TimeRange TimeRange;
+typedef FIX::SessionSchedule SessionSchedule;
 typedef FIX::Responder Responder;
 typedef FIX::Log Log;
 typedef FIX::LogFactory LogFactory;
@@ -20067,6 +20071,45 @@ SWIGINTERN PyObject *_wrap_DateTime_getTimeT(PyObject *self, PyObject *args) {
     }
   }
   resultobj = SWIG_NewPointerObj((new time_t(result)), SWIGTYPE_p_time_t, SWIG_POINTER_OWN |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_DateTime_getTimePoint(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  FIX::DateTime *arg1 = (FIX::DateTime *) 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  std::chrono::system_clock::time_point result;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__DateTime, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "DateTime_getTimePoint" "', argument " "1"" of type '" "FIX::DateTime const *""'"); 
+  }
+  arg1 = reinterpret_cast< FIX::DateTime * >(argp1);
+  {
+    if(!tryPythonException([&]() mutable 
+        {
+      {
+        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
+            result = ((FIX::DateTime const *)arg1)->getTimePoint();
+            SWIG_PYTHON_THREAD_END_ALLOW;
+          }
+          return true;
+        fail:
+          return false;
+        })) 
+    {
+      SWIG_fail;
+    }
+  }
+  resultobj = SWIG_NewPointerObj((new std::chrono::system_clock::time_point(result)), SWIGTYPE_p_std__chrono__system_clock__time_point, SWIG_POINTER_OWN |  0 );
   return resultobj;
 fail:
   return NULL;
@@ -36446,6 +36489,294 @@ fail:
     "  Possible C/C++ prototypes are:\n"
     "    FIX::FieldMap::calculateTotal(int) const\n"
     "    FIX::FieldMap::calculateTotal() const\n");
+  return 0;
+}
+
+
+SWIGINTERN PyObject *_wrap_FieldMap_calculateLengthAndTotal__SWIG_0(PyObject *self, Py_ssize_t nobjs, PyObject **swig_obj) {
+  PyObject *resultobj = 0;
+  FIX::FieldMap *arg1 = (FIX::FieldMap *) 0 ;
+  int arg2 ;
+  int arg3 ;
+  int arg4 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  int val2 ;
+  int ecode2 = 0 ;
+  int val3 ;
+  int ecode3 = 0 ;
+  int val4 ;
+  int ecode4 = 0 ;
+  FIX::FieldMap::LengthAndTotal result;
+  
+  (void)self;
+  if ((nobjs < 4) || (nobjs > 4)) SWIG_fail;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__FieldMap, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "1"" of type '" "FIX::FieldMap const *""'"); 
+  }
+  arg1 = reinterpret_cast< FIX::FieldMap * >(argp1);
+  ecode2 = SWIG_AsVal_int(swig_obj[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode2), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "2"" of type '" "int""'");
+  } 
+  arg2 = static_cast< int >(val2);
+  ecode3 = SWIG_AsVal_int(swig_obj[2], &val3);
+  if (!SWIG_IsOK(ecode3)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode3), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "3"" of type '" "int""'");
+  } 
+  arg3 = static_cast< int >(val3);
+  ecode4 = SWIG_AsVal_int(swig_obj[3], &val4);
+  if (!SWIG_IsOK(ecode4)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode4), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "4"" of type '" "int""'");
+  } 
+  arg4 = static_cast< int >(val4);
+  {
+    if(!tryPythonException([&]() mutable 
+        {
+      {
+        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
+            result = ((FIX::FieldMap const *)arg1)->calculateLengthAndTotal(arg2,arg3,arg4);
+            SWIG_PYTHON_THREAD_END_ALLOW;
+          }
+          return true;
+        fail:
+          return false;
+        })) 
+    {
+      SWIG_fail;
+    }
+  }
+  resultobj = SWIG_NewPointerObj((new FIX::FieldMap::LengthAndTotal(result)), SWIGTYPE_p_FIX__FieldMap__LengthAndTotal, SWIG_POINTER_OWN |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_FieldMap_calculateLengthAndTotal__SWIG_1(PyObject *self, Py_ssize_t nobjs, PyObject **swig_obj) {
+  PyObject *resultobj = 0;
+  FIX::FieldMap *arg1 = (FIX::FieldMap *) 0 ;
+  int arg2 ;
+  int arg3 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  int val2 ;
+  int ecode2 = 0 ;
+  int val3 ;
+  int ecode3 = 0 ;
+  FIX::FieldMap::LengthAndTotal result;
+  
+  (void)self;
+  if ((nobjs < 3) || (nobjs > 3)) SWIG_fail;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__FieldMap, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "1"" of type '" "FIX::FieldMap const *""'"); 
+  }
+  arg1 = reinterpret_cast< FIX::FieldMap * >(argp1);
+  ecode2 = SWIG_AsVal_int(swig_obj[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode2), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "2"" of type '" "int""'");
+  } 
+  arg2 = static_cast< int >(val2);
+  ecode3 = SWIG_AsVal_int(swig_obj[2], &val3);
+  if (!SWIG_IsOK(ecode3)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode3), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "3"" of type '" "int""'");
+  } 
+  arg3 = static_cast< int >(val3);
+  {
+    if(!tryPythonException([&]() mutable 
+        {
+      {
+        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
+            result = ((FIX::FieldMap const *)arg1)->calculateLengthAndTotal(arg2,arg3);
+            SWIG_PYTHON_THREAD_END_ALLOW;
+          }
+          return true;
+        fail:
+          return false;
+        })) 
+    {
+      SWIG_fail;
+    }
+  }
+  resultobj = SWIG_NewPointerObj((new FIX::FieldMap::LengthAndTotal(result)), SWIGTYPE_p_FIX__FieldMap__LengthAndTotal, SWIG_POINTER_OWN |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_FieldMap_calculateLengthAndTotal__SWIG_2(PyObject *self, Py_ssize_t nobjs, PyObject **swig_obj) {
+  PyObject *resultobj = 0;
+  FIX::FieldMap *arg1 = (FIX::FieldMap *) 0 ;
+  int arg2 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  int val2 ;
+  int ecode2 = 0 ;
+  FIX::FieldMap::LengthAndTotal result;
+  
+  (void)self;
+  if ((nobjs < 2) || (nobjs > 2)) SWIG_fail;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__FieldMap, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "1"" of type '" "FIX::FieldMap const *""'"); 
+  }
+  arg1 = reinterpret_cast< FIX::FieldMap * >(argp1);
+  ecode2 = SWIG_AsVal_int(swig_obj[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode2), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "2"" of type '" "int""'");
+  } 
+  arg2 = static_cast< int >(val2);
+  {
+    if(!tryPythonException([&]() mutable 
+        {
+      {
+        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
+            result = ((FIX::FieldMap const *)arg1)->calculateLengthAndTotal(arg2);
+            SWIG_PYTHON_THREAD_END_ALLOW;
+          }
+          return true;
+        fail:
+          return false;
+        })) 
+    {
+      SWIG_fail;
+    }
+  }
+  resultobj = SWIG_NewPointerObj((new FIX::FieldMap::LengthAndTotal(result)), SWIGTYPE_p_FIX__FieldMap__LengthAndTotal, SWIG_POINTER_OWN |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_FieldMap_calculateLengthAndTotal__SWIG_3(PyObject *self, Py_ssize_t nobjs, PyObject **swig_obj) {
+  PyObject *resultobj = 0;
+  FIX::FieldMap *arg1 = (FIX::FieldMap *) 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  FIX::FieldMap::LengthAndTotal result;
+  
+  (void)self;
+  if ((nobjs < 1) || (nobjs > 1)) SWIG_fail;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__FieldMap, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "FieldMap_calculateLengthAndTotal" "', argument " "1"" of type '" "FIX::FieldMap const *""'"); 
+  }
+  arg1 = reinterpret_cast< FIX::FieldMap * >(argp1);
+  {
+    if(!tryPythonException([&]() mutable 
+        {
+      {
+        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
+            result = ((FIX::FieldMap const *)arg1)->calculateLengthAndTotal();
+            SWIG_PYTHON_THREAD_END_ALLOW;
+          }
+          return true;
+        fail:
+          return false;
+        })) 
+    {
+      SWIG_fail;
+    }
+  }
+  resultobj = SWIG_NewPointerObj((new FIX::FieldMap::LengthAndTotal(result)), SWIGTYPE_p_FIX__FieldMap__LengthAndTotal, SWIG_POINTER_OWN |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_FieldMap_calculateLengthAndTotal(PyObject *self, PyObject *args) {
+  Py_ssize_t argc;
+  PyObject *argv[5] = {
+    0
+  };
+  
+  if (!(argc = SWIG_Python_UnpackTuple(args, "FieldMap_calculateLengthAndTotal", 0, 4, argv))) SWIG_fail;
+  --argc;
+  if (argc == 1) {
+    int _v = 0;
+    void *vptr = 0;
+    int res = SWIG_ConvertPtr(argv[0], &vptr, SWIGTYPE_p_FIX__FieldMap, 0);
+    _v = SWIG_CheckState(res);
+    if (_v) {
+      return _wrap_FieldMap_calculateLengthAndTotal__SWIG_3(self, argc, argv);
+    }
+  }
+  if (argc == 2) {
+    int _v = 0;
+    void *vptr = 0;
+    int res = SWIG_ConvertPtr(argv[0], &vptr, SWIGTYPE_p_FIX__FieldMap, 0);
+    _v = SWIG_CheckState(res);
+    if (_v) {
+      {
+        int res = SWIG_AsVal_int(argv[1], NULL);
+        _v = SWIG_CheckState(res);
+      }
+      if (_v) {
+        return _wrap_FieldMap_calculateLengthAndTotal__SWIG_2(self, argc, argv);
+      }
+    }
+  }
+  if (argc == 3) {
+    int _v = 0;
+    void *vptr = 0;
+    int res = SWIG_ConvertPtr(argv[0], &vptr, SWIGTYPE_p_FIX__FieldMap, 0);
+    _v = SWIG_CheckState(res);
+    if (_v) {
+      {
+        int res = SWIG_AsVal_int(argv[1], NULL);
+        _v = SWIG_CheckState(res);
+      }
+      if (_v) {
+        {
+          int res = SWIG_AsVal_int(argv[2], NULL);
+          _v = SWIG_CheckState(res);
+        }
+        if (_v) {
+          return _wrap_FieldMap_calculateLengthAndTotal__SWIG_1(self, argc, argv);
+        }
+      }
+    }
+  }
+  if (argc == 4) {
+    int _v = 0;
+    void *vptr = 0;
+    int res = SWIG_ConvertPtr(argv[0], &vptr, SWIGTYPE_p_FIX__FieldMap, 0);
+    _v = SWIG_CheckState(res);
+    if (_v) {
+      {
+        int res = SWIG_AsVal_int(argv[1], NULL);
+        _v = SWIG_CheckState(res);
+      }
+      if (_v) {
+        {
+          int res = SWIG_AsVal_int(argv[2], NULL);
+          _v = SWIG_CheckState(res);
+        }
+        if (_v) {
+          {
+            int res = SWIG_AsVal_int(argv[3], NULL);
+            _v = SWIG_CheckState(res);
+          }
+          if (_v) {
+            return _wrap_FieldMap_calculateLengthAndTotal__SWIG_0(self, argc, argv);
+          }
+        }
+      }
+    }
+  }
+  
+fail:
+  SWIG_Python_RaiseOrModifyTypeError("Wrong number or type of arguments for overloaded function 'FieldMap_calculateLengthAndTotal'.\n"
+    "  Possible C/C++ prototypes are:\n"
+    "    FIX::FieldMap::calculateLengthAndTotal(int,int,int) const\n"
+    "    FIX::FieldMap::calculateLengthAndTotal(int,int) const\n"
+    "    FIX::FieldMap::calculateLengthAndTotal(int) const\n"
+    "    FIX::FieldMap::calculateLengthAndTotal() const\n");
   return 0;
 }
 
@@ -61661,44 +61992,338 @@ SWIGINTERN PyObject *Swig_var_CorporateAction_SUCCESSION_EVENT_get(void) {
 }
 
 
-SWIGINTERN int Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED is read-only.");
+SWIGINTERN int Swig_var_QuoteStatus_ACCEPTED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_ACCEPTED is read-only.");
   return 1;
 }
 
 
-SWIGINTERN PyObject *Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_get(void) {
+SWIGINTERN PyObject *Swig_var_QuoteStatus_ACCEPTED_get(void) {
   PyObject *pyobj = 0;
   
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED));
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_ACCEPTED));
   return pyobj;
 }
 
 
-SWIGINTERN int Swig_var_QuoteAckStatus_ACCEPTED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteAckStatus_ACCEPTED is read-only.");
+SWIGINTERN int Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCEL_FOR_SYMBOL is read-only.");
   return 1;
 }
 
 
-SWIGINTERN PyObject *Swig_var_QuoteAckStatus_ACCEPTED_get(void) {
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_get(void) {
   PyObject *pyobj = 0;
   
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_ACCEPTED));
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCEL_FOR_SYMBOL));
   return pyobj;
 }
 
 
-SWIGINTERN int Swig_var_QuoteAckStatus_REJECTED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteAckStatus_REJECTED is read-only.");
+SWIGINTERN int Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_FOR_SECURITY_TYPE is read-only.");
   return 1;
 }
 
 
-SWIGINTERN PyObject *Swig_var_QuoteAckStatus_REJECTED_get(void) {
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_get(void) {
   PyObject *pyobj = 0;
   
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_REJECTED));
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_FOR_SECURITY_TYPE));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_FOR_UNDERLYING is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_FOR_UNDERLYING));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CANCELED_ALL_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_ALL is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_ALL_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_ALL));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_REJECTED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_REJECTED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_REJECTED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_REJECTED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_REMOVED_FROM_MARKET_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_REMOVED_FROM_MARKET is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_REMOVED_FROM_MARKET_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_REMOVED_FROM_MARKET));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_PENDING_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_PENDING is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_PENDING_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_PENDING));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_QUOTE_NOT_FOUND_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_QUOTE_NOT_FOUND is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_QUOTE_NOT_FOUND_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_QUOTE_NOT_FOUND));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_QUERY_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_QUERY is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_QUERY_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_QUERY));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_EXPIRED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_EXPIRED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_EXPIRED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_EXPIRED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_PASS_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_PASS is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_PASS_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_PASS));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_LOCKED_MARKET_WARNING is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_LOCKED_MARKET_WARNING));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CROSS_MARKET_WARNING_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CROSS_MARKET_WARNING is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CROSS_MARKET_WARNING_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CROSS_MARKET_WARNING));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_ACTIVE_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_ACTIVE is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_ACTIVE_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_ACTIVE));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CANCELED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_PENDING_END_TRADE_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_PENDING_END_TRADE is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_PENDING_END_TRADE_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_PENDING_END_TRADE));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_TOO_LATE_TO_END_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_TOO_LATE_TO_END is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_TOO_LATE_TO_END_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_TOO_LATE_TO_END));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_TRADED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_TRADED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_TRADED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_TRADED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_TRADED_AND_REMOVED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_TRADED_AND_REMOVED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_TRADED_AND_REMOVED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_TRADED_AND_REMOVED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteStatus_CONTRACT_TERMINATES_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CONTRACT_TERMINATES is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteStatus_CONTRACT_TERMINATES_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CONTRACT_TERMINATES));
   return pyobj;
 }
 
@@ -68423,16 +69048,16 @@ SWIGINTERN PyObject *Swig_var_YieldType_YIELD_TO_TENDER_DATE_get(void) {
 }
 
 
-SWIGINTERN int Swig_var_YieldType_YIELD_VALUE_OF32NDS_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable YieldType_YIELD_VALUE_OF32NDS is read-only.");
+SWIGINTERN int Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable YieldType_FIX4n_YIELD_VALUE_OF32NDS is read-only.");
   return 1;
 }
 
 
-SWIGINTERN PyObject *Swig_var_YieldType_YIELD_VALUE_OF32NDS_get(void) {
+SWIGINTERN PyObject *Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_get(void) {
   PyObject *pyobj = 0;
   
-  pyobj = SWIG_FromCharPtr(FIX::YieldType_YIELD_VALUE_OF32NDS);
+  pyobj = SWIG_FromCharPtr(FIX::YieldType_FIX4n_YIELD_VALUE_OF32NDS);
   return pyobj;
 }
 
@@ -68745,16 +69370,16 @@ SWIGINTERN PyObject *Swig_var_YieldType_CLOSING_YIELD_get(void) {
 }
 
 
-SWIGINTERN int Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable YieldType_FIX4n_YIELD_VALUE_OF32NDS is read-only.");
+SWIGINTERN int Swig_var_YieldType_YIELD_VALUE_OF32NDS_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable YieldType_YIELD_VALUE_OF32NDS is read-only.");
   return 1;
 }
 
 
-SWIGINTERN PyObject *Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_get(void) {
+SWIGINTERN PyObject *Swig_var_YieldType_YIELD_VALUE_OF32NDS_get(void) {
   PyObject *pyobj = 0;
   
-  pyobj = SWIG_FromCharPtr(FIX::YieldType_FIX4n_YIELD_VALUE_OF32NDS);
+  pyobj = SWIG_FromCharPtr(FIX::YieldType_YIELD_VALUE_OF32NDS);
   return pyobj;
 }
 
@@ -68783,342 +69408,6 @@ SWIGINTERN PyObject *Swig_var_TradedFlatSwitch_YES_get(void) {
   PyObject *pyobj = 0;
   
   pyobj = SWIG_From_char(static_cast< char >(FIX::TradedFlatSwitch_YES));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_REMOVED_FROM_MARKET_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_REMOVED_FROM_MARKET is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_REMOVED_FROM_MARKET_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_REMOVED_FROM_MARKET));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCEL_FOR_SYMBOL is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCEL_FOR_SYMBOL));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_PENDING_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_PENDING is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_PENDING_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_PENDING));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_QUOTE_NOT_FOUND_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_QUOTE_NOT_FOUND is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_QUOTE_NOT_FOUND_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_QUOTE_NOT_FOUND));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_QUERY_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_QUERY is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_QUERY_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_QUERY));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_EXPIRED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_EXPIRED is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_EXPIRED_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_EXPIRED));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_REJECTED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_REJECTED is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_REJECTED_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_REJECTED));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCELED_ALL_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_ALL is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_ALL_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_ALL));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_FOR_UNDERLYING is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_FOR_UNDERLYING));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_FOR_SECURITY_TYPE is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_FOR_SECURITY_TYPE));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_ACCEPTED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_ACCEPTED is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_ACCEPTED_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_ACCEPTED));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_PASS_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_PASS is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_PASS_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_PASS));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_LOCKED_MARKET_WARNING is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_LOCKED_MARKET_WARNING));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CROSS_MARKET_WARNING_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CROSS_MARKET_WARNING is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CROSS_MARKET_WARNING_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CROSS_MARKET_WARNING));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_ACTIVE_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_ACTIVE is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_ACTIVE_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_ACTIVE));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CANCELED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CANCELED is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CANCELED_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CANCELED));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_PENDING_END_TRADE_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_PENDING_END_TRADE is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_PENDING_END_TRADE_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_PENDING_END_TRADE));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_TOO_LATE_TO_END_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_TOO_LATE_TO_END is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_TOO_LATE_TO_END_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_TOO_LATE_TO_END));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_TRADED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_TRADED is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_TRADED_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_TRADED));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_TRADED_AND_REMOVED_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_TRADED_AND_REMOVED is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_TRADED_AND_REMOVED_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_TRADED_AND_REMOVED));
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_QuoteStatus_CONTRACT_TERMINATES_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable QuoteStatus_CONTRACT_TERMINATES is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_QuoteStatus_CONTRACT_TERMINATES_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteStatus_CONTRACT_TERMINATES));
   return pyobj;
 }
 
@@ -75815,48 +76104,6 @@ SWIGINTERN PyObject *Swig_var_MatchType_FIX50ONLY_CALL_AUCTION_get(void) {
 }
 
 
-SWIGINTERN int Swig_var_MatchType_CROSS_AUCTION_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable MatchType_CROSS_AUCTION is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_MatchType_CROSS_AUCTION_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_FromCharPtr(FIX::MatchType_CROSS_AUCTION);
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_MatchType_COUNTER_ORDER_SELECTION_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable MatchType_COUNTER_ORDER_SELECTION is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_MatchType_COUNTER_ORDER_SELECTION_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_FromCharPtr(FIX::MatchType_COUNTER_ORDER_SELECTION);
-  return pyobj;
-}
-
-
-SWIGINTERN int Swig_var_MatchType_CALL_AUCTION_set(PyObject *) {
-  SWIG_Error(SWIG_AttributeError,"Variable MatchType_CALL_AUCTION is read-only.");
-  return 1;
-}
-
-
-SWIGINTERN PyObject *Swig_var_MatchType_CALL_AUCTION_get(void) {
-  PyObject *pyobj = 0;
-  
-  pyobj = SWIG_FromCharPtr(FIX::MatchType_CALL_AUCTION);
-  return pyobj;
-}
-
-
 SWIGINTERN int Swig_var_MatchType_ONE_PARTY_TRADE_REPORT_set(PyObject *) {
   SWIG_Error(SWIG_AttributeError,"Variable MatchType_ONE_PARTY_TRADE_REPORT is read-only.");
   return 1;
@@ -75909,6 +76156,48 @@ SWIGINTERN PyObject *Swig_var_MatchType_AUTO_MATCH_get(void) {
   PyObject *pyobj = 0;
   
   pyobj = SWIG_FromCharPtr(FIX::MatchType_AUTO_MATCH);
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_MatchType_CROSS_AUCTION_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable MatchType_CROSS_AUCTION is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_MatchType_CROSS_AUCTION_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_FromCharPtr(FIX::MatchType_CROSS_AUCTION);
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_MatchType_COUNTER_ORDER_SELECTION_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable MatchType_COUNTER_ORDER_SELECTION is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_MatchType_COUNTER_ORDER_SELECTION_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_FromCharPtr(FIX::MatchType_COUNTER_ORDER_SELECTION);
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_MatchType_CALL_AUCTION_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable MatchType_CALL_AUCTION is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_MatchType_CALL_AUCTION_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_FromCharPtr(FIX::MatchType_CALL_AUCTION);
   return pyobj;
 }
 
@@ -106783,6 +107072,48 @@ SWIGINTERN PyObject *Swig_var_RelatedPositionIDSource_POSITION_ENTITY_ID_get(voi
 }
 
 
+SWIGINTERN int Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteAckStatus_ACCEPTED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteAckStatus_ACCEPTED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteAckStatus_ACCEPTED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_ACCEPTED));
+  return pyobj;
+}
+
+
+SWIGINTERN int Swig_var_QuoteAckStatus_REJECTED_set(PyObject *) {
+  SWIG_Error(SWIG_AttributeError,"Variable QuoteAckStatus_REJECTED is read-only.");
+  return 1;
+}
+
+
+SWIGINTERN PyObject *Swig_var_QuoteAckStatus_REJECTED_get(void) {
+  PyObject *pyobj = 0;
+  
+  pyobj = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_REJECTED));
+  return pyobj;
+}
+
+
 SWIGINTERN int Swig_var_ValueCheckType_PRICE_CHECK_set(PyObject *) {
   SWIG_Error(SWIG_AttributeError,"Variable ValueCheckType_PRICE_CHECK is read-only.");
   return 1;
@@ -130803,7 +131134,7 @@ SWIGINTERN PyObject *_wrap_new_Session(PyObject *self, PyObject *args) {
   MessageStoreFactory *arg3 = 0 ;
   FIX::SessionID *arg4 = 0 ;
   DataDictionaryProvider *arg5 = 0 ;
-  TimeRange *arg6 = 0 ;
+  SessionSchedule *arg6 = 0 ;
   int arg7 ;
   LogFactory *arg8 = (LogFactory *) 0 ;
   void *argp1 ;
@@ -130872,14 +131203,14 @@ SWIGINTERN PyObject *_wrap_new_Session(PyObject *self, PyObject *args) {
     SWIG_exception_fail(SWIG_ValueError, "invalid null reference " "in method '" "new_Session" "', argument " "5"" of type '" "DataDictionaryProvider const &""'"); 
   }
   arg5 = reinterpret_cast< DataDictionaryProvider * >(argp5);
-  res6 = SWIG_ConvertPtr(swig_obj[5], &argp6, SWIGTYPE_p_TimeRange,  0  | 0);
+  res6 = SWIG_ConvertPtr(swig_obj[5], &argp6, SWIGTYPE_p_SessionSchedule,  0  | 0);
   if (!SWIG_IsOK(res6)) {
-    SWIG_exception_fail(SWIG_ArgError(res6), "in method '" "new_Session" "', argument " "6"" of type '" "TimeRange const &""'"); 
+    SWIG_exception_fail(SWIG_ArgError(res6), "in method '" "new_Session" "', argument " "6"" of type '" "SessionSchedule const &""'"); 
   }
   if (!argp6) {
-    SWIG_exception_fail(SWIG_ValueError, "invalid null reference " "in method '" "new_Session" "', argument " "6"" of type '" "TimeRange const &""'"); 
+    SWIG_exception_fail(SWIG_ValueError, "invalid null reference " "in method '" "new_Session" "', argument " "6"" of type '" "SessionSchedule const &""'"); 
   }
-  arg6 = reinterpret_cast< TimeRange * >(argp6);
+  arg6 = reinterpret_cast< SessionSchedule * >(argp6);
   ecode7 = SWIG_AsVal_int(swig_obj[6], &val7);
   if (!SWIG_IsOK(ecode7)) {
     SWIG_exception_fail(SWIG_ArgError(ecode7), "in method '" "new_Session" "', argument " "7"" of type '" "int""'");
@@ -130895,7 +131226,7 @@ SWIGINTERN PyObject *_wrap_new_Session(PyObject *self, PyObject *args) {
         {
       {
         SWIG_PYTHON_THREAD_BEGIN_ALLOW;
-            result = (FIX::Session *)new FIX::Session(arg1,*arg2,*arg3,(FIX::SessionID const &)*arg4,(DataDictionaryProvider const &)*arg5,(TimeRange const &)*arg6,arg7,arg8);
+            result = (FIX::Session *)new FIX::Session(arg1,*arg2,*arg3,(FIX::SessionID const &)*arg4,(DataDictionaryProvider const &)*arg5,(SessionSchedule const &)*arg6,arg7,arg8);
             SWIG_PYTHON_THREAD_END_ALLOW;
           }
           return true;
@@ -134641,6 +134972,67 @@ SWIGINTERN PyObject *_wrap_Session_inAllowedRemoteAddresses(PyObject *self, PyOb
       {
         SWIG_PYTHON_THREAD_BEGIN_ALLOW;
             result = (bool)((FIX::Session const *)arg1)->inAllowedRemoteAddresses((std::string const &)*arg2);
+            SWIG_PYTHON_THREAD_END_ALLOW;
+          }
+          return true;
+        fail:
+          return false;
+        })) 
+    {
+      SWIG_fail;
+    }
+  }
+  resultobj = SWIG_From_bool(static_cast< bool >(result));
+  {
+    if( std::string("std::string const &") == "std::string &" )
+    {
+      if( !PyDict_Check(resultobj) )
+      resultobj = PyDict_New();
+      PyDict_SetItem( resultobj, PyLong_FromLong(PyDict_Size(resultobj)), PyUnicode_FromString(arg2->c_str()) );
+    }
+  }
+  if (SWIG_IsNewObj(res2)) delete arg2;
+  return resultobj;
+fail:
+  if (SWIG_IsNewObj(res2)) delete arg2;
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_Session_isRemoteAddressAllowed(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  FIX::Session *arg1 = (FIX::Session *) 0 ;
+  std::string *arg2 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  int res2 = SWIG_OLDOBJ ;
+  PyObject *swig_obj[2] ;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "Session_isRemoteAddressAllowed", 2, 2, swig_obj)) SWIG_fail;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_FIX__Session, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "Session_isRemoteAddressAllowed" "', argument " "1"" of type '" "FIX::Session const *""'"); 
+  }
+  arg1 = reinterpret_cast< FIX::Session * >(argp1);
+  {
+    std::string *ptr = (std::string *)0;
+    res2 = SWIG_AsPtr_std_string(swig_obj[1], &ptr);
+    if (!SWIG_IsOK(res2)) {
+      SWIG_exception_fail(SWIG_ArgError(res2), "in method '" "Session_isRemoteAddressAllowed" "', argument " "2"" of type '" "std::string const &""'"); 
+    }
+    if (!ptr) {
+      SWIG_exception_fail(SWIG_ValueError, "invalid null reference " "in method '" "Session_isRemoteAddressAllowed" "', argument " "2"" of type '" "std::string const &""'"); 
+    }
+    arg2 = ptr;
+  }
+  {
+    if(!tryPythonException([&]() mutable 
+        {
+      {
+        SWIG_PYTHON_THREAD_BEGIN_ALLOW;
+            result = (bool)((FIX::Session const *)arg1)->isRemoteAddressAllowed((std::string const &)*arg2);
             SWIG_PYTHON_THREAD_END_ALLOW;
           }
           return true;
@@ -159075,6 +159467,7 @@ static PyMethodDef SwigMethods[] = {
 	 { "DateTime_getFraction", _wrap_DateTime_getFraction, METH_VARARGS, NULL},
 	 { "DateTime_getWeekDay", _wrap_DateTime_getWeekDay, METH_O, NULL},
 	 { "DateTime_getTimeT", _wrap_DateTime_getTimeT, METH_O, NULL},
+	 { "DateTime_getTimePoint", _wrap_DateTime_getTimePoint, METH_O, NULL},
 	 { "DateTime_getTmUtc", _wrap_DateTime_getTmUtc, METH_O, NULL},
 	 { "DateTime_setYMD", _wrap_DateTime_setYMD, METH_VARARGS, NULL},
 	 { "DateTime_setHMS", _wrap_DateTime_setHMS, METH_VARARGS, NULL},
@@ -159259,6 +159652,7 @@ static PyMethodDef SwigMethods[] = {
 	 { "FieldMap_calculateString", _wrap_FieldMap_calculateString, METH_VARARGS, NULL},
 	 { "FieldMap_calculateLength", _wrap_FieldMap_calculateLength, METH_VARARGS, NULL},
 	 { "FieldMap_calculateTotal", _wrap_FieldMap_calculateTotal, METH_VARARGS, NULL},
+	 { "FieldMap_calculateLengthAndTotal", _wrap_FieldMap_calculateLengthAndTotal, METH_VARARGS, NULL},
 	 { "FieldMap_begin", _wrap_FieldMap_begin, METH_VARARGS, NULL},
 	 { "FieldMap_end", _wrap_FieldMap_end, METH_VARARGS, NULL},
 	 { "FieldMap_g_begin", _wrap_FieldMap_g_begin, METH_VARARGS, NULL},
@@ -159456,6 +159850,7 @@ static PyMethodDef SwigMethods[] = {
 	 { "Session_getAllowedRemoteAddresses", _wrap_Session_getAllowedRemoteAddresses, METH_O, NULL},
 	 { "Session_setAllowedRemoteAddresses", _wrap_Session_setAllowedRemoteAddresses, METH_VARARGS, NULL},
 	 { "Session_inAllowedRemoteAddresses", _wrap_Session_inAllowedRemoteAddresses, METH_VARARGS, NULL},
+	 { "Session_isRemoteAddressAllowed", _wrap_Session_isRemoteAddressAllowed, METH_VARARGS, NULL},
 	 { "Session_setResponder", _wrap_Session_setResponder, METH_VARARGS, NULL},
 	 { "Session_send", _wrap_Session_send, METH_VARARGS, NULL},
 	 { "Session_next", _wrap_Session_next, METH_VARARGS, NULL},
@@ -160280,6 +160675,7 @@ static swig_type_info _swigt__p_FIX__Exception = {"_p_FIX__Exception", "FIX::Exc
 static swig_type_info _swigt__p_FIX__FieldBase = {"_p_FIX__FieldBase", "FIX::FieldBase *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_FIX__FieldConvertError = {"_p_FIX__FieldConvertError", "FIX::FieldConvertError *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_FIX__FieldMap = {"_p_FIX__FieldMap", "FIX::FieldMap *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_FIX__FieldMap__LengthAndTotal = {"_p_FIX__FieldMap__LengthAndTotal", "FIX::FieldMap::LengthAndTotal *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_FIX__FieldNotFound = {"_p_FIX__FieldNotFound", "FIX::FieldNotFound *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_FIX__FileLog = {"_p_FIX__FileLog", "FIX::FileLog *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_FIX__FileLogFactory = {"_p_FIX__FileLogFactory", "FIX::FileLogFactory *", 0, 0, (void*)0, 0};
@@ -160381,6 +160777,7 @@ static swig_type_info _swigt__p_PGconn = {"_p_PGconn", "PGconn *", 0, 0, (void*)
 static swig_type_info _swigt__p_RSA = {"_p_RSA", "RSA *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_Responder = {"_p_Responder", "Responder *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_SessionID = {"_p_SessionID", "SessionID *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_SessionSchedule = {"_p_SessionSchedule", "SessionSchedule *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_SessionToPort = {"_p_SessionToPort", "SessionToPort *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_StringField = {"_p_StringField", "CountryField *|CurrencyField *|DataField *|DayOfMonthField *|ExchangeField *|LanguageField *|LocalMktDateField *|LocalMktTimeField *|MonthField *|MonthYearField *|MultipleCharValueField *|MultipleStringValueField *|MultipleValueStringField *|QidField *|QidRefField *|TzTimeOnlyField *|TzTimeStampField *|StringField *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_TimeRange = {"_p_TimeRange", "TimeRange *", 0, 0, (void*)0, 0};
@@ -160407,6 +160804,7 @@ static swig_type_info _swigt__p_signed_char = {"_p_signed_char", "int8_t *|int_f
 static swig_type_info _swigt__p_size_type = {"_p_size_type", "size_type *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_ssize_t = {"_p_ssize_t", "ssize_t *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__allocatorT_std__string_t = {"_p_std__allocatorT_std__string_t", "std::vector< std::string >::allocator_type *|std::allocator< std::string > *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_std__chrono__system_clock__time_point = {"_p_std__chrono__system_clock__time_point", "std::chrono::system_clock::time_point *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__functionT_FIX__UtcTimeStamp_fF_t = {"_p_std__functionT_FIX__UtcTimeStamp_fF_t", "std::function< FIX::UtcTimeStamp () > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__invalid_argument = {"_p_std__invalid_argument", "std::invalid_argument *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__istream = {"_p_std__istream", "std::istream *", 0, 0, (void*)0, 0};
@@ -160467,6 +160865,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_FIX__FieldBase,
   &_swigt__p_FIX__FieldConvertError,
   &_swigt__p_FIX__FieldMap,
+  &_swigt__p_FIX__FieldMap__LengthAndTotal,
   &_swigt__p_FIX__FieldNotFound,
   &_swigt__p_FIX__FileLog,
   &_swigt__p_FIX__FileLogFactory,
@@ -160568,6 +160967,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_RSA,
   &_swigt__p_Responder,
   &_swigt__p_SessionID,
+  &_swigt__p_SessionSchedule,
   &_swigt__p_SessionToPort,
   &_swigt__p_StringField,
   &_swigt__p_TimeRange,
@@ -160594,6 +160994,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_size_type,
   &_swigt__p_ssize_t,
   &_swigt__p_std__allocatorT_std__string_t,
+  &_swigt__p_std__chrono__system_clock__time_point,
   &_swigt__p_std__functionT_FIX__UtcTimeStamp_fF_t,
   &_swigt__p_std__invalid_argument,
   &_swigt__p_std__istream,
@@ -160654,6 +161055,7 @@ static swig_cast_info _swigc__p_FIX__Exception[] = {  {&_swigt__p_FIX__Exception
 static swig_cast_info _swigc__p_FIX__FieldBase[] = {  {&_swigt__p_FIX__FieldBase, 0, 0, 0},  {&_swigt__p_FIX__BeginString, _p_FIX__BeginStringTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__BoolField, _p_FIX__BoolFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__CharField, _p_FIX__CharFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__CheckSumField, _p_FIX__CheckSumFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__DoubleField, _p_FIX__DoubleFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__Int64Field, _p_FIX__Int64FieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__IntField, _p_FIX__IntFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__SenderCompID, _p_FIX__SenderCompIDTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__StringField, _p_FIX__StringFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__TargetCompID, _p_FIX__TargetCompIDTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__UInt64Field, _p_FIX__UInt64FieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__UtcDateField, _p_FIX__UtcDateFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__UtcTimeOnlyField, _p_FIX__UtcTimeOnlyFieldTo_p_FIX__FieldBase, 0, 0},  {&_swigt__p_FIX__UtcTimeStampField, _p_FIX__UtcTimeStampFieldTo_p_FIX__FieldBase, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_FIX__FieldConvertError[] = {  {&_swigt__p_FIX__FieldConvertError, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_FIX__FieldMap[] = {  {&_swigt__p_FIX__FieldMap, 0, 0, 0},  {&_swigt__p_FIX__Group, _p_FIX__GroupTo_p_FIX__FieldMap, 0, 0},  {&_swigt__p_FIX__Header, _p_FIX__HeaderTo_p_FIX__FieldMap, 0, 0},  {&_swigt__p_FIX__Message, _p_FIX__MessageTo_p_FIX__FieldMap, 0, 0},  {&_swigt__p_FIX__Trailer, _p_FIX__TrailerTo_p_FIX__FieldMap, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_FIX__FieldMap__LengthAndTotal[] = {  {&_swigt__p_FIX__FieldMap__LengthAndTotal, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_FIX__FieldNotFound[] = {  {&_swigt__p_FIX__FieldNotFound, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_FIX__FileLog[] = {  {&_swigt__p_FIX__FileLog, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_FIX__FileLogFactory[] = {  {&_swigt__p_FIX__FileLogFactory, 0, 0, 0},{0, 0, 0, 0}};
@@ -160755,6 +161157,7 @@ static swig_cast_info _swigc__p_PGconn[] = {  {&_swigt__p_PGconn, 0, 0, 0},{0, 0
 static swig_cast_info _swigc__p_RSA[] = {  {&_swigt__p_RSA, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_Responder[] = {  {&_swigt__p_Responder, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_SessionID[] = {  {&_swigt__p_SessionID, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_SessionSchedule[] = {  {&_swigt__p_SessionSchedule, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_SessionToPort[] = {  {&_swigt__p_SessionToPort, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_StringField[] = {  {&_swigt__p_StringField, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_TimeRange[] = {  {&_swigt__p_TimeRange, 0, 0, 0},{0, 0, 0, 0}};
@@ -160781,6 +161184,7 @@ static swig_cast_info _swigc__p_signed_char[] = {  {&_swigt__p_signed_char, 0, 0
 static swig_cast_info _swigc__p_size_type[] = {  {&_swigt__p_size_type, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_ssize_t[] = {  {&_swigt__p_ssize_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__allocatorT_std__string_t[] = {  {&_swigt__p_std__allocatorT_std__string_t, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_std__chrono__system_clock__time_point[] = {  {&_swigt__p_std__chrono__system_clock__time_point, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__functionT_FIX__UtcTimeStamp_fF_t[] = {  {&_swigt__p_std__functionT_FIX__UtcTimeStamp_fF_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__invalid_argument[] = {  {&_swigt__p_std__invalid_argument, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__istream[] = {  {&_swigt__p_std__istream, 0, 0, 0},{0, 0, 0, 0}};
@@ -160841,6 +161245,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_FIX__FieldBase,
   _swigc__p_FIX__FieldConvertError,
   _swigc__p_FIX__FieldMap,
+  _swigc__p_FIX__FieldMap__LengthAndTotal,
   _swigc__p_FIX__FieldNotFound,
   _swigc__p_FIX__FileLog,
   _swigc__p_FIX__FileLogFactory,
@@ -160942,6 +161347,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_RSA,
   _swigc__p_Responder,
   _swigc__p_SessionID,
+  _swigc__p_SessionSchedule,
   _swigc__p_SessionToPort,
   _swigc__p_StringField,
   _swigc__p_TimeRange,
@@ -160968,6 +161374,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_size_type,
   _swigc__p_ssize_t,
   _swigc__p_std__allocatorT_std__string_t,
+  _swigc__p_std__chrono__system_clock__time_point,
   _swigc__p_std__functionT_FIX__UtcTimeStamp_fF_t,
   _swigc__p_std__invalid_argument,
   _swigc__p_std__istream,
@@ -162748,9 +163155,30 @@ SWIG_init(void) {
   SWIG_addvarlink(globals, "CorporateAction_CUSIP", Swig_var_CorporateAction_CUSIP_get, Swig_var_CorporateAction_CUSIP_set);
   SWIG_addvarlink(globals, "CorporateAction_LEAP_ROLLOVER", Swig_var_CorporateAction_LEAP_ROLLOVER_get, Swig_var_CorporateAction_LEAP_ROLLOVER_set);
   SWIG_addvarlink(globals, "CorporateAction_SUCCESSION_EVENT", Swig_var_CorporateAction_SUCCESSION_EVENT_get, Swig_var_CorporateAction_SUCCESSION_EVENT_set);
-  SWIG_addvarlink(globals, "QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED", Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_get, Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_set);
-  SWIG_addvarlink(globals, "QuoteAckStatus_ACCEPTED", Swig_var_QuoteAckStatus_ACCEPTED_get, Swig_var_QuoteAckStatus_ACCEPTED_set);
-  SWIG_addvarlink(globals, "QuoteAckStatus_REJECTED", Swig_var_QuoteAckStatus_REJECTED_get, Swig_var_QuoteAckStatus_REJECTED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_ACCEPTED", Swig_var_QuoteStatus_ACCEPTED_get, Swig_var_QuoteStatus_ACCEPTED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCEL_FOR_SYMBOL", Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_get, Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_FOR_SECURITY_TYPE", Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_get, Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_FOR_UNDERLYING", Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_get, Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_ALL", Swig_var_QuoteStatus_CANCELED_ALL_get, Swig_var_QuoteStatus_CANCELED_ALL_set);
+  SWIG_addvarlink(globals, "QuoteStatus_REJECTED", Swig_var_QuoteStatus_REJECTED_get, Swig_var_QuoteStatus_REJECTED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_REMOVED_FROM_MARKET", Swig_var_QuoteStatus_REMOVED_FROM_MARKET_get, Swig_var_QuoteStatus_REMOVED_FROM_MARKET_set);
+  SWIG_addvarlink(globals, "QuoteStatus_PENDING", Swig_var_QuoteStatus_PENDING_get, Swig_var_QuoteStatus_PENDING_set);
+  SWIG_addvarlink(globals, "QuoteStatus_QUOTE_NOT_FOUND", Swig_var_QuoteStatus_QUOTE_NOT_FOUND_get, Swig_var_QuoteStatus_QUOTE_NOT_FOUND_set);
+  SWIG_addvarlink(globals, "QuoteStatus_QUERY", Swig_var_QuoteStatus_QUERY_get, Swig_var_QuoteStatus_QUERY_set);
+  SWIG_addvarlink(globals, "QuoteStatus_EXPIRED", Swig_var_QuoteStatus_EXPIRED_get, Swig_var_QuoteStatus_EXPIRED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_PASS", Swig_var_QuoteStatus_PASS_get, Swig_var_QuoteStatus_PASS_set);
+  SWIG_addvarlink(globals, "QuoteStatus_LOCKED_MARKET_WARNING", Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_get, Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CROSS_MARKET_WARNING", Swig_var_QuoteStatus_CROSS_MARKET_WARNING_get, Swig_var_QuoteStatus_CROSS_MARKET_WARNING_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET", Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_get, Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET", Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_get, Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_set);
+  SWIG_addvarlink(globals, "QuoteStatus_ACTIVE", Swig_var_QuoteStatus_ACTIVE_get, Swig_var_QuoteStatus_ACTIVE_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CANCELED", Swig_var_QuoteStatus_CANCELED_get, Swig_var_QuoteStatus_CANCELED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT", Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_get, Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_set);
+  SWIG_addvarlink(globals, "QuoteStatus_PENDING_END_TRADE", Swig_var_QuoteStatus_PENDING_END_TRADE_get, Swig_var_QuoteStatus_PENDING_END_TRADE_set);
+  SWIG_addvarlink(globals, "QuoteStatus_TOO_LATE_TO_END", Swig_var_QuoteStatus_TOO_LATE_TO_END_get, Swig_var_QuoteStatus_TOO_LATE_TO_END_set);
+  SWIG_addvarlink(globals, "QuoteStatus_TRADED", Swig_var_QuoteStatus_TRADED_get, Swig_var_QuoteStatus_TRADED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_TRADED_AND_REMOVED", Swig_var_QuoteStatus_TRADED_AND_REMOVED_get, Swig_var_QuoteStatus_TRADED_AND_REMOVED_set);
+  SWIG_addvarlink(globals, "QuoteStatus_CONTRACT_TERMINATES", Swig_var_QuoteStatus_CONTRACT_TERMINATES_get, Swig_var_QuoteStatus_CONTRACT_TERMINATES_set);
   SWIG_addvarlink(globals, "QuoteCancelType_CANCEL_FOR_ONE_OR_MORE_SECURITIES", Swig_var_QuoteCancelType_CANCEL_FOR_ONE_OR_MORE_SECURITIES_get, Swig_var_QuoteCancelType_CANCEL_FOR_ONE_OR_MORE_SECURITIES_set);
   SWIG_addvarlink(globals, "QuoteCancelType_CANCEL_FOR_SECURITY_TYPE", Swig_var_QuoteCancelType_CANCEL_FOR_SECURITY_TYPE_get, Swig_var_QuoteCancelType_CANCEL_FOR_SECURITY_TYPE_set);
   SWIG_addvarlink(globals, "QuoteCancelType_CANCEL_FOR_UNDERLYING_SECURITY", Swig_var_QuoteCancelType_CANCEL_FOR_UNDERLYING_SECURITY_get, Swig_var_QuoteCancelType_CANCEL_FOR_UNDERLYING_SECURITY_set);
@@ -163231,7 +163659,7 @@ SWIG_init(void) {
   SWIG_addvarlink(globals, "YieldType_YIELD_TO_SHORTEST_AVERAGE", Swig_var_YieldType_YIELD_TO_SHORTEST_AVERAGE_get, Swig_var_YieldType_YIELD_TO_SHORTEST_AVERAGE_set);
   SWIG_addvarlink(globals, "YieldType_SIMPLE_YIELD", Swig_var_YieldType_SIMPLE_YIELD_get, Swig_var_YieldType_SIMPLE_YIELD_set);
   SWIG_addvarlink(globals, "YieldType_YIELD_TO_TENDER_DATE", Swig_var_YieldType_YIELD_TO_TENDER_DATE_get, Swig_var_YieldType_YIELD_TO_TENDER_DATE_set);
-  SWIG_addvarlink(globals, "YieldType_YIELD_VALUE_OF32NDS", Swig_var_YieldType_YIELD_VALUE_OF32NDS_get, Swig_var_YieldType_YIELD_VALUE_OF32NDS_set);
+  SWIG_addvarlink(globals, "YieldType_FIX4n_YIELD_VALUE_OF32NDS", Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_get, Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_set);
   SWIG_addvarlink(globals, "YieldType_YIELD_TO_WORST", Swig_var_YieldType_YIELD_TO_WORST_get, Swig_var_YieldType_YIELD_TO_WORST_set);
   SWIG_addvarlink(globals, "YieldType_TAX_EQUIVALENT_YIELD", Swig_var_YieldType_TAX_EQUIVALENT_YIELD_get, Swig_var_YieldType_TAX_EQUIVALENT_YIELD_set);
   SWIG_addvarlink(globals, "YieldType_ANNUAL_YIELD", Swig_var_YieldType_ANNUAL_YIELD_get, Swig_var_YieldType_ANNUAL_YIELD_set);
@@ -163254,33 +163682,9 @@ SWIG_init(void) {
   SWIG_addvarlink(globals, "YieldType_MOST_RECENT_CLOSING_YIELD", Swig_var_YieldType_MOST_RECENT_CLOSING_YIELD_get, Swig_var_YieldType_MOST_RECENT_CLOSING_YIELD_set);
   SWIG_addvarlink(globals, "YieldType_CLOSING_YIELD_MOST_RECENT_MONTH", Swig_var_YieldType_CLOSING_YIELD_MOST_RECENT_MONTH_get, Swig_var_YieldType_CLOSING_YIELD_MOST_RECENT_MONTH_set);
   SWIG_addvarlink(globals, "YieldType_CLOSING_YIELD", Swig_var_YieldType_CLOSING_YIELD_get, Swig_var_YieldType_CLOSING_YIELD_set);
-  SWIG_addvarlink(globals, "YieldType_FIX4n_YIELD_VALUE_OF32NDS", Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_get, Swig_var_YieldType_FIX4n_YIELD_VALUE_OF32NDS_set);
+  SWIG_addvarlink(globals, "YieldType_YIELD_VALUE_OF32NDS", Swig_var_YieldType_YIELD_VALUE_OF32NDS_get, Swig_var_YieldType_YIELD_VALUE_OF32NDS_set);
   SWIG_addvarlink(globals, "TradedFlatSwitch_NO", Swig_var_TradedFlatSwitch_NO_get, Swig_var_TradedFlatSwitch_NO_set);
   SWIG_addvarlink(globals, "TradedFlatSwitch_YES", Swig_var_TradedFlatSwitch_YES_get, Swig_var_TradedFlatSwitch_YES_set);
-  SWIG_addvarlink(globals, "QuoteStatus_REMOVED_FROM_MARKET", Swig_var_QuoteStatus_REMOVED_FROM_MARKET_get, Swig_var_QuoteStatus_REMOVED_FROM_MARKET_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCEL_FOR_SYMBOL", Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_get, Swig_var_QuoteStatus_CANCEL_FOR_SYMBOL_set);
-  SWIG_addvarlink(globals, "QuoteStatus_PENDING", Swig_var_QuoteStatus_PENDING_get, Swig_var_QuoteStatus_PENDING_set);
-  SWIG_addvarlink(globals, "QuoteStatus_QUOTE_NOT_FOUND", Swig_var_QuoteStatus_QUOTE_NOT_FOUND_get, Swig_var_QuoteStatus_QUOTE_NOT_FOUND_set);
-  SWIG_addvarlink(globals, "QuoteStatus_QUERY", Swig_var_QuoteStatus_QUERY_get, Swig_var_QuoteStatus_QUERY_set);
-  SWIG_addvarlink(globals, "QuoteStatus_EXPIRED", Swig_var_QuoteStatus_EXPIRED_get, Swig_var_QuoteStatus_EXPIRED_set);
-  SWIG_addvarlink(globals, "QuoteStatus_REJECTED", Swig_var_QuoteStatus_REJECTED_get, Swig_var_QuoteStatus_REJECTED_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_ALL", Swig_var_QuoteStatus_CANCELED_ALL_get, Swig_var_QuoteStatus_CANCELED_ALL_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_FOR_UNDERLYING", Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_get, Swig_var_QuoteStatus_CANCELED_FOR_UNDERLYING_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_FOR_SECURITY_TYPE", Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_get, Swig_var_QuoteStatus_CANCELED_FOR_SECURITY_TYPE_set);
-  SWIG_addvarlink(globals, "QuoteStatus_ACCEPTED", Swig_var_QuoteStatus_ACCEPTED_get, Swig_var_QuoteStatus_ACCEPTED_set);
-  SWIG_addvarlink(globals, "QuoteStatus_PASS", Swig_var_QuoteStatus_PASS_get, Swig_var_QuoteStatus_PASS_set);
-  SWIG_addvarlink(globals, "QuoteStatus_LOCKED_MARKET_WARNING", Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_get, Swig_var_QuoteStatus_LOCKED_MARKET_WARNING_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CROSS_MARKET_WARNING", Swig_var_QuoteStatus_CROSS_MARKET_WARNING_get, Swig_var_QuoteStatus_CROSS_MARKET_WARNING_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET", Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_get, Swig_var_QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET", Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_get, Swig_var_QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET_set);
-  SWIG_addvarlink(globals, "QuoteStatus_ACTIVE", Swig_var_QuoteStatus_ACTIVE_get, Swig_var_QuoteStatus_ACTIVE_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CANCELED", Swig_var_QuoteStatus_CANCELED_get, Swig_var_QuoteStatus_CANCELED_set);
-  SWIG_addvarlink(globals, "QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT", Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_get, Swig_var_QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT_set);
-  SWIG_addvarlink(globals, "QuoteStatus_PENDING_END_TRADE", Swig_var_QuoteStatus_PENDING_END_TRADE_get, Swig_var_QuoteStatus_PENDING_END_TRADE_set);
-  SWIG_addvarlink(globals, "QuoteStatus_TOO_LATE_TO_END", Swig_var_QuoteStatus_TOO_LATE_TO_END_get, Swig_var_QuoteStatus_TOO_LATE_TO_END_set);
-  SWIG_addvarlink(globals, "QuoteStatus_TRADED", Swig_var_QuoteStatus_TRADED_get, Swig_var_QuoteStatus_TRADED_set);
-  SWIG_addvarlink(globals, "QuoteStatus_TRADED_AND_REMOVED", Swig_var_QuoteStatus_TRADED_AND_REMOVED_get, Swig_var_QuoteStatus_TRADED_AND_REMOVED_set);
-  SWIG_addvarlink(globals, "QuoteStatus_CONTRACT_TERMINATES", Swig_var_QuoteStatus_CONTRACT_TERMINATES_get, Swig_var_QuoteStatus_CONTRACT_TERMINATES_set);
   SWIG_addvarlink(globals, "PartyIDSource_CHINESE_INVESTOR_ID", Swig_var_PartyIDSource_CHINESE_INVESTOR_ID_get, Swig_var_PartyIDSource_CHINESE_INVESTOR_ID_set);
   SWIG_addvarlink(globals, "PartyIDSource_US_EMPLOYER_OR_TAX_ID_NUMBER", Swig_var_PartyIDSource_US_EMPLOYER_OR_TAX_ID_NUMBER_get, Swig_var_PartyIDSource_US_EMPLOYER_OR_TAX_ID_NUMBER_set);
   SWIG_addvarlink(globals, "PartyIDSource_AUSTRALIAN_TAX_FILE_NUMBER", Swig_var_PartyIDSource_AUSTRALIAN_TAX_FILE_NUMBER_get, Swig_var_PartyIDSource_AUSTRALIAN_TAX_FILE_NUMBER_set);
@@ -163759,13 +164163,13 @@ SWIG_init(void) {
   SWIG_addvarlink(globals, "MatchType_FIX50ONLY_CROSS_AUCTION", Swig_var_MatchType_FIX50ONLY_CROSS_AUCTION_get, Swig_var_MatchType_FIX50ONLY_CROSS_AUCTION_set);
   SWIG_addvarlink(globals, "MatchType_FIX50ONLY_COUNTER_ORDER_SELECTION", Swig_var_MatchType_FIX50ONLY_COUNTER_ORDER_SELECTION_get, Swig_var_MatchType_FIX50ONLY_COUNTER_ORDER_SELECTION_set);
   SWIG_addvarlink(globals, "MatchType_FIX50ONLY_CALL_AUCTION", Swig_var_MatchType_FIX50ONLY_CALL_AUCTION_get, Swig_var_MatchType_FIX50ONLY_CALL_AUCTION_set);
-  SWIG_addvarlink(globals, "MatchType_CROSS_AUCTION", Swig_var_MatchType_CROSS_AUCTION_get, Swig_var_MatchType_CROSS_AUCTION_set);
-  SWIG_addvarlink(globals, "MatchType_COUNTER_ORDER_SELECTION", Swig_var_MatchType_COUNTER_ORDER_SELECTION_get, Swig_var_MatchType_COUNTER_ORDER_SELECTION_set);
-  SWIG_addvarlink(globals, "MatchType_CALL_AUCTION", Swig_var_MatchType_CALL_AUCTION_get, Swig_var_MatchType_CALL_AUCTION_set);
   SWIG_addvarlink(globals, "MatchType_ONE_PARTY_TRADE_REPORT", Swig_var_MatchType_ONE_PARTY_TRADE_REPORT_get, Swig_var_MatchType_ONE_PARTY_TRADE_REPORT_set);
   SWIG_addvarlink(globals, "MatchType_TWO_PARTY_TRADE_REPORT", Swig_var_MatchType_TWO_PARTY_TRADE_REPORT_get, Swig_var_MatchType_TWO_PARTY_TRADE_REPORT_set);
   SWIG_addvarlink(globals, "MatchType_CONFIRMED_TRADE_REPORT", Swig_var_MatchType_CONFIRMED_TRADE_REPORT_get, Swig_var_MatchType_CONFIRMED_TRADE_REPORT_set);
   SWIG_addvarlink(globals, "MatchType_AUTO_MATCH", Swig_var_MatchType_AUTO_MATCH_get, Swig_var_MatchType_AUTO_MATCH_set);
+  SWIG_addvarlink(globals, "MatchType_CROSS_AUCTION", Swig_var_MatchType_CROSS_AUCTION_get, Swig_var_MatchType_CROSS_AUCTION_set);
+  SWIG_addvarlink(globals, "MatchType_COUNTER_ORDER_SELECTION", Swig_var_MatchType_COUNTER_ORDER_SELECTION_get, Swig_var_MatchType_COUNTER_ORDER_SELECTION_set);
+  SWIG_addvarlink(globals, "MatchType_CALL_AUCTION", Swig_var_MatchType_CALL_AUCTION_get, Swig_var_MatchType_CALL_AUCTION_set);
   SWIG_addvarlink(globals, "MatchType_ISSUING", Swig_var_MatchType_ISSUING_get, Swig_var_MatchType_ISSUING_set);
   SWIG_addvarlink(globals, "MatchType_SYSTEMATIC_INTERNALISER", Swig_var_MatchType_SYSTEMATIC_INTERNALISER_get, Swig_var_MatchType_SYSTEMATIC_INTERNALISER_set);
   SWIG_addvarlink(globals, "MatchType_AUTO_MATCH_LAST_LOOK", Swig_var_MatchType_AUTO_MATCH_LAST_LOOK_get, Swig_var_MatchType_AUTO_MATCH_LAST_LOOK_set);
@@ -165971,6 +166375,9 @@ SWIG_init(void) {
   SWIG_addvarlink(globals, "RelatedPositionIDSource_POS_MAINT_RPT_ID", Swig_var_RelatedPositionIDSource_POS_MAINT_RPT_ID_get, Swig_var_RelatedPositionIDSource_POS_MAINT_RPT_ID_set);
   SWIG_addvarlink(globals, "RelatedPositionIDSource_TRANSFER_ID", Swig_var_RelatedPositionIDSource_TRANSFER_ID_get, Swig_var_RelatedPositionIDSource_TRANSFER_ID_set);
   SWIG_addvarlink(globals, "RelatedPositionIDSource_POSITION_ENTITY_ID", Swig_var_RelatedPositionIDSource_POSITION_ENTITY_ID_get, Swig_var_RelatedPositionIDSource_POSITION_ENTITY_ID_set);
+  SWIG_addvarlink(globals, "QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED", Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_get, Swig_var_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_set);
+  SWIG_addvarlink(globals, "QuoteAckStatus_ACCEPTED", Swig_var_QuoteAckStatus_ACCEPTED_get, Swig_var_QuoteAckStatus_ACCEPTED_set);
+  SWIG_addvarlink(globals, "QuoteAckStatus_REJECTED", Swig_var_QuoteAckStatus_REJECTED_get, Swig_var_QuoteAckStatus_REJECTED_set);
   SWIG_addvarlink(globals, "ValueCheckType_PRICE_CHECK", Swig_var_ValueCheckType_PRICE_CHECK_get, Swig_var_ValueCheckType_PRICE_CHECK_set);
   SWIG_addvarlink(globals, "ValueCheckType_NOTIONAL_VALUE_CHECK", Swig_var_ValueCheckType_NOTIONAL_VALUE_CHECK_get, Swig_var_ValueCheckType_NOTIONAL_VALUE_CHECK_set);
   SWIG_addvarlink(globals, "ValueCheckType_QUANTITY_CHECK", Swig_var_ValueCheckType_QUANTITY_CHECK_get, Swig_var_ValueCheckType_QUANTITY_CHECK_set);

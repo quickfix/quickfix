@@ -1,4 +1,5 @@
 require "PrintFile"
+require "NameClash"
 
 class Aggregator
   def initialize
@@ -59,7 +60,11 @@ class Aggregator
 
   def fields(name, number, type, values)
     if (@fields.has_key?(name))
+      NameClash.check(name, @fields[name]["number"], number)
       oldValues = @fields[name]["values"]
+      values.each { |description, enum|
+        NameClash.check("#{name}_#{description}", oldValues[description], enum)
+      }
       values = oldValues.merge!(values)
     end
 

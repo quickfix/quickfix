@@ -75,3 +75,7 @@ compile_commands.json
 *.vcxproj.filters
 *.sln
 *.swp
+
+# FIX Repositories, see spec/generate_spec.rb
+/spec/Unified/
+/spec/Latest/

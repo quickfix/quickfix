@@ -704,6 +704,9 @@ class DateTime(object):
     def getTimeT(self):
         return _quickfix.DateTime_getTimeT(self)
 
+    def getTimePoint(self):
+        return _quickfix.DateTime_getTimePoint(self)
+
     def getTmUtc(self):
         return _quickfix.DateTime_getTmUtc(self)
 
@@ -1269,6 +1272,9 @@ class FieldMap(object):
 
     def calculateTotal(self, *args):
         return _quickfix.FieldMap_calculateTotal(self, *args)
+
+    def calculateLengthAndTotal(self, *args):
+        return _quickfix.FieldMap_calculateLengthAndTotal(self, *args)
 
     def begin(self, *args):
         return _quickfix.FieldMap_begin(self, *args)
@@ -2771,9 +2777,30 @@ CorporateAction_SYMBOL_CONVERSION = cvar.CorporateAction_SYMBOL_CONVERSION
 CorporateAction_CUSIP = cvar.CorporateAction_CUSIP
 CorporateAction_LEAP_ROLLOVER = cvar.CorporateAction_LEAP_ROLLOVER
 CorporateAction_SUCCESSION_EVENT = cvar.CorporateAction_SUCCESSION_EVENT
-QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED = cvar.QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED
-QuoteAckStatus_ACCEPTED = cvar.QuoteAckStatus_ACCEPTED
-QuoteAckStatus_REJECTED = cvar.QuoteAckStatus_REJECTED
+QuoteStatus_ACCEPTED = cvar.QuoteStatus_ACCEPTED
+QuoteStatus_CANCEL_FOR_SYMBOL = cvar.QuoteStatus_CANCEL_FOR_SYMBOL
+QuoteStatus_CANCELED_FOR_SECURITY_TYPE = cvar.QuoteStatus_CANCELED_FOR_SECURITY_TYPE
+QuoteStatus_CANCELED_FOR_UNDERLYING = cvar.QuoteStatus_CANCELED_FOR_UNDERLYING
+QuoteStatus_CANCELED_ALL = cvar.QuoteStatus_CANCELED_ALL
+QuoteStatus_REJECTED = cvar.QuoteStatus_REJECTED
+QuoteStatus_REMOVED_FROM_MARKET = cvar.QuoteStatus_REMOVED_FROM_MARKET
+QuoteStatus_PENDING = cvar.QuoteStatus_PENDING
+QuoteStatus_QUOTE_NOT_FOUND = cvar.QuoteStatus_QUOTE_NOT_FOUND
+QuoteStatus_QUERY = cvar.QuoteStatus_QUERY
+QuoteStatus_EXPIRED = cvar.QuoteStatus_EXPIRED
+QuoteStatus_PASS = cvar.QuoteStatus_PASS
+QuoteStatus_LOCKED_MARKET_WARNING = cvar.QuoteStatus_LOCKED_MARKET_WARNING
+QuoteStatus_CROSS_MARKET_WARNING = cvar.QuoteStatus_CROSS_MARKET_WARNING
+QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET = cvar.QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET
+QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET = cvar.QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET
+QuoteStatus_ACTIVE = cvar.QuoteStatus_ACTIVE
+QuoteStatus_CANCELED = cvar.QuoteStatus_CANCELED
+QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT = cvar.QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT
+QuoteStatus_PENDING_END_TRADE = cvar.QuoteStatus_PENDING_END_TRADE
+QuoteStatus_TOO_LATE_TO_END = cvar.QuoteStatus_TOO_LATE_TO_END
+QuoteStatus_TRADED = cvar.QuoteStatus_TRADED
+QuoteStatus_TRADED_AND_REMOVED = cvar.QuoteStatus_TRADED_AND_REMOVED
+QuoteStatus_CONTRACT_TERMINATES = cvar.QuoteStatus_CONTRACT_TERMINATES
 QuoteCancelType_CANCEL_FOR_ONE_OR_MORE_SECURITIES = cvar.QuoteCancelType_CANCEL_FOR_ONE_OR_MORE_SECURITIES
 QuoteCancelType_CANCEL_FOR_SECURITY_TYPE = cvar.QuoteCancelType_CANCEL_FOR_SECURITY_TYPE
 QuoteCancelType_CANCEL_FOR_UNDERLYING_SECURITY = cvar.QuoteCancelType_CANCEL_FOR_UNDERLYING_SECURITY
@@ -3254,7 +3281,7 @@ YieldType_YIELD_TO_SHORTEST_AVERAGE_LIFE = cvar.YieldType_YIELD_TO_SHORTEST_AVER
 YieldType_YIELD_TO_SHORTEST_AVERAGE = cvar.YieldType_YIELD_TO_SHORTEST_AVERAGE
 YieldType_SIMPLE_YIELD = cvar.YieldType_SIMPLE_YIELD
 YieldType_YIELD_TO_TENDER_DATE = cvar.YieldType_YIELD_TO_TENDER_DATE
-YieldType_YIELD_VALUE_OF32NDS = cvar.YieldType_YIELD_VALUE_OF32NDS
+YieldType_FIX4n_YIELD_VALUE_OF32NDS = cvar.YieldType_FIX4n_YIELD_VALUE_OF32NDS
 YieldType_YIELD_TO_WORST = cvar.YieldType_YIELD_TO_WORST
 YieldType_TAX_EQUIVALENT_YIELD = cvar.YieldType_TAX_EQUIVALENT_YIELD
 YieldType_ANNUAL_YIELD = cvar.YieldType_ANNUAL_YIELD
@@ -3277,33 +3304,9 @@ YieldType_CLOSING_YIELD_MOST_RECENT_QUARTER = cvar.YieldType_CLOSING_YIELD_MOST_
 YieldType_MOST_RECENT_CLOSING_YIELD = cvar.YieldType_MOST_RECENT_CLOSING_YIELD
 YieldType_CLOSING_YIELD_MOST_RECENT_MONTH = cvar.YieldType_CLOSING_YIELD_MOST_RECENT_MONTH
 YieldType_CLOSING_YIELD = cvar.YieldType_CLOSING_YIELD
-YieldType_FIX4n_YIELD_VALUE_OF32NDS = cvar.YieldType_FIX4n_YIELD_VALUE_OF32NDS
+YieldType_YIELD_VALUE_OF32NDS = cvar.YieldType_YIELD_VALUE_OF32NDS
 TradedFlatSwitch_NO = cvar.TradedFlatSwitch_NO
 TradedFlatSwitch_YES = cvar.TradedFlatSwitch_YES
-QuoteStatus_REMOVED_FROM_MARKET = cvar.QuoteStatus_REMOVED_FROM_MARKET
-QuoteStatus_CANCEL_FOR_SYMBOL = cvar.QuoteStatus_CANCEL_FOR_SYMBOL
-QuoteStatus_PENDING = cvar.QuoteStatus_PENDING
-QuoteStatus_QUOTE_NOT_FOUND = cvar.QuoteStatus_QUOTE_NOT_FOUND
-QuoteStatus_QUERY = cvar.QuoteStatus_QUERY
-QuoteStatus_EXPIRED = cvar.QuoteStatus_EXPIRED
-QuoteStatus_REJECTED = cvar.QuoteStatus_REJECTED
-QuoteStatus_CANCELED_ALL = cvar.QuoteStatus_CANCELED_ALL
-QuoteStatus_CANCELED_FOR_UNDERLYING = cvar.QuoteStatus_CANCELED_FOR_UNDERLYING
-QuoteStatus_CANCELED_FOR_SECURITY_TYPE = cvar.QuoteStatus_CANCELED_FOR_SECURITY_TYPE
-QuoteStatus_ACCEPTED = cvar.QuoteStatus_ACCEPTED
-QuoteStatus_PASS = cvar.QuoteStatus_PASS
-QuoteStatus_LOCKED_MARKET_WARNING = cvar.QuoteStatus_LOCKED_MARKET_WARNING
-QuoteStatus_CROSS_MARKET_WARNING = cvar.QuoteStatus_CROSS_MARKET_WARNING
-QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET = cvar.QuoteStatus_CANCELED_DUE_TO_LOCK_MARKET
-QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET = cvar.QuoteStatus_CANCELED_DUE_TO_CROSS_MARKET
-QuoteStatus_ACTIVE = cvar.QuoteStatus_ACTIVE
-QuoteStatus_CANCELED = cvar.QuoteStatus_CANCELED
-QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT = cvar.QuoteStatus_UNSOLICITED_QUOTE_REPLENISHMENT
-QuoteStatus_PENDING_END_TRADE = cvar.QuoteStatus_PENDING_END_TRADE
-QuoteStatus_TOO_LATE_TO_END = cvar.QuoteStatus_TOO_LATE_TO_END
-QuoteStatus_TRADED = cvar.QuoteStatus_TRADED
-QuoteStatus_TRADED_AND_REMOVED = cvar.QuoteStatus_TRADED_AND_REMOVED
-QuoteStatus_CONTRACT_TERMINATES = cvar.QuoteStatus_CONTRACT_TERMINATES
 PartyIDSource_CHINESE_INVESTOR_ID = cvar.PartyIDSource_CHINESE_INVESTOR_ID
 PartyIDSource_US_EMPLOYER_OR_TAX_ID_NUMBER = cvar.PartyIDSource_US_EMPLOYER_OR_TAX_ID_NUMBER
 PartyIDSource_AUSTRALIAN_TAX_FILE_NUMBER = cvar.PartyIDSource_AUSTRALIAN_TAX_FILE_NUMBER
@@ -3782,13 +3785,13 @@ MatchType_FIX50ONLY_CONTINUOUS_AUTO_MATCH = cvar.MatchType_FIX50ONLY_CONTINUOUS_
 MatchType_FIX50ONLY_CROSS_AUCTION = cvar.MatchType_FIX50ONLY_CROSS_AUCTION
 MatchType_FIX50ONLY_COUNTER_ORDER_SELECTION = cvar.MatchType_FIX50ONLY_COUNTER_ORDER_SELECTION
 MatchType_FIX50ONLY_CALL_AUCTION = cvar.MatchType_FIX50ONLY_CALL_AUCTION
-MatchType_CROSS_AUCTION = cvar.MatchType_CROSS_AUCTION
-MatchType_COUNTER_ORDER_SELECTION = cvar.MatchType_COUNTER_ORDER_SELECTION
-MatchType_CALL_AUCTION = cvar.MatchType_CALL_AUCTION
 MatchType_ONE_PARTY_TRADE_REPORT = cvar.MatchType_ONE_PARTY_TRADE_REPORT
 MatchType_TWO_PARTY_TRADE_REPORT = cvar.MatchType_TWO_PARTY_TRADE_REPORT
 MatchType_CONFIRMED_TRADE_REPORT = cvar.MatchType_CONFIRMED_TRADE_REPORT
 MatchType_AUTO_MATCH = cvar.MatchType_AUTO_MATCH
+MatchType_CROSS_AUCTION = cvar.MatchType_CROSS_AUCTION
+MatchType_COUNTER_ORDER_SELECTION = cvar.MatchType_COUNTER_ORDER_SELECTION
+MatchType_CALL_AUCTION = cvar.MatchType_CALL_AUCTION
 MatchType_ISSUING = cvar.MatchType_ISSUING
 MatchType_SYSTEMATIC_INTERNALISER = cvar.MatchType_SYSTEMATIC_INTERNALISER
 MatchType_AUTO_MATCH_LAST_LOOK = cvar.MatchType_AUTO_MATCH_LAST_LOOK
@@ -5994,6 +5997,9 @@ RelatedTradeIDSource_REGULATORY_TRADE_ID = cvar.RelatedTradeIDSource_REGULATORY_
 RelatedPositionIDSource_POS_MAINT_RPT_ID = cvar.RelatedPositionIDSource_POS_MAINT_RPT_ID
 RelatedPositionIDSource_TRANSFER_ID = cvar.RelatedPositionIDSource_TRANSFER_ID
 RelatedPositionIDSource_POSITION_ENTITY_ID = cvar.RelatedPositionIDSource_POSITION_ENTITY_ID
+QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED = cvar.QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED
+QuoteAckStatus_ACCEPTED = cvar.QuoteAckStatus_ACCEPTED
+QuoteAckStatus_REJECTED = cvar.QuoteAckStatus_REJECTED
 ValueCheckType_PRICE_CHECK = cvar.ValueCheckType_PRICE_CHECK
 ValueCheckType_NOTIONAL_VALUE_CHECK = cvar.ValueCheckType_NOTIONAL_VALUE_CHECK
 ValueCheckType_QUANTITY_CHECK = cvar.ValueCheckType_QUANTITY_CHECK
@@ -7783,6 +7789,9 @@ class Session(object):
     def inAllowedRemoteAddresses(self, value):
         return _quickfix.Session_inAllowedRemoteAddresses(self, value)
 
+    def isRemoteAddressAllowed(self, remoteAddress):
+        return _quickfix.Session_isRemoteAddressAllowed(self, remoteAddress)
+
     def setResponder(self, pR):
         return _quickfix.Session_setResponder(self, pR)
 
@@ -8580,9 +8589,6 @@ class SSLSocketAcceptorBase(Acceptor):
 
 # Register SSLSocketAcceptorBase in _quickfix:
 _quickfix.SSLSocketAcceptorBase_swigregister(SSLSocketAcceptorBase)
-SSL_HANDSHAKE_FAILED = _quickfix.SSL_HANDSHAKE_FAILED
-SSL_HANDSHAKE_SUCCEDED = _quickfix.SSL_HANDSHAKE_SUCCEDED
-SSL_HANDSHAKE_IN_PROGRESS = _quickfix.SSL_HANDSHAKE_IN_PROGRESS
 class SSLSocketInitiatorBase(Initiator):
     thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
     __repr__ = _swig_repr
@@ -8606,6 +8612,9 @@ class SSLSocketInitiatorBase(Initiator):
 
 # Register SSLSocketInitiatorBase in _quickfix:
 _quickfix.SSLSocketInitiatorBase_swigregister(SSLSocketInitiatorBase)
+SSL_HANDSHAKE_FAILED = _quickfix.SSL_HANDSHAKE_FAILED
+SSL_HANDSHAKE_SUCCEDED = _quickfix.SSL_HANDSHAKE_SUCCEDED
+SSL_HANDSHAKE_IN_PROGRESS = _quickfix.SSL_HANDSHAKE_IN_PROGRESS
 class DatabaseConnectionID(object):
     thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
     __repr__ = _swig_repr
@@ -11198,12 +11207,12 @@ class NoQuoteSets(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 296, data)
 
-class QuoteAckStatus(quickfix.IntField):
+class QuoteStatus(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 1865)
+			quickfix.IntField.__init__(self, 297)
 		else:
-			quickfix.IntField.__init__(self, 1865, data)
+			quickfix.IntField.__init__(self, 297, data)
 
 class QuoteCancelType(quickfix.IntField):
 	def __init__(self, data = None):
@@ -12513,13 +12522,6 @@ class BasisFeaturePrice(quickfix.DoubleField):
 			quickfix.DoubleField.__init__(self, 260)
 		else:
 			quickfix.DoubleField.__init__(self, 260, data)
-
-class QuoteStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 297)
-		else:
-			quickfix.IntField.__init__(self, 297, data)
 
 class UnderlyingSecurityIDSource(quickfix.StringField):
 	def __init__(self, data = None):
@@ -22334,6 +22336,13 @@ class RelatedPositionDate(quickfix.StringField):
 			quickfix.StringField.__init__(self, 1864)
 		else:
 			quickfix.StringField.__init__(self, 1864, data)
+
+class QuoteAckStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1865)
+		else:
+			quickfix.IntField.__init__(self, 1865, data)
 
 class OfferID(quickfix.StringField):
 	def __init__(self, data = None):
