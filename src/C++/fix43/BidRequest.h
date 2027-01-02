@@ -23,7 +23,7 @@ namespace FIX43
       const FIX::BidRequestTransType& aBidRequestTransType,
       const FIX::TotalNumSecurities& aTotalNumSecurities,
       const FIX::BidType& aBidType,
-      const FIX::TradeType& aTradeType,
+      const FIX::BidTradeType& aBidTradeType,
       const FIX::BasisPxType& aBasisPxType )
     : Message(MsgType())
     {
@@ -31,7 +31,7 @@ namespace FIX43
       set(aBidRequestTransType);
       set(aTotalNumSecurities);
       set(aBidType);
-      set(aTradeType);
+      set(aBidTradeType);
       set(aBasisPxType);
     }
 
@@ -56,7 +56,7 @@ namespace FIX43
     FIELD_SET(*this, FIX::ForexReq);
     FIELD_SET(*this, FIX::NumBidders);
     FIELD_SET(*this, FIX::TradeDate);
-    FIELD_SET(*this, FIX::TradeType);
+    FIELD_SET(*this, FIX::BidTradeType);
     FIELD_SET(*this, FIX::BasisPxType);
     FIELD_SET(*this, FIX::StrikeTime);
     FIELD_SET(*this, FIX::Text);

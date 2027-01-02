@@ -5212,8 +5212,8 @@ module Quickfix
 		end
 	end
 
-	class TradeType < Quickfix::CharField
-		def TradeType.field
+	class BidTradeType < Quickfix::CharField
+		def BidTradeType.field
 			return 418
 		end
 		def initialize(data = nil)
@@ -8991,19 +8991,6 @@ module Quickfix
 				super(393)
 			else
 				super(393, data)
-			end
-		end
-	end
-
-	class BidTradeType < Quickfix::CharField
-		def BidTradeType.field
-			return 418
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(418)
-			else
-				super(418, data)
 			end
 		end
 	end
@@ -18862,6 +18849,45 @@ module Quickfix
 		end
 	end
 
+	class DerivativeOptPayoutAmount < Quickfix::DoubleField
+		def DerivativeOptPayoutAmount.field
+			return 1225
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1225)
+			else
+				super(1225, data)
+			end
+		end
+	end
+
+	class CommRate < Quickfix::DoubleField
+		def CommRate.field
+			return 1233
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1233)
+			else
+				super(1233, data)
+			end
+		end
+	end
+
+	class CommUnitOfMeasure < Quickfix::StringField
+		def CommUnitOfMeasure.field
+			return 1238
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1238)
+			else
+				super(1238, data)
+			end
+		end
+	end
+
 	class DerivativeValuationMethod < Quickfix::StringField
 		def DerivativeValuationMethod.field
 			return 1319
@@ -19876,19 +19902,6 @@ module Quickfix
 		end
 	end
 
-	class StreamAsgnType < Quickfix::IntField
-		def StreamAsgnType.field
-			return 1617
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1617)
-			else
-				super(1617, data)
-			end
-		end
-	end
-
 	class RelSymTransactTime < Quickfix::UtcTimeStampField
 		def RelSymTransactTime.field
 			return 1504
@@ -19902,461 +19915,6 @@ module Quickfix
 		end
 	end
 
-	class FillYieldType < Quickfix::StringField
-		def FillYieldType.field
-			return 1622
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1622)
-			else
-				super(1622, data)
-			end
-		end
-	end
-
-	class FillYield < Quickfix::DoubleField
-		def FillYield.field
-			return 1623
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1623)
-			else
-				super(1623, data)
-			end
-		end
-	end
-
-	class NoMatchInst < Quickfix::IntField
-		def NoMatchInst.field
-			return 1624
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1624)
-			else
-				super(1624, data)
-			end
-		end
-	end
-
-	class MatchInst < Quickfix::IntField
-		def MatchInst.field
-			return 1625
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1625)
-			else
-				super(1625, data)
-			end
-		end
-	end
-
-	class MatchAttribTagID < Quickfix::StringField
-		def MatchAttribTagID.field
-			return 1626
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1626)
-			else
-				super(1626, data)
-			end
-		end
-	end
-
-	class MatchAttribValue < Quickfix::StringField
-		def MatchAttribValue.field
-			return 1627
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1627)
-			else
-				super(1627, data)
-			end
-		end
-	end
-
-	class MatchInstMarketID < Quickfix::StringField
-		def MatchInstMarketID.field
-			return 1673
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1673)
-			else
-				super(1673, data)
-			end
-		end
-	end
-
-	class TriggerScope < Quickfix::IntField
-		def TriggerScope.field
-			return 1628
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1628)
-			else
-				super(1628, data)
-			end
-		end
-	end
-
-	class ExposureDuration < Quickfix::IntField
-		def ExposureDuration.field
-			return 1629
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1629)
-			else
-				super(1629, data)
-			end
-		end
-	end
-
-	class NoLimitAmts < Quickfix::IntField
-		def NoLimitAmts.field
-			return 1630
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1630)
-			else
-				super(1630, data)
-			end
-		end
-	end
-
-	class LimitAmtType < Quickfix::IntField
-		def LimitAmtType.field
-			return 1631
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1631)
-			else
-				super(1631, data)
-			end
-		end
-	end
-
-	class LastLimitAmt < Quickfix::DoubleField
-		def LastLimitAmt.field
-			return 1632
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1632)
-			else
-				super(1632, data)
-			end
-		end
-	end
-
-	class LimitAmtRemaining < Quickfix::DoubleField
-		def LimitAmtRemaining.field
-			return 1633
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1633)
-			else
-				super(1633, data)
-			end
-		end
-	end
-
-	class LimitAmtCurrency < Quickfix::StringField
-		def LimitAmtCurrency.field
-			return 1634
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1634)
-			else
-				super(1634, data)
-			end
-		end
-	end
-
-	class MarginReqmtInqID < Quickfix::StringField
-		def MarginReqmtInqID.field
-			return 1635
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1635)
-			else
-				super(1635, data)
-			end
-		end
-	end
-
-	class NoMarginReqmtInqQualifier < Quickfix::IntField
-		def NoMarginReqmtInqQualifier.field
-			return 1636
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1636)
-			else
-				super(1636, data)
-			end
-		end
-	end
-
-	class MarginReqmtInqQualifier < Quickfix::IntField
-		def MarginReqmtInqQualifier.field
-			return 1637
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1637)
-			else
-				super(1637, data)
-			end
-		end
-	end
-
-	class MarginReqmtRptType < Quickfix::IntField
-		def MarginReqmtRptType.field
-			return 1638
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1638)
-			else
-				super(1638, data)
-			end
-		end
-	end
-
-	class MarginClass < Quickfix::StringField
-		def MarginClass.field
-			return 1639
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1639)
-			else
-				super(1639, data)
-			end
-		end
-	end
-
-	class MarginReqmtInqStatus < Quickfix::IntField
-		def MarginReqmtInqStatus.field
-			return 1640
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1640)
-			else
-				super(1640, data)
-			end
-		end
-	end
-
-	class MarginReqmtInqResult < Quickfix::IntField
-		def MarginReqmtInqResult.field
-			return 1641
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1641)
-			else
-				super(1641, data)
-			end
-		end
-	end
-
-	class MarginReqmtRptID < Quickfix::StringField
-		def MarginReqmtRptID.field
-			return 1642
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1642)
-			else
-				super(1642, data)
-			end
-		end
-	end
-
-	class NoMarginAmt < Quickfix::IntField
-		def NoMarginAmt.field
-			return 1643
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1643)
-			else
-				super(1643, data)
-			end
-		end
-	end
-
-	class MarginAmtType < Quickfix::IntField
-		def MarginAmtType.field
-			return 1644
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1644)
-			else
-				super(1644, data)
-			end
-		end
-	end
-
-	class MarginAmt < Quickfix::DoubleField
-		def MarginAmt.field
-			return 1645
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1645)
-			else
-				super(1645, data)
-			end
-		end
-	end
-
-	class MarginAmtCcy < Quickfix::StringField
-		def MarginAmtCcy.field
-			return 1646
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1646)
-			else
-				super(1646, data)
-			end
-		end
-	end
-
-	class NoRelatedInstruments < Quickfix::IntField
-		def NoRelatedInstruments.field
-			return 1647
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1647)
-			else
-				super(1647, data)
-			end
-		end
-	end
-
-	class RelatedInstrumentType < Quickfix::IntField
-		def RelatedInstrumentType.field
-			return 1648
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1648)
-			else
-				super(1648, data)
-			end
-		end
-	end
-
-	class RelatedSymbol < Quickfix::StringField
-		def RelatedSymbol.field
-			return 1649
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1649)
-			else
-				super(1649, data)
-			end
-		end
-	end
-
-	class RelatedSecurityID < Quickfix::StringField
-		def RelatedSecurityID.field
-			return 1650
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1650)
-			else
-				super(1650, data)
-			end
-		end
-	end
-
-	class RelatedSecurityIDSource < Quickfix::StringField
-		def RelatedSecurityIDSource.field
-			return 1651
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1651)
-			else
-				super(1651, data)
-			end
-		end
-	end
-
-	class RelatedSecurityType < Quickfix::StringField
-		def RelatedSecurityType.field
-			return 1652
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1652)
-			else
-				super(1652, data)
-			end
-		end
-	end
-
-	class RelatedMaturityMonthYear < Quickfix::StringField
-		def RelatedMaturityMonthYear.field
-			return 1653
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1653)
-			else
-				super(1653, data)
-			end
-		end
-	end
-
-	class CoveredQty < Quickfix::DoubleField
-		def CoveredQty.field
-			return 1654
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1654)
-			else
-				super(1654, data)
-			end
-		end
-	end
-
-	class MarketMakerActivity < Quickfix::IntField
-		def MarketMakerActivity.field
-			return 1655
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1655)
-			else
-				super(1655, data)
-			end
-		end
-	end
-
 	class PartyDetailsListRequestID < Quickfix::StringField
 		def PartyDetailsListRequestID.field
 			return 1505
@@ -20366,6 +19924,32 @@ module Quickfix
 				super(1505)
 			else
 				super(1505, data)
+			end
+		end
+	end
+
+	class SideTradeID < Quickfix::StringField
+		def SideTradeID.field
+			return 1506
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1506)
+			else
+				super(1506, data)
+			end
+		end
+	end
+
+	class SideOrigTradeID < Quickfix::StringField
+		def SideOrigTradeID.field
+			return 1507
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1507)
+			else
+				super(1507, data)
 			end
 		end
 	end
@@ -20431,6 +20015,19 @@ module Quickfix
 				super(1512)
 			else
 				super(1512, data)
+			end
+		end
+	end
+
+	class DocumentationText < Quickfix::StringField
+		def DocumentationText.field
+			return 1513
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1513)
+			else
+				super(1513, data)
 			end
 		end
 	end
@@ -20535,6 +20132,97 @@ module Quickfix
 				super(1521)
 			else
 				super(1521, data)
+			end
+		end
+	end
+
+	class DifferentialPrice < Quickfix::DoubleField
+		def DifferentialPrice.field
+			return 1522
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1522)
+			else
+				super(1522, data)
+			end
+		end
+	end
+
+	class TrdAckStatus < Quickfix::IntField
+		def TrdAckStatus.field
+			return 1523
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1523)
+			else
+				super(1523, data)
+			end
+		end
+	end
+
+	class PriceQuoteCurrency < Quickfix::StringField
+		def PriceQuoteCurrency.field
+			return 1524
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1524)
+			else
+				super(1524, data)
+			end
+		end
+	end
+
+	class EncodedDocumentationTextLen < Quickfix::IntField
+		def EncodedDocumentationTextLen.field
+			return 1525
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1525)
+			else
+				super(1525, data)
+			end
+		end
+	end
+
+	class UnderlyingPriceQuoteCurrency < Quickfix::StringField
+		def UnderlyingPriceQuoteCurrency.field
+			return 1526
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1526)
+			else
+				super(1526, data)
+			end
+		end
+	end
+
+	class EncodedDocumentationText < Quickfix::StringField
+		def EncodedDocumentationText.field
+			return 1527
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1527)
+			else
+				super(1527, data)
+			end
+		end
+	end
+
+	class LegPriceQuoteCurrency < Quickfix::StringField
+		def LegPriceQuoteCurrency.field
+			return 1528
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1528)
+			else
+				super(1528, data)
 			end
 		end
 	end
@@ -21137,561 +20825,15 @@ module Quickfix
 		end
 	end
 
-	class InstrumentScopeSecurityExchange < Quickfix::StringField
-		def InstrumentScopeSecurityExchange.field
-			return 1616
+	class SwapSubClass < Quickfix::StringField
+		def SwapSubClass.field
+			return 1575
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(1616)
+				super(1575)
 			else
-				super(1616, data)
-			end
-		end
-	end
-
-	class InstrumentScopeEncodedSecurityDescLen < Quickfix::IntField
-		def InstrumentScopeEncodedSecurityDescLen.field
-			return 1620
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1620)
-			else
-				super(1620, data)
-			end
-		end
-	end
-
-	class InstrumentScopeEncodedSecurityDesc < Quickfix::StringField
-		def InstrumentScopeEncodedSecurityDesc.field
-			return 1621
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1621)
-			else
-				super(1621, data)
-			end
-		end
-	end
-
-	class NoInstrumentScopes < Quickfix::IntField
-		def NoInstrumentScopes.field
-			return 1656
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1656)
-			else
-				super(1656, data)
-			end
-		end
-	end
-
-	class NoRequestingPartyIDs < Quickfix::IntField
-		def NoRequestingPartyIDs.field
-			return 1657
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1657)
-			else
-				super(1657, data)
-			end
-		end
-	end
-
-	class RequestingPartyID < Quickfix::StringField
-		def RequestingPartyID.field
-			return 1658
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1658)
-			else
-				super(1658, data)
-			end
-		end
-	end
-
-	class RequestingPartyIDSource < Quickfix::CharField
-		def RequestingPartyIDSource.field
-			return 1659
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1659)
-			else
-				super(1659, data)
-			end
-		end
-	end
-
-	class RequestingPartyRole < Quickfix::IntField
-		def RequestingPartyRole.field
-			return 1660
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1660)
-			else
-				super(1660, data)
-			end
-		end
-	end
-
-	class NoRequestingPartySubIDs < Quickfix::IntField
-		def NoRequestingPartySubIDs.field
-			return 1661
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1661)
-			else
-				super(1661, data)
-			end
-		end
-	end
-
-	class RequestingPartySubID < Quickfix::StringField
-		def RequestingPartySubID.field
-			return 1662
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1662)
-			else
-				super(1662, data)
-			end
-		end
-	end
-
-	class RequestingPartySubIDType < Quickfix::IntField
-		def RequestingPartySubIDType.field
-			return 1663
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1663)
-			else
-				super(1663, data)
-			end
-		end
-	end
-
-	class EncodedRejectTextLen < Quickfix::IntField
-		def EncodedRejectTextLen.field
-			return 1664
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1664)
-			else
-				super(1664, data)
-			end
-		end
-	end
-
-	class EncodedRejectText < Quickfix::StringField
-		def EncodedRejectText.field
-			return 1665
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1665)
-			else
-				super(1665, data)
-			end
-		end
-	end
-
-	class RiskLimitRequestID < Quickfix::StringField
-		def RiskLimitRequestID.field
-			return 1666
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1666)
-			else
-				super(1666, data)
-			end
-		end
-	end
-
-	class RiskLimitReportID < Quickfix::StringField
-		def RiskLimitReportID.field
-			return 1667
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1667)
-			else
-				super(1667, data)
-			end
-		end
-	end
-
-	class NoRequestedRiskLimitType < Quickfix::IntField
-		def NoRequestedRiskLimitType.field
-			return 1668
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1668)
-			else
-				super(1668, data)
-			end
-		end
-	end
-
-	class NoRiskLimits < Quickfix::IntField
-		def NoRiskLimits.field
-			return 1669
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1669)
-			else
-				super(1669, data)
-			end
-		end
-	end
-
-	class RiskLimitID < Quickfix::StringField
-		def RiskLimitID.field
-			return 1670
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1670)
-			else
-				super(1670, data)
-			end
-		end
-	end
-
-	class NoPartyDetails < Quickfix::IntField
-		def NoPartyDetails.field
-			return 1671
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1671)
-			else
-				super(1671, data)
-			end
-		end
-	end
-
-	class PartyDetailStatus < Quickfix::IntField
-		def PartyDetailStatus.field
-			return 1672
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1672)
-			else
-				super(1672, data)
-			end
-		end
-	end
-
-	class PartyDetailRoleQualifier < Quickfix::IntField
-		def PartyDetailRoleQualifier.field
-			return 1674
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1674)
-			else
-				super(1674, data)
-			end
-		end
-	end
-
-	class RelatedPartyDetailRoleQualifier < Quickfix::IntField
-		def RelatedPartyDetailRoleQualifier.field
-			return 1675
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1675)
-			else
-				super(1675, data)
-			end
-		end
-	end
-
-	class NoPartyUpdates < Quickfix::IntField
-		def NoPartyUpdates.field
-			return 1676
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1676)
-			else
-				super(1676, data)
-			end
-		end
-	end
-
-	class NoPartyRiskLimits < Quickfix::IntField
-		def NoPartyRiskLimits.field
-			return 1677
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1677)
-			else
-				super(1677, data)
-			end
-		end
-	end
-
-	class PartyDetailID < Quickfix::StringField
-		def PartyDetailID.field
-			return 1691
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1691)
-			else
-				super(1691, data)
-			end
-		end
-	end
-
-	class PartyDetailIDSource < Quickfix::CharField
-		def PartyDetailIDSource.field
-			return 1692
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1692)
-			else
-				super(1692, data)
-			end
-		end
-	end
-
-	class PartyDetailRole < Quickfix::IntField
-		def PartyDetailRole.field
-			return 1693
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1693)
-			else
-				super(1693, data)
-			end
-		end
-	end
-
-	class NoPartyDetailSubIDs < Quickfix::IntField
-		def NoPartyDetailSubIDs.field
-			return 1694
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1694)
-			else
-				super(1694, data)
-			end
-		end
-	end
-
-	class PartyDetailSubID < Quickfix::StringField
-		def PartyDetailSubID.field
-			return 1695
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1695)
-			else
-				super(1695, data)
-			end
-		end
-	end
-
-	class PartyDetailSubIDType < Quickfix::IntField
-		def PartyDetailSubIDType.field
-			return 1696
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1696)
-			else
-				super(1696, data)
-			end
-		end
-	end
-
-	class SecurityMassTradingStatus < Quickfix::IntField
-		def SecurityMassTradingStatus.field
-			return 1679
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1679)
-			else
-				super(1679, data)
-			end
-		end
-	end
-
-	class SecurityMassTradingEvent < Quickfix::IntField
-		def SecurityMassTradingEvent.field
-			return 1680
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1680)
-			else
-				super(1680, data)
-			end
-		end
-	end
-
-	class MassHaltReason < Quickfix::IntField
-		def MassHaltReason.field
-			return 1681
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1681)
-			else
-				super(1681, data)
-			end
-		end
-	end
-
-	class MDSecurityTradingStatus < Quickfix::IntField
-		def MDSecurityTradingStatus.field
-			return 1682
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1682)
-			else
-				super(1682, data)
-			end
-		end
-	end
-
-	class MDSubFeedType < Quickfix::StringField
-		def MDSubFeedType.field
-			return 1683
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1683)
-			else
-				super(1683, data)
-			end
-		end
-	end
-
-	class MDHaltReason < Quickfix::IntField
-		def MDHaltReason.field
-			return 1684
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1684)
-			else
-				super(1684, data)
-			end
-		end
-	end
-
-	class SideTradeID < Quickfix::StringField
-		def SideTradeID.field
-			return 1506
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1506)
-			else
-				super(1506, data)
-			end
-		end
-	end
-
-	class SideOrigTradeID < Quickfix::StringField
-		def SideOrigTradeID.field
-			return 1507
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1507)
-			else
-				super(1507, data)
-			end
-		end
-	end
-
-	class DifferentialPrice < Quickfix::DoubleField
-		def DifferentialPrice.field
-			return 1522
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1522)
-			else
-				super(1522, data)
-			end
-		end
-	end
-
-	class TrdAckStatus < Quickfix::IntField
-		def TrdAckStatus.field
-			return 1523
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1523)
-			else
-				super(1523, data)
-			end
-		end
-	end
-
-	class PriceQuoteCurrency < Quickfix::StringField
-		def PriceQuoteCurrency.field
-			return 1524
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1524)
-			else
-				super(1524, data)
-			end
-		end
-	end
-
-	class UnderlyingPriceQuoteCurrency < Quickfix::StringField
-		def UnderlyingPriceQuoteCurrency.field
-			return 1526
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1526)
-			else
-				super(1526, data)
-			end
-		end
-	end
-
-	class LegPriceQuoteCurrency < Quickfix::StringField
-		def LegPriceQuoteCurrency.field
-			return 1528
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1528)
-			else
-				super(1528, data)
+				super(1575, data)
 			end
 		end
 	end
@@ -21705,6 +20847,71 @@ module Quickfix
 				super(1576)
 			else
 				super(1576, data)
+			end
+		end
+	end
+
+	class SettlRateIndex < Quickfix::StringField
+		def SettlRateIndex.field
+			return 1577
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1577)
+			else
+				super(1577, data)
+			end
+		end
+	end
+
+	class EncodedEventTextLen < Quickfix::IntField
+		def EncodedEventTextLen.field
+			return 1578
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1578)
+			else
+				super(1578, data)
+			end
+		end
+	end
+
+	class EncodedEventText < Quickfix::StringField
+		def EncodedEventText.field
+			return 1579
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1579)
+			else
+				super(1579, data)
+			end
+		end
+	end
+
+	class SettlRateIndexLocation < Quickfix::StringField
+		def SettlRateIndexLocation.field
+			return 1580
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1580)
+			else
+				super(1580, data)
+			end
+		end
+	end
+
+	class OptionExpirationDesc < Quickfix::StringField
+		def OptionExpirationDesc.field
+			return 1581
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1581)
+			else
+				super(1581, data)
 			end
 		end
 	end
@@ -22151,6 +21358,32 @@ module Quickfix
 		end
 	end
 
+	class InstrumentScopeSecurityExchange < Quickfix::StringField
+		def InstrumentScopeSecurityExchange.field
+			return 1616
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1616)
+			else
+				super(1616, data)
+			end
+		end
+	end
+
+	class StreamAsgnType < Quickfix::IntField
+		def StreamAsgnType.field
+			return 1617
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1617)
+			else
+				super(1617, data)
+			end
+		end
+	end
+
 	class NoThrottleMsgType < Quickfix::IntField
 		def NoThrottleMsgType.field
 			return 1618
@@ -22177,6 +21410,851 @@ module Quickfix
 		end
 	end
 
+	class InstrumentScopeEncodedSecurityDescLen < Quickfix::IntField
+		def InstrumentScopeEncodedSecurityDescLen.field
+			return 1620
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1620)
+			else
+				super(1620, data)
+			end
+		end
+	end
+
+	class InstrumentScopeEncodedSecurityDesc < Quickfix::StringField
+		def InstrumentScopeEncodedSecurityDesc.field
+			return 1621
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1621)
+			else
+				super(1621, data)
+			end
+		end
+	end
+
+	class FillYieldType < Quickfix::StringField
+		def FillYieldType.field
+			return 1622
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1622)
+			else
+				super(1622, data)
+			end
+		end
+	end
+
+	class FillYield < Quickfix::DoubleField
+		def FillYield.field
+			return 1623
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1623)
+			else
+				super(1623, data)
+			end
+		end
+	end
+
+	class NoMatchInst < Quickfix::IntField
+		def NoMatchInst.field
+			return 1624
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1624)
+			else
+				super(1624, data)
+			end
+		end
+	end
+
+	class MatchInst < Quickfix::IntField
+		def MatchInst.field
+			return 1625
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1625)
+			else
+				super(1625, data)
+			end
+		end
+	end
+
+	class MatchAttribTagID < Quickfix::StringField
+		def MatchAttribTagID.field
+			return 1626
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1626)
+			else
+				super(1626, data)
+			end
+		end
+	end
+
+	class MatchAttribValue < Quickfix::StringField
+		def MatchAttribValue.field
+			return 1627
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1627)
+			else
+				super(1627, data)
+			end
+		end
+	end
+
+	class TriggerScope < Quickfix::IntField
+		def TriggerScope.field
+			return 1628
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1628)
+			else
+				super(1628, data)
+			end
+		end
+	end
+
+	class ExposureDuration < Quickfix::IntField
+		def ExposureDuration.field
+			return 1629
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1629)
+			else
+				super(1629, data)
+			end
+		end
+	end
+
+	class NoLimitAmts < Quickfix::IntField
+		def NoLimitAmts.field
+			return 1630
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1630)
+			else
+				super(1630, data)
+			end
+		end
+	end
+
+	class LimitAmtType < Quickfix::IntField
+		def LimitAmtType.field
+			return 1631
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1631)
+			else
+				super(1631, data)
+			end
+		end
+	end
+
+	class LastLimitAmt < Quickfix::DoubleField
+		def LastLimitAmt.field
+			return 1632
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1632)
+			else
+				super(1632, data)
+			end
+		end
+	end
+
+	class LimitAmtRemaining < Quickfix::DoubleField
+		def LimitAmtRemaining.field
+			return 1633
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1633)
+			else
+				super(1633, data)
+			end
+		end
+	end
+
+	class LimitAmtCurrency < Quickfix::StringField
+		def LimitAmtCurrency.field
+			return 1634
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1634)
+			else
+				super(1634, data)
+			end
+		end
+	end
+
+	class MarginReqmtInqID < Quickfix::StringField
+		def MarginReqmtInqID.field
+			return 1635
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1635)
+			else
+				super(1635, data)
+			end
+		end
+	end
+
+	class NoMarginReqmtInqQualifier < Quickfix::IntField
+		def NoMarginReqmtInqQualifier.field
+			return 1636
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1636)
+			else
+				super(1636, data)
+			end
+		end
+	end
+
+	class MarginReqmtInqQualifier < Quickfix::IntField
+		def MarginReqmtInqQualifier.field
+			return 1637
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1637)
+			else
+				super(1637, data)
+			end
+		end
+	end
+
+	class MarginReqmtRptType < Quickfix::IntField
+		def MarginReqmtRptType.field
+			return 1638
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1638)
+			else
+				super(1638, data)
+			end
+		end
+	end
+
+	class MarginClass < Quickfix::StringField
+		def MarginClass.field
+			return 1639
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1639)
+			else
+				super(1639, data)
+			end
+		end
+	end
+
+	class MarginReqmtInqStatus < Quickfix::IntField
+		def MarginReqmtInqStatus.field
+			return 1640
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1640)
+			else
+				super(1640, data)
+			end
+		end
+	end
+
+	class MarginReqmtInqResult < Quickfix::IntField
+		def MarginReqmtInqResult.field
+			return 1641
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1641)
+			else
+				super(1641, data)
+			end
+		end
+	end
+
+	class MarginReqmtRptID < Quickfix::StringField
+		def MarginReqmtRptID.field
+			return 1642
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1642)
+			else
+				super(1642, data)
+			end
+		end
+	end
+
+	class NoMarginAmt < Quickfix::IntField
+		def NoMarginAmt.field
+			return 1643
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1643)
+			else
+				super(1643, data)
+			end
+		end
+	end
+
+	class MarginAmtType < Quickfix::IntField
+		def MarginAmtType.field
+			return 1644
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1644)
+			else
+				super(1644, data)
+			end
+		end
+	end
+
+	class MarginAmt < Quickfix::DoubleField
+		def MarginAmt.field
+			return 1645
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1645)
+			else
+				super(1645, data)
+			end
+		end
+	end
+
+	class MarginAmtCcy < Quickfix::StringField
+		def MarginAmtCcy.field
+			return 1646
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1646)
+			else
+				super(1646, data)
+			end
+		end
+	end
+
+	class NoRelatedInstruments < Quickfix::IntField
+		def NoRelatedInstruments.field
+			return 1647
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1647)
+			else
+				super(1647, data)
+			end
+		end
+	end
+
+	class RelatedInstrumentType < Quickfix::IntField
+		def RelatedInstrumentType.field
+			return 1648
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1648)
+			else
+				super(1648, data)
+			end
+		end
+	end
+
+	class RelatedSymbol < Quickfix::StringField
+		def RelatedSymbol.field
+			return 1649
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1649)
+			else
+				super(1649, data)
+			end
+		end
+	end
+
+	class RelatedSecurityID < Quickfix::StringField
+		def RelatedSecurityID.field
+			return 1650
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1650)
+			else
+				super(1650, data)
+			end
+		end
+	end
+
+	class RelatedSecurityIDSource < Quickfix::StringField
+		def RelatedSecurityIDSource.field
+			return 1651
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1651)
+			else
+				super(1651, data)
+			end
+		end
+	end
+
+	class RelatedSecurityType < Quickfix::StringField
+		def RelatedSecurityType.field
+			return 1652
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1652)
+			else
+				super(1652, data)
+			end
+		end
+	end
+
+	class RelatedMaturityMonthYear < Quickfix::StringField
+		def RelatedMaturityMonthYear.field
+			return 1653
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1653)
+			else
+				super(1653, data)
+			end
+		end
+	end
+
+	class CoveredQty < Quickfix::DoubleField
+		def CoveredQty.field
+			return 1654
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1654)
+			else
+				super(1654, data)
+			end
+		end
+	end
+
+	class MarketMakerActivity < Quickfix::IntField
+		def MarketMakerActivity.field
+			return 1655
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1655)
+			else
+				super(1655, data)
+			end
+		end
+	end
+
+	class NoInstrumentScopes < Quickfix::IntField
+		def NoInstrumentScopes.field
+			return 1656
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1656)
+			else
+				super(1656, data)
+			end
+		end
+	end
+
+	class NoRequestingPartyIDs < Quickfix::IntField
+		def NoRequestingPartyIDs.field
+			return 1657
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1657)
+			else
+				super(1657, data)
+			end
+		end
+	end
+
+	class RequestingPartyID < Quickfix::StringField
+		def RequestingPartyID.field
+			return 1658
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1658)
+			else
+				super(1658, data)
+			end
+		end
+	end
+
+	class RequestingPartyIDSource < Quickfix::CharField
+		def RequestingPartyIDSource.field
+			return 1659
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1659)
+			else
+				super(1659, data)
+			end
+		end
+	end
+
+	class RequestingPartyRole < Quickfix::IntField
+		def RequestingPartyRole.field
+			return 1660
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1660)
+			else
+				super(1660, data)
+			end
+		end
+	end
+
+	class NoRequestingPartySubIDs < Quickfix::IntField
+		def NoRequestingPartySubIDs.field
+			return 1661
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1661)
+			else
+				super(1661, data)
+			end
+		end
+	end
+
+	class RequestingPartySubID < Quickfix::StringField
+		def RequestingPartySubID.field
+			return 1662
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1662)
+			else
+				super(1662, data)
+			end
+		end
+	end
+
+	class RequestingPartySubIDType < Quickfix::IntField
+		def RequestingPartySubIDType.field
+			return 1663
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1663)
+			else
+				super(1663, data)
+			end
+		end
+	end
+
+	class EncodedRejectTextLen < Quickfix::IntField
+		def EncodedRejectTextLen.field
+			return 1664
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1664)
+			else
+				super(1664, data)
+			end
+		end
+	end
+
+	class EncodedRejectText < Quickfix::StringField
+		def EncodedRejectText.field
+			return 1665
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1665)
+			else
+				super(1665, data)
+			end
+		end
+	end
+
+	class RiskLimitRequestID < Quickfix::StringField
+		def RiskLimitRequestID.field
+			return 1666
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1666)
+			else
+				super(1666, data)
+			end
+		end
+	end
+
+	class RiskLimitReportID < Quickfix::StringField
+		def RiskLimitReportID.field
+			return 1667
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1667)
+			else
+				super(1667, data)
+			end
+		end
+	end
+
+	class NoRequestedRiskLimitType < Quickfix::IntField
+		def NoRequestedRiskLimitType.field
+			return 1668
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1668)
+			else
+				super(1668, data)
+			end
+		end
+	end
+
+	class NoRiskLimits < Quickfix::IntField
+		def NoRiskLimits.field
+			return 1669
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1669)
+			else
+				super(1669, data)
+			end
+		end
+	end
+
+	class RiskLimitID < Quickfix::StringField
+		def RiskLimitID.field
+			return 1670
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1670)
+			else
+				super(1670, data)
+			end
+		end
+	end
+
+	class NoPartyDetails < Quickfix::IntField
+		def NoPartyDetails.field
+			return 1671
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1671)
+			else
+				super(1671, data)
+			end
+		end
+	end
+
+	class PartyDetailStatus < Quickfix::IntField
+		def PartyDetailStatus.field
+			return 1672
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1672)
+			else
+				super(1672, data)
+			end
+		end
+	end
+
+	class MatchInstMarketID < Quickfix::StringField
+		def MatchInstMarketID.field
+			return 1673
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1673)
+			else
+				super(1673, data)
+			end
+		end
+	end
+
+	class PartyDetailRoleQualifier < Quickfix::IntField
+		def PartyDetailRoleQualifier.field
+			return 1674
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1674)
+			else
+				super(1674, data)
+			end
+		end
+	end
+
+	class RelatedPartyDetailRoleQualifier < Quickfix::IntField
+		def RelatedPartyDetailRoleQualifier.field
+			return 1675
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1675)
+			else
+				super(1675, data)
+			end
+		end
+	end
+
+	class NoPartyUpdates < Quickfix::IntField
+		def NoPartyUpdates.field
+			return 1676
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1676)
+			else
+				super(1676, data)
+			end
+		end
+	end
+
+	class NoPartyRiskLimits < Quickfix::IntField
+		def NoPartyRiskLimits.field
+			return 1677
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1677)
+			else
+				super(1677, data)
+			end
+		end
+	end
+
+	class EncodedOptionExpirationDescLen < Quickfix::IntField
+		def EncodedOptionExpirationDescLen.field
+			return 1678
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1678)
+			else
+				super(1678, data)
+			end
+		end
+	end
+
+	class SecurityMassTradingStatus < Quickfix::IntField
+		def SecurityMassTradingStatus.field
+			return 1679
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1679)
+			else
+				super(1679, data)
+			end
+		end
+	end
+
+	class SecurityMassTradingEvent < Quickfix::IntField
+		def SecurityMassTradingEvent.field
+			return 1680
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1680)
+			else
+				super(1680, data)
+			end
+		end
+	end
+
+	class MassHaltReason < Quickfix::IntField
+		def MassHaltReason.field
+			return 1681
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1681)
+			else
+				super(1681, data)
+			end
+		end
+	end
+
+	class MDSecurityTradingStatus < Quickfix::IntField
+		def MDSecurityTradingStatus.field
+			return 1682
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1682)
+			else
+				super(1682, data)
+			end
+		end
+	end
+
+	class MDSubFeedType < Quickfix::StringField
+		def MDSubFeedType.field
+			return 1683
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1683)
+			else
+				super(1683, data)
+			end
+		end
+	end
+
+	class MDHaltReason < Quickfix::IntField
+		def MDHaltReason.field
+			return 1684
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1684)
+			else
+				super(1684, data)
+			end
+		end
+	end
+
 	class ThrottleInst < Quickfix::IntField
 		def ThrottleInst.field
 			return 1685
@@ -22199,6 +22277,162 @@ module Quickfix
 				super(1686)
 			else
 				super(1686, data)
+			end
+		end
+	end
+
+	class ShortSaleRestriction < Quickfix::IntField
+		def ShortSaleRestriction.field
+			return 1687
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1687)
+			else
+				super(1687, data)
+			end
+		end
+	end
+
+	class ShortSaleExemptionReason < Quickfix::IntField
+		def ShortSaleExemptionReason.field
+			return 1688
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1688)
+			else
+				super(1688, data)
+			end
+		end
+	end
+
+	class LegShortSaleExemptionReason < Quickfix::IntField
+		def LegShortSaleExemptionReason.field
+			return 1689
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1689)
+			else
+				super(1689, data)
+			end
+		end
+	end
+
+	class SideShortSaleExemptionReason < Quickfix::IntField
+		def SideShortSaleExemptionReason.field
+			return 1690
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1690)
+			else
+				super(1690, data)
+			end
+		end
+	end
+
+	class PartyDetailID < Quickfix::StringField
+		def PartyDetailID.field
+			return 1691
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1691)
+			else
+				super(1691, data)
+			end
+		end
+	end
+
+	class PartyDetailIDSource < Quickfix::CharField
+		def PartyDetailIDSource.field
+			return 1692
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1692)
+			else
+				super(1692, data)
+			end
+		end
+	end
+
+	class PartyDetailRole < Quickfix::IntField
+		def PartyDetailRole.field
+			return 1693
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1693)
+			else
+				super(1693, data)
+			end
+		end
+	end
+
+	class NoPartyDetailSubIDs < Quickfix::IntField
+		def NoPartyDetailSubIDs.field
+			return 1694
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1694)
+			else
+				super(1694, data)
+			end
+		end
+	end
+
+	class PartyDetailSubID < Quickfix::StringField
+		def PartyDetailSubID.field
+			return 1695
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1695)
+			else
+				super(1695, data)
+			end
+		end
+	end
+
+	class PartyDetailSubIDType < Quickfix::IntField
+		def PartyDetailSubIDType.field
+			return 1696
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1696)
+			else
+				super(1696, data)
+			end
+		end
+	end
+
+	class EncodedOptionExpirationDesc < Quickfix::StringField
+		def EncodedOptionExpirationDesc.field
+			return 1697
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1697)
+			else
+				super(1697, data)
+			end
+		end
+	end
+
+	class StrikeUnitOfMeasure < Quickfix::StringField
+		def StrikeUnitOfMeasure.field
+			return 1698
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1698)
+			else
+				super(1698, data)
 			end
 		end
 	end
@@ -22320,32 +22554,6 @@ module Quickfix
 		end
 	end
 
-	class PayAmount < Quickfix::DoubleField
-		def PayAmount.field
-			return 1710
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1710)
-			else
-				super(1710, data)
-			end
-		end
-	end
-
-	class CollectAmount < Quickfix::DoubleField
-		def CollectAmount.field
-			return 1711
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1711)
-			else
-				super(1711, data)
-			end
-		end
-	end
-
 	class PayCollectType < Quickfix::StringField
 		def PayCollectType.field
 			return 1708
@@ -22368,6 +22576,32 @@ module Quickfix
 				super(1709)
 			else
 				super(1709, data)
+			end
+		end
+	end
+
+	class PayAmount < Quickfix::DoubleField
+		def PayAmount.field
+			return 1710
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1710)
+			else
+				super(1710, data)
+			end
+		end
+	end
+
+	class CollectAmount < Quickfix::DoubleField
+		def CollectAmount.field
+			return 1711
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1711)
+			else
+				super(1711, data)
 			end
 		end
 	end
@@ -22420,6 +22654,162 @@ module Quickfix
 				super(1715)
 			else
 				super(1715, data)
+			end
+		end
+	end
+
+	class UnitOfMeasureCurrency < Quickfix::StringField
+		def UnitOfMeasureCurrency.field
+			return 1716
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1716)
+			else
+				super(1716, data)
+			end
+		end
+	end
+
+	class PriceUnitOfMeasureCurrency < Quickfix::StringField
+		def PriceUnitOfMeasureCurrency.field
+			return 1717
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1717)
+			else
+				super(1717, data)
+			end
+		end
+	end
+
+	class UnderlyingUnitOfMeasureCurrency < Quickfix::StringField
+		def UnderlyingUnitOfMeasureCurrency.field
+			return 1718
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1718)
+			else
+				super(1718, data)
+			end
+		end
+	end
+
+	class UnderlyingPriceUnitOfMeasureCurrency < Quickfix::StringField
+		def UnderlyingPriceUnitOfMeasureCurrency.field
+			return 1719
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1719)
+			else
+				super(1719, data)
+			end
+		end
+	end
+
+	class LegUnitOfMeasureCurrency < Quickfix::StringField
+		def LegUnitOfMeasureCurrency.field
+			return 1720
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1720)
+			else
+				super(1720, data)
+			end
+		end
+	end
+
+	class LegPriceUnitOfMeasureCurrency < Quickfix::StringField
+		def LegPriceUnitOfMeasureCurrency.field
+			return 1721
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1721)
+			else
+				super(1721, data)
+			end
+		end
+	end
+
+	class DerivativeUnitOfMeasureCurrency < Quickfix::StringField
+		def DerivativeUnitOfMeasureCurrency.field
+			return 1722
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1722)
+			else
+				super(1722, data)
+			end
+		end
+	end
+
+	class DerivativePriceUnitOfMeasureCurrency < Quickfix::StringField
+		def DerivativePriceUnitOfMeasureCurrency.field
+			return 1723
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1723)
+			else
+				super(1723, data)
+			end
+		end
+	end
+
+	class OrderOrigination < Quickfix::IntField
+		def OrderOrigination.field
+			return 1724
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1724)
+			else
+				super(1724, data)
+			end
+		end
+	end
+
+	class OriginatingDeptID < Quickfix::StringField
+		def OriginatingDeptID.field
+			return 1725
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1725)
+			else
+				super(1725, data)
+			end
+		end
+	end
+
+	class ReceivingDeptID < Quickfix::StringField
+		def ReceivingDeptID.field
+			return 1726
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1726)
+			else
+				super(1726, data)
+			end
+		end
+	end
+
+	class InformationBarrierID < Quickfix::StringField
+		def InformationBarrierID.field
+			return 1727
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1727)
+			else
+				super(1727, data)
 			end
 		end
 	end
@@ -22628,162 +23018,6 @@ module Quickfix
 				super(1743)
 			else
 				super(1743, data)
-			end
-		end
-	end
-
-	class ShortSaleRestriction < Quickfix::IntField
-		def ShortSaleRestriction.field
-			return 1687
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1687)
-			else
-				super(1687, data)
-			end
-		end
-	end
-
-	class ShortSaleExemptionReason < Quickfix::IntField
-		def ShortSaleExemptionReason.field
-			return 1688
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1688)
-			else
-				super(1688, data)
-			end
-		end
-	end
-
-	class LegShortSaleExemptionReason < Quickfix::IntField
-		def LegShortSaleExemptionReason.field
-			return 1689
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1689)
-			else
-				super(1689, data)
-			end
-		end
-	end
-
-	class SideShortSaleExemptionReason < Quickfix::IntField
-		def SideShortSaleExemptionReason.field
-			return 1690
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1690)
-			else
-				super(1690, data)
-			end
-		end
-	end
-
-	class UnitOfMeasureCurrency < Quickfix::StringField
-		def UnitOfMeasureCurrency.field
-			return 1716
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1716)
-			else
-				super(1716, data)
-			end
-		end
-	end
-
-	class PriceUnitOfMeasureCurrency < Quickfix::StringField
-		def PriceUnitOfMeasureCurrency.field
-			return 1717
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1717)
-			else
-				super(1717, data)
-			end
-		end
-	end
-
-	class UnderlyingUnitOfMeasureCurrency < Quickfix::StringField
-		def UnderlyingUnitOfMeasureCurrency.field
-			return 1718
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1718)
-			else
-				super(1718, data)
-			end
-		end
-	end
-
-	class UnderlyingPriceUnitOfMeasureCurrency < Quickfix::StringField
-		def UnderlyingPriceUnitOfMeasureCurrency.field
-			return 1719
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1719)
-			else
-				super(1719, data)
-			end
-		end
-	end
-
-	class LegUnitOfMeasureCurrency < Quickfix::StringField
-		def LegUnitOfMeasureCurrency.field
-			return 1720
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1720)
-			else
-				super(1720, data)
-			end
-		end
-	end
-
-	class LegPriceUnitOfMeasureCurrency < Quickfix::StringField
-		def LegPriceUnitOfMeasureCurrency.field
-			return 1721
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1721)
-			else
-				super(1721, data)
-			end
-		end
-	end
-
-	class DerivativeUnitOfMeasureCurrency < Quickfix::StringField
-		def DerivativeUnitOfMeasureCurrency.field
-			return 1722
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1722)
-			else
-				super(1722, data)
-			end
-		end
-	end
-
-	class DerivativePriceUnitOfMeasureCurrency < Quickfix::StringField
-		def DerivativePriceUnitOfMeasureCurrency.field
-			return 1723
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1723)
-			else
-				super(1723, data)
 			end
 		end
 	end
@@ -23854,19 +24088,6 @@ module Quickfix
 		end
 	end
 
-	class NoCrossLegs < Quickfix::IntField
-		def NoCrossLegs.field
-			return 1829
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1829)
-			else
-				super(1829, data)
-			end
-		end
-	end
-
 	class EventTimePeriod < Quickfix::IntField
 		def EventTimePeriod.field
 			return 1826
@@ -23906,54 +24127,15 @@ module Quickfix
 		end
 	end
 
-	class OrderOrigination < Quickfix::IntField
-		def OrderOrigination.field
-			return 1724
+	class NoCrossLegs < Quickfix::IntField
+		def NoCrossLegs.field
+			return 1829
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(1724)
+				super(1829)
 			else
-				super(1724, data)
-			end
-		end
-	end
-
-	class OriginatingDeptID < Quickfix::StringField
-		def OriginatingDeptID.field
-			return 1725
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1725)
-			else
-				super(1725, data)
-			end
-		end
-	end
-
-	class ReceivingDeptID < Quickfix::StringField
-		def ReceivingDeptID.field
-			return 1726
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1726)
-			else
-				super(1726, data)
-			end
-		end
-	end
-
-	class InformationBarrierID < Quickfix::StringField
-		def InformationBarrierID.field
-			return 1727
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1727)
-			else
-				super(1727, data)
+				super(1829, data)
 			end
 		end
 	end
@@ -24426,6 +24608,19 @@ module Quickfix
 		end
 	end
 
+	class StrikeIndex < Quickfix::StringField
+		def StrikeIndex.field
+			return 1866
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1866)
+			else
+				super(1866, data)
+			end
+		end
+	end
+
 	class OfferID < Quickfix::StringField
 		def OfferID.field
 			return 1867
@@ -24894,6 +25089,136 @@ module Quickfix
 		end
 	end
 
+	class RegulatoryTradeID < Quickfix::StringField
+		def RegulatoryTradeID.field
+			return 1903
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1903)
+			else
+				super(1903, data)
+			end
+		end
+	end
+
+	class RegulatoryTradeIDEvent < Quickfix::IntField
+		def RegulatoryTradeIDEvent.field
+			return 1904
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1904)
+			else
+				super(1904, data)
+			end
+		end
+	end
+
+	class RegulatoryTradeIDSource < Quickfix::StringField
+		def RegulatoryTradeIDSource.field
+			return 1905
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1905)
+			else
+				super(1905, data)
+			end
+		end
+	end
+
+	class RegulatoryTradeIDType < Quickfix::IntField
+		def RegulatoryTradeIDType.field
+			return 1906
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1906)
+			else
+				super(1906, data)
+			end
+		end
+	end
+
+	class NoRegulatoryTradeIDs < Quickfix::IntField
+		def NoRegulatoryTradeIDs.field
+			return 1907
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1907)
+			else
+				super(1907, data)
+			end
+		end
+	end
+
+	class NoAllocRegulatoryTradeIDs < Quickfix::IntField
+		def NoAllocRegulatoryTradeIDs.field
+			return 1908
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1908)
+			else
+				super(1908, data)
+			end
+		end
+	end
+
+	class AllocRegulatoryTradeID < Quickfix::StringField
+		def AllocRegulatoryTradeID.field
+			return 1909
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1909)
+			else
+				super(1909, data)
+			end
+		end
+	end
+
+	class AllocRegulatoryTradeIDSource < Quickfix::StringField
+		def AllocRegulatoryTradeIDSource.field
+			return 1910
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1910)
+			else
+				super(1910, data)
+			end
+		end
+	end
+
+	class AllocRegulatoryTradeIDEvent < Quickfix::IntField
+		def AllocRegulatoryTradeIDEvent.field
+			return 1911
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1911)
+			else
+				super(1911, data)
+			end
+		end
+	end
+
+	class AllocRegulatoryTradeIDType < Quickfix::IntField
+		def AllocRegulatoryTradeIDType.field
+			return 1912
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(1912)
+			else
+				super(1912, data)
+			end
+		end
+	end
+
 	class NumOfCompetitors < Quickfix::IntField
 		def NumOfCompetitors.field
 			return 1913
@@ -25033,162 +25358,6 @@ module Quickfix
 				super(1923)
 			else
 				super(1923, data)
-			end
-		end
-	end
-
-	class EncodedEventTextLen < Quickfix::IntField
-		def EncodedEventTextLen.field
-			return 1578
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1578)
-			else
-				super(1578, data)
-			end
-		end
-	end
-
-	class EncodedEventText < Quickfix::StringField
-		def EncodedEventText.field
-			return 1579
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1579)
-			else
-				super(1579, data)
-			end
-		end
-	end
-
-	class RegulatoryTradeID < Quickfix::StringField
-		def RegulatoryTradeID.field
-			return 1903
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1903)
-			else
-				super(1903, data)
-			end
-		end
-	end
-
-	class RegulatoryTradeIDEvent < Quickfix::IntField
-		def RegulatoryTradeIDEvent.field
-			return 1904
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1904)
-			else
-				super(1904, data)
-			end
-		end
-	end
-
-	class RegulatoryTradeIDSource < Quickfix::StringField
-		def RegulatoryTradeIDSource.field
-			return 1905
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1905)
-			else
-				super(1905, data)
-			end
-		end
-	end
-
-	class RegulatoryTradeIDType < Quickfix::IntField
-		def RegulatoryTradeIDType.field
-			return 1906
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1906)
-			else
-				super(1906, data)
-			end
-		end
-	end
-
-	class NoRegulatoryTradeIDs < Quickfix::IntField
-		def NoRegulatoryTradeIDs.field
-			return 1907
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1907)
-			else
-				super(1907, data)
-			end
-		end
-	end
-
-	class NoAllocRegulatoryTradeIDs < Quickfix::IntField
-		def NoAllocRegulatoryTradeIDs.field
-			return 1908
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1908)
-			else
-				super(1908, data)
-			end
-		end
-	end
-
-	class AllocRegulatoryTradeID < Quickfix::StringField
-		def AllocRegulatoryTradeID.field
-			return 1909
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1909)
-			else
-				super(1909, data)
-			end
-		end
-	end
-
-	class AllocRegulatoryTradeIDSource < Quickfix::StringField
-		def AllocRegulatoryTradeIDSource.field
-			return 1910
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1910)
-			else
-				super(1910, data)
-			end
-		end
-	end
-
-	class AllocRegulatoryTradeIDEvent < Quickfix::IntField
-		def AllocRegulatoryTradeIDEvent.field
-			return 1911
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1911)
-			else
-				super(1911, data)
-			end
-		end
-	end
-
-	class AllocRegulatoryTradeIDType < Quickfix::IntField
-		def AllocRegulatoryTradeIDType.field
-			return 1912
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1912)
-			else
-				super(1912, data)
 			end
 		end
 	end
@@ -26194,28 +26363,28 @@ module Quickfix
 		end
 	end
 
-	class UnderlyingProtectionTermXIDRef < Quickfix::StringField
-		def UnderlyingProtectionTermXIDRef.field
-			return 41314
+	class StrikeIndexSpread < Quickfix::DoubleField
+		def StrikeIndexSpread.field
+			return 2001
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(41314)
+				super(2001)
 			else
-				super(41314, data)
+				super(2001, data)
 			end
 		end
 	end
 
-	class UnderlyingSettlTermXIDRef < Quickfix::StringField
-		def UnderlyingSettlTermXIDRef.field
-			return 41315
+	class ValuationSource < Quickfix::StringField
+		def ValuationSource.field
+			return 2002
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(41315)
+				super(2002)
 			else
-				super(41315, data)
+				super(2002, data)
 			end
 		end
 	end
@@ -27273,6 +27442,13240 @@ module Quickfix
 		end
 	end
 
+	class PreviousClearingBusinessDate < Quickfix::StringField
+		def PreviousClearingBusinessDate.field
+			return 2084
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2084)
+			else
+				super(2084, data)
+			end
+		end
+	end
+
+	class ValuationDate < Quickfix::StringField
+		def ValuationDate.field
+			return 2085
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2085)
+			else
+				super(2085, data)
+			end
+		end
+	end
+
+	class ValuationTime < Quickfix::StringField
+		def ValuationTime.field
+			return 2086
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2086)
+			else
+				super(2086, data)
+			end
+		end
+	end
+
+	class ValuationBusinessCenter < Quickfix::StringField
+		def ValuationBusinessCenter.field
+			return 2087
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2087)
+			else
+				super(2087, data)
+			end
+		end
+	end
+
+	class MarginAmtFXRate < Quickfix::DoubleField
+		def MarginAmtFXRate.field
+			return 2088
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2088)
+			else
+				super(2088, data)
+			end
+		end
+	end
+
+	class MarginAmtFXRateCalc < Quickfix::CharField
+		def MarginAmtFXRateCalc.field
+			return 2089
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2089)
+			else
+				super(2089, data)
+			end
+		end
+	end
+
+	class CollateralFXRate < Quickfix::DoubleField
+		def CollateralFXRate.field
+			return 2090
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2090)
+			else
+				super(2090, data)
+			end
+		end
+	end
+
+	class CollateralFXRateCalc < Quickfix::CharField
+		def CollateralFXRateCalc.field
+			return 2091
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2091)
+			else
+				super(2091, data)
+			end
+		end
+	end
+
+	class CollateralAmountMarketSegmentID < Quickfix::StringField
+		def CollateralAmountMarketSegmentID.field
+			return 2092
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2092)
+			else
+				super(2092, data)
+			end
+		end
+	end
+
+	class CollateralAmountMarketID < Quickfix::StringField
+		def CollateralAmountMarketID.field
+			return 2093
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2093)
+			else
+				super(2093, data)
+			end
+		end
+	end
+
+	class PayCollectFXRate < Quickfix::DoubleField
+		def PayCollectFXRate.field
+			return 2094
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2094)
+			else
+				super(2094, data)
+			end
+		end
+	end
+
+	class PayCollectFXRateCalc < Quickfix::CharField
+		def PayCollectFXRateCalc.field
+			return 2095
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2095)
+			else
+				super(2095, data)
+			end
+		end
+	end
+
+	class PosAmtStreamDesc < Quickfix::StringField
+		def PosAmtStreamDesc.field
+			return 2096
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2096)
+			else
+				super(2096, data)
+			end
+		end
+	end
+
+	class PositionFXRate < Quickfix::DoubleField
+		def PositionFXRate.field
+			return 2097
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2097)
+			else
+				super(2097, data)
+			end
+		end
+	end
+
+	class PositionFXRateCalc < Quickfix::CharField
+		def PositionFXRateCalc.field
+			return 2098
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2098)
+			else
+				super(2098, data)
+			end
+		end
+	end
+
+	class PosAmtMarketSegmentID < Quickfix::StringField
+		def PosAmtMarketSegmentID.field
+			return 2099
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2099)
+			else
+				super(2099, data)
+			end
+		end
+	end
+
+	class PosAmtMarketID < Quickfix::StringField
+		def PosAmtMarketID.field
+			return 2100
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2100)
+			else
+				super(2100, data)
+			end
+		end
+	end
+
+	class TerminatedIndicator < Quickfix::BoolField
+		def TerminatedIndicator.field
+			return 2101
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2101)
+			else
+				super(2101, data)
+			end
+		end
+	end
+
+	class ShortMarkingExemptIndicator < Quickfix::BoolField
+		def ShortMarkingExemptIndicator.field
+			return 2102
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2102)
+			else
+				super(2102, data)
+			end
+		end
+	end
+
+	class RelatedRegulatoryTradeIDSource < Quickfix::StringField
+		def RelatedRegulatoryTradeIDSource.field
+			return 2103
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2103)
+			else
+				super(2103, data)
+			end
+		end
+	end
+
+	class NoAttachments < Quickfix::IntField
+		def NoAttachments.field
+			return 2104
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2104)
+			else
+				super(2104, data)
+			end
+		end
+	end
+
+	class AttachmentName < Quickfix::StringField
+		def AttachmentName.field
+			return 2105
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2105)
+			else
+				super(2105, data)
+			end
+		end
+	end
+
+	class AttachmentMediaType < Quickfix::StringField
+		def AttachmentMediaType.field
+			return 2106
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2106)
+			else
+				super(2106, data)
+			end
+		end
+	end
+
+	class AttachmentClassification < Quickfix::StringField
+		def AttachmentClassification.field
+			return 2107
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2107)
+			else
+				super(2107, data)
+			end
+		end
+	end
+
+	class AttachmentExternalURL < Quickfix::StringField
+		def AttachmentExternalURL.field
+			return 2108
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2108)
+			else
+				super(2108, data)
+			end
+		end
+	end
+
+	class AttachmentEncodingType < Quickfix::IntField
+		def AttachmentEncodingType.field
+			return 2109
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2109)
+			else
+				super(2109, data)
+			end
+		end
+	end
+
+	class UnencodedAttachmentLen < Quickfix::IntField
+		def UnencodedAttachmentLen.field
+			return 2110
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2110)
+			else
+				super(2110, data)
+			end
+		end
+	end
+
+	class EncodedAttachmentLen < Quickfix::IntField
+		def EncodedAttachmentLen.field
+			return 2111
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2111)
+			else
+				super(2111, data)
+			end
+		end
+	end
+
+	class EncodedAttachment < Quickfix::StringField
+		def EncodedAttachment.field
+			return 2112
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2112)
+			else
+				super(2112, data)
+			end
+		end
+	end
+
+	class NoAttachmentKeywords < Quickfix::IntField
+		def NoAttachmentKeywords.field
+			return 2113
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2113)
+			else
+				super(2113, data)
+			end
+		end
+	end
+
+	class AttachmentKeyword < Quickfix::StringField
+		def AttachmentKeyword.field
+			return 2114
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2114)
+			else
+				super(2114, data)
+			end
+		end
+	end
+
+	class NegotiationMethod < Quickfix::IntField
+		def NegotiationMethod.field
+			return 2115
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2115)
+			else
+				super(2115, data)
+			end
+		end
+	end
+
+	class NextAuctionTime < Quickfix::UtcTimeStampField
+		def NextAuctionTime.field
+			return 2116
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2116)
+			else
+				super(2116, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutPaySide < Quickfix::IntField
+		def ComplexOptPayoutPaySide.field
+			return 2117
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2117)
+			else
+				super(2117, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutReceiveSide < Quickfix::IntField
+		def ComplexOptPayoutReceiveSide.field
+			return 2118
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2118)
+			else
+				super(2118, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutUnderlier < Quickfix::StringField
+		def ComplexOptPayoutUnderlier.field
+			return 2119
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2119)
+			else
+				super(2119, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutPercentage < Quickfix::DoubleField
+		def ComplexOptPayoutPercentage.field
+			return 2120
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2120)
+			else
+				super(2120, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutTime < Quickfix::IntField
+		def ComplexOptPayoutTime.field
+			return 2121
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2121)
+			else
+				super(2121, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutCurrency < Quickfix::StringField
+		def ComplexOptPayoutCurrency.field
+			return 2122
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2122)
+			else
+				super(2122, data)
+			end
+		end
+	end
+
+	class ComplexEventPricePercentage < Quickfix::DoubleField
+		def ComplexEventPricePercentage.field
+			return 2123
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2123)
+			else
+				super(2123, data)
+			end
+		end
+	end
+
+	class ComplexEventCurrencyOne < Quickfix::StringField
+		def ComplexEventCurrencyOne.field
+			return 2124
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2124)
+			else
+				super(2124, data)
+			end
+		end
+	end
+
+	class ComplexEventCurrencyTwo < Quickfix::StringField
+		def ComplexEventCurrencyTwo.field
+			return 2125
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2125)
+			else
+				super(2125, data)
+			end
+		end
+	end
+
+	class ComplexEventQuoteBasis < Quickfix::IntField
+		def ComplexEventQuoteBasis.field
+			return 2126
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2126)
+			else
+				super(2126, data)
+			end
+		end
+	end
+
+	class ComplexEventFixedFXRate < Quickfix::DoubleField
+		def ComplexEventFixedFXRate.field
+			return 2127
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2127)
+			else
+				super(2127, data)
+			end
+		end
+	end
+
+	class ComplexEventDeterminationMethod < Quickfix::StringField
+		def ComplexEventDeterminationMethod.field
+			return 2128
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2128)
+			else
+				super(2128, data)
+			end
+		end
+	end
+
+	class ComplexEventCalculationAgent < Quickfix::IntField
+		def ComplexEventCalculationAgent.field
+			return 2129
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2129)
+			else
+				super(2129, data)
+			end
+		end
+	end
+
+	class ComplexEventStrikePrice < Quickfix::DoubleField
+		def ComplexEventStrikePrice.field
+			return 2130
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2130)
+			else
+				super(2130, data)
+			end
+		end
+	end
+
+	class ComplexEventStrikeFactor < Quickfix::DoubleField
+		def ComplexEventStrikeFactor.field
+			return 2131
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2131)
+			else
+				super(2131, data)
+			end
+		end
+	end
+
+	class ComplexEventStrikeNumberOfOptions < Quickfix::IntField
+		def ComplexEventStrikeNumberOfOptions.field
+			return 2132
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2132)
+			else
+				super(2132, data)
+			end
+		end
+	end
+
+	class ComplexEventCreditEventsXIDRef < Quickfix::StringField
+		def ComplexEventCreditEventsXIDRef.field
+			return 2133
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2133)
+			else
+				super(2133, data)
+			end
+		end
+	end
+
+	class ComplexEventCreditEventNotifyingParty < Quickfix::IntField
+		def ComplexEventCreditEventNotifyingParty.field
+			return 2134
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2134)
+			else
+				super(2134, data)
+			end
+		end
+	end
+
+	class ComplexEventCreditEventBusinessCenter < Quickfix::StringField
+		def ComplexEventCreditEventBusinessCenter.field
+			return 2135
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2135)
+			else
+				super(2135, data)
+			end
+		end
+	end
+
+	class ComplexEventCreditEventStandardSources < Quickfix::BoolField
+		def ComplexEventCreditEventStandardSources.field
+			return 2136
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2136)
+			else
+				super(2136, data)
+			end
+		end
+	end
+
+	class ComplexEventCreditEventMinimumSources < Quickfix::IntField
+		def ComplexEventCreditEventMinimumSources.field
+			return 2137
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2137)
+			else
+				super(2137, data)
+			end
+		end
+	end
+
+	class ComplexEventXID < Quickfix::StringField
+		def ComplexEventXID.field
+			return 2138
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2138)
+			else
+				super(2138, data)
+			end
+		end
+	end
+
+	class ComplexEventXIDRef < Quickfix::StringField
+		def ComplexEventXIDRef.field
+			return 2139
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2139)
+			else
+				super(2139, data)
+			end
+		end
+	end
+
+	class ValuationReferenceModel < Quickfix::StringField
+		def ValuationReferenceModel.field
+			return 2140
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2140)
+			else
+				super(2140, data)
+			end
+		end
+	end
+
+	class StrategyType < Quickfix::StringField
+		def StrategyType.field
+			return 2141
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2141)
+			else
+				super(2141, data)
+			end
+		end
+	end
+
+	class CommonPricingIndicator < Quickfix::BoolField
+		def CommonPricingIndicator.field
+			return 2142
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2142)
+			else
+				super(2142, data)
+			end
+		end
+	end
+
+	class SettlDisruptionProvision < Quickfix::IntField
+		def SettlDisruptionProvision.field
+			return 2143
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2143)
+			else
+				super(2143, data)
+			end
+		end
+	end
+
+	class InstrumentRoundingDirection < Quickfix::CharField
+		def InstrumentRoundingDirection.field
+			return 2144
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2144)
+			else
+				super(2144, data)
+			end
+		end
+	end
+
+	class InstrumentRoundingPrecision < Quickfix::IntField
+		def InstrumentRoundingPrecision.field
+			return 2145
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2145)
+			else
+				super(2145, data)
+			end
+		end
+	end
+
+	class LegSettleOnOpenFlag < Quickfix::StringField
+		def LegSettleOnOpenFlag.field
+			return 2146
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2146)
+			else
+				super(2146, data)
+			end
+		end
+	end
+
+	class LegInstrmtAssignmentMethod < Quickfix::CharField
+		def LegInstrmtAssignmentMethod.field
+			return 2147
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2147)
+			else
+				super(2147, data)
+			end
+		end
+	end
+
+	class LegSecurityStatus < Quickfix::StringField
+		def LegSecurityStatus.field
+			return 2148
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2148)
+			else
+				super(2148, data)
+			end
+		end
+	end
+
+	class LegRestructuringType < Quickfix::StringField
+		def LegRestructuringType.field
+			return 2149
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2149)
+			else
+				super(2149, data)
+			end
+		end
+	end
+
+	class LegSeniority < Quickfix::StringField
+		def LegSeniority.field
+			return 2150
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2150)
+			else
+				super(2150, data)
+			end
+		end
+	end
+
+	class LegNotionalPercentageOutstanding < Quickfix::DoubleField
+		def LegNotionalPercentageOutstanding.field
+			return 2151
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2151)
+			else
+				super(2151, data)
+			end
+		end
+	end
+
+	class LegOriginalNotionalPercentageOutstanding < Quickfix::DoubleField
+		def LegOriginalNotionalPercentageOutstanding.field
+			return 2152
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2152)
+			else
+				super(2152, data)
+			end
+		end
+	end
+
+	class LegAttachmentPoint < Quickfix::DoubleField
+		def LegAttachmentPoint.field
+			return 2153
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2153)
+			else
+				super(2153, data)
+			end
+		end
+	end
+
+	class LegDetachmentPoint < Quickfix::DoubleField
+		def LegDetachmentPoint.field
+			return 2154
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2154)
+			else
+				super(2154, data)
+			end
+		end
+	end
+
+	class LegObligationType < Quickfix::StringField
+		def LegObligationType.field
+			return 2155
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2155)
+			else
+				super(2155, data)
+			end
+		end
+	end
+
+	class LegSwapSubClass < Quickfix::StringField
+		def LegSwapSubClass.field
+			return 2156
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2156)
+			else
+				super(2156, data)
+			end
+		end
+	end
+
+	class LegNthToDefault < Quickfix::IntField
+		def LegNthToDefault.field
+			return 2157
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2157)
+			else
+				super(2157, data)
+			end
+		end
+	end
+
+	class LegMthToDefault < Quickfix::IntField
+		def LegMthToDefault.field
+			return 2158
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2158)
+			else
+				super(2158, data)
+			end
+		end
+	end
+
+	class LegSettledEntityMatrixSource < Quickfix::StringField
+		def LegSettledEntityMatrixSource.field
+			return 2159
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2159)
+			else
+				super(2159, data)
+			end
+		end
+	end
+
+	class LegSettledEntityMatrixPublicationDate < Quickfix::StringField
+		def LegSettledEntityMatrixPublicationDate.field
+			return 2160
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2160)
+			else
+				super(2160, data)
+			end
+		end
+	end
+
+	class LegCouponType < Quickfix::IntField
+		def LegCouponType.field
+			return 2161
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2161)
+			else
+				super(2161, data)
+			end
+		end
+	end
+
+	class LegTotalIssuedAmount < Quickfix::DoubleField
+		def LegTotalIssuedAmount.field
+			return 2162
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2162)
+			else
+				super(2162, data)
+			end
+		end
+	end
+
+	class LegCouponFrequencyPeriod < Quickfix::IntField
+		def LegCouponFrequencyPeriod.field
+			return 2163
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2163)
+			else
+				super(2163, data)
+			end
+		end
+	end
+
+	class LegCouponFrequencyUnit < Quickfix::StringField
+		def LegCouponFrequencyUnit.field
+			return 2164
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2164)
+			else
+				super(2164, data)
+			end
+		end
+	end
+
+	class LegCouponDayCount < Quickfix::IntField
+		def LegCouponDayCount.field
+			return 2165
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2165)
+			else
+				super(2165, data)
+			end
+		end
+	end
+
+	class LegConvertibleBondEquityID < Quickfix::StringField
+		def LegConvertibleBondEquityID.field
+			return 2166
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2166)
+			else
+				super(2166, data)
+			end
+		end
+	end
+
+	class LegConvertibleBondEquityIDSource < Quickfix::StringField
+		def LegConvertibleBondEquityIDSource.field
+			return 2167
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2167)
+			else
+				super(2167, data)
+			end
+		end
+	end
+
+	class LegContractPriceRefMonth < Quickfix::StringField
+		def LegContractPriceRefMonth.field
+			return 2168
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2168)
+			else
+				super(2168, data)
+			end
+		end
+	end
+
+	class LegLienSeniority < Quickfix::IntField
+		def LegLienSeniority.field
+			return 2169
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2169)
+			else
+				super(2169, data)
+			end
+		end
+	end
+
+	class LegLoanFacility < Quickfix::IntField
+		def LegLoanFacility.field
+			return 2170
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2170)
+			else
+				super(2170, data)
+			end
+		end
+	end
+
+	class LegReferenceEntityType < Quickfix::IntField
+		def LegReferenceEntityType.field
+			return 2171
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2171)
+			else
+				super(2171, data)
+			end
+		end
+	end
+
+	class LegIndexSeries < Quickfix::IntField
+		def LegIndexSeries.field
+			return 2172
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2172)
+			else
+				super(2172, data)
+			end
+		end
+	end
+
+	class LegIndexAnnexVersion < Quickfix::IntField
+		def LegIndexAnnexVersion.field
+			return 2173
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2173)
+			else
+				super(2173, data)
+			end
+		end
+	end
+
+	class LegIndexAnnexDate < Quickfix::StringField
+		def LegIndexAnnexDate.field
+			return 2174
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2174)
+			else
+				super(2174, data)
+			end
+		end
+	end
+
+	class LegIndexAnnexSource < Quickfix::StringField
+		def LegIndexAnnexSource.field
+			return 2175
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2175)
+			else
+				super(2175, data)
+			end
+		end
+	end
+
+	class LegSettlRateIndex < Quickfix::StringField
+		def LegSettlRateIndex.field
+			return 2176
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2176)
+			else
+				super(2176, data)
+			end
+		end
+	end
+
+	class LegSettlRateIndexLocation < Quickfix::StringField
+		def LegSettlRateIndexLocation.field
+			return 2177
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2177)
+			else
+				super(2177, data)
+			end
+		end
+	end
+
+	class LegOptionExpirationDesc < Quickfix::StringField
+		def LegOptionExpirationDesc.field
+			return 2178
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2178)
+			else
+				super(2178, data)
+			end
+		end
+	end
+
+	class EncodedLegOptionExpirationDescLen < Quickfix::IntField
+		def EncodedLegOptionExpirationDescLen.field
+			return 2179
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2179)
+			else
+				super(2179, data)
+			end
+		end
+	end
+
+	class EncodedLegOptionExpirationDesc < Quickfix::StringField
+		def EncodedLegOptionExpirationDesc.field
+			return 2180
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2180)
+			else
+				super(2180, data)
+			end
+		end
+	end
+
+	class LegStrikeMultiplier < Quickfix::DoubleField
+		def LegStrikeMultiplier.field
+			return 2181
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2181)
+			else
+				super(2181, data)
+			end
+		end
+	end
+
+	class LegStrikeValue < Quickfix::DoubleField
+		def LegStrikeValue.field
+			return 2182
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2182)
+			else
+				super(2182, data)
+			end
+		end
+	end
+
+	class LegStrikeUnitOfMeasure < Quickfix::StringField
+		def LegStrikeUnitOfMeasure.field
+			return 2183
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2183)
+			else
+				super(2183, data)
+			end
+		end
+	end
+
+	class LegStrikeIndex < Quickfix::StringField
+		def LegStrikeIndex.field
+			return 2184
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2184)
+			else
+				super(2184, data)
+			end
+		end
+	end
+
+	class LegStrikeIndexSpread < Quickfix::DoubleField
+		def LegStrikeIndexSpread.field
+			return 2185
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2185)
+			else
+				super(2185, data)
+			end
+		end
+	end
+
+	class LegStrikePriceDeterminationMethod < Quickfix::IntField
+		def LegStrikePriceDeterminationMethod.field
+			return 2186
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2186)
+			else
+				super(2186, data)
+			end
+		end
+	end
+
+	class LegStrikePriceBoundaryMethod < Quickfix::IntField
+		def LegStrikePriceBoundaryMethod.field
+			return 2187
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2187)
+			else
+				super(2187, data)
+			end
+		end
+	end
+
+	class LegStrikePriceBoundaryPrecision < Quickfix::DoubleField
+		def LegStrikePriceBoundaryPrecision.field
+			return 2188
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2188)
+			else
+				super(2188, data)
+			end
+		end
+	end
+
+	class LegUnderlyingPriceDeterminationMethod < Quickfix::IntField
+		def LegUnderlyingPriceDeterminationMethod.field
+			return 2189
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2189)
+			else
+				super(2189, data)
+			end
+		end
+	end
+
+	class LegMinPriceIncrement < Quickfix::DoubleField
+		def LegMinPriceIncrement.field
+			return 2190
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2190)
+			else
+				super(2190, data)
+			end
+		end
+	end
+
+	class LegMinPriceIncrementAmount < Quickfix::DoubleField
+		def LegMinPriceIncrementAmount.field
+			return 2191
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2191)
+			else
+				super(2191, data)
+			end
+		end
+	end
+
+	class LegSettlMethod < Quickfix::StringField
+		def LegSettlMethod.field
+			return 2192
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2192)
+			else
+				super(2192, data)
+			end
+		end
+	end
+
+	class LegOptPayoutType < Quickfix::IntField
+		def LegOptPayoutType.field
+			return 2193
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2193)
+			else
+				super(2193, data)
+			end
+		end
+	end
+
+	class LegOptPayoutAmount < Quickfix::DoubleField
+		def LegOptPayoutAmount.field
+			return 2194
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2194)
+			else
+				super(2194, data)
+			end
+		end
+	end
+
+	class LegPriceQuoteMethod < Quickfix::StringField
+		def LegPriceQuoteMethod.field
+			return 2195
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2195)
+			else
+				super(2195, data)
+			end
+		end
+	end
+
+	class LegValuationMethod < Quickfix::StringField
+		def LegValuationMethod.field
+			return 2196
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2196)
+			else
+				super(2196, data)
+			end
+		end
+	end
+
+	class LegValuationSource < Quickfix::StringField
+		def LegValuationSource.field
+			return 2197
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2197)
+			else
+				super(2197, data)
+			end
+		end
+	end
+
+	class LegValuationReferenceModel < Quickfix::StringField
+		def LegValuationReferenceModel.field
+			return 2198
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2198)
+			else
+				super(2198, data)
+			end
+		end
+	end
+
+	class LegListMethod < Quickfix::IntField
+		def LegListMethod.field
+			return 2199
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2199)
+			else
+				super(2199, data)
+			end
+		end
+	end
+
+	class LegCapPrice < Quickfix::DoubleField
+		def LegCapPrice.field
+			return 2200
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2200)
+			else
+				super(2200, data)
+			end
+		end
+	end
+
+	class LegFloorPrice < Quickfix::DoubleField
+		def LegFloorPrice.field
+			return 2201
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2201)
+			else
+				super(2201, data)
+			end
+		end
+	end
+
+	class LegFlexibleIndicator < Quickfix::BoolField
+		def LegFlexibleIndicator.field
+			return 2202
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2202)
+			else
+				super(2202, data)
+			end
+		end
+	end
+
+	class LegFlexProductEligibilityIndicator < Quickfix::BoolField
+		def LegFlexProductEligibilityIndicator.field
+			return 2203
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2203)
+			else
+				super(2203, data)
+			end
+		end
+	end
+
+	class LegComplexEventStartTime < Quickfix::UtcTimeOnlyField
+		def LegComplexEventStartTime.field
+			return 2204
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2204)
+			else
+				super(2204, data)
+			end
+		end
+	end
+
+	class LegPositionLimit < Quickfix::IntField
+		def LegPositionLimit.field
+			return 2205
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2205)
+			else
+				super(2205, data)
+			end
+		end
+	end
+
+	class LegNTPositionLimit < Quickfix::IntField
+		def LegNTPositionLimit.field
+			return 2206
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2206)
+			else
+				super(2206, data)
+			end
+		end
+	end
+
+	class LegCPProgram < Quickfix::IntField
+		def LegCPProgram.field
+			return 2207
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2207)
+			else
+				super(2207, data)
+			end
+		end
+	end
+
+	class LegCPRegType < Quickfix::StringField
+		def LegCPRegType.field
+			return 2208
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2208)
+			else
+				super(2208, data)
+			end
+		end
+	end
+
+	class LegShortSaleRestriction < Quickfix::IntField
+		def LegShortSaleRestriction.field
+			return 2209
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2209)
+			else
+				super(2209, data)
+			end
+		end
+	end
+
+	class AssetGroup < Quickfix::IntField
+		def AssetGroup.field
+			return 2210
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2210)
+			else
+				super(2210, data)
+			end
+		end
+	end
+
+	class LegStrategyType < Quickfix::StringField
+		def LegStrategyType.field
+			return 2211
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2211)
+			else
+				super(2211, data)
+			end
+		end
+	end
+
+	class LegCommonPricingIndicator < Quickfix::BoolField
+		def LegCommonPricingIndicator.field
+			return 2212
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2212)
+			else
+				super(2212, data)
+			end
+		end
+	end
+
+	class LegSettlDisruptionProvision < Quickfix::IntField
+		def LegSettlDisruptionProvision.field
+			return 2213
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2213)
+			else
+				super(2213, data)
+			end
+		end
+	end
+
+	class LegInstrumentRoundingDirection < Quickfix::CharField
+		def LegInstrumentRoundingDirection.field
+			return 2214
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2214)
+			else
+				super(2214, data)
+			end
+		end
+	end
+
+	class LegInstrumentRoundingPrecision < Quickfix::IntField
+		def LegInstrumentRoundingPrecision.field
+			return 2215
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2215)
+			else
+				super(2215, data)
+			end
+		end
+	end
+
+	class MiscFeeRate < Quickfix::DoubleField
+		def MiscFeeRate.field
+			return 2216
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2216)
+			else
+				super(2216, data)
+			end
+		end
+	end
+
+	class MiscFeeAmountDue < Quickfix::DoubleField
+		def MiscFeeAmountDue.field
+			return 2217
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2217)
+			else
+				super(2217, data)
+			end
+		end
+	end
+
+	class NoLegComplexEvents < Quickfix::IntField
+		def NoLegComplexEvents.field
+			return 2218
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2218)
+			else
+				super(2218, data)
+			end
+		end
+	end
+
+	class LegComplexEventType < Quickfix::IntField
+		def LegComplexEventType.field
+			return 2219
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2219)
+			else
+				super(2219, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutPaySide < Quickfix::IntField
+		def LegComplexOptPayoutPaySide.field
+			return 2220
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2220)
+			else
+				super(2220, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutReceiveSide < Quickfix::IntField
+		def LegComplexOptPayoutReceiveSide.field
+			return 2221
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2221)
+			else
+				super(2221, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutUnderlier < Quickfix::StringField
+		def LegComplexOptPayoutUnderlier.field
+			return 2222
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2222)
+			else
+				super(2222, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutAmount < Quickfix::DoubleField
+		def LegComplexOptPayoutAmount.field
+			return 2223
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2223)
+			else
+				super(2223, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutPercentage < Quickfix::DoubleField
+		def LegComplexOptPayoutPercentage.field
+			return 2224
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2224)
+			else
+				super(2224, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutTime < Quickfix::IntField
+		def LegComplexOptPayoutTime.field
+			return 2225
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2225)
+			else
+				super(2225, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutCurrency < Quickfix::StringField
+		def LegComplexOptPayoutCurrency.field
+			return 2226
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2226)
+			else
+				super(2226, data)
+			end
+		end
+	end
+
+	class LegComplexEventPrice < Quickfix::DoubleField
+		def LegComplexEventPrice.field
+			return 2227
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2227)
+			else
+				super(2227, data)
+			end
+		end
+	end
+
+	class LegComplexEventPricePercentage < Quickfix::DoubleField
+		def LegComplexEventPricePercentage.field
+			return 2228
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2228)
+			else
+				super(2228, data)
+			end
+		end
+	end
+
+	class LegComplexEventPriceBoundaryMethod < Quickfix::IntField
+		def LegComplexEventPriceBoundaryMethod.field
+			return 2229
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2229)
+			else
+				super(2229, data)
+			end
+		end
+	end
+
+	class LegComplexEventPriceBoundaryPrecision < Quickfix::DoubleField
+		def LegComplexEventPriceBoundaryPrecision.field
+			return 2230
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2230)
+			else
+				super(2230, data)
+			end
+		end
+	end
+
+	class LegComplexEventPriceTimeType < Quickfix::IntField
+		def LegComplexEventPriceTimeType.field
+			return 2231
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2231)
+			else
+				super(2231, data)
+			end
+		end
+	end
+
+	class LegComplexEventCondition < Quickfix::IntField
+		def LegComplexEventCondition.field
+			return 2232
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2232)
+			else
+				super(2232, data)
+			end
+		end
+	end
+
+	class LegComplexEventCurrencyOne < Quickfix::StringField
+		def LegComplexEventCurrencyOne.field
+			return 2233
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2233)
+			else
+				super(2233, data)
+			end
+		end
+	end
+
+	class LegComplexEventCurrencyTwo < Quickfix::StringField
+		def LegComplexEventCurrencyTwo.field
+			return 2234
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2234)
+			else
+				super(2234, data)
+			end
+		end
+	end
+
+	class LegComplexEventQuoteBasis < Quickfix::IntField
+		def LegComplexEventQuoteBasis.field
+			return 2235
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2235)
+			else
+				super(2235, data)
+			end
+		end
+	end
+
+	class LegComplexEventFixedFXRate < Quickfix::DoubleField
+		def LegComplexEventFixedFXRate.field
+			return 2236
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2236)
+			else
+				super(2236, data)
+			end
+		end
+	end
+
+	class LegComplexEventDeterminationMethod < Quickfix::StringField
+		def LegComplexEventDeterminationMethod.field
+			return 2237
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2237)
+			else
+				super(2237, data)
+			end
+		end
+	end
+
+	class LegComplexEventCalculationAgent < Quickfix::IntField
+		def LegComplexEventCalculationAgent.field
+			return 2238
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2238)
+			else
+				super(2238, data)
+			end
+		end
+	end
+
+	class LegComplexEventStrikePrice < Quickfix::DoubleField
+		def LegComplexEventStrikePrice.field
+			return 2239
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2239)
+			else
+				super(2239, data)
+			end
+		end
+	end
+
+	class LegComplexEventStrikeFactor < Quickfix::DoubleField
+		def LegComplexEventStrikeFactor.field
+			return 2240
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2240)
+			else
+				super(2240, data)
+			end
+		end
+	end
+
+	class LegComplexEventStrikeNumberOfOptions < Quickfix::IntField
+		def LegComplexEventStrikeNumberOfOptions.field
+			return 2241
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2241)
+			else
+				super(2241, data)
+			end
+		end
+	end
+
+	class LegComplexEventCreditEventsXIDRef < Quickfix::StringField
+		def LegComplexEventCreditEventsXIDRef.field
+			return 2242
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2242)
+			else
+				super(2242, data)
+			end
+		end
+	end
+
+	class LegComplexEventCreditEventNotifyingParty < Quickfix::IntField
+		def LegComplexEventCreditEventNotifyingParty.field
+			return 2243
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2243)
+			else
+				super(2243, data)
+			end
+		end
+	end
+
+	class LegComplexEventCreditEventBusinessCenter < Quickfix::StringField
+		def LegComplexEventCreditEventBusinessCenter.field
+			return 2244
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2244)
+			else
+				super(2244, data)
+			end
+		end
+	end
+
+	class LegComplexEventCreditEventStandardSources < Quickfix::BoolField
+		def LegComplexEventCreditEventStandardSources.field
+			return 2245
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2245)
+			else
+				super(2245, data)
+			end
+		end
+	end
+
+	class LegComplexEventCreditEventMinimumSources < Quickfix::IntField
+		def LegComplexEventCreditEventMinimumSources.field
+			return 2246
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2246)
+			else
+				super(2246, data)
+			end
+		end
+	end
+
+	class LegComplexEventEndTime < Quickfix::UtcTimeOnlyField
+		def LegComplexEventEndTime.field
+			return 2247
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2247)
+			else
+				super(2247, data)
+			end
+		end
+	end
+
+	class LegComplexEventXID < Quickfix::StringField
+		def LegComplexEventXID.field
+			return 2248
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2248)
+			else
+				super(2248, data)
+			end
+		end
+	end
+
+	class LegComplexEventXIDRef < Quickfix::StringField
+		def LegComplexEventXIDRef.field
+			return 2249
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2249)
+			else
+				super(2249, data)
+			end
+		end
+	end
+
+	class NoLegComplexEventDates < Quickfix::IntField
+		def NoLegComplexEventDates.field
+			return 2250
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2250)
+			else
+				super(2250, data)
+			end
+		end
+	end
+
+	class LegComplexEventStartDate < Quickfix::UtcDateField
+		def LegComplexEventStartDate.field
+			return 2251
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2251)
+			else
+				super(2251, data)
+			end
+		end
+	end
+
+	class LegComplexEventEndDate < Quickfix::UtcDateField
+		def LegComplexEventEndDate.field
+			return 2252
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2252)
+			else
+				super(2252, data)
+			end
+		end
+	end
+
+	class NoLegComplexEventTimes < Quickfix::IntField
+		def NoLegComplexEventTimes.field
+			return 2253
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2253)
+			else
+				super(2253, data)
+			end
+		end
+	end
+
+	class NoLegInstrumentParties < Quickfix::IntField
+		def NoLegInstrumentParties.field
+			return 2254
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2254)
+			else
+				super(2254, data)
+			end
+		end
+	end
+
+	class LegInstrumentPartyID < Quickfix::StringField
+		def LegInstrumentPartyID.field
+			return 2255
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2255)
+			else
+				super(2255, data)
+			end
+		end
+	end
+
+	class LegInstrumentPartyIDSource < Quickfix::CharField
+		def LegInstrumentPartyIDSource.field
+			return 2256
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2256)
+			else
+				super(2256, data)
+			end
+		end
+	end
+
+	class LegInstrumentPartyRole < Quickfix::IntField
+		def LegInstrumentPartyRole.field
+			return 2257
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2257)
+			else
+				super(2257, data)
+			end
+		end
+	end
+
+	class NoLegInstrumentPartySubIDs < Quickfix::IntField
+		def NoLegInstrumentPartySubIDs.field
+			return 2258
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2258)
+			else
+				super(2258, data)
+			end
+		end
+	end
+
+	class LegInstrumentPartySubID < Quickfix::StringField
+		def LegInstrumentPartySubID.field
+			return 2259
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2259)
+			else
+				super(2259, data)
+			end
+		end
+	end
+
+	class LegInstrumentPartySubIDType < Quickfix::IntField
+		def LegInstrumentPartySubIDType.field
+			return 2260
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2260)
+			else
+				super(2260, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutPaySide < Quickfix::IntField
+		def UnderlyingComplexOptPayoutPaySide.field
+			return 2261
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2261)
+			else
+				super(2261, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutReceiveSide < Quickfix::IntField
+		def UnderlyingComplexOptPayoutReceiveSide.field
+			return 2262
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2262)
+			else
+				super(2262, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutUnderlier < Quickfix::StringField
+		def UnderlyingComplexOptPayoutUnderlier.field
+			return 2263
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2263)
+			else
+				super(2263, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutPercentage < Quickfix::DoubleField
+		def UnderlyingComplexOptPayoutPercentage.field
+			return 2264
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2264)
+			else
+				super(2264, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutTime < Quickfix::IntField
+		def UnderlyingComplexOptPayoutTime.field
+			return 2265
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2265)
+			else
+				super(2265, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutCurrency < Quickfix::StringField
+		def UnderlyingComplexOptPayoutCurrency.field
+			return 2266
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2266)
+			else
+				super(2266, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventPricePercentage < Quickfix::DoubleField
+		def UnderlyingComplexEventPricePercentage.field
+			return 2267
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2267)
+			else
+				super(2267, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCurrencyOne < Quickfix::StringField
+		def UnderlyingComplexEventCurrencyOne.field
+			return 2268
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2268)
+			else
+				super(2268, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCurrencyTwo < Quickfix::StringField
+		def UnderlyingComplexEventCurrencyTwo.field
+			return 2269
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2269)
+			else
+				super(2269, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventQuoteBasis < Quickfix::IntField
+		def UnderlyingComplexEventQuoteBasis.field
+			return 2270
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2270)
+			else
+				super(2270, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventFixedFXRate < Quickfix::DoubleField
+		def UnderlyingComplexEventFixedFXRate.field
+			return 2271
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2271)
+			else
+				super(2271, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventDeterminationMethod < Quickfix::StringField
+		def UnderlyingComplexEventDeterminationMethod.field
+			return 2272
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2272)
+			else
+				super(2272, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCalculationAgent < Quickfix::IntField
+		def UnderlyingComplexEventCalculationAgent.field
+			return 2273
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2273)
+			else
+				super(2273, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventStrikePrice < Quickfix::DoubleField
+		def UnderlyingComplexEventStrikePrice.field
+			return 2274
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2274)
+			else
+				super(2274, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventStrikeFactor < Quickfix::DoubleField
+		def UnderlyingComplexEventStrikeFactor.field
+			return 2275
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2275)
+			else
+				super(2275, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventStrikeNumberOfOptions < Quickfix::IntField
+		def UnderlyingComplexEventStrikeNumberOfOptions.field
+			return 2276
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2276)
+			else
+				super(2276, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCreditEventsXIDRef < Quickfix::StringField
+		def UnderlyingComplexEventCreditEventsXIDRef.field
+			return 2277
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2277)
+			else
+				super(2277, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCreditEventNotifyingParty < Quickfix::IntField
+		def UnderlyingComplexEventCreditEventNotifyingParty.field
+			return 2278
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2278)
+			else
+				super(2278, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCreditEventBusinessCenter < Quickfix::StringField
+		def UnderlyingComplexEventCreditEventBusinessCenter.field
+			return 2279
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2279)
+			else
+				super(2279, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCreditEventStandardSources < Quickfix::BoolField
+		def UnderlyingComplexEventCreditEventStandardSources.field
+			return 2280
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2280)
+			else
+				super(2280, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCreditEventMinimumSources < Quickfix::IntField
+		def UnderlyingComplexEventCreditEventMinimumSources.field
+			return 2281
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2281)
+			else
+				super(2281, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventXID < Quickfix::StringField
+		def UnderlyingComplexEventXID.field
+			return 2282
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2282)
+			else
+				super(2282, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventXIDRef < Quickfix::StringField
+		def UnderlyingComplexEventXIDRef.field
+			return 2283
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2283)
+			else
+				super(2283, data)
+			end
+		end
+	end
+
+	class UnderlyingSettlRateIndex < Quickfix::StringField
+		def UnderlyingSettlRateIndex.field
+			return 2284
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2284)
+			else
+				super(2284, data)
+			end
+		end
+	end
+
+	class UnderlyingSettlRateIndexLocation < Quickfix::StringField
+		def UnderlyingSettlRateIndexLocation.field
+			return 2285
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2285)
+			else
+				super(2285, data)
+			end
+		end
+	end
+
+	class UnderlyingOptionExpirationDesc < Quickfix::StringField
+		def UnderlyingOptionExpirationDesc.field
+			return 2286
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2286)
+			else
+				super(2286, data)
+			end
+		end
+	end
+
+	class EncodedUnderlyingOptionExpirationDescLen < Quickfix::IntField
+		def EncodedUnderlyingOptionExpirationDescLen.field
+			return 2287
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2287)
+			else
+				super(2287, data)
+			end
+		end
+	end
+
+	class EncodedUnderlyingOptionExpirationDesc < Quickfix::StringField
+		def EncodedUnderlyingOptionExpirationDesc.field
+			return 2288
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2288)
+			else
+				super(2288, data)
+			end
+		end
+	end
+
+	class UnderlyingSwapSubClass < Quickfix::StringField
+		def UnderlyingSwapSubClass.field
+			return 2289
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2289)
+			else
+				super(2289, data)
+			end
+		end
+	end
+
+	class UnderlyingStrikeUnitOfMeasure < Quickfix::StringField
+		def UnderlyingStrikeUnitOfMeasure.field
+			return 2290
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2290)
+			else
+				super(2290, data)
+			end
+		end
+	end
+
+	class UnderlyingStrikeIndex < Quickfix::StringField
+		def UnderlyingStrikeIndex.field
+			return 2291
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2291)
+			else
+				super(2291, data)
+			end
+		end
+	end
+
+	class UnderlyingStrikeIndexSpread < Quickfix::DoubleField
+		def UnderlyingStrikeIndexSpread.field
+			return 2292
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2292)
+			else
+				super(2292, data)
+			end
+		end
+	end
+
+	class UnderlyingValuationSource < Quickfix::StringField
+		def UnderlyingValuationSource.field
+			return 2293
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2293)
+			else
+				super(2293, data)
+			end
+		end
+	end
+
+	class UnderlyingValuationReferenceModel < Quickfix::StringField
+		def UnderlyingValuationReferenceModel.field
+			return 2294
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2294)
+			else
+				super(2294, data)
+			end
+		end
+	end
+
+	class UnderlyingStrategyType < Quickfix::StringField
+		def UnderlyingStrategyType.field
+			return 2295
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2295)
+			else
+				super(2295, data)
+			end
+		end
+	end
+
+	class UnderlyingCommonPricingIndicator < Quickfix::BoolField
+		def UnderlyingCommonPricingIndicator.field
+			return 2296
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2296)
+			else
+				super(2296, data)
+			end
+		end
+	end
+
+	class UnderlyingSettlDisruptionProvision < Quickfix::IntField
+		def UnderlyingSettlDisruptionProvision.field
+			return 2297
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2297)
+			else
+				super(2297, data)
+			end
+		end
+	end
+
+	class UnderlyingInstrumentRoundingDirection < Quickfix::CharField
+		def UnderlyingInstrumentRoundingDirection.field
+			return 2298
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2298)
+			else
+				super(2298, data)
+			end
+		end
+	end
+
+	class UnderlyingInstrumentRoundingPrecision < Quickfix::IntField
+		def UnderlyingInstrumentRoundingPrecision.field
+			return 2299
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2299)
+			else
+				super(2299, data)
+			end
+		end
+	end
+
+	class AllocGrossTradeAmt < Quickfix::DoubleField
+		def AllocGrossTradeAmt.field
+			return 2300
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2300)
+			else
+				super(2300, data)
+			end
+		end
+	end
+
+	class LastQtyChanged < Quickfix::DoubleField
+		def LastQtyChanged.field
+			return 2301
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2301)
+			else
+				super(2301, data)
+			end
+		end
+	end
+
+	class TradeVersion < Quickfix::StringField
+		def TradeVersion.field
+			return 2302
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2302)
+			else
+				super(2302, data)
+			end
+		end
+	end
+
+	class HistoricalReportIndicator < Quickfix::BoolField
+		def HistoricalReportIndicator.field
+			return 2303
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2303)
+			else
+				super(2303, data)
+			end
+		end
+	end
+
+	class NoAssetAttributes < Quickfix::IntField
+		def NoAssetAttributes.field
+			return 2304
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2304)
+			else
+				super(2304, data)
+			end
+		end
+	end
+
+	class AssetAttributeType < Quickfix::StringField
+		def AssetAttributeType.field
+			return 2305
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2305)
+			else
+				super(2305, data)
+			end
+		end
+	end
+
+	class AssetAttributeValue < Quickfix::StringField
+		def AssetAttributeValue.field
+			return 2306
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2306)
+			else
+				super(2306, data)
+			end
+		end
+	end
+
+	class AssetAttributeLimit < Quickfix::StringField
+		def AssetAttributeLimit.field
+			return 2307
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2307)
+			else
+				super(2307, data)
+			end
+		end
+	end
+
+	class NoLegAssetAttributes < Quickfix::IntField
+		def NoLegAssetAttributes.field
+			return 2308
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2308)
+			else
+				super(2308, data)
+			end
+		end
+	end
+
+	class LegAssetAttributeType < Quickfix::StringField
+		def LegAssetAttributeType.field
+			return 2309
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2309)
+			else
+				super(2309, data)
+			end
+		end
+	end
+
+	class LegAssetAttributeValue < Quickfix::StringField
+		def LegAssetAttributeValue.field
+			return 2310
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2310)
+			else
+				super(2310, data)
+			end
+		end
+	end
+
+	class LegAssetAttributeLimit < Quickfix::StringField
+		def LegAssetAttributeLimit.field
+			return 2311
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2311)
+			else
+				super(2311, data)
+			end
+		end
+	end
+
+	class NoUnderlyingAssetAttributes < Quickfix::IntField
+		def NoUnderlyingAssetAttributes.field
+			return 2312
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2312)
+			else
+				super(2312, data)
+			end
+		end
+	end
+
+	class UnderlyingAssetAttributeType < Quickfix::StringField
+		def UnderlyingAssetAttributeType.field
+			return 2313
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2313)
+			else
+				super(2313, data)
+			end
+		end
+	end
+
+	class UnderlyingAssetAttributeValue < Quickfix::StringField
+		def UnderlyingAssetAttributeValue.field
+			return 2314
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2314)
+			else
+				super(2314, data)
+			end
+		end
+	end
+
+	class UnderlyingAssetAttributeLimit < Quickfix::StringField
+		def UnderlyingAssetAttributeLimit.field
+			return 2315
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2315)
+			else
+				super(2315, data)
+			end
+		end
+	end
+
+	class RiskLimitReportStatus < Quickfix::IntField
+		def RiskLimitReportStatus.field
+			return 2316
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2316)
+			else
+				super(2316, data)
+			end
+		end
+	end
+
+	class RiskLimitReportRejectReason < Quickfix::IntField
+		def RiskLimitReportRejectReason.field
+			return 2317
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2317)
+			else
+				super(2317, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckRequestID < Quickfix::StringField
+		def RiskLimitCheckRequestID.field
+			return 2318
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2318)
+			else
+				super(2318, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckID < Quickfix::StringField
+		def RiskLimitCheckID.field
+			return 2319
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2319)
+			else
+				super(2319, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckTransType < Quickfix::IntField
+		def RiskLimitCheckTransType.field
+			return 2320
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2320)
+			else
+				super(2320, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckType < Quickfix::IntField
+		def RiskLimitCheckType.field
+			return 2321
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2321)
+			else
+				super(2321, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckRequestRefID < Quickfix::IntField
+		def RiskLimitCheckRequestRefID.field
+			return 2322
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2322)
+			else
+				super(2322, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckRequestType < Quickfix::IntField
+		def RiskLimitCheckRequestType.field
+			return 2323
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2323)
+			else
+				super(2323, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckAmount < Quickfix::DoubleField
+		def RiskLimitCheckAmount.field
+			return 2324
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2324)
+			else
+				super(2324, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckRequestStatus < Quickfix::IntField
+		def RiskLimitCheckRequestStatus.field
+			return 2325
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2325)
+			else
+				super(2325, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckRequestResult < Quickfix::IntField
+		def RiskLimitCheckRequestResult.field
+			return 2326
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2326)
+			else
+				super(2326, data)
+			end
+		end
+	end
+
+	class RiskLimitApprovedAmount < Quickfix::DoubleField
+		def RiskLimitApprovedAmount.field
+			return 2327
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2327)
+			else
+				super(2327, data)
+			end
+		end
+	end
+
+	class PartyActionRequestID < Quickfix::StringField
+		def PartyActionRequestID.field
+			return 2328
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2328)
+			else
+				super(2328, data)
+			end
+		end
+	end
+
+	class PartyActionType < Quickfix::IntField
+		def PartyActionType.field
+			return 2329
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2329)
+			else
+				super(2329, data)
+			end
+		end
+	end
+
+	class ApplTestMessageIndicator < Quickfix::BoolField
+		def ApplTestMessageIndicator.field
+			return 2330
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2330)
+			else
+				super(2330, data)
+			end
+		end
+	end
+
+	class PartyActionReportID < Quickfix::StringField
+		def PartyActionReportID.field
+			return 2331
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2331)
+			else
+				super(2331, data)
+			end
+		end
+	end
+
+	class PartyActionResponse < Quickfix::IntField
+		def PartyActionResponse.field
+			return 2332
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2332)
+			else
+				super(2332, data)
+			end
+		end
+	end
+
+	class PartyActionRejectReason < Quickfix::IntField
+		def PartyActionRejectReason.field
+			return 2333
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2333)
+			else
+				super(2333, data)
+			end
+		end
+	end
+
+	class RefRiskLimitCheckID < Quickfix::StringField
+		def RefRiskLimitCheckID.field
+			return 2334
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2334)
+			else
+				super(2334, data)
+			end
+		end
+	end
+
+	class RefRiskLimitCheckIDType < Quickfix::IntField
+		def RefRiskLimitCheckIDType.field
+			return 2335
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2335)
+			else
+				super(2335, data)
+			end
+		end
+	end
+
+	class RiskLimitVelocityPeriod < Quickfix::IntField
+		def RiskLimitVelocityPeriod.field
+			return 2336
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2336)
+			else
+				super(2336, data)
+			end
+		end
+	end
+
+	class RiskLimitVelocityUnit < Quickfix::StringField
+		def RiskLimitVelocityUnit.field
+			return 2337
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2337)
+			else
+				super(2337, data)
+			end
+		end
+	end
+
+	class RequestingPartyRoleQualifier < Quickfix::IntField
+		def RequestingPartyRoleQualifier.field
+			return 2338
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2338)
+			else
+				super(2338, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckModelType < Quickfix::IntField
+		def RiskLimitCheckModelType.field
+			return 2339
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2339)
+			else
+				super(2339, data)
+			end
+		end
+	end
+
+	class EventMonthYear < Quickfix::StringField
+		def EventMonthYear.field
+			return 2340
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2340)
+			else
+				super(2340, data)
+			end
+		end
+	end
+
+	class LegEventMonthYear < Quickfix::StringField
+		def LegEventMonthYear.field
+			return 2341
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2341)
+			else
+				super(2341, data)
+			end
+		end
+	end
+
+	class UnderlyingEventMonthYear < Quickfix::StringField
+		def UnderlyingEventMonthYear.field
+			return 2342
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2342)
+			else
+				super(2342, data)
+			end
+		end
+	end
+
+	class RiskLimitCheckStatus < Quickfix::IntField
+		def RiskLimitCheckStatus.field
+			return 2343
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2343)
+			else
+				super(2343, data)
+			end
+		end
+	end
+
+	class SideRiskLimitCheckStatus < Quickfix::IntField
+		def SideRiskLimitCheckStatus.field
+			return 2344
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2344)
+			else
+				super(2344, data)
+			end
+		end
+	end
+
+	class NoEntitlementTypes < Quickfix::IntField
+		def NoEntitlementTypes.field
+			return 2345
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2345)
+			else
+				super(2345, data)
+			end
+		end
+	end
+
+	class LegMidPx < Quickfix::DoubleField
+		def LegMidPx.field
+			return 2346
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2346)
+			else
+				super(2346, data)
+			end
+		end
+	end
+
+	class RegulatoryTransactionType < Quickfix::IntField
+		def RegulatoryTransactionType.field
+			return 2347
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2347)
+			else
+				super(2347, data)
+			end
+		end
+	end
+
+	class LegAssetGroup < Quickfix::IntField
+		def LegAssetGroup.field
+			return 2348
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2348)
+			else
+				super(2348, data)
+			end
+		end
+	end
+
+	class PricePrecision < Quickfix::IntField
+		def PricePrecision.field
+			return 2349
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2349)
+			else
+				super(2349, data)
+			end
+		end
+	end
+
+	class CollateralPortfolioID < Quickfix::StringField
+		def CollateralPortfolioID.field
+			return 2350
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2350)
+			else
+				super(2350, data)
+			end
+		end
+	end
+
+	class EncodedComplianceTextLen < Quickfix::IntField
+		def EncodedComplianceTextLen.field
+			return 2351
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2351)
+			else
+				super(2351, data)
+			end
+		end
+	end
+
+	class EncodedComplianceText < Quickfix::StringField
+		def EncodedComplianceText.field
+			return 2352
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2352)
+			else
+				super(2352, data)
+			end
+		end
+	end
+
+	class TradingUnitPeriodMultiplier < Quickfix::IntField
+		def TradingUnitPeriodMultiplier.field
+			return 2353
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2353)
+			else
+				super(2353, data)
+			end
+		end
+	end
+
+	class LegTradingUnitPeriodMultiplier < Quickfix::IntField
+		def LegTradingUnitPeriodMultiplier.field
+			return 2354
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2354)
+			else
+				super(2354, data)
+			end
+		end
+	end
+
+	class PartyRiskLimitStatus < Quickfix::IntField
+		def PartyRiskLimitStatus.field
+			return 2355
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2355)
+			else
+				super(2355, data)
+			end
+		end
+	end
+
+	class RemunerationIndicator < Quickfix::IntField
+		def RemunerationIndicator.field
+			return 2356
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2356)
+			else
+				super(2356, data)
+			end
+		end
+	end
+
+	class LegTotalTradeQty < Quickfix::DoubleField
+		def LegTotalTradeQty.field
+			return 2357
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2357)
+			else
+				super(2357, data)
+			end
+		end
+	end
+
+	class LegLastMultipliedQty < Quickfix::DoubleField
+		def LegLastMultipliedQty.field
+			return 2358
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2358)
+			else
+				super(2358, data)
+			end
+		end
+	end
+
+	class LegTotalGrossTradeAmt < Quickfix::DoubleField
+		def LegTotalGrossTradeAmt.field
+			return 2359
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2359)
+			else
+				super(2359, data)
+			end
+		end
+	end
+
+	class LegTotalTradeMultipliedQty < Quickfix::DoubleField
+		def LegTotalTradeMultipliedQty.field
+			return 2360
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2360)
+			else
+				super(2360, data)
+			end
+		end
+	end
+
+	class CompressionGroupID < Quickfix::StringField
+		def CompressionGroupID.field
+			return 2361
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2361)
+			else
+				super(2361, data)
+			end
+		end
+	end
+
+	class SelfMatchPreventionID < Quickfix::StringField
+		def SelfMatchPreventionID.field
+			return 2362
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2362)
+			else
+				super(2362, data)
+			end
+		end
+	end
+
+	class UnderlyingTradingUnitPeriodMultiplier < Quickfix::IntField
+		def UnderlyingTradingUnitPeriodMultiplier.field
+			return 2363
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2363)
+			else
+				super(2363, data)
+			end
+		end
+	end
+
+	class PosReportAction < Quickfix::IntField
+		def PosReportAction.field
+			return 2364
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2364)
+			else
+				super(2364, data)
+			end
+		end
+	end
+
+	class SettlForwardPoints < Quickfix::DoubleField
+		def SettlForwardPoints.field
+			return 2365
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2365)
+			else
+				super(2365, data)
+			end
+		end
+	end
+
+	class SettlPriceFxRateCalc < Quickfix::CharField
+		def SettlPriceFxRateCalc.field
+			return 2366
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2366)
+			else
+				super(2366, data)
+			end
+		end
+	end
+
+	class TotalTradeQty < Quickfix::DoubleField
+		def TotalTradeQty.field
+			return 2367
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2367)
+			else
+				super(2367, data)
+			end
+		end
+	end
+
+	class LastMultipliedQty < Quickfix::DoubleField
+		def LastMultipliedQty.field
+			return 2368
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2368)
+			else
+				super(2368, data)
+			end
+		end
+	end
+
+	class TotalGrossTradeAmt < Quickfix::DoubleField
+		def TotalGrossTradeAmt.field
+			return 2369
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2369)
+			else
+				super(2369, data)
+			end
+		end
+	end
+
+	class TotalTradeMultipliedQty < Quickfix::DoubleField
+		def TotalTradeMultipliedQty.field
+			return 2370
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2370)
+			else
+				super(2370, data)
+			end
+		end
+	end
+
+	class EncodedTradeContinuationText < Quickfix::StringField
+		def EncodedTradeContinuationText.field
+			return 2371
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2371)
+			else
+				super(2371, data)
+			end
+		end
+	end
+
+	class EncodedTradeContinuationTextLen < Quickfix::IntField
+		def EncodedTradeContinuationTextLen.field
+			return 2372
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2372)
+			else
+				super(2372, data)
+			end
+		end
+	end
+
+	class IntraFirmTradeIndicator < Quickfix::BoolField
+		def IntraFirmTradeIndicator.field
+			return 2373
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2373)
+			else
+				super(2373, data)
+			end
+		end
+	end
+
+	class TradeContinuationText < Quickfix::StringField
+		def TradeContinuationText.field
+			return 2374
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2374)
+			else
+				super(2374, data)
+			end
+		end
+	end
+
+	class TaxonomyType < Quickfix::CharField
+		def TaxonomyType.field
+			return 2375
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2375)
+			else
+				super(2375, data)
+			end
+		end
+	end
+
+	class PartyRoleQualifier < Quickfix::IntField
+		def PartyRoleQualifier.field
+			return 2376
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2376)
+			else
+				super(2376, data)
+			end
+		end
+	end
+
+	class DerivativeInstrumentPartyRoleQualifier < Quickfix::IntField
+		def DerivativeInstrumentPartyRoleQualifier.field
+			return 2377
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2377)
+			else
+				super(2377, data)
+			end
+		end
+	end
+
+	class InstrumentPartyRoleQualifier < Quickfix::IntField
+		def InstrumentPartyRoleQualifier.field
+			return 2378
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2378)
+			else
+				super(2378, data)
+			end
+		end
+	end
+
+	class LegInstrumentPartyRoleQualifier < Quickfix::IntField
+		def LegInstrumentPartyRoleQualifier.field
+			return 2379
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2379)
+			else
+				super(2379, data)
+			end
+		end
+	end
+
+	class LegProvisionPartyRoleQualifier < Quickfix::IntField
+		def LegProvisionPartyRoleQualifier.field
+			return 2380
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2380)
+			else
+				super(2380, data)
+			end
+		end
+	end
+
+	class Nested2PartyRoleQualifier < Quickfix::IntField
+		def Nested2PartyRoleQualifier.field
+			return 2381
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2381)
+			else
+				super(2381, data)
+			end
+		end
+	end
+
+	class Nested3PartyRoleQualifier < Quickfix::IntField
+		def Nested3PartyRoleQualifier.field
+			return 2382
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2382)
+			else
+				super(2382, data)
+			end
+		end
+	end
+
+	class Nested4PartyRoleQualifier < Quickfix::IntField
+		def Nested4PartyRoleQualifier.field
+			return 2383
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2383)
+			else
+				super(2383, data)
+			end
+		end
+	end
+
+	class NestedPartyRoleQualifier < Quickfix::IntField
+		def NestedPartyRoleQualifier.field
+			return 2384
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2384)
+			else
+				super(2384, data)
+			end
+		end
+	end
+
+	class ProvisionPartyRoleQualifier < Quickfix::IntField
+		def ProvisionPartyRoleQualifier.field
+			return 2385
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2385)
+			else
+				super(2385, data)
+			end
+		end
+	end
+
+	class RequestedPartyRoleQualifier < Quickfix::IntField
+		def RequestedPartyRoleQualifier.field
+			return 2386
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2386)
+			else
+				super(2386, data)
+			end
+		end
+	end
+
+	class TradeContingency < Quickfix::IntField
+		def TradeContingency.field
+			return 2387
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2387)
+			else
+				super(2387, data)
+			end
+		end
+	end
+
+	class RootPartyRoleQualifier < Quickfix::IntField
+		def RootPartyRoleQualifier.field
+			return 2388
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2388)
+			else
+				super(2388, data)
+			end
+		end
+	end
+
+	class SettlPartyRoleQualifier < Quickfix::IntField
+		def SettlPartyRoleQualifier.field
+			return 2389
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2389)
+			else
+				super(2389, data)
+			end
+		end
+	end
+
+	class TradeConfirmationReferenceID < Quickfix::StringField
+		def TradeConfirmationReferenceID.field
+			return 2390
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2390)
+			else
+				super(2390, data)
+			end
+		end
+	end
+
+	class UnderlyingInstrumentPartyRoleQualifier < Quickfix::IntField
+		def UnderlyingInstrumentPartyRoleQualifier.field
+			return 2391
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2391)
+			else
+				super(2391, data)
+			end
+		end
+	end
+
+	class AllocRefRiskLimitCheckID < Quickfix::StringField
+		def AllocRefRiskLimitCheckID.field
+			return 2392
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2392)
+			else
+				super(2392, data)
+			end
+		end
+	end
+
+	class AllocRefRiskLimitCheckIDType < Quickfix::IntField
+		def AllocRefRiskLimitCheckIDType.field
+			return 2393
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2393)
+			else
+				super(2393, data)
+			end
+		end
+	end
+
+	class LimitUtilizationAmt < Quickfix::DoubleField
+		def LimitUtilizationAmt.field
+			return 2394
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2394)
+			else
+				super(2394, data)
+			end
+		end
+	end
+
+	class LimitAmt < Quickfix::DoubleField
+		def LimitAmt.field
+			return 2395
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2395)
+			else
+				super(2395, data)
+			end
+		end
+	end
+
+	class LimitRole < Quickfix::IntField
+		def LimitRole.field
+			return 2396
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2396)
+			else
+				super(2396, data)
+			end
+		end
+	end
+
+	class RegulatoryTradeIDScope < Quickfix::IntField
+		def RegulatoryTradeIDScope.field
+			return 2397
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2397)
+			else
+				super(2397, data)
+			end
+		end
+	end
+
+	class SideRegulatoryTradeIDScope < Quickfix::IntField
+		def SideRegulatoryTradeIDScope.field
+			return 2398
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2398)
+			else
+				super(2398, data)
+			end
+		end
+	end
+
+	class AllocRegulatoryTradeIDScope < Quickfix::IntField
+		def AllocRegulatoryTradeIDScope.field
+			return 2399
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2399)
+			else
+				super(2399, data)
+			end
+		end
+	end
+
+	class EffectiveBusinessDate < Quickfix::StringField
+		def EffectiveBusinessDate.field
+			return 2400
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2400)
+			else
+				super(2400, data)
+			end
+		end
+	end
+
+	class ListManualOrderIndicator < Quickfix::BoolField
+		def ListManualOrderIndicator.field
+			return 2401
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2401)
+			else
+				super(2401, data)
+			end
+		end
+	end
+
+	class EntitlementSubType < Quickfix::IntField
+		def EntitlementSubType.field
+			return 2402
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2402)
+			else
+				super(2402, data)
+			end
+		end
+	end
+
+	class QuoteModelType < Quickfix::IntField
+		def QuoteModelType.field
+			return 2403
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2403)
+			else
+				super(2403, data)
+			end
+		end
+	end
+
+	class ComplianceText < Quickfix::StringField
+		def ComplianceText.field
+			return 2404
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2404)
+			else
+				super(2404, data)
+			end
+		end
+	end
+
+	class ExecMethod < Quickfix::IntField
+		def ExecMethod.field
+			return 2405
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2405)
+			else
+				super(2405, data)
+			end
+		end
+	end
+
+	class AllocRegulatoryLegRefID < Quickfix::StringField
+		def AllocRegulatoryLegRefID.field
+			return 2406
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2406)
+			else
+				super(2406, data)
+			end
+		end
+	end
+
+	class ComplexEventSpotRate < Quickfix::DoubleField
+		def ComplexEventSpotRate.field
+			return 2407
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2407)
+			else
+				super(2407, data)
+			end
+		end
+	end
+
+	class ComplexEventForwardPoints < Quickfix::DoubleField
+		def ComplexEventForwardPoints.field
+			return 2408
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2408)
+			else
+				super(2408, data)
+			end
+		end
+	end
+
+	class LegComplexEventSpotRate < Quickfix::DoubleField
+		def LegComplexEventSpotRate.field
+			return 2409
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2409)
+			else
+				super(2409, data)
+			end
+		end
+	end
+
+	class LegComplexEventForwardPoints < Quickfix::DoubleField
+		def LegComplexEventForwardPoints.field
+			return 2410
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2410)
+			else
+				super(2410, data)
+			end
+		end
+	end
+
+	class RegulatoryLegRefID < Quickfix::StringField
+		def RegulatoryLegRefID.field
+			return 2411
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2411)
+			else
+				super(2411, data)
+			end
+		end
+	end
+
+	class RateSourceReferencePageHeading < Quickfix::StringField
+		def RateSourceReferencePageHeading.field
+			return 2412
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2412)
+			else
+				super(2412, data)
+			end
+		end
+	end
+
+	class RelatedToSecurityID < Quickfix::StringField
+		def RelatedToSecurityID.field
+			return 2413
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2413)
+			else
+				super(2413, data)
+			end
+		end
+	end
+
+	class RelatedToSecurityIDSource < Quickfix::StringField
+		def RelatedToSecurityIDSource.field
+			return 2414
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2414)
+			else
+				super(2414, data)
+			end
+		end
+	end
+
+	class RelatedToStreamXIDRef < Quickfix::StringField
+		def RelatedToStreamXIDRef.field
+			return 2415
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2415)
+			else
+				super(2415, data)
+			end
+		end
+	end
+
+	class SideRegulatoryLegRefID < Quickfix::StringField
+		def SideRegulatoryLegRefID.field
+			return 2416
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2416)
+			else
+				super(2416, data)
+			end
+		end
+	end
+
+	class RelatedToDividendPeriodXIDRef < Quickfix::StringField
+		def RelatedToDividendPeriodXIDRef.field
+			return 2417
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2417)
+			else
+				super(2417, data)
+			end
+		end
+	end
+
+	class FirmTradeEventID < Quickfix::StringField
+		def FirmTradeEventID.field
+			return 2418
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2418)
+			else
+				super(2418, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventSpotRate < Quickfix::DoubleField
+		def UnderlyingComplexEventSpotRate.field
+			return 2419
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2419)
+			else
+				super(2419, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventForwardPoints < Quickfix::DoubleField
+		def UnderlyingComplexEventForwardPoints.field
+			return 2420
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2420)
+			else
+				super(2420, data)
+			end
+		end
+	end
+
+	class FillRefID < Quickfix::StringField
+		def FillRefID.field
+			return 2421
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2421)
+			else
+				super(2421, data)
+			end
+		end
+	end
+
+	class OrderRequestID < Quickfix::IntField
+		def OrderRequestID.field
+			return 2422
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2422)
+			else
+				super(2422, data)
+			end
+		end
+	end
+
+	class MassOrderRequestID < Quickfix::StringField
+		def MassOrderRequestID.field
+			return 2423
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2423)
+			else
+				super(2423, data)
+			end
+		end
+	end
+
+	class MassOrderReportID < Quickfix::StringField
+		def MassOrderReportID.field
+			return 2424
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2424)
+			else
+				super(2424, data)
+			end
+		end
+	end
+
+	class MassOrderRequestStatus < Quickfix::IntField
+		def MassOrderRequestStatus.field
+			return 2425
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2425)
+			else
+				super(2425, data)
+			end
+		end
+	end
+
+	class MassOrderRequestResult < Quickfix::IntField
+		def MassOrderRequestResult.field
+			return 2426
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2426)
+			else
+				super(2426, data)
+			end
+		end
+	end
+
+	class OrderResponseLevel < Quickfix::IntField
+		def OrderResponseLevel.field
+			return 2427
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2427)
+			else
+				super(2427, data)
+			end
+		end
+	end
+
+	class NoOrderEntries < Quickfix::IntField
+		def NoOrderEntries.field
+			return 2428
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2428)
+			else
+				super(2428, data)
+			end
+		end
+	end
+
+	class OrderEntryAction < Quickfix::CharField
+		def OrderEntryAction.field
+			return 2429
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2429)
+			else
+				super(2429, data)
+			end
+		end
+	end
+
+	class OrderEntryID < Quickfix::IntField
+		def OrderEntryID.field
+			return 2430
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2430)
+			else
+				super(2430, data)
+			end
+		end
+	end
+
+	class ExecTypeReason < Quickfix::IntField
+		def ExecTypeReason.field
+			return 2431
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2431)
+			else
+				super(2431, data)
+			end
+		end
+	end
+
+	class TotNoOrderEntries < Quickfix::IntField
+		def TotNoOrderEntries.field
+			return 2432
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2432)
+			else
+				super(2432, data)
+			end
+		end
+	end
+
+	class NoTargetPartySubIDs < Quickfix::IntField
+		def NoTargetPartySubIDs.field
+			return 2433
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2433)
+			else
+				super(2433, data)
+			end
+		end
+	end
+
+	class TargetPartySubID < Quickfix::StringField
+		def TargetPartySubID.field
+			return 2434
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2434)
+			else
+				super(2434, data)
+			end
+		end
+	end
+
+	class TargetPartySubIDType < Quickfix::IntField
+		def TargetPartySubIDType.field
+			return 2435
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2435)
+			else
+				super(2435, data)
+			end
+		end
+	end
+
+	class TransferInstructionID < Quickfix::StringField
+		def TransferInstructionID.field
+			return 2436
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2436)
+			else
+				super(2436, data)
+			end
+		end
+	end
+
+	class TransferID < Quickfix::StringField
+		def TransferID.field
+			return 2437
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2437)
+			else
+				super(2437, data)
+			end
+		end
+	end
+
+	class TransferReportID < Quickfix::StringField
+		def TransferReportID.field
+			return 2438
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2438)
+			else
+				super(2438, data)
+			end
+		end
+	end
+
+	class TransferTransType < Quickfix::IntField
+		def TransferTransType.field
+			return 2439
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2439)
+			else
+				super(2439, data)
+			end
+		end
+	end
+
+	class TransferType < Quickfix::IntField
+		def TransferType.field
+			return 2440
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2440)
+			else
+				super(2440, data)
+			end
+		end
+	end
+
+	class TransferScope < Quickfix::IntField
+		def TransferScope.field
+			return 2441
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2441)
+			else
+				super(2441, data)
+			end
+		end
+	end
+
+	class TransferStatus < Quickfix::IntField
+		def TransferStatus.field
+			return 2442
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2442)
+			else
+				super(2442, data)
+			end
+		end
+	end
+
+	class TransferRejectReason < Quickfix::IntField
+		def TransferRejectReason.field
+			return 2443
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2443)
+			else
+				super(2443, data)
+			end
+		end
+	end
+
+	class TransferReportType < Quickfix::IntField
+		def TransferReportType.field
+			return 2444
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2444)
+			else
+				super(2444, data)
+			end
+		end
+	end
+
+	class AggressorTime < Quickfix::UtcTimeStampField
+		def AggressorTime.field
+			return 2445
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2445)
+			else
+				super(2445, data)
+			end
+		end
+	end
+
+	class AggressorSide < Quickfix::CharField
+		def AggressorSide.field
+			return 2446
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2446)
+			else
+				super(2446, data)
+			end
+		end
+	end
+
+	class FastMarketIndicator < Quickfix::BoolField
+		def FastMarketIndicator.field
+			return 2447
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2447)
+			else
+				super(2447, data)
+			end
+		end
+	end
+
+	class LinkageHandlingIndicator < Quickfix::BoolField
+		def LinkageHandlingIndicator.field
+			return 2448
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2448)
+			else
+				super(2448, data)
+			end
+		end
+	end
+
+	class NumberOfBuyOrders < Quickfix::IntField
+		def NumberOfBuyOrders.field
+			return 2449
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2449)
+			else
+				super(2449, data)
+			end
+		end
+	end
+
+	class NumberOfSellOrders < Quickfix::IntField
+		def NumberOfSellOrders.field
+			return 2450
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2450)
+			else
+				super(2450, data)
+			end
+		end
+	end
+
+	class SettlPriceDeterminationMethod < Quickfix::IntField
+		def SettlPriceDeterminationMethod.field
+			return 2451
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2451)
+			else
+				super(2451, data)
+			end
+		end
+	end
+
+	class MDStatisticReqID < Quickfix::StringField
+		def MDStatisticReqID.field
+			return 2452
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2452)
+			else
+				super(2452, data)
+			end
+		end
+	end
+
+	class MDStatisticRptID < Quickfix::StringField
+		def MDStatisticRptID.field
+			return 2453
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2453)
+			else
+				super(2453, data)
+			end
+		end
+	end
+
+	class MDStatisticName < Quickfix::StringField
+		def MDStatisticName.field
+			return 2454
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2454)
+			else
+				super(2454, data)
+			end
+		end
+	end
+
+	class MDStatisticDesc < Quickfix::StringField
+		def MDStatisticDesc.field
+			return 2455
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2455)
+			else
+				super(2455, data)
+			end
+		end
+	end
+
+	class MDStatisticType < Quickfix::IntField
+		def MDStatisticType.field
+			return 2456
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2456)
+			else
+				super(2456, data)
+			end
+		end
+	end
+
+	class MDStatisticScope < Quickfix::IntField
+		def MDStatisticScope.field
+			return 2457
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2457)
+			else
+				super(2457, data)
+			end
+		end
+	end
+
+	class MDStatisticSubScope < Quickfix::IntField
+		def MDStatisticSubScope.field
+			return 2458
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2458)
+			else
+				super(2458, data)
+			end
+		end
+	end
+
+	class MDStatisticScopeType < Quickfix::IntField
+		def MDStatisticScopeType.field
+			return 2459
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2459)
+			else
+				super(2459, data)
+			end
+		end
+	end
+
+	class MDStatisticFrequencyPeriod < Quickfix::IntField
+		def MDStatisticFrequencyPeriod.field
+			return 2460
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2460)
+			else
+				super(2460, data)
+			end
+		end
+	end
+
+	class MDStatisticFrequencyUnit < Quickfix::IntField
+		def MDStatisticFrequencyUnit.field
+			return 2461
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2461)
+			else
+				super(2461, data)
+			end
+		end
+	end
+
+	class MDStatisticDelayPeriod < Quickfix::IntField
+		def MDStatisticDelayPeriod.field
+			return 2462
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2462)
+			else
+				super(2462, data)
+			end
+		end
+	end
+
+	class MDStatisticDelayUnit < Quickfix::IntField
+		def MDStatisticDelayUnit.field
+			return 2463
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2463)
+			else
+				super(2463, data)
+			end
+		end
+	end
+
+	class MDStatisticIntervalType < Quickfix::IntField
+		def MDStatisticIntervalType.field
+			return 2464
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2464)
+			else
+				super(2464, data)
+			end
+		end
+	end
+
+	class MDStatisticIntervalTypeUnit < Quickfix::StringField
+		def MDStatisticIntervalTypeUnit.field
+			return 2465
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2465)
+			else
+				super(2465, data)
+			end
+		end
+	end
+
+	class MDStatisticIntervalPeriod < Quickfix::IntField
+		def MDStatisticIntervalPeriod.field
+			return 2466
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2466)
+			else
+				super(2466, data)
+			end
+		end
+	end
+
+	class MDStatisticIntervalUnit < Quickfix::IntField
+		def MDStatisticIntervalUnit.field
+			return 2467
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2467)
+			else
+				super(2467, data)
+			end
+		end
+	end
+
+	class MDStatisticStartDate < Quickfix::UtcTimeStampField
+		def MDStatisticStartDate.field
+			return 2468
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2468)
+			else
+				super(2468, data)
+			end
+		end
+	end
+
+	class MDStatisticEndDate < Quickfix::UtcTimeStampField
+		def MDStatisticEndDate.field
+			return 2469
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2469)
+			else
+				super(2469, data)
+			end
+		end
+	end
+
+	class MDStatisticStartTime < Quickfix::UtcTimeOnlyField
+		def MDStatisticStartTime.field
+			return 2470
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2470)
+			else
+				super(2470, data)
+			end
+		end
+	end
+
+	class MDStatisticEndTime < Quickfix::UtcTimeOnlyField
+		def MDStatisticEndTime.field
+			return 2471
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2471)
+			else
+				super(2471, data)
+			end
+		end
+	end
+
+	class MDStatisticRatioType < Quickfix::IntField
+		def MDStatisticRatioType.field
+			return 2472
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2472)
+			else
+				super(2472, data)
+			end
+		end
+	end
+
+	class MDStatisticRequestResult < Quickfix::IntField
+		def MDStatisticRequestResult.field
+			return 2473
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2473)
+			else
+				super(2473, data)
+			end
+		end
+	end
+
+	class NoMDStatistics < Quickfix::IntField
+		def NoMDStatistics.field
+			return 2474
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2474)
+			else
+				super(2474, data)
+			end
+		end
+	end
+
+	class MDStatisticID < Quickfix::StringField
+		def MDStatisticID.field
+			return 2475
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2475)
+			else
+				super(2475, data)
+			end
+		end
+	end
+
+	class MDStatisticTime < Quickfix::UtcTimeStampField
+		def MDStatisticTime.field
+			return 2476
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2476)
+			else
+				super(2476, data)
+			end
+		end
+	end
+
+	class MDStatisticStatus < Quickfix::IntField
+		def MDStatisticStatus.field
+			return 2477
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2477)
+			else
+				super(2477, data)
+			end
+		end
+	end
+
+	class MDStatisticValue < Quickfix::DoubleField
+		def MDStatisticValue.field
+			return 2478
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2478)
+			else
+				super(2478, data)
+			end
+		end
+	end
+
+	class MDStatisticValueType < Quickfix::IntField
+		def MDStatisticValueType.field
+			return 2479
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2479)
+			else
+				super(2479, data)
+			end
+		end
+	end
+
+	class MDStatisticValueUnit < Quickfix::IntField
+		def MDStatisticValueUnit.field
+			return 2480
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2480)
+			else
+				super(2480, data)
+			end
+		end
+	end
+
+	class EncodedMDStatisticDescLen < Quickfix::IntField
+		def EncodedMDStatisticDescLen.field
+			return 2481
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2481)
+			else
+				super(2481, data)
+			end
+		end
+	end
+
+	class EncodedMDStatisticDesc < Quickfix::StringField
+		def EncodedMDStatisticDesc.field
+			return 2482
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2482)
+			else
+				super(2482, data)
+			end
+		end
+	end
+
+	class AllocRiskLimitCheckStatus < Quickfix::IntField
+		def AllocRiskLimitCheckStatus.field
+			return 2483
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2483)
+			else
+				super(2483, data)
+			end
+		end
+	end
+
+	class FirmTransactionID < Quickfix::StringField
+		def FirmTransactionID.field
+			return 2484
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2484)
+			else
+				super(2484, data)
+			end
+		end
+	end
+
+	class TransactionID < Quickfix::StringField
+		def TransactionID.field
+			return 2485
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2485)
+			else
+				super(2485, data)
+			end
+		end
+	end
+
+	class WireReference < Quickfix::StringField
+		def WireReference.field
+			return 2486
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2486)
+			else
+				super(2486, data)
+			end
+		end
+	end
+
+	class CollRptRejectReason < Quickfix::IntField
+		def CollRptRejectReason.field
+			return 2487
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2487)
+			else
+				super(2487, data)
+			end
+		end
+	end
+
+	class CollRptStatus < Quickfix::IntField
+		def CollRptStatus.field
+			return 2488
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2488)
+			else
+				super(2488, data)
+			end
+		end
+	end
+
+	class PackageID < Quickfix::StringField
+		def PackageID.field
+			return 2489
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2489)
+			else
+				super(2489, data)
+			end
+		end
+	end
+
+	class TradeNumber < Quickfix::IntField
+		def TradeNumber.field
+			return 2490
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2490)
+			else
+				super(2490, data)
+			end
+		end
+	end
+
+	class UnderlyingAssetGroup < Quickfix::IntField
+		def UnderlyingAssetGroup.field
+			return 2491
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2491)
+			else
+				super(2491, data)
+			end
+		end
+	end
+
+	class LegDifferentialPrice < Quickfix::DoubleField
+		def LegDifferentialPrice.field
+			return 2492
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2492)
+			else
+				super(2492, data)
+			end
+		end
+	end
+
+	class EncodedLegDocumentationText < Quickfix::StringField
+		def EncodedLegDocumentationText.field
+			return 2493
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2493)
+			else
+				super(2493, data)
+			end
+		end
+	end
+
+	class EncodedLegDocumentationTextLen < Quickfix::IntField
+		def EncodedLegDocumentationTextLen.field
+			return 2494
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2494)
+			else
+				super(2494, data)
+			end
+		end
+	end
+
+	class LegAgreementCurrency < Quickfix::StringField
+		def LegAgreementCurrency.field
+			return 2495
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2495)
+			else
+				super(2495, data)
+			end
+		end
+	end
+
+	class LegAgreementDate < Quickfix::StringField
+		def LegAgreementDate.field
+			return 2496
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2496)
+			else
+				super(2496, data)
+			end
+		end
+	end
+
+	class LegAgreementDesc < Quickfix::StringField
+		def LegAgreementDesc.field
+			return 2497
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2497)
+			else
+				super(2497, data)
+			end
+		end
+	end
+
+	class LegAgreementID < Quickfix::StringField
+		def LegAgreementID.field
+			return 2498
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2498)
+			else
+				super(2498, data)
+			end
+		end
+	end
+
+	class LegAgreementVersion < Quickfix::StringField
+		def LegAgreementVersion.field
+			return 2499
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2499)
+			else
+				super(2499, data)
+			end
+		end
+	end
+
+	class LegBrokerConfirmationDesc < Quickfix::StringField
+		def LegBrokerConfirmationDesc.field
+			return 2500
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2500)
+			else
+				super(2500, data)
+			end
+		end
+	end
+
+	class LegCreditSupportAgreementDate < Quickfix::StringField
+		def LegCreditSupportAgreementDate.field
+			return 2501
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2501)
+			else
+				super(2501, data)
+			end
+		end
+	end
+
+	class LegCreditSupportAgreementDesc < Quickfix::StringField
+		def LegCreditSupportAgreementDesc.field
+			return 2502
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2502)
+			else
+				super(2502, data)
+			end
+		end
+	end
+
+	class LegCreditSupportAgreementID < Quickfix::StringField
+		def LegCreditSupportAgreementID.field
+			return 2503
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2503)
+			else
+				super(2503, data)
+			end
+		end
+	end
+
+	class LegDeliveryType < Quickfix::IntField
+		def LegDeliveryType.field
+			return 2504
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2504)
+			else
+				super(2504, data)
+			end
+		end
+	end
+
+	class LegDocumentationText < Quickfix::StringField
+		def LegDocumentationText.field
+			return 2505
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2505)
+			else
+				super(2505, data)
+			end
+		end
+	end
+
+	class LegEndDate < Quickfix::StringField
+		def LegEndDate.field
+			return 2506
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2506)
+			else
+				super(2506, data)
+			end
+		end
+	end
+
+	class LegGoverningLaw < Quickfix::StringField
+		def LegGoverningLaw.field
+			return 2507
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2507)
+			else
+				super(2507, data)
+			end
+		end
+	end
+
+	class LegMarginRatio < Quickfix::DoubleField
+		def LegMarginRatio.field
+			return 2508
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2508)
+			else
+				super(2508, data)
+			end
+		end
+	end
+
+	class LegMasterConfirmationAnnexDate < Quickfix::StringField
+		def LegMasterConfirmationAnnexDate.field
+			return 2509
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2509)
+			else
+				super(2509, data)
+			end
+		end
+	end
+
+	class LegMasterConfirmationDate < Quickfix::StringField
+		def LegMasterConfirmationDate.field
+			return 2510
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2510)
+			else
+				super(2510, data)
+			end
+		end
+	end
+
+	class LegMasterConfirmationDesc < Quickfix::StringField
+		def LegMasterConfirmationDesc.field
+			return 2511
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2511)
+			else
+				super(2511, data)
+			end
+		end
+	end
+
+	class LegMasterConfirmationAnnexDesc < Quickfix::StringField
+		def LegMasterConfirmationAnnexDesc.field
+			return 2512
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2512)
+			else
+				super(2512, data)
+			end
+		end
+	end
+
+	class LegStartDate < Quickfix::StringField
+		def LegStartDate.field
+			return 2513
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2513)
+			else
+				super(2513, data)
+			end
+		end
+	end
+
+	class LegTerminationType < Quickfix::IntField
+		def LegTerminationType.field
+			return 2514
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2514)
+			else
+				super(2514, data)
+			end
+		end
+	end
+
+	class AllocCalculatedCcyQty < Quickfix::DoubleField
+		def AllocCalculatedCcyQty.field
+			return 2515
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2515)
+			else
+				super(2515, data)
+			end
+		end
+	end
+
+	class CollateralRequestInstruction < Quickfix::StringField
+		def CollateralRequestInstruction.field
+			return 2516
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2516)
+			else
+				super(2516, data)
+			end
+		end
+	end
+
+	class CollateralRequestLinkID < Quickfix::StringField
+		def CollateralRequestLinkID.field
+			return 2517
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2517)
+			else
+				super(2517, data)
+			end
+		end
+	end
+
+	class CollateralRequestNumber < Quickfix::IntField
+		def CollateralRequestNumber.field
+			return 2518
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2518)
+			else
+				super(2518, data)
+			end
+		end
+	end
+
+	class TotNumCollateralRequests < Quickfix::IntField
+		def TotNumCollateralRequests.field
+			return 2519
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2519)
+			else
+				super(2519, data)
+			end
+		end
+	end
+
+	class WarningText < Quickfix::StringField
+		def WarningText.field
+			return 2520
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2520)
+			else
+				super(2520, data)
+			end
+		end
+	end
+
+	class EncodedWarningText < Quickfix::StringField
+		def EncodedWarningText.field
+			return 2521
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2521)
+			else
+				super(2521, data)
+			end
+		end
+	end
+
+	class EncodedWarningTextLen < Quickfix::IntField
+		def EncodedWarningTextLen.field
+			return 2522
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2522)
+			else
+				super(2522, data)
+			end
+		end
+	end
+
+	class CrossedIndicator < Quickfix::IntField
+		def CrossedIndicator.field
+			return 2523
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2523)
+			else
+				super(2523, data)
+			end
+		end
+	end
+
+	class TradeReportingIndicator < Quickfix::IntField
+		def TradeReportingIndicator.field
+			return 2524
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2524)
+			else
+				super(2524, data)
+			end
+		end
+	end
+
+	class AffiliatedFirmsTradeIndicator < Quickfix::BoolField
+		def AffiliatedFirmsTradeIndicator.field
+			return 2525
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2525)
+			else
+				super(2525, data)
+			end
+		end
+	end
+
+	class InternationalSwapIndicator < Quickfix::BoolField
+		def InternationalSwapIndicator.field
+			return 2526
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2526)
+			else
+				super(2526, data)
+			end
+		end
+	end
+
+	class MultiAssetSwapIndicator < Quickfix::BoolField
+		def MultiAssetSwapIndicator.field
+			return 2527
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2527)
+			else
+				super(2527, data)
+			end
+		end
+	end
+
+	class ClearingSettlPrice < Quickfix::DoubleField
+		def ClearingSettlPrice.field
+			return 2528
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2528)
+			else
+				super(2528, data)
+			end
+		end
+	end
+
+	class NoRelativeValues < Quickfix::IntField
+		def NoRelativeValues.field
+			return 2529
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2529)
+			else
+				super(2529, data)
+			end
+		end
+	end
+
+	class RelativeValueType < Quickfix::IntField
+		def RelativeValueType.field
+			return 2530
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2530)
+			else
+				super(2530, data)
+			end
+		end
+	end
+
+	class RelativeValue < Quickfix::DoubleField
+		def RelativeValue.field
+			return 2531
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2531)
+			else
+				super(2531, data)
+			end
+		end
+	end
+
+	class RelativeValueSide < Quickfix::IntField
+		def RelativeValueSide.field
+			return 2532
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2532)
+			else
+				super(2532, data)
+			end
+		end
+	end
+
+	class BidSpread < Quickfix::DoubleField
+		def BidSpread.field
+			return 2533
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2533)
+			else
+				super(2533, data)
+			end
+		end
+	end
+
+	class OfferSpread < Quickfix::DoubleField
+		def OfferSpread.field
+			return 2534
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2534)
+			else
+				super(2534, data)
+			end
+		end
+	end
+
+	class MDReportEvent < Quickfix::IntField
+		def MDReportEvent.field
+			return 2535
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2535)
+			else
+				super(2535, data)
+			end
+		end
+	end
+
+	class MDReportCount < Quickfix::IntField
+		def MDReportCount.field
+			return 2536
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2536)
+			else
+				super(2536, data)
+			end
+		end
+	end
+
+	class TotNoMarketSegmentReports < Quickfix::IntField
+		def TotNoMarketSegmentReports.field
+			return 2537
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2537)
+			else
+				super(2537, data)
+			end
+		end
+	end
+
+	class TotNoInstrumentReports < Quickfix::IntField
+		def TotNoInstrumentReports.field
+			return 2538
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2538)
+			else
+				super(2538, data)
+			end
+		end
+	end
+
+	class TotNoPartyDetailReports < Quickfix::IntField
+		def TotNoPartyDetailReports.field
+			return 2539
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2539)
+			else
+				super(2539, data)
+			end
+		end
+	end
+
+	class TotNoEntitlementReports < Quickfix::IntField
+		def TotNoEntitlementReports.field
+			return 2540
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2540)
+			else
+				super(2540, data)
+			end
+		end
+	end
+
+	class TotNoRiskLimitReports < Quickfix::IntField
+		def TotNoRiskLimitReports.field
+			return 2541
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2541)
+			else
+				super(2541, data)
+			end
+		end
+	end
+
+	class MarketSegmentStatus < Quickfix::IntField
+		def MarketSegmentStatus.field
+			return 2542
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2542)
+			else
+				super(2542, data)
+			end
+		end
+	end
+
+	class MarketSegmentType < Quickfix::IntField
+		def MarketSegmentType.field
+			return 2543
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2543)
+			else
+				super(2543, data)
+			end
+		end
+	end
+
+	class MarketSegmentSubType < Quickfix::IntField
+		def MarketSegmentSubType.field
+			return 2544
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2544)
+			else
+				super(2544, data)
+			end
+		end
+	end
+
+	class NoRelatedMarketSegments < Quickfix::IntField
+		def NoRelatedMarketSegments.field
+			return 2545
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2545)
+			else
+				super(2545, data)
+			end
+		end
+	end
+
+	class RelatedMarketSegmentID < Quickfix::StringField
+		def RelatedMarketSegmentID.field
+			return 2546
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2546)
+			else
+				super(2546, data)
+			end
+		end
+	end
+
+	class MarketSegmentRelationship < Quickfix::IntField
+		def MarketSegmentRelationship.field
+			return 2547
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2547)
+			else
+				super(2547, data)
+			end
+		end
+	end
+
+	class NoAuctionTypeRules < Quickfix::IntField
+		def NoAuctionTypeRules.field
+			return 2548
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2548)
+			else
+				super(2548, data)
+			end
+		end
+	end
+
+	class AuctionTypeProductComplex < Quickfix::StringField
+		def AuctionTypeProductComplex.field
+			return 2549
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2549)
+			else
+				super(2549, data)
+			end
+		end
+	end
+
+	class NoPriceRangeRules < Quickfix::IntField
+		def NoPriceRangeRules.field
+			return 2550
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2550)
+			else
+				super(2550, data)
+			end
+		end
+	end
+
+	class StartPriceRange < Quickfix::DoubleField
+		def StartPriceRange.field
+			return 2551
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2551)
+			else
+				super(2551, data)
+			end
+		end
+	end
+
+	class EndPriceRange < Quickfix::DoubleField
+		def EndPriceRange.field
+			return 2552
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2552)
+			else
+				super(2552, data)
+			end
+		end
+	end
+
+	class PriceRangeValue < Quickfix::DoubleField
+		def PriceRangeValue.field
+			return 2553
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2553)
+			else
+				super(2553, data)
+			end
+		end
+	end
+
+	class PriceRangePercentage < Quickfix::DoubleField
+		def PriceRangePercentage.field
+			return 2554
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2554)
+			else
+				super(2554, data)
+			end
+		end
+	end
+
+	class PriceRangeProductComplex < Quickfix::StringField
+		def PriceRangeProductComplex.field
+			return 2555
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2555)
+			else
+				super(2555, data)
+			end
+		end
+	end
+
+	class PriceRangeRuleID < Quickfix::StringField
+		def PriceRangeRuleID.field
+			return 2556
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2556)
+			else
+				super(2556, data)
+			end
+		end
+	end
+
+	class FastMarketPercentage < Quickfix::DoubleField
+		def FastMarketPercentage.field
+			return 2557
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2557)
+			else
+				super(2557, data)
+			end
+		end
+	end
+
+	class NoQuoteSizeRules < Quickfix::IntField
+		def NoQuoteSizeRules.field
+			return 2558
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2558)
+			else
+				super(2558, data)
+			end
+		end
+	end
+
+	class QuoteSideIndicator < Quickfix::BoolField
+		def QuoteSideIndicator.field
+			return 2559
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2559)
+			else
+				super(2559, data)
+			end
+		end
+	end
+
+	class NoFlexProductEligibilities < Quickfix::IntField
+		def NoFlexProductEligibilities.field
+			return 2560
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2560)
+			else
+				super(2560, data)
+			end
+		end
+	end
+
+	class FlexProductEligibilityComplex < Quickfix::StringField
+		def FlexProductEligibilityComplex.field
+			return 2561
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2561)
+			else
+				super(2561, data)
+			end
+		end
+	end
+
+	class NumOfComplexInstruments < Quickfix::IntField
+		def NumOfComplexInstruments.field
+			return 2562
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2562)
+			else
+				super(2562, data)
+			end
+		end
+	end
+
+	class MarketDepthTimeInterval < Quickfix::IntField
+		def MarketDepthTimeInterval.field
+			return 2563
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2563)
+			else
+				super(2563, data)
+			end
+		end
+	end
+
+	class MarketDepthTimeIntervalUnit < Quickfix::IntField
+		def MarketDepthTimeIntervalUnit.field
+			return 2564
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2564)
+			else
+				super(2564, data)
+			end
+		end
+	end
+
+	class MDRecoveryTimeInterval < Quickfix::IntField
+		def MDRecoveryTimeInterval.field
+			return 2565
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2565)
+			else
+				super(2565, data)
+			end
+		end
+	end
+
+	class MDRecoveryTimeIntervalUnit < Quickfix::IntField
+		def MDRecoveryTimeIntervalUnit.field
+			return 2566
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2566)
+			else
+				super(2566, data)
+			end
+		end
+	end
+
+	class PrimaryServiceLocationID < Quickfix::StringField
+		def PrimaryServiceLocationID.field
+			return 2567
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2567)
+			else
+				super(2567, data)
+			end
+		end
+	end
+
+	class SecondaryServiceLocationID < Quickfix::StringField
+		def SecondaryServiceLocationID.field
+			return 2568
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2568)
+			else
+				super(2568, data)
+			end
+		end
+	end
+
+	class MatchRuleProductComplex < Quickfix::StringField
+		def MatchRuleProductComplex.field
+			return 2569
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2569)
+			else
+				super(2569, data)
+			end
+		end
+	end
+
+	class CustomerPriority < Quickfix::IntField
+		def CustomerPriority.field
+			return 2570
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2570)
+			else
+				super(2570, data)
+			end
+		end
+	end
+
+	class TickRuleProductComplex < Quickfix::StringField
+		def TickRuleProductComplex.field
+			return 2571
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2571)
+			else
+				super(2571, data)
+			end
+		end
+	end
+
+	class PreviousAdjustedOpenInterest < Quickfix::DoubleField
+		def PreviousAdjustedOpenInterest.field
+			return 2572
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2572)
+			else
+				super(2572, data)
+			end
+		end
+	end
+
+	class PreviousUnadjustedOpenInterest < Quickfix::DoubleField
+		def PreviousUnadjustedOpenInterest.field
+			return 2573
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2573)
+			else
+				super(2573, data)
+			end
+		end
+	end
+
+	class LowExercisePriceOptionIndicator < Quickfix::BoolField
+		def LowExercisePriceOptionIndicator.field
+			return 2574
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2574)
+			else
+				super(2574, data)
+			end
+		end
+	end
+
+	class BlockTradeEligibilityIndicator < Quickfix::BoolField
+		def BlockTradeEligibilityIndicator.field
+			return 2575
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2575)
+			else
+				super(2575, data)
+			end
+		end
+	end
+
+	class InstrumentPricePrecision < Quickfix::IntField
+		def InstrumentPricePrecision.field
+			return 2576
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2576)
+			else
+				super(2576, data)
+			end
+		end
+	end
+
+	class StrikePricePrecision < Quickfix::IntField
+		def StrikePricePrecision.field
+			return 2577
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2577)
+			else
+				super(2577, data)
+			end
+		end
+	end
+
+	class OrigStrikePrice < Quickfix::DoubleField
+		def OrigStrikePrice.field
+			return 2578
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2578)
+			else
+				super(2578, data)
+			end
+		end
+	end
+
+	class SettlSubMethod < Quickfix::IntField
+		def SettlSubMethod.field
+			return 2579
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2579)
+			else
+				super(2579, data)
+			end
+		end
+	end
+
+	class NoClearingPriceParameters < Quickfix::IntField
+		def NoClearingPriceParameters.field
+			return 2580
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2580)
+			else
+				super(2580, data)
+			end
+		end
+	end
+
+	class BusinessDayType < Quickfix::IntField
+		def BusinessDayType.field
+			return 2581
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2581)
+			else
+				super(2581, data)
+			end
+		end
+	end
+
+	class ClearingPriceOffset < Quickfix::DoubleField
+		def ClearingPriceOffset.field
+			return 2582
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2582)
+			else
+				super(2582, data)
+			end
+		end
+	end
+
+	class VegaMultiplier < Quickfix::DoubleField
+		def VegaMultiplier.field
+			return 2583
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2583)
+			else
+				super(2583, data)
+			end
+		end
+	end
+
+	class AnnualTradingBusinessDays < Quickfix::IntField
+		def AnnualTradingBusinessDays.field
+			return 2584
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2584)
+			else
+				super(2584, data)
+			end
+		end
+	end
+
+	class TotalTradingBusinessDays < Quickfix::IntField
+		def TotalTradingBusinessDays.field
+			return 2585
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2585)
+			else
+				super(2585, data)
+			end
+		end
+	end
+
+	class TradingBusinessDays < Quickfix::IntField
+		def TradingBusinessDays.field
+			return 2586
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2586)
+			else
+				super(2586, data)
+			end
+		end
+	end
+
+	class RealizedVariance < Quickfix::DoubleField
+		def RealizedVariance.field
+			return 2587
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2587)
+			else
+				super(2587, data)
+			end
+		end
+	end
+
+	class StandardVariance < Quickfix::DoubleField
+		def StandardVariance.field
+			return 2588
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2588)
+			else
+				super(2588, data)
+			end
+		end
+	end
+
+	class RelatedClosePrice < Quickfix::DoubleField
+		def RelatedClosePrice.field
+			return 2589
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2589)
+			else
+				super(2589, data)
+			end
+		end
+	end
+
+	class OvernightInterestRate < Quickfix::DoubleField
+		def OvernightInterestRate.field
+			return 2590
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2590)
+			else
+				super(2590, data)
+			end
+		end
+	end
+
+	class AccumulatedReturnModifiedVariationMargin < Quickfix::DoubleField
+		def AccumulatedReturnModifiedVariationMargin.field
+			return 2591
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2591)
+			else
+				super(2591, data)
+			end
+		end
+	end
+
+	class CalculationMethod < Quickfix::IntField
+		def CalculationMethod.field
+			return 2592
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2592)
+			else
+				super(2592, data)
+			end
+		end
+	end
+
+	class NoOrderAttributes < Quickfix::IntField
+		def NoOrderAttributes.field
+			return 2593
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2593)
+			else
+				super(2593, data)
+			end
+		end
+	end
+
+	class OrderAttributeType < Quickfix::IntField
+		def OrderAttributeType.field
+			return 2594
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2594)
+			else
+				super(2594, data)
+			end
+		end
+	end
+
+	class OrderAttributeValue < Quickfix::StringField
+		def OrderAttributeValue.field
+			return 2595
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2595)
+			else
+				super(2595, data)
+			end
+		end
+	end
+
+	class DeltaCrossed < Quickfix::BoolField
+		def DeltaCrossed.field
+			return 2596
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2596)
+			else
+				super(2596, data)
+			end
+		end
+	end
+
+	class ComplexEventFuturesPriceValuation < Quickfix::BoolField
+		def ComplexEventFuturesPriceValuation.field
+			return 2597
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2597)
+			else
+				super(2597, data)
+			end
+		end
+	end
+
+	class ComplexEventOptionsPriceValuation < Quickfix::BoolField
+		def ComplexEventOptionsPriceValuation.field
+			return 2598
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2598)
+			else
+				super(2598, data)
+			end
+		end
+	end
+
+	class ComplexEventPVFinalPriceElectionFallback < Quickfix::IntField
+		def ComplexEventPVFinalPriceElectionFallback.field
+			return 2599
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2599)
+			else
+				super(2599, data)
+			end
+		end
+	end
+
+	class StrikeIndexCurvePoint < Quickfix::StringField
+		def StrikeIndexCurvePoint.field
+			return 2600
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2600)
+			else
+				super(2600, data)
+			end
+		end
+	end
+
+	class StrikeIndexQuote < Quickfix::IntField
+		def StrikeIndexQuote.field
+			return 2601
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2601)
+			else
+				super(2601, data)
+			end
+		end
+	end
+
+	class ExtraordinaryEventAdjustmentMethod < Quickfix::IntField
+		def ExtraordinaryEventAdjustmentMethod.field
+			return 2602
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2602)
+			else
+				super(2602, data)
+			end
+		end
+	end
+
+	class ExchangeLookAlike < Quickfix::BoolField
+		def ExchangeLookAlike.field
+			return 2603
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2603)
+			else
+				super(2603, data)
+			end
+		end
+	end
+
+	class LegStrikeIndexCurvePoint < Quickfix::StringField
+		def LegStrikeIndexCurvePoint.field
+			return 2604
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2604)
+			else
+				super(2604, data)
+			end
+		end
+	end
+
+	class LegStrikeIndexQuote < Quickfix::IntField
+		def LegStrikeIndexQuote.field
+			return 2605
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2605)
+			else
+				super(2605, data)
+			end
+		end
+	end
+
+	class LegExtraordinaryEventAdjustmentMethod < Quickfix::IntField
+		def LegExtraordinaryEventAdjustmentMethod.field
+			return 2606
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2606)
+			else
+				super(2606, data)
+			end
+		end
+	end
+
+	class LegExchangeLookAlike < Quickfix::BoolField
+		def LegExchangeLookAlike.field
+			return 2607
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2607)
+			else
+				super(2607, data)
+			end
+		end
+	end
+
+	class LegComplexEventFuturesPriceValuation < Quickfix::BoolField
+		def LegComplexEventFuturesPriceValuation.field
+			return 2608
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2608)
+			else
+				super(2608, data)
+			end
+		end
+	end
+
+	class LegComplexEventOptionsPriceValuation < Quickfix::BoolField
+		def LegComplexEventOptionsPriceValuation.field
+			return 2609
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2609)
+			else
+				super(2609, data)
+			end
+		end
+	end
+
+	class LegComplexEventPVFinalPriceElectionFallback < Quickfix::IntField
+		def LegComplexEventPVFinalPriceElectionFallback.field
+			return 2610
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2610)
+			else
+				super(2610, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventFuturesPriceValuation < Quickfix::BoolField
+		def UnderlyingComplexEventFuturesPriceValuation.field
+			return 2611
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2611)
+			else
+				super(2611, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventOptionsPriceValuation < Quickfix::BoolField
+		def UnderlyingComplexEventOptionsPriceValuation.field
+			return 2612
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2612)
+			else
+				super(2612, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventPVFinalPriceElectionFallback < Quickfix::IntField
+		def UnderlyingComplexEventPVFinalPriceElectionFallback.field
+			return 2613
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2613)
+			else
+				super(2613, data)
+			end
+		end
+	end
+
+	class UnderlyingNotional < Quickfix::DoubleField
+		def UnderlyingNotional.field
+			return 2614
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2614)
+			else
+				super(2614, data)
+			end
+		end
+	end
+
+	class UnderlyingNotionalCurrency < Quickfix::StringField
+		def UnderlyingNotionalCurrency.field
+			return 2615
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2615)
+			else
+				super(2615, data)
+			end
+		end
+	end
+
+	class UnderlyingNotionalDeterminationMethod < Quickfix::StringField
+		def UnderlyingNotionalDeterminationMethod.field
+			return 2616
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2616)
+			else
+				super(2616, data)
+			end
+		end
+	end
+
+	class UnderlyingNotionalAdjustments < Quickfix::IntField
+		def UnderlyingNotionalAdjustments.field
+			return 2617
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2617)
+			else
+				super(2617, data)
+			end
+		end
+	end
+
+	class PositionID < Quickfix::StringField
+		def PositionID.field
+			return 2618
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2618)
+			else
+				super(2618, data)
+			end
+		end
+	end
+
+	class UnderlyingNotionalXIDRef < Quickfix::StringField
+		def UnderlyingNotionalXIDRef.field
+			return 2619
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2619)
+			else
+				super(2619, data)
+			end
+		end
+	end
+
+	class UnderlyingFutureID < Quickfix::StringField
+		def UnderlyingFutureID.field
+			return 2620
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2620)
+			else
+				super(2620, data)
+			end
+		end
+	end
+
+	class UnderlyingFutureIDSource < Quickfix::StringField
+		def UnderlyingFutureIDSource.field
+			return 2621
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2621)
+			else
+				super(2621, data)
+			end
+		end
+	end
+
+	class UnderlyingStrikeIndexCurvePoint < Quickfix::StringField
+		def UnderlyingStrikeIndexCurvePoint.field
+			return 2622
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2622)
+			else
+				super(2622, data)
+			end
+		end
+	end
+
+	class UnderlyingStrikeIndexQuote < Quickfix::IntField
+		def UnderlyingStrikeIndexQuote.field
+			return 2623
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2623)
+			else
+				super(2623, data)
+			end
+		end
+	end
+
+	class UnderlyingExtraordinaryEventAdjustmentMethod < Quickfix::IntField
+		def UnderlyingExtraordinaryEventAdjustmentMethod.field
+			return 2624
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2624)
+			else
+				super(2624, data)
+			end
+		end
+	end
+
+	class UnderlyingExchangeLookAlike < Quickfix::BoolField
+		def UnderlyingExchangeLookAlike.field
+			return 2625
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2625)
+			else
+				super(2625, data)
+			end
+		end
+	end
+
+	class UnderlyingAverageVolumeLimitationPercentage < Quickfix::DoubleField
+		def UnderlyingAverageVolumeLimitationPercentage.field
+			return 2626
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2626)
+			else
+				super(2626, data)
+			end
+		end
+	end
+
+	class UnderlyingAverageVolumeLimitationPeriodDays < Quickfix::IntField
+		def UnderlyingAverageVolumeLimitationPeriodDays.field
+			return 2627
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2627)
+			else
+				super(2627, data)
+			end
+		end
+	end
+
+	class UnderlyingDepositoryReceiptIndicator < Quickfix::BoolField
+		def UnderlyingDepositoryReceiptIndicator.field
+			return 2628
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2628)
+			else
+				super(2628, data)
+			end
+		end
+	end
+
+	class UnderlyingOpenUnits < Quickfix::DoubleField
+		def UnderlyingOpenUnits.field
+			return 2629
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2629)
+			else
+				super(2629, data)
+			end
+		end
+	end
+
+	class UnderlyingBasketDivisor < Quickfix::DoubleField
+		def UnderlyingBasketDivisor.field
+			return 2630
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2630)
+			else
+				super(2630, data)
+			end
+		end
+	end
+
+	class UnderlyingInstrumentXID < Quickfix::StringField
+		def UnderlyingInstrumentXID.field
+			return 2631
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2631)
+			else
+				super(2631, data)
+			end
+		end
+	end
+
+	class CollateralAmountType < Quickfix::IntField
+		def CollateralAmountType.field
+			return 2632
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2632)
+			else
+				super(2632, data)
+			end
+		end
+	end
+
+	class NoMiscFeeSubTypes < Quickfix::IntField
+		def NoMiscFeeSubTypes.field
+			return 2633
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2633)
+			else
+				super(2633, data)
+			end
+		end
+	end
+
+	class MiscFeeSubType < Quickfix::StringField
+		def MiscFeeSubType.field
+			return 2634
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2634)
+			else
+				super(2634, data)
+			end
+		end
+	end
+
+	class MiscFeeSubTypeAmt < Quickfix::DoubleField
+		def MiscFeeSubTypeAmt.field
+			return 2635
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2635)
+			else
+				super(2635, data)
+			end
+		end
+	end
+
+	class MiscFeeSubTypeDesc < Quickfix::StringField
+		def MiscFeeSubTypeDesc.field
+			return 2636
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2636)
+			else
+				super(2636, data)
+			end
+		end
+	end
+
+	class EncodedMiscFeeSubTypeDescLen < Quickfix::IntField
+		def EncodedMiscFeeSubTypeDescLen.field
+			return 2637
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2637)
+			else
+				super(2637, data)
+			end
+		end
+	end
+
+	class EncodedMiscFeeSubTypeDesc < Quickfix::StringField
+		def EncodedMiscFeeSubTypeDesc.field
+			return 2638
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2638)
+			else
+				super(2638, data)
+			end
+		end
+	end
+
+	class NoCommissions < Quickfix::IntField
+		def NoCommissions.field
+			return 2639
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2639)
+			else
+				super(2639, data)
+			end
+		end
+	end
+
+	class CommissionAmount < Quickfix::DoubleField
+		def CommissionAmount.field
+			return 2640
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2640)
+			else
+				super(2640, data)
+			end
+		end
+	end
+
+	class CommissionAmountType < Quickfix::IntField
+		def CommissionAmountType.field
+			return 2641
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2641)
+			else
+				super(2641, data)
+			end
+		end
+	end
+
+	class CommissionBasis < Quickfix::CharField
+		def CommissionBasis.field
+			return 2642
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2642)
+			else
+				super(2642, data)
+			end
+		end
+	end
+
+	class CommissionCurrency < Quickfix::StringField
+		def CommissionCurrency.field
+			return 2643
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2643)
+			else
+				super(2643, data)
+			end
+		end
+	end
+
+	class CommissionUnitOfMeasure < Quickfix::StringField
+		def CommissionUnitOfMeasure.field
+			return 2644
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2644)
+			else
+				super(2644, data)
+			end
+		end
+	end
+
+	class CommissionUnitOfMeasureCurrency < Quickfix::StringField
+		def CommissionUnitOfMeasureCurrency.field
+			return 2645
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2645)
+			else
+				super(2645, data)
+			end
+		end
+	end
+
+	class CommissionRate < Quickfix::DoubleField
+		def CommissionRate.field
+			return 2646
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2646)
+			else
+				super(2646, data)
+			end
+		end
+	end
+
+	class CommissionSharedIndicator < Quickfix::BoolField
+		def CommissionSharedIndicator.field
+			return 2647
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2647)
+			else
+				super(2647, data)
+			end
+		end
+	end
+
+	class CommissionAmountShared < Quickfix::DoubleField
+		def CommissionAmountShared.field
+			return 2648
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2648)
+			else
+				super(2648, data)
+			end
+		end
+	end
+
+	class CommissionLegRefID < Quickfix::StringField
+		def CommissionLegRefID.field
+			return 2649
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2649)
+			else
+				super(2649, data)
+			end
+		end
+	end
+
+	class CommissionDesc < Quickfix::StringField
+		def CommissionDesc.field
+			return 2650
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2650)
+			else
+				super(2650, data)
+			end
+		end
+	end
+
+	class EncodedCommissionDescLen < Quickfix::IntField
+		def EncodedCommissionDescLen.field
+			return 2651
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2651)
+			else
+				super(2651, data)
+			end
+		end
+	end
+
+	class EncodedCommissionDesc < Quickfix::StringField
+		def EncodedCommissionDesc.field
+			return 2652
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2652)
+			else
+				super(2652, data)
+			end
+		end
+	end
+
+	class NoAllocCommissions < Quickfix::IntField
+		def NoAllocCommissions.field
+			return 2653
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2653)
+			else
+				super(2653, data)
+			end
+		end
+	end
+
+	class AllocCommissionAmount < Quickfix::DoubleField
+		def AllocCommissionAmount.field
+			return 2654
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2654)
+			else
+				super(2654, data)
+			end
+		end
+	end
+
+	class AllocCommissionAmountType < Quickfix::IntField
+		def AllocCommissionAmountType.field
+			return 2655
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2655)
+			else
+				super(2655, data)
+			end
+		end
+	end
+
+	class AllocCommissionBasis < Quickfix::CharField
+		def AllocCommissionBasis.field
+			return 2656
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2656)
+			else
+				super(2656, data)
+			end
+		end
+	end
+
+	class AllocCommissionCurrency < Quickfix::StringField
+		def AllocCommissionCurrency.field
+			return 2657
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2657)
+			else
+				super(2657, data)
+			end
+		end
+	end
+
+	class AllocCommissionUnitOfMeasure < Quickfix::StringField
+		def AllocCommissionUnitOfMeasure.field
+			return 2658
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2658)
+			else
+				super(2658, data)
+			end
+		end
+	end
+
+	class AllocCommissionUnitOfMeasureCurrency < Quickfix::StringField
+		def AllocCommissionUnitOfMeasureCurrency.field
+			return 2659
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2659)
+			else
+				super(2659, data)
+			end
+		end
+	end
+
+	class AllocCommissionRate < Quickfix::DoubleField
+		def AllocCommissionRate.field
+			return 2660
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2660)
+			else
+				super(2660, data)
+			end
+		end
+	end
+
+	class AllocCommissionSharedIndicator < Quickfix::BoolField
+		def AllocCommissionSharedIndicator.field
+			return 2661
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2661)
+			else
+				super(2661, data)
+			end
+		end
+	end
+
+	class AllocCommissionAmountShared < Quickfix::DoubleField
+		def AllocCommissionAmountShared.field
+			return 2662
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2662)
+			else
+				super(2662, data)
+			end
+		end
+	end
+
+	class AllocCommissionLegRefID < Quickfix::StringField
+		def AllocCommissionLegRefID.field
+			return 2663
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2663)
+			else
+				super(2663, data)
+			end
+		end
+	end
+
+	class AllocCommissionDesc < Quickfix::StringField
+		def AllocCommissionDesc.field
+			return 2664
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2664)
+			else
+				super(2664, data)
+			end
+		end
+	end
+
+	class EncodedAllocCommissionDescLen < Quickfix::IntField
+		def EncodedAllocCommissionDescLen.field
+			return 2665
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2665)
+			else
+				super(2665, data)
+			end
+		end
+	end
+
+	class EncodedAllocCommissionDesc < Quickfix::StringField
+		def EncodedAllocCommissionDesc.field
+			return 2666
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2666)
+			else
+				super(2666, data)
+			end
+		end
+	end
+
+	class AlgorithmicTradeIndicator < Quickfix::IntField
+		def AlgorithmicTradeIndicator.field
+			return 2667
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2667)
+			else
+				super(2667, data)
+			end
+		end
+	end
+
+	class NoTrdRegPublications < Quickfix::IntField
+		def NoTrdRegPublications.field
+			return 2668
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2668)
+			else
+				super(2668, data)
+			end
+		end
+	end
+
+	class TrdRegPublicationType < Quickfix::IntField
+		def TrdRegPublicationType.field
+			return 2669
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2669)
+			else
+				super(2669, data)
+			end
+		end
+	end
+
+	class TrdRegPublicationReason < Quickfix::IntField
+		def TrdRegPublicationReason.field
+			return 2670
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2670)
+			else
+				super(2670, data)
+			end
+		end
+	end
+
+	class SideTradeReportingIndicator < Quickfix::IntField
+		def SideTradeReportingIndicator.field
+			return 2671
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2671)
+			else
+				super(2671, data)
+			end
+		end
+	end
+
+	class CrossRequestID < Quickfix::StringField
+		def CrossRequestID.field
+			return 2672
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2672)
+			else
+				super(2672, data)
+			end
+		end
+	end
+
+	class FillMatchID < Quickfix::StringField
+		def FillMatchID.field
+			return 2673
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2673)
+			else
+				super(2673, data)
+			end
+		end
+	end
+
+	class FillMatchSubID < Quickfix::StringField
+		def FillMatchSubID.field
+			return 2674
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2674)
+			else
+				super(2674, data)
+			end
+		end
+	end
+
+	class MassActionReason < Quickfix::IntField
+		def MassActionReason.field
+			return 2675
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2675)
+			else
+				super(2675, data)
+			end
+		end
+	end
+
+	class MaximumPriceDeviation < Quickfix::DoubleField
+		def MaximumPriceDeviation.field
+			return 2676
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2676)
+			else
+				super(2676, data)
+			end
+		end
+	end
+
+	class NotAffectedReason < Quickfix::IntField
+		def NotAffectedReason.field
+			return 2677
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2677)
+			else
+				super(2677, data)
+			end
+		end
+	end
+
+	class TotalNotAffectedOrders < Quickfix::IntField
+		def TotalNotAffectedOrders.field
+			return 2678
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2678)
+			else
+				super(2678, data)
+			end
+		end
+	end
+
+	class OrderOwnershipIndicator < Quickfix::IntField
+		def OrderOwnershipIndicator.field
+			return 2679
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2679)
+			else
+				super(2679, data)
+			end
+		end
+	end
+
+	class LegAccount < Quickfix::StringField
+		def LegAccount.field
+			return 2680
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2680)
+			else
+				super(2680, data)
+			end
+		end
+	end
+
+	class InTheMoneyCondition < Quickfix::IntField
+		def InTheMoneyCondition.field
+			return 2681
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2681)
+			else
+				super(2681, data)
+			end
+		end
+	end
+
+	class LegInTheMoneyCondition < Quickfix::IntField
+		def LegInTheMoneyCondition.field
+			return 2682
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2682)
+			else
+				super(2682, data)
+			end
+		end
+	end
+
+	class UnderlyingInTheMoneyCondition < Quickfix::IntField
+		def UnderlyingInTheMoneyCondition.field
+			return 2683
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2683)
+			else
+				super(2683, data)
+			end
+		end
+	end
+
+	class DerivativeInTheMoneyCondition < Quickfix::IntField
+		def DerivativeInTheMoneyCondition.field
+			return 2684
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2684)
+			else
+				super(2684, data)
+			end
+		end
+	end
+
+	class ContraryInstructionEligibilityIndicator < Quickfix::BoolField
+		def ContraryInstructionEligibilityIndicator.field
+			return 2685
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2685)
+			else
+				super(2685, data)
+			end
+		end
+	end
+
+	class LegContraryInstructionEligibilityIndicator < Quickfix::BoolField
+		def LegContraryInstructionEligibilityIndicator.field
+			return 2686
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2686)
+			else
+				super(2686, data)
+			end
+		end
+	end
+
+	class UnderlyingContraryInstructionEligibilityIndicator < Quickfix::BoolField
+		def UnderlyingContraryInstructionEligibilityIndicator.field
+			return 2687
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2687)
+			else
+				super(2687, data)
+			end
+		end
+	end
+
+	class DerivativeContraryInstructionEligibilityIndicator < Quickfix::BoolField
+		def DerivativeContraryInstructionEligibilityIndicator.field
+			return 2688
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2688)
+			else
+				super(2688, data)
+			end
+		end
+	end
+
+	class CollateralMarketPrice < Quickfix::DoubleField
+		def CollateralMarketPrice.field
+			return 2689
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2689)
+			else
+				super(2689, data)
+			end
+		end
+	end
+
+	class CollateralPercentOverage < Quickfix::DoubleField
+		def CollateralPercentOverage.field
+			return 2690
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2690)
+			else
+				super(2690, data)
+			end
+		end
+	end
+
+	class NoSideCollateralAmounts < Quickfix::IntField
+		def NoSideCollateralAmounts.field
+			return 2691
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2691)
+			else
+				super(2691, data)
+			end
+		end
+	end
+
+	class SideCollateralAmountMarketID < Quickfix::StringField
+		def SideCollateralAmountMarketID.field
+			return 2692
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2692)
+			else
+				super(2692, data)
+			end
+		end
+	end
+
+	class SideCollateralAmountMarketSegmentID < Quickfix::StringField
+		def SideCollateralAmountMarketSegmentID.field
+			return 2693
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2693)
+			else
+				super(2693, data)
+			end
+		end
+	end
+
+	class SideCollateralAmountType < Quickfix::IntField
+		def SideCollateralAmountType.field
+			return 2694
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2694)
+			else
+				super(2694, data)
+			end
+		end
+	end
+
+	class SideCollateralCurrency < Quickfix::StringField
+		def SideCollateralCurrency.field
+			return 2695
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2695)
+			else
+				super(2695, data)
+			end
+		end
+	end
+
+	class SideCollateralFXRate < Quickfix::DoubleField
+		def SideCollateralFXRate.field
+			return 2696
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2696)
+			else
+				super(2696, data)
+			end
+		end
+	end
+
+	class SideCollateralFXRateCalc < Quickfix::CharField
+		def SideCollateralFXRateCalc.field
+			return 2697
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2697)
+			else
+				super(2697, data)
+			end
+		end
+	end
+
+	class SideCollateralMarketPrice < Quickfix::DoubleField
+		def SideCollateralMarketPrice.field
+			return 2698
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2698)
+			else
+				super(2698, data)
+			end
+		end
+	end
+
+	class SideCollateralPercentOverage < Quickfix::DoubleField
+		def SideCollateralPercentOverage.field
+			return 2699
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2699)
+			else
+				super(2699, data)
+			end
+		end
+	end
+
+	class SideCollateralPortfolioID < Quickfix::StringField
+		def SideCollateralPortfolioID.field
+			return 2700
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2700)
+			else
+				super(2700, data)
+			end
+		end
+	end
+
+	class SideCollateralType < Quickfix::StringField
+		def SideCollateralType.field
+			return 2701
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2701)
+			else
+				super(2701, data)
+			end
+		end
+	end
+
+	class SideCurrentCollateralAmount < Quickfix::DoubleField
+		def SideCurrentCollateralAmount.field
+			return 2702
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2702)
+			else
+				super(2702, data)
+			end
+		end
+	end
+
+	class SideHaircutIndicator < Quickfix::BoolField
+		def SideHaircutIndicator.field
+			return 2703
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2703)
+			else
+				super(2703, data)
+			end
+		end
+	end
+
+	class ExDestinationType < Quickfix::IntField
+		def ExDestinationType.field
+			return 2704
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2704)
+			else
+				super(2704, data)
+			end
+		end
+	end
+
+	class MarketCondition < Quickfix::IntField
+		def MarketCondition.field
+			return 2705
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2705)
+			else
+				super(2705, data)
+			end
+		end
+	end
+
+	class NoQuoteAttributes < Quickfix::IntField
+		def NoQuoteAttributes.field
+			return 2706
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2706)
+			else
+				super(2706, data)
+			end
+		end
+	end
+
+	class QuoteAttributeType < Quickfix::IntField
+		def QuoteAttributeType.field
+			return 2707
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2707)
+			else
+				super(2707, data)
+			end
+		end
+	end
+
+	class QuoteAttributeValue < Quickfix::StringField
+		def QuoteAttributeValue.field
+			return 2708
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2708)
+			else
+				super(2708, data)
+			end
+		end
+	end
+
+	class NoPriceQualifiers < Quickfix::IntField
+		def NoPriceQualifiers.field
+			return 2709
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2709)
+			else
+				super(2709, data)
+			end
+		end
+	end
+
+	class PriceQualifier < Quickfix::IntField
+		def PriceQualifier.field
+			return 2710
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2710)
+			else
+				super(2710, data)
+			end
+		end
+	end
+
+	class MDValueTier < Quickfix::IntField
+		def MDValueTier.field
+			return 2711
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2711)
+			else
+				super(2711, data)
+			end
+		end
+	end
+
+	class MiscFeeQualifier < Quickfix::IntField
+		def MiscFeeQualifier.field
+			return 2712
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2712)
+			else
+				super(2712, data)
+			end
+		end
+	end
+
+	class MiscFeeDesc < Quickfix::StringField
+		def MiscFeeDesc.field
+			return 2713
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2713)
+			else
+				super(2713, data)
+			end
+		end
+	end
+
+	class FinancialInstrumentFullName < Quickfix::StringField
+		def FinancialInstrumentFullName.field
+			return 2714
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2714)
+			else
+				super(2714, data)
+			end
+		end
+	end
+
+	class EncodedFinancialInstrumentFullNameLen < Quickfix::IntField
+		def EncodedFinancialInstrumentFullNameLen.field
+			return 2715
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2715)
+			else
+				super(2715, data)
+			end
+		end
+	end
+
+	class EncodedFinancialInstrumentFullName < Quickfix::StringField
+		def EncodedFinancialInstrumentFullName.field
+			return 2716
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2716)
+			else
+				super(2716, data)
+			end
+		end
+	end
+
+	class LegFinancialInstrumentFullName < Quickfix::StringField
+		def LegFinancialInstrumentFullName.field
+			return 2717
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2717)
+			else
+				super(2717, data)
+			end
+		end
+	end
+
+	class EncodedLegFinancialInstrumentFullNameLen < Quickfix::IntField
+		def EncodedLegFinancialInstrumentFullNameLen.field
+			return 2718
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2718)
+			else
+				super(2718, data)
+			end
+		end
+	end
+
+	class EncodedLegFinancialInstrumentFullName < Quickfix::StringField
+		def EncodedLegFinancialInstrumentFullName.field
+			return 2719
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2719)
+			else
+				super(2719, data)
+			end
+		end
+	end
+
+	class UnderlyingFinancialInstrumentFullName < Quickfix::StringField
+		def UnderlyingFinancialInstrumentFullName.field
+			return 2720
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2720)
+			else
+				super(2720, data)
+			end
+		end
+	end
+
+	class EncodedUnderlyingFinancialInstrumentFullNameLen < Quickfix::IntField
+		def EncodedUnderlyingFinancialInstrumentFullNameLen.field
+			return 2721
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2721)
+			else
+				super(2721, data)
+			end
+		end
+	end
+
+	class EncodedUnderlyingFinancialInstrumentFullName < Quickfix::StringField
+		def EncodedUnderlyingFinancialInstrumentFullName.field
+			return 2722
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2722)
+			else
+				super(2722, data)
+			end
+		end
+	end
+
+	class UnderlyingIndexCurveUnit < Quickfix::StringField
+		def UnderlyingIndexCurveUnit.field
+			return 2723
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2723)
+			else
+				super(2723, data)
+			end
+		end
+	end
+
+	class UnderlyingIndexCurvePeriod < Quickfix::IntField
+		def UnderlyingIndexCurvePeriod.field
+			return 2724
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2724)
+			else
+				super(2724, data)
+			end
+		end
+	end
+
+	class CommissionAmountSubType < Quickfix::IntField
+		def CommissionAmountSubType.field
+			return 2725
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2725)
+			else
+				super(2725, data)
+			end
+		end
+	end
+
+	class AllocCommissionAmountSubType < Quickfix::IntField
+		def AllocCommissionAmountSubType.field
+			return 2726
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2726)
+			else
+				super(2726, data)
+			end
+		end
+	end
+
+	class AllocLegRefID < Quickfix::StringField
+		def AllocLegRefID.field
+			return 2727
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2727)
+			else
+				super(2727, data)
+			end
+		end
+	end
+
+	class FloatingRateIndexCurvePeriod < Quickfix::IntField
+		def FloatingRateIndexCurvePeriod.field
+			return 2728
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2728)
+			else
+				super(2728, data)
+			end
+		end
+	end
+
+	class FloatingRateIndexCurveSpread < Quickfix::DoubleField
+		def FloatingRateIndexCurveSpread.field
+			return 2729
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2729)
+			else
+				super(2729, data)
+			end
+		end
+	end
+
+	class FloatingRateIndexCurveUnit < Quickfix::StringField
+		def FloatingRateIndexCurveUnit.field
+			return 2730
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2730)
+			else
+				super(2730, data)
+			end
+		end
+	end
+
+	class FloatingRateIndexID < Quickfix::StringField
+		def FloatingRateIndexID.field
+			return 2731
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2731)
+			else
+				super(2731, data)
+			end
+		end
+	end
+
+	class FloatingRateIndexIDSource < Quickfix::StringField
+		def FloatingRateIndexIDSource.field
+			return 2732
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2732)
+			else
+				super(2732, data)
+			end
+		end
+	end
+
+	class IndexRollMonth < Quickfix::StringField
+		def IndexRollMonth.field
+			return 2733
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2733)
+			else
+				super(2733, data)
+			end
+		end
+	end
+
+	class NoIndexRollMonths < Quickfix::IntField
+		def NoIndexRollMonths.field
+			return 2734
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2734)
+			else
+				super(2734, data)
+			end
+		end
+	end
+
+	class AssetSubType < Quickfix::StringField
+		def AssetSubType.field
+			return 2735
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2735)
+			else
+				super(2735, data)
+			end
+		end
+	end
+
+	class CommodityFinalPriceType < Quickfix::IntField
+		def CommodityFinalPriceType.field
+			return 2736
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2736)
+			else
+				super(2736, data)
+			end
+		end
+	end
+
+	class FinancialInstrumentShortName < Quickfix::StringField
+		def FinancialInstrumentShortName.field
+			return 2737
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2737)
+			else
+				super(2737, data)
+			end
+		end
+	end
+
+	class NextIndexRollDate < Quickfix::StringField
+		def NextIndexRollDate.field
+			return 2738
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2738)
+			else
+				super(2738, data)
+			end
+		end
+	end
+
+	class LegAssetSubType < Quickfix::StringField
+		def LegAssetSubType.field
+			return 2739
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2739)
+			else
+				super(2739, data)
+			end
+		end
+	end
+
+	class LegFinancialInstrumentShortName < Quickfix::StringField
+		def LegFinancialInstrumentShortName.field
+			return 2740
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2740)
+			else
+				super(2740, data)
+			end
+		end
+	end
+
+	class SecondaryAssetSubType < Quickfix::StringField
+		def SecondaryAssetSubType.field
+			return 2741
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2741)
+			else
+				super(2741, data)
+			end
+		end
+	end
+
+	class UnderlyingFinancialInstrumentShortName < Quickfix::StringField
+		def UnderlyingFinancialInstrumentShortName.field
+			return 2742
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2742)
+			else
+				super(2742, data)
+			end
+		end
+	end
+
+	class LegSecondaryAssetSubType < Quickfix::StringField
+		def LegSecondaryAssetSubType.field
+			return 2743
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2743)
+			else
+				super(2743, data)
+			end
+		end
+	end
+
+	class UnderlyingAssetSubType < Quickfix::StringField
+		def UnderlyingAssetSubType.field
+			return 2744
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2744)
+			else
+				super(2744, data)
+			end
+		end
+	end
+
+	class UnderlyingSecondaryAssetSubType < Quickfix::StringField
+		def UnderlyingSecondaryAssetSubType.field
+			return 2745
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2745)
+			else
+				super(2745, data)
+			end
+		end
+	end
+
+	class NoReferenceDataDates < Quickfix::IntField
+		def NoReferenceDataDates.field
+			return 2746
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2746)
+			else
+				super(2746, data)
+			end
+		end
+	end
+
+	class ReferenceDataDate < Quickfix::UtcTimeStampField
+		def ReferenceDataDate.field
+			return 2747
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2747)
+			else
+				super(2747, data)
+			end
+		end
+	end
+
+	class ReferenceDataDateType < Quickfix::IntField
+		def ReferenceDataDateType.field
+			return 2748
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2748)
+			else
+				super(2748, data)
+			end
+		end
+	end
+
+	class ExecutionTimestamp < Quickfix::UtcTimeStampField
+		def ExecutionTimestamp.field
+			return 2749
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2749)
+			else
+				super(2749, data)
+			end
+		end
+	end
+
+	class ReportingPx < Quickfix::DoubleField
+		def ReportingPx.field
+			return 2750
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2750)
+			else
+				super(2750, data)
+			end
+		end
+	end
+
+	class ReportingQty < Quickfix::DoubleField
+		def ReportingQty.field
+			return 2751
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2751)
+			else
+				super(2751, data)
+			end
+		end
+	end
+
+	class DeliveryRouteOrCharter < Quickfix::StringField
+		def DeliveryRouteOrCharter.field
+			return 2752
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2752)
+			else
+				super(2752, data)
+			end
+		end
+	end
+
+	class ReturnTrigger < Quickfix::IntField
+		def ReturnTrigger.field
+			return 2753
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2753)
+			else
+				super(2753, data)
+			end
+		end
+	end
+
+	class LegDeliveryRouteOrCharter < Quickfix::StringField
+		def LegDeliveryRouteOrCharter.field
+			return 2754
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2754)
+			else
+				super(2754, data)
+			end
+		end
+	end
+
+	class LegReturnTrigger < Quickfix::IntField
+		def LegReturnTrigger.field
+			return 2755
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2755)
+			else
+				super(2755, data)
+			end
+		end
+	end
+
+	class UnderlyingDeliveryRouteOrCharter < Quickfix::StringField
+		def UnderlyingDeliveryRouteOrCharter.field
+			return 2756
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2756)
+			else
+				super(2756, data)
+			end
+		end
+	end
+
+	class UnderlyingReturnTrigger < Quickfix::IntField
+		def UnderlyingReturnTrigger.field
+			return 2757
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2757)
+			else
+				super(2757, data)
+			end
+		end
+	end
+
+	class AllocRequestID < Quickfix::StringField
+		def AllocRequestID.field
+			return 2758
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2758)
+			else
+				super(2758, data)
+			end
+		end
+	end
+
+	class GroupAmount < Quickfix::DoubleField
+		def GroupAmount.field
+			return 2759
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2759)
+			else
+				super(2759, data)
+			end
+		end
+	end
+
+	class GroupRemainingAmount < Quickfix::DoubleField
+		def GroupRemainingAmount.field
+			return 2760
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2760)
+			else
+				super(2760, data)
+			end
+		end
+	end
+
+	class AllocGroupAmount < Quickfix::DoubleField
+		def AllocGroupAmount.field
+			return 2761
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2761)
+			else
+				super(2761, data)
+			end
+		end
+	end
+
+	class PriceMarkup < Quickfix::DoubleField
+		def PriceMarkup.field
+			return 2762
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2762)
+			else
+				super(2762, data)
+			end
+		end
+	end
+
+	class AveragePriceType < Quickfix::IntField
+		def AveragePriceType.field
+			return 2763
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2763)
+			else
+				super(2763, data)
+			end
+		end
+	end
+
+	class AveragePriceStartTime < Quickfix::UtcTimeStampField
+		def AveragePriceStartTime.field
+			return 2764
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2764)
+			else
+				super(2764, data)
+			end
+		end
+	end
+
+	class AveragePriceEndTime < Quickfix::UtcTimeStampField
+		def AveragePriceEndTime.field
+			return 2765
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2765)
+			else
+				super(2765, data)
+			end
+		end
+	end
+
+	class OrderPercentOfTotalVolume < Quickfix::DoubleField
+		def OrderPercentOfTotalVolume.field
+			return 2766
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2766)
+			else
+				super(2766, data)
+			end
+		end
+	end
+
+	class AllocGroupStatus < Quickfix::IntField
+		def AllocGroupStatus.field
+			return 2767
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2767)
+			else
+				super(2767, data)
+			end
+		end
+	end
+
+	class AllocRequestStatus < Quickfix::IntField
+		def AllocRequestStatus.field
+			return 2768
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2768)
+			else
+				super(2768, data)
+			end
+		end
+	end
+
+	class AllocAvgPxIndicator < Quickfix::IntField
+		def AllocAvgPxIndicator.field
+			return 2769
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2769)
+			else
+				super(2769, data)
+			end
+		end
+	end
+
+	class AllocAvgPxGroupID < Quickfix::StringField
+		def AllocAvgPxGroupID.field
+			return 2770
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2770)
+			else
+				super(2770, data)
+			end
+		end
+	end
+
+	class PreviousAllocGroupID < Quickfix::StringField
+		def PreviousAllocGroupID.field
+			return 2771
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2771)
+			else
+				super(2771, data)
+			end
+		end
+	end
+
+	class NoMatchExceptions < Quickfix::IntField
+		def NoMatchExceptions.field
+			return 2772
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2772)
+			else
+				super(2772, data)
+			end
+		end
+	end
+
+	class MatchExceptionType < Quickfix::IntField
+		def MatchExceptionType.field
+			return 2773
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2773)
+			else
+				super(2773, data)
+			end
+		end
+	end
+
+	class MatchExceptionElementType < Quickfix::IntField
+		def MatchExceptionElementType.field
+			return 2774
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2774)
+			else
+				super(2774, data)
+			end
+		end
+	end
+
+	class MatchExceptionElementName < Quickfix::StringField
+		def MatchExceptionElementName.field
+			return 2775
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2775)
+			else
+				super(2775, data)
+			end
+		end
+	end
+
+	class MatchExceptionAllocValue < Quickfix::StringField
+		def MatchExceptionAllocValue.field
+			return 2776
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2776)
+			else
+				super(2776, data)
+			end
+		end
+	end
+
+	class MatchExceptionConfirmValue < Quickfix::StringField
+		def MatchExceptionConfirmValue.field
+			return 2777
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2777)
+			else
+				super(2777, data)
+			end
+		end
+	end
+
+	class MatchExceptionToleranceValue < Quickfix::DoubleField
+		def MatchExceptionToleranceValue.field
+			return 2778
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2778)
+			else
+				super(2778, data)
+			end
+		end
+	end
+
+	class MatchExceptionToleranceValueType < Quickfix::IntField
+		def MatchExceptionToleranceValueType.field
+			return 2779
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2779)
+			else
+				super(2779, data)
+			end
+		end
+	end
+
+	class MatchExceptionText < Quickfix::StringField
+		def MatchExceptionText.field
+			return 2780
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2780)
+			else
+				super(2780, data)
+			end
+		end
+	end
+
+	class NoMatchingDataPoints < Quickfix::IntField
+		def NoMatchingDataPoints.field
+			return 2781
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2781)
+			else
+				super(2781, data)
+			end
+		end
+	end
+
+	class MatchingDataPointIndicator < Quickfix::IntField
+		def MatchingDataPointIndicator.field
+			return 2782
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2782)
+			else
+				super(2782, data)
+			end
+		end
+	end
+
+	class MatchingDataPointValue < Quickfix::StringField
+		def MatchingDataPointValue.field
+			return 2783
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2783)
+			else
+				super(2783, data)
+			end
+		end
+	end
+
+	class MatchingDataPointType < Quickfix::IntField
+		def MatchingDataPointType.field
+			return 2784
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2784)
+			else
+				super(2784, data)
+			end
+		end
+	end
+
+	class MatchingDataPointName < Quickfix::StringField
+		def MatchingDataPointName.field
+			return 2785
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2785)
+			else
+				super(2785, data)
+			end
+		end
+	end
+
+	class TradeAggregationRequestID < Quickfix::StringField
+		def TradeAggregationRequestID.field
+			return 2786
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2786)
+			else
+				super(2786, data)
+			end
+		end
+	end
+
+	class TradeAggregationRequestRefID < Quickfix::StringField
+		def TradeAggregationRequestRefID.field
+			return 2787
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2787)
+			else
+				super(2787, data)
+			end
+		end
+	end
+
+	class TradeAggregationTransType < Quickfix::IntField
+		def TradeAggregationTransType.field
+			return 2788
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2788)
+			else
+				super(2788, data)
+			end
+		end
+	end
+
+	class AggregatedQty < Quickfix::DoubleField
+		def AggregatedQty.field
+			return 2789
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2789)
+			else
+				super(2789, data)
+			end
+		end
+	end
+
+	class TradeAggregationRequestStatus < Quickfix::IntField
+		def TradeAggregationRequestStatus.field
+			return 2790
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2790)
+			else
+				super(2790, data)
+			end
+		end
+	end
+
+	class TradeAggregationRejectReason < Quickfix::IntField
+		def TradeAggregationRejectReason.field
+			return 2791
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2791)
+			else
+				super(2791, data)
+			end
+		end
+	end
+
+	class TradeAggregationReportID < Quickfix::StringField
+		def TradeAggregationReportID.field
+			return 2792
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2792)
+			else
+				super(2792, data)
+			end
+		end
+	end
+
+	class AvgSpotRate < Quickfix::DoubleField
+		def AvgSpotRate.field
+			return 2793
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2793)
+			else
+				super(2793, data)
+			end
+		end
+	end
+
+	class AvgForwardPoints < Quickfix::DoubleField
+		def AvgForwardPoints.field
+			return 2794
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2794)
+			else
+				super(2794, data)
+			end
+		end
+	end
+
+	class OffshoreIndicator < Quickfix::IntField
+		def OffshoreIndicator.field
+			return 2795
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2795)
+			else
+				super(2795, data)
+			end
+		end
+	end
+
+	class FXBenchmarkRateFix < Quickfix::StringField
+		def FXBenchmarkRateFix.field
+			return 2796
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2796)
+			else
+				super(2796, data)
+			end
+		end
+	end
+
+	class EncodedMatchExceptionTextLen < Quickfix::IntField
+		def EncodedMatchExceptionTextLen.field
+			return 2797
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2797)
+			else
+				super(2797, data)
+			end
+		end
+	end
+
+	class EncodedMatchExceptionText < Quickfix::StringField
+		def EncodedMatchExceptionText.field
+			return 2798
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2798)
+			else
+				super(2798, data)
+			end
+		end
+	end
+
+	class PayReportID < Quickfix::StringField
+		def PayReportID.field
+			return 2799
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2799)
+			else
+				super(2799, data)
+			end
+		end
+	end
+
+	class PayDisputeReason < Quickfix::IntField
+		def PayDisputeReason.field
+			return 2800
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2800)
+			else
+				super(2800, data)
+			end
+		end
+	end
+
+	class EncodedReplaceText < Quickfix::StringField
+		def EncodedReplaceText.field
+			return 2801
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2801)
+			else
+				super(2801, data)
+			end
+		end
+	end
+
+	class EncodedReplaceTextLen < Quickfix::IntField
+		def EncodedReplaceTextLen.field
+			return 2802
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2802)
+			else
+				super(2802, data)
+			end
+		end
+	end
+
+	class PayReportRefID < Quickfix::StringField
+		def PayReportRefID.field
+			return 2803
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2803)
+			else
+				super(2803, data)
+			end
+		end
+	end
+
+	class PayReportTransType < Quickfix::IntField
+		def PayReportTransType.field
+			return 2804
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2804)
+			else
+				super(2804, data)
+			end
+		end
+	end
+
+	class ReplaceText < Quickfix::StringField
+		def ReplaceText.field
+			return 2805
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2805)
+			else
+				super(2805, data)
+			end
+		end
+	end
+
+	class PayReportStatus < Quickfix::IntField
+		def PayReportStatus.field
+			return 2806
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2806)
+			else
+				super(2806, data)
+			end
+		end
+	end
+
+	class CancelText < Quickfix::StringField
+		def CancelText.field
+			return 2807
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2807)
+			else
+				super(2807, data)
+			end
+		end
+	end
+
+	class EncodedCancelText < Quickfix::StringField
+		def EncodedCancelText.field
+			return 2808
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2808)
+			else
+				super(2808, data)
+			end
+		end
+	end
+
+	class EncodedCancelTextLen < Quickfix::IntField
+		def EncodedCancelTextLen.field
+			return 2809
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2809)
+			else
+				super(2809, data)
+			end
+		end
+	end
+
+	class PayRequestRefID < Quickfix::StringField
+		def PayRequestRefID.field
+			return 2810
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2810)
+			else
+				super(2810, data)
+			end
+		end
+	end
+
+	class PayRequestTransType < Quickfix::IntField
+		def PayRequestTransType.field
+			return 2811
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2811)
+			else
+				super(2811, data)
+			end
+		end
+	end
+
+	class PayRequestID < Quickfix::StringField
+		def PayRequestID.field
+			return 2812
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2812)
+			else
+				super(2812, data)
+			end
+		end
+	end
+
+	class PayRequestStatus < Quickfix::IntField
+		def PayRequestStatus.field
+			return 2813
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2813)
+			else
+				super(2813, data)
+			end
+		end
+	end
+
+	class EncodedPostTradePaymentDesc < Quickfix::StringField
+		def EncodedPostTradePaymentDesc.field
+			return 2814
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2814)
+			else
+				super(2814, data)
+			end
+		end
+	end
+
+	class EncodedPostTradePaymentDescLen < Quickfix::IntField
+		def EncodedPostTradePaymentDescLen.field
+			return 2815
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2815)
+			else
+				super(2815, data)
+			end
+		end
+	end
+
+	class PostTradePaymentAccount < Quickfix::StringField
+		def PostTradePaymentAccount.field
+			return 2816
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2816)
+			else
+				super(2816, data)
+			end
+		end
+	end
+
+	class PostTradePaymentAmount < Quickfix::DoubleField
+		def PostTradePaymentAmount.field
+			return 2817
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2817)
+			else
+				super(2817, data)
+			end
+		end
+	end
+
+	class PostTradePaymentCurrency < Quickfix::StringField
+		def PostTradePaymentCurrency.field
+			return 2818
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2818)
+			else
+				super(2818, data)
+			end
+		end
+	end
+
+	class PostTradePaymentDebitOrCredit < Quickfix::IntField
+		def PostTradePaymentDebitOrCredit.field
+			return 2819
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2819)
+			else
+				super(2819, data)
+			end
+		end
+	end
+
+	class PostTradePaymentDesc < Quickfix::StringField
+		def PostTradePaymentDesc.field
+			return 2820
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2820)
+			else
+				super(2820, data)
+			end
+		end
+	end
+
+	class PostTradePaymentID < Quickfix::StringField
+		def PostTradePaymentID.field
+			return 2821
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2821)
+			else
+				super(2821, data)
+			end
+		end
+	end
+
+	class PostTradePaymentLinkID < Quickfix::StringField
+		def PostTradePaymentLinkID.field
+			return 2822
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2822)
+			else
+				super(2822, data)
+			end
+		end
+	end
+
+	class PostTradePaymentStatus < Quickfix::IntField
+		def PostTradePaymentStatus.field
+			return 2823
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2823)
+			else
+				super(2823, data)
+			end
+		end
+	end
+
+	class PostTradePaymentType < Quickfix::StringField
+		def PostTradePaymentType.field
+			return 2824
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2824)
+			else
+				super(2824, data)
+			end
+		end
+	end
+
+	class PostTradePaymentCalculationDate < Quickfix::StringField
+		def PostTradePaymentCalculationDate.field
+			return 2825
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2825)
+			else
+				super(2825, data)
+			end
+		end
+	end
+
+	class PostTradePaymentValueDate < Quickfix::StringField
+		def PostTradePaymentValueDate.field
+			return 2826
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2826)
+			else
+				super(2826, data)
+			end
+		end
+	end
+
+	class PostTradePaymentFinalValueDate < Quickfix::StringField
+		def PostTradePaymentFinalValueDate.field
+			return 2827
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2827)
+			else
+				super(2827, data)
+			end
+		end
+	end
+
+	class CurrentDisplayPrice < Quickfix::DoubleField
+		def CurrentDisplayPrice.field
+			return 2828
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2828)
+			else
+				super(2828, data)
+			end
+		end
+	end
+
+	class DuplicateClOrdIDIndicator < Quickfix::BoolField
+		def DuplicateClOrdIDIndicator.field
+			return 2829
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2829)
+			else
+				super(2829, data)
+			end
+		end
+	end
+
+	class EventInitiatorType < Quickfix::CharField
+		def EventInitiatorType.field
+			return 2830
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2830)
+			else
+				super(2830, data)
+			end
+		end
+	end
+
+	class NBBOEntryType < Quickfix::IntField
+		def NBBOEntryType.field
+			return 2831
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2831)
+			else
+				super(2831, data)
+			end
+		end
+	end
+
+	class NBBOPrice < Quickfix::DoubleField
+		def NBBOPrice.field
+			return 2832
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2832)
+			else
+				super(2832, data)
+			end
+		end
+	end
+
+	class NBBOQty < Quickfix::DoubleField
+		def NBBOQty.field
+			return 2833
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2833)
+			else
+				super(2833, data)
+			end
+		end
+	end
+
+	class NBBOSource < Quickfix::IntField
+		def NBBOSource.field
+			return 2834
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2834)
+			else
+				super(2834, data)
+			end
+		end
+	end
+
+	class OrderOriginationFirmID < Quickfix::StringField
+		def OrderOriginationFirmID.field
+			return 2835
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2835)
+			else
+				super(2835, data)
+			end
+		end
+	end
+
+	class RelatedOrderTime < Quickfix::UtcTimeStampField
+		def RelatedOrderTime.field
+			return 2836
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2836)
+			else
+				super(2836, data)
+			end
+		end
+	end
+
+	class SingleQuoteIndicator < Quickfix::BoolField
+		def SingleQuoteIndicator.field
+			return 2837
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2837)
+			else
+				super(2837, data)
+			end
+		end
+	end
+
+	class CurrentWorkingPrice < Quickfix::DoubleField
+		def CurrentWorkingPrice.field
+			return 2838
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2838)
+			else
+				super(2838, data)
+			end
+		end
+	end
+
+	class TrdRegTimestampManualIndicator < Quickfix::BoolField
+		def TrdRegTimestampManualIndicator.field
+			return 2839
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2839)
+			else
+				super(2839, data)
+			end
+		end
+	end
+
+	class CollateralReinvestmentRate < Quickfix::DoubleField
+		def CollateralReinvestmentRate.field
+			return 2840
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2840)
+			else
+				super(2840, data)
+			end
+		end
+	end
+
+	class UnderlyingRefID < Quickfix::StringField
+		def UnderlyingRefID.field
+			return 2841
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2841)
+			else
+				super(2841, data)
+			end
+		end
+	end
+
+	class CollateralReinvestmentAmount < Quickfix::DoubleField
+		def CollateralReinvestmentAmount.field
+			return 2842
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2842)
+			else
+				super(2842, data)
+			end
+		end
+	end
+
+	class CollateralReinvestmentCurrency < Quickfix::StringField
+		def CollateralReinvestmentCurrency.field
+			return 2843
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2843)
+			else
+				super(2843, data)
+			end
+		end
+	end
+
+	class CollateralReinvestmentType < Quickfix::IntField
+		def CollateralReinvestmentType.field
+			return 2844
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2844)
+			else
+				super(2844, data)
+			end
+		end
+	end
+
+	class NoCollateralReinvestments < Quickfix::IntField
+		def NoCollateralReinvestments.field
+			return 2845
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2845)
+			else
+				super(2845, data)
+			end
+		end
+	end
+
+	class FundingSource < Quickfix::IntField
+		def FundingSource.field
+			return 2846
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2846)
+			else
+				super(2846, data)
+			end
+		end
+	end
+
+	class FundingSourceCurrency < Quickfix::StringField
+		def FundingSourceCurrency.field
+			return 2847
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2847)
+			else
+				super(2847, data)
+			end
+		end
+	end
+
+	class FundingSourceMarketValue < Quickfix::DoubleField
+		def FundingSourceMarketValue.field
+			return 2848
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2848)
+			else
+				super(2848, data)
+			end
+		end
+	end
+
+	class NoFundingSources < Quickfix::IntField
+		def NoFundingSources.field
+			return 2849
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2849)
+			else
+				super(2849, data)
+			end
+		end
+	end
+
+	class MarginDirection < Quickfix::IntField
+		def MarginDirection.field
+			return 2851
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2851)
+			else
+				super(2851, data)
+			end
+		end
+	end
+
+	class SideCollateralReinvestmentRate < Quickfix::DoubleField
+		def SideCollateralReinvestmentRate.field
+			return 2862
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2862)
+			else
+				super(2862, data)
+			end
+		end
+	end
+
+	class SideUnderlyingRefID < Quickfix::StringField
+		def SideUnderlyingRefID.field
+			return 2863
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2863)
+			else
+				super(2863, data)
+			end
+		end
+	end
+
+	class NoSideCollateralReinvestments < Quickfix::IntField
+		def NoSideCollateralReinvestments.field
+			return 2864
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2864)
+			else
+				super(2864, data)
+			end
+		end
+	end
+
+	class SideCollateralReinvestmentAmount < Quickfix::DoubleField
+		def SideCollateralReinvestmentAmount.field
+			return 2865
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2865)
+			else
+				super(2865, data)
+			end
+		end
+	end
+
+	class SideCollateralReinvestmentCurrency < Quickfix::StringField
+		def SideCollateralReinvestmentCurrency.field
+			return 2866
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2866)
+			else
+				super(2866, data)
+			end
+		end
+	end
+
+	class SideCollateralReinvestmentType < Quickfix::IntField
+		def SideCollateralReinvestmentType.field
+			return 2867
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2867)
+			else
+				super(2867, data)
+			end
+		end
+	end
+
+	class CollateralizationValueDate < Quickfix::StringField
+		def CollateralizationValueDate.field
+			return 2868
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2868)
+			else
+				super(2868, data)
+			end
+		end
+	end
+
+	class RegulatoryReportTypeBusinessDate < Quickfix::StringField
+		def RegulatoryReportTypeBusinessDate.field
+			return 2869
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2869)
+			else
+				super(2869, data)
+			end
+		end
+	end
+
+	class ClearingPortfolioID < Quickfix::StringField
+		def ClearingPortfolioID.field
+			return 2870
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2870)
+			else
+				super(2870, data)
+			end
+		end
+	end
+
+	class NoTransactionAttributes < Quickfix::IntField
+		def NoTransactionAttributes.field
+			return 2871
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2871)
+			else
+				super(2871, data)
+			end
+		end
+	end
+
+	class TransactionAttributeType < Quickfix::IntField
+		def TransactionAttributeType.field
+			return 2872
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2872)
+			else
+				super(2872, data)
+			end
+		end
+	end
+
+	class TransactionAttributeValue < Quickfix::StringField
+		def TransactionAttributeValue.field
+			return 2873
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2873)
+			else
+				super(2873, data)
+			end
+		end
+	end
+
+	class UnderlyingID < Quickfix::StringField
+		def UnderlyingID.field
+			return 2874
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2874)
+			else
+				super(2874, data)
+			end
+		end
+	end
+
+	class PosAmtPrice < Quickfix::DoubleField
+		def PosAmtPrice.field
+			return 2876
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2876)
+			else
+				super(2876, data)
+			end
+		end
+	end
+
+	class PosAmtPriceType < Quickfix::IntField
+		def PosAmtPriceType.field
+			return 2877
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2877)
+			else
+				super(2877, data)
+			end
+		end
+	end
+
+	class TerminationDate < Quickfix::StringField
+		def TerminationDate.field
+			return 2878
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2878)
+			else
+				super(2878, data)
+			end
+		end
+	end
+
+	class CouponOtherDayCount < Quickfix::StringField
+		def CouponOtherDayCount.field
+			return 2879
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2879)
+			else
+				super(2879, data)
+			end
+		end
+	end
+
+	class LegCouponOtherDayCount < Quickfix::StringField
+		def LegCouponOtherDayCount.field
+			return 2880
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2880)
+			else
+				super(2880, data)
+			end
+		end
+	end
+
+	class UnderlyingCouponOtherDayCount < Quickfix::StringField
+		def UnderlyingCouponOtherDayCount.field
+			return 2881
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2881)
+			else
+				super(2881, data)
+			end
+		end
+	end
+
+	class ContraOrderOrigination < Quickfix::IntField
+		def ContraOrderOrigination.field
+			return 2882
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2882)
+			else
+				super(2882, data)
+			end
+		end
+	end
+
+	class RoutingArrangementIndicator < Quickfix::IntField
+		def RoutingArrangementIndicator.field
+			return 2883
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2883)
+			else
+				super(2883, data)
+			end
+		end
+	end
+
+	class ContraRoutingArrangementIndicator < Quickfix::IntField
+		def ContraRoutingArrangementIndicator.field
+			return 2884
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2884)
+			else
+				super(2884, data)
+			end
+		end
+	end
+
+	class UnderlyingAccruedInterestAmt < Quickfix::DoubleField
+		def UnderlyingAccruedInterestAmt.field
+			return 2885
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2885)
+			else
+				super(2885, data)
+			end
+		end
+	end
+
+	class UnderlyingNumDaysInterest < Quickfix::IntField
+		def UnderlyingNumDaysInterest.field
+			return 2886
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2886)
+			else
+				super(2886, data)
+			end
+		end
+	end
+
+	class RelatedOrderID < Quickfix::StringField
+		def RelatedOrderID.field
+			return 2887
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2887)
+			else
+				super(2887, data)
+			end
+		end
+	end
+
+	class RelatedOrderIDSource < Quickfix::IntField
+		def RelatedOrderIDSource.field
+			return 2888
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2888)
+			else
+				super(2888, data)
+			end
+		end
+	end
+
+	class RelatedOrderQty < Quickfix::DoubleField
+		def RelatedOrderQty.field
+			return 2889
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2889)
+			else
+				super(2889, data)
+			end
+		end
+	end
+
+	class OrderRelationship < Quickfix::IntField
+		def OrderRelationship.field
+			return 2890
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2890)
+			else
+				super(2890, data)
+			end
+		end
+	end
+
+	class UPICode < Quickfix::StringField
+		def UPICode.field
+			return 2891
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2891)
+			else
+				super(2891, data)
+			end
+		end
+	end
+
+	class DerivativeUPICode < Quickfix::StringField
+		def DerivativeUPICode.field
+			return 2892
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2892)
+			else
+				super(2892, data)
+			end
+		end
+	end
+
+	class LegUPICode < Quickfix::StringField
+		def LegUPICode.field
+			return 2893
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2893)
+			else
+				super(2893, data)
+			end
+		end
+	end
+
+	class UnderlyingUPICode < Quickfix::StringField
+		def UnderlyingUPICode.field
+			return 2894
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2894)
+			else
+				super(2894, data)
+			end
+		end
+	end
+
+	class InstrumentScopeUPICode < Quickfix::StringField
+		def InstrumentScopeUPICode.field
+			return 2895
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2895)
+			else
+				super(2895, data)
+			end
+		end
+	end
+
+	class TertiaryTrdType < Quickfix::IntField
+		def TertiaryTrdType.field
+			return 2896
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2896)
+			else
+				super(2896, data)
+			end
+		end
+	end
+
+	class CurrencyCodeSource < Quickfix::StringField
+		def CurrencyCodeSource.field
+			return 2897
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2897)
+			else
+				super(2897, data)
+			end
+		end
+	end
+
+	class LegCurrencyCodeSource < Quickfix::StringField
+		def LegCurrencyCodeSource.field
+			return 2898
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2898)
+			else
+				super(2898, data)
+			end
+		end
+	end
+
+	class SettlCurrencyCodeSource < Quickfix::StringField
+		def SettlCurrencyCodeSource.field
+			return 2899
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2899)
+			else
+				super(2899, data)
+			end
+		end
+	end
+
+	class LegSettlCurrencyCodeSource < Quickfix::StringField
+		def LegSettlCurrencyCodeSource.field
+			return 2900
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2900)
+			else
+				super(2900, data)
+			end
+		end
+	end
+
+	class SideCurrencyCodeSource < Quickfix::StringField
+		def SideCurrencyCodeSource.field
+			return 2901
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2901)
+			else
+				super(2901, data)
+			end
+		end
+	end
+
+	class SideSettlCurrencyCodeSource < Quickfix::StringField
+		def SideSettlCurrencyCodeSource.field
+			return 2902
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2902)
+			else
+				super(2902, data)
+			end
+		end
+	end
+
+	class SettlementAmountCurrencyCodeSource < Quickfix::StringField
+		def SettlementAmountCurrencyCodeSource.field
+			return 2903
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2903)
+			else
+				super(2903, data)
+			end
+		end
+	end
+
+	class StrikeCurrencyCodeSource < Quickfix::StringField
+		def StrikeCurrencyCodeSource.field
+			return 2904
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2904)
+			else
+				super(2904, data)
+			end
+		end
+	end
+
+	class UnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def UnitOfMeasureCurrencyCodeSource.field
+			return 2905
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2905)
+			else
+				super(2905, data)
+			end
+		end
+	end
+
+	class PriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def PriceUnitOfMeasureCurrencyCodeSource.field
+			return 2906
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2906)
+			else
+				super(2906, data)
+			end
+		end
+	end
+
+	class PriceQuoteCurrencyCodeSource < Quickfix::StringField
+		def PriceQuoteCurrencyCodeSource.field
+			return 2907
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2907)
+			else
+				super(2907, data)
+			end
+		end
+	end
+
+	class LegStrikeCurrencyCodeSource < Quickfix::StringField
+		def LegStrikeCurrencyCodeSource.field
+			return 2908
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2908)
+			else
+				super(2908, data)
+			end
+		end
+	end
+
+	class LegUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def LegUnitOfMeasureCurrencyCodeSource.field
+			return 2909
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2909)
+			else
+				super(2909, data)
+			end
+		end
+	end
+
+	class LegPriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def LegPriceUnitOfMeasureCurrencyCodeSource.field
+			return 2910
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2910)
+			else
+				super(2910, data)
+			end
+		end
+	end
+
+	class LegPriceQuoteCurrencyCodeSource < Quickfix::StringField
+		def LegPriceQuoteCurrencyCodeSource.field
+			return 2911
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2911)
+			else
+				super(2911, data)
+			end
+		end
+	end
+
+	class DerivativeStrikeCurrencyCodeSource < Quickfix::StringField
+		def DerivativeStrikeCurrencyCodeSource.field
+			return 2912
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2912)
+			else
+				super(2912, data)
+			end
+		end
+	end
+
+	class DerivativeUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def DerivativeUnitOfMeasureCurrencyCodeSource.field
+			return 2913
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2913)
+			else
+				super(2913, data)
+			end
+		end
+	end
+
+	class DerivativePriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def DerivativePriceUnitOfMeasureCurrencyCodeSource.field
+			return 2914
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2914)
+			else
+				super(2914, data)
+			end
+		end
+	end
+
+	class DerivativePriceQuoteCurrencyCodeSource < Quickfix::StringField
+		def DerivativePriceQuoteCurrencyCodeSource.field
+			return 2915
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2915)
+			else
+				super(2915, data)
+			end
+		end
+	end
+
+	class UnderlyingCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingCurrencyCodeSource.field
+			return 2916
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2916)
+			else
+				super(2916, data)
+			end
+		end
+	end
+
+	class UnderlyingStrikeCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingStrikeCurrencyCodeSource.field
+			return 2917
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2917)
+			else
+				super(2917, data)
+			end
+		end
+	end
+
+	class UnderlyingUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingUnitOfMeasureCurrencyCodeSource.field
+			return 2918
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2918)
+			else
+				super(2918, data)
+			end
+		end
+	end
+
+	class UnderlyingPriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingPriceUnitOfMeasureCurrencyCodeSource.field
+			return 2919
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2919)
+			else
+				super(2919, data)
+			end
+		end
+	end
+
+	class UnderlyingPriceQuoteCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingPriceQuoteCurrencyCodeSource.field
+			return 2920
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2920)
+			else
+				super(2920, data)
+			end
+		end
+	end
+
+	class UnderlyingNotionalCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingNotionalCurrencyCodeSource.field
+			return 2921
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2921)
+			else
+				super(2921, data)
+			end
+		end
+	end
+
+	class CommCurrencyCodeSource < Quickfix::StringField
+		def CommCurrencyCodeSource.field
+			return 2922
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2922)
+			else
+				super(2922, data)
+			end
+		end
+	end
+
+	class CommissionCurrencyCodeSource < Quickfix::StringField
+		def CommissionCurrencyCodeSource.field
+			return 2923
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2923)
+			else
+				super(2923, data)
+			end
+		end
+	end
+
+	class CommissionUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def CommissionUnitOfMeasureCurrencyCodeSource.field
+			return 2924
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2924)
+			else
+				super(2924, data)
+			end
+		end
+	end
+
+	class AllocCommissionCurrencyCodeSource < Quickfix::StringField
+		def AllocCommissionCurrencyCodeSource.field
+			return 2925
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2925)
+			else
+				super(2925, data)
+			end
+		end
+	end
+
+	class AllocCommissionUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def AllocCommissionUnitOfMeasureCurrencyCodeSource.field
+			return 2926
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2926)
+			else
+				super(2926, data)
+			end
+		end
+	end
+
+	class AllocSettlCurrencyCodeSource < Quickfix::StringField
+		def AllocSettlCurrencyCodeSource.field
+			return 2927
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2927)
+			else
+				super(2927, data)
+			end
+		end
+	end
+
+	class LegAllocSettlCurrencyCodeSource < Quickfix::StringField
+		def LegAllocSettlCurrencyCodeSource.field
+			return 2928
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2928)
+			else
+				super(2928, data)
+			end
+		end
+	end
+
+	class CollateralCurrencyCodeSource < Quickfix::StringField
+		def CollateralCurrencyCodeSource.field
+			return 2929
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2929)
+			else
+				super(2929, data)
+			end
+		end
+	end
+
+	class SideCollateralCurrencyCodeSource < Quickfix::StringField
+		def SideCollateralCurrencyCodeSource.field
+			return 2930
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2930)
+			else
+				super(2930, data)
+			end
+		end
+	end
+
+	class CollateralReinvestmentCurrencyCodeSource < Quickfix::StringField
+		def CollateralReinvestmentCurrencyCodeSource.field
+			return 2931
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2931)
+			else
+				super(2931, data)
+			end
+		end
+	end
+
+	class SideCollateralReinvestmentCurrencyCodeSource < Quickfix::StringField
+		def SideCollateralReinvestmentCurrencyCodeSource.field
+			return 2932
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2932)
+			else
+				super(2932, data)
+			end
+		end
+	end
+
+	class TradeAllocCurrencyCodeSource < Quickfix::StringField
+		def TradeAllocCurrencyCodeSource.field
+			return 2933
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2933)
+			else
+				super(2933, data)
+			end
+		end
+	end
+
+	class TradingCurrencyCodeSource < Quickfix::StringField
+		def TradingCurrencyCodeSource.field
+			return 2934
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2934)
+			else
+				super(2934, data)
+			end
+		end
+	end
+
+	class LimitAmtCurrencyCodeSource < Quickfix::StringField
+		def LimitAmtCurrencyCodeSource.field
+			return 2935
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2935)
+			else
+				super(2935, data)
+			end
+		end
+	end
+
+	class PosQtyUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def PosQtyUnitOfMeasureCurrencyCodeSource.field
+			return 2936
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2936)
+			else
+				super(2936, data)
+			end
+		end
+	end
+
+	class PositionCurrencyCodeSource < Quickfix::StringField
+		def PositionCurrencyCodeSource.field
+			return 2937
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2937)
+			else
+				super(2937, data)
+			end
+		end
+	end
+
+	class LegPosCurrencyCodeSource < Quickfix::StringField
+		def LegPosCurrencyCodeSource.field
+			return 2938
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2938)
+			else
+				super(2938, data)
+			end
+		end
+	end
+
+	class RiskLimitCurrencyCodeSource < Quickfix::StringField
+		def RiskLimitCurrencyCodeSource.field
+			return 2939
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2939)
+			else
+				super(2939, data)
+			end
+		end
+	end
+
+	class EntitlementAttribCurrencyCodeSource < Quickfix::StringField
+		def EntitlementAttribCurrencyCodeSource.field
+			return 2940
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2940)
+			else
+				super(2940, data)
+			end
+		end
+	end
+
+	class ComplexOptPayoutCurrencyCodeSource < Quickfix::StringField
+		def ComplexOptPayoutCurrencyCodeSource.field
+			return 2941
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2941)
+			else
+				super(2941, data)
+			end
+		end
+	end
+
+	class ComplexEventCurrencyOneCodeSource < Quickfix::StringField
+		def ComplexEventCurrencyOneCodeSource.field
+			return 2942
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2942)
+			else
+				super(2942, data)
+			end
+		end
+	end
+
+	class ComplexEventCurrencyTwoCodeSource < Quickfix::StringField
+		def ComplexEventCurrencyTwoCodeSource.field
+			return 2943
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2943)
+			else
+				super(2943, data)
+			end
+		end
+	end
+
+	class LegComplexOptPayoutCurrencyCodeSource < Quickfix::StringField
+		def LegComplexOptPayoutCurrencyCodeSource.field
+			return 2944
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2944)
+			else
+				super(2944, data)
+			end
+		end
+	end
+
+	class LegComplexEventCurrencyOneCodeSource < Quickfix::StringField
+		def LegComplexEventCurrencyOneCodeSource.field
+			return 2945
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2945)
+			else
+				super(2945, data)
+			end
+		end
+	end
+
+	class LegComplexEventCurrencyTwoCodeSource < Quickfix::StringField
+		def LegComplexEventCurrencyTwoCodeSource.field
+			return 2946
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2946)
+			else
+				super(2946, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexOptPayoutCurrencyCodeSource < Quickfix::StringField
+		def UnderlyingComplexOptPayoutCurrencyCodeSource.field
+			return 2947
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2947)
+			else
+				super(2947, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCurrencyOneCodeSource < Quickfix::StringField
+		def UnderlyingComplexEventCurrencyOneCodeSource.field
+			return 2948
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2948)
+			else
+				super(2948, data)
+			end
+		end
+	end
+
+	class UnderlyingComplexEventCurrencyTwoCodeSource < Quickfix::StringField
+		def UnderlyingComplexEventCurrencyTwoCodeSource.field
+			return 2949
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2949)
+			else
+				super(2949, data)
+			end
+		end
+	end
+
+	class BenchmarkCurveCurrencyCodeSource < Quickfix::StringField
+		def BenchmarkCurveCurrencyCodeSource.field
+			return 2950
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2950)
+			else
+				super(2950, data)
+			end
+		end
+	end
+
+	class LegBenchmarkCurveCurrencyCodeSource < Quickfix::StringField
+		def LegBenchmarkCurveCurrencyCodeSource.field
+			return 2951
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2951)
+			else
+				super(2951, data)
+			end
+		end
+	end
+
+	class AgreementCurrencyCodeSource < Quickfix::StringField
+		def AgreementCurrencyCodeSource.field
+			return 2952
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2952)
+			else
+				super(2952, data)
+			end
+		end
+	end
+
+	class LegAgreementCurrencyCodeSource < Quickfix::StringField
+		def LegAgreementCurrencyCodeSource.field
+			return 2953
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2953)
+			else
+				super(2953, data)
+			end
+		end
+	end
+
+	class FundingSourceCurrencyCodeSource < Quickfix::StringField
+		def FundingSourceCurrencyCodeSource.field
+			return 2954
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2954)
+			else
+				super(2954, data)
+			end
+		end
+	end
+
+	class PayCollectCurrencyCodeSource < Quickfix::StringField
+		def PayCollectCurrencyCodeSource.field
+			return 2955
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2955)
+			else
+				super(2955, data)
+			end
+		end
+	end
+
+	class PostTradePaymentCurrencyCodeSource < Quickfix::StringField
+		def PostTradePaymentCurrencyCodeSource.field
+			return 2956
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2956)
+			else
+				super(2956, data)
+			end
+		end
+	end
+
+	class SymbolPositionNumber < Quickfix::IntField
+		def SymbolPositionNumber.field
+			return 2957
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2957)
+			else
+				super(2957, data)
+			end
+		end
+	end
+
+	class LegSymbolPositionNumber < Quickfix::IntField
+		def LegSymbolPositionNumber.field
+			return 2958
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2958)
+			else
+				super(2958, data)
+			end
+		end
+	end
+
+	class UnderlyingSymbolPositionNumber < Quickfix::IntField
+		def UnderlyingSymbolPositionNumber.field
+			return 2959
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2959)
+			else
+				super(2959, data)
+			end
+		end
+	end
+
+	class SettlPriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
+		def SettlPriceUnitOfMeasureCurrencyCodeSource.field
+			return 2960
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2960)
+			else
+				super(2960, data)
+			end
+		end
+	end
+
+	class AnonymousTradeIndicator < Quickfix::BoolField
+		def AnonymousTradeIndicator.field
+			return 2961
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2961)
+			else
+				super(2961, data)
+			end
+		end
+	end
+
+	class SecurityReferenceDataSupplement < Quickfix::StringField
+		def SecurityReferenceDataSupplement.field
+			return 2962
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2962)
+			else
+				super(2962, data)
+			end
+		end
+	end
+
+	class MultiJurisdictionReportingIndicator < Quickfix::IntField
+		def MultiJurisdictionReportingIndicator.field
+			return 2963
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2963)
+			else
+				super(2963, data)
+			end
+		end
+	end
+
+	class SelfMatchPreventionInstruction < Quickfix::IntField
+		def SelfMatchPreventionInstruction.field
+			return 2964
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2964)
+			else
+				super(2964, data)
+			end
+		end
+	end
+
+	class SettlStatusRequestID < Quickfix::StringField
+		def SettlStatusRequestID.field
+			return 2965
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2965)
+			else
+				super(2965, data)
+			end
+		end
+	end
+
+	class SettlStatusRequestStatus < Quickfix::IntField
+		def SettlStatusRequestStatus.field
+			return 2966
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2966)
+			else
+				super(2966, data)
+			end
+		end
+	end
+
+	class SettlStatusReportID < Quickfix::StringField
+		def SettlStatusReportID.field
+			return 2967
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2967)
+			else
+				super(2967, data)
+			end
+		end
+	end
+
+	class SettlStatus < Quickfix::StringField
+		def SettlStatus.field
+			return 2968
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2968)
+			else
+				super(2968, data)
+			end
+		end
+	end
+
+	class SettlStatusReason < Quickfix::StringField
+		def SettlStatusReason.field
+			return 2969
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2969)
+			else
+				super(2969, data)
+			end
+		end
+	end
+
+	class SettlStatusReasonText < Quickfix::StringField
+		def SettlStatusReasonText.field
+			return 2970
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2970)
+			else
+				super(2970, data)
+			end
+		end
+	end
+
+	class EncodedSettlStatusReasonTextLen < Quickfix::IntField
+		def EncodedSettlStatusReasonTextLen.field
+			return 2971
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2971)
+			else
+				super(2971, data)
+			end
+		end
+	end
+
+	class EncodedSettlStatusReasonText < Quickfix::StringField
+		def EncodedSettlStatusReasonText.field
+			return 2972
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2972)
+			else
+				super(2972, data)
+			end
+		end
+	end
+
+	class SettlStatusReportStatus < Quickfix::IntField
+		def SettlStatusReportStatus.field
+			return 2973
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2973)
+			else
+				super(2973, data)
+			end
+		end
+	end
+
+	class AllocGroupSubQtyID < Quickfix::StringField
+		def AllocGroupSubQtyID.field
+			return 2974
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2974)
+			else
+				super(2974, data)
+			end
+		end
+	end
+
+	class NoAllocGroupSubQtys < Quickfix::IntField
+		def NoAllocGroupSubQtys.field
+			return 2975
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2975)
+			else
+				super(2975, data)
+			end
+		end
+	end
+
+	class AllocGroupSubQty < Quickfix::DoubleField
+		def AllocGroupSubQty.field
+			return 2976
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2976)
+			else
+				super(2976, data)
+			end
+		end
+	end
+
+	class AllocGroupSubQtyOffset < Quickfix::DoubleField
+		def AllocGroupSubQtyOffset.field
+			return 2977
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2977)
+			else
+				super(2977, data)
+			end
+		end
+	end
+
+	class AllocGroupRemainingSubQty < Quickfix::DoubleField
+		def AllocGroupRemainingSubQty.field
+			return 2978
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2978)
+			else
+				super(2978, data)
+			end
+		end
+	end
+
+	class NoAllocGroupSubQtyAttributes < Quickfix::IntField
+		def NoAllocGroupSubQtyAttributes.field
+			return 2979
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2979)
+			else
+				super(2979, data)
+			end
+		end
+	end
+
+	class AllocGroupSubQtyType < Quickfix::IntField
+		def AllocGroupSubQtyType.field
+			return 2980
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2980)
+			else
+				super(2980, data)
+			end
+		end
+	end
+
+	class AllocGroupSubQtyValue < Quickfix::StringField
+		def AllocGroupSubQtyValue.field
+			return 2981
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2981)
+			else
+				super(2981, data)
+			end
+		end
+	end
+
+	class MaturityFrequencyUnit < Quickfix::StringField
+		def MaturityFrequencyUnit.field
+			return 2982
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2982)
+			else
+				super(2982, data)
+			end
+		end
+	end
+
+	class MaturityFrequencyPeriod < Quickfix::IntField
+		def MaturityFrequencyPeriod.field
+			return 2983
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2983)
+			else
+				super(2983, data)
+			end
+		end
+	end
+
+	class UnderlyingMaturityFrequencyUnit < Quickfix::StringField
+		def UnderlyingMaturityFrequencyUnit.field
+			return 2984
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2984)
+			else
+				super(2984, data)
+			end
+		end
+	end
+
+	class UnderlyingMaturityFrequencyPeriod < Quickfix::IntField
+		def UnderlyingMaturityFrequencyPeriod.field
+			return 2985
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2985)
+			else
+				super(2985, data)
+			end
+		end
+	end
+
+	class LegMaturityFrequencyUnit < Quickfix::StringField
+		def LegMaturityFrequencyUnit.field
+			return 2986
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2986)
+			else
+				super(2986, data)
+			end
+		end
+	end
+
+	class LegMaturityFrequencyPeriod < Quickfix::IntField
+		def LegMaturityFrequencyPeriod.field
+			return 2987
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2987)
+			else
+				super(2987, data)
+			end
+		end
+	end
+
+	class SecurityRiskMetricsReportID < Quickfix::StringField
+		def SecurityRiskMetricsReportID.field
+			return 2988
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2988)
+			else
+				super(2988, data)
+			end
+		end
+	end
+
+	class RiskMetricsSecurityGroup < Quickfix::StringField
+		def RiskMetricsSecurityGroup.field
+			return 2989
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2989)
+			else
+				super(2989, data)
+			end
+		end
+	end
+
+	class RiskMetricsSecuritySubGroup < Quickfix::StringField
+		def RiskMetricsSecuritySubGroup.field
+			return 2990
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2990)
+			else
+				super(2990, data)
+			end
+		end
+	end
+
+	class UnderlyingBidPx < Quickfix::DoubleField
+		def UnderlyingBidPx.field
+			return 2991
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2991)
+			else
+				super(2991, data)
+			end
+		end
+	end
+
+	class UnderlyingOfferPx < Quickfix::DoubleField
+		def UnderlyingOfferPx.field
+			return 2992
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2992)
+			else
+				super(2992, data)
+			end
+		end
+	end
+
+	class MetricsCalculationPriceSource < Quickfix::IntField
+		def MetricsCalculationPriceSource.field
+			return 2993
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2993)
+			else
+				super(2993, data)
+			end
+		end
+	end
+
+	class AssetValuationModel < Quickfix::IntField
+		def AssetValuationModel.field
+			return 2994
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2994)
+			else
+				super(2994, data)
+			end
+		end
+	end
+
+	class NoSecurityRiskMetrics < Quickfix::IntField
+		def NoSecurityRiskMetrics.field
+			return 2995
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2995)
+			else
+				super(2995, data)
+			end
+		end
+	end
+
+	class Gamma < Quickfix::DoubleField
+		def Gamma.field
+			return 2996
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2996)
+			else
+				super(2996, data)
+			end
+		end
+	end
+
+	class Rho < Quickfix::DoubleField
+		def Rho.field
+			return 2997
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2997)
+			else
+				super(2997, data)
+			end
+		end
+	end
+
+	class Theta < Quickfix::DoubleField
+		def Theta.field
+			return 2998
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2998)
+			else
+				super(2998, data)
+			end
+		end
+	end
+
+	class Vega < Quickfix::DoubleField
+		def Vega.field
+			return 2999
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(2999)
+			else
+				super(2999, data)
+			end
+		end
+	end
+
+	class VolatilityTime < Quickfix::UtcTimeStampField
+		def VolatilityTime.field
+			return 3000
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3000)
+			else
+				super(3000, data)
+			end
+		end
+	end
+
+	class BidVolatility < Quickfix::DoubleField
+		def BidVolatility.field
+			return 3001
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3001)
+			else
+				super(3001, data)
+			end
+		end
+	end
+
+	class OfferVolatility < Quickfix::DoubleField
+		def OfferVolatility.field
+			return 3002
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3002)
+			else
+				super(3002, data)
+			end
+		end
+	end
+
+	class MidVolatility < Quickfix::DoubleField
+		def MidVolatility.field
+			return 3003
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3003)
+			else
+				super(3003, data)
+			end
+		end
+	end
+
+	class RelativeValueTimestamp < Quickfix::UtcTimeStampField
+		def RelativeValueTimestamp.field
+			return 3004
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3004)
+			else
+				super(3004, data)
+			end
+		end
+	end
+
+	class NoTradeTypes < Quickfix::IntField
+		def NoTradeTypes.field
+			return 3005
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3005)
+			else
+				super(3005, data)
+			end
+		end
+	end
+
+	class TradeType < Quickfix::IntField
+		def TradeType.field
+			return 3006
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3006)
+			else
+				super(3006, data)
+			end
+		end
+	end
+
+	class TradeSubType < Quickfix::IntField
+		def TradeSubType.field
+			return 3007
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3007)
+			else
+				super(3007, data)
+			end
+		end
+	end
+
+	class NoAllocTrdRegTimestamps < Quickfix::IntField
+		def NoAllocTrdRegTimestamps.field
+			return 3008
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3008)
+			else
+				super(3008, data)
+			end
+		end
+	end
+
+	class AllocTrdRegTimestamp < Quickfix::UtcTimeStampField
+		def AllocTrdRegTimestamp.field
+			return 3009
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3009)
+			else
+				super(3009, data)
+			end
+		end
+	end
+
+	class AllocTrdRegTimestampType < Quickfix::IntField
+		def AllocTrdRegTimestampType.field
+			return 3010
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3010)
+			else
+				super(3010, data)
+			end
+		end
+	end
+
+	class AllocTrdRegTimestampSrc < Quickfix::StringField
+		def AllocTrdRegTimestampSrc.field
+			return 3011
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3011)
+			else
+				super(3011, data)
+			end
+		end
+	end
+
+	class AlgoCertificateID < Quickfix::StringField
+		def AlgoCertificateID.field
+			return 3012
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3012)
+			else
+				super(3012, data)
+			end
+		end
+	end
+
+	class AlgoCertificateDesc < Quickfix::StringField
+		def AlgoCertificateDesc.field
+			return 3013
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3013)
+			else
+				super(3013, data)
+			end
+		end
+	end
+
+	class AlgoCertificateRequestID < Quickfix::StringField
+		def AlgoCertificateRequestID.field
+			return 3014
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3014)
+			else
+				super(3014, data)
+			end
+		end
+	end
+
+	class AlgoCertificateRequestRefID < Quickfix::StringField
+		def AlgoCertificateRequestRefID.field
+			return 3015
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3015)
+			else
+				super(3015, data)
+			end
+		end
+	end
+
+	class AlgoCertificateRequestTransType < Quickfix::IntField
+		def AlgoCertificateRequestTransType.field
+			return 3016
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3016)
+			else
+				super(3016, data)
+			end
+		end
+	end
+
+	class AlgoCertificateRequestStatus < Quickfix::IntField
+		def AlgoCertificateRequestStatus.field
+			return 3017
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3017)
+			else
+				super(3017, data)
+			end
+		end
+	end
+
+	class AlgoCertificateReportID < Quickfix::StringField
+		def AlgoCertificateReportID.field
+			return 3018
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3018)
+			else
+				super(3018, data)
+			end
+		end
+	end
+
+	class AlgoCertificateReportRefID < Quickfix::StringField
+		def AlgoCertificateReportRefID.field
+			return 3019
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3019)
+			else
+				super(3019, data)
+			end
+		end
+	end
+
+	class AlgoCertificateReportTransType < Quickfix::IntField
+		def AlgoCertificateReportTransType.field
+			return 3020
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3020)
+			else
+				super(3020, data)
+			end
+		end
+	end
+
+	class AlgoCertificateReportStatus < Quickfix::IntField
+		def AlgoCertificateReportStatus.field
+			return 3021
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3021)
+			else
+				super(3021, data)
+			end
+		end
+	end
+
+	class AlgoCertificateStatus < Quickfix::IntField
+		def AlgoCertificateStatus.field
+			return 3022
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3022)
+			else
+				super(3022, data)
+			end
+		end
+	end
+
+	class ApprovalTime < Quickfix::UtcTimeStampField
+		def ApprovalTime.field
+			return 3023
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3023)
+			else
+				super(3023, data)
+			end
+		end
+	end
+
+	class AlgoTestDesc < Quickfix::StringField
+		def AlgoTestDesc.field
+			return 3024
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3024)
+			else
+				super(3024, data)
+			end
+		end
+	end
+
+	class NoAlgoSystemModules < Quickfix::IntField
+		def NoAlgoSystemModules.field
+			return 3025
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3025)
+			else
+				super(3025, data)
+			end
+		end
+	end
+
+	class AlgoSystemModuleName < Quickfix::StringField
+		def AlgoSystemModuleName.field
+			return 3026
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3026)
+			else
+				super(3026, data)
+			end
+		end
+	end
+
+	class AlgoSystemModuleVersion < Quickfix::StringField
+		def AlgoSystemModuleVersion.field
+			return 3027
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3027)
+			else
+				super(3027, data)
+			end
+		end
+	end
+
+	class NoTestScenarios < Quickfix::IntField
+		def NoTestScenarios.field
+			return 3028
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3028)
+			else
+				super(3028, data)
+			end
+		end
+	end
+
+	class TestScenarioID < Quickfix::StringField
+		def TestScenarioID.field
+			return 3029
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3029)
+			else
+				super(3029, data)
+			end
+		end
+	end
+
+	class TestScenarioStatus < Quickfix::IntField
+		def TestScenarioStatus.field
+			return 3030
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3030)
+			else
+				super(3030, data)
+			end
+		end
+	end
+
+	class TestScenarioStartTime < Quickfix::UtcTimeStampField
+		def TestScenarioStartTime.field
+			return 3031
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3031)
+			else
+				super(3031, data)
+			end
+		end
+	end
+
+	class TestScenarioEndTime < Quickfix::UtcTimeStampField
+		def TestScenarioEndTime.field
+			return 3032
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3032)
+			else
+				super(3032, data)
+			end
+		end
+	end
+
+	class MDOriginDesc < Quickfix::StringField
+		def MDOriginDesc.field
+			return 3033
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3033)
+			else
+				super(3033, data)
+			end
+		end
+	end
+
+	class MDOriginTime < Quickfix::UtcTimeStampField
+		def MDOriginTime.field
+			return 3034
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3034)
+			else
+				super(3034, data)
+			end
+		end
+	end
+
+	class TestStepGroupID < Quickfix::StringField
+		def TestStepGroupID.field
+			return 3035
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3035)
+			else
+				super(3035, data)
+			end
+		end
+	end
+
+	class NoTestSteps < Quickfix::IntField
+		def NoTestSteps.field
+			return 3036
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3036)
+			else
+				super(3036, data)
+			end
+		end
+	end
+
+	class TestStepID < Quickfix::StringField
+		def TestStepID.field
+			return 3037
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3037)
+			else
+				super(3037, data)
+			end
+		end
+	end
+
+	class TestStepDesc < Quickfix::StringField
+		def TestStepDesc.field
+			return 3038
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3038)
+			else
+				super(3038, data)
+			end
+		end
+	end
+
+	class TestStepStartTime < Quickfix::UtcTimeStampField
+		def TestStepStartTime.field
+			return 3039
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3039)
+			else
+				super(3039, data)
+			end
+		end
+	end
+
+	class TestStepStartOffsetPeriod < Quickfix::IntField
+		def TestStepStartOffsetPeriod.field
+			return 3040
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3040)
+			else
+				super(3040, data)
+			end
+		end
+	end
+
+	class TestStepStartOffsetUnit < Quickfix::IntField
+		def TestStepStartOffsetUnit.field
+			return 3041
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3041)
+			else
+				super(3041, data)
+			end
+		end
+	end
+
+	class TestStepEndTime < Quickfix::UtcTimeStampField
+		def TestStepEndTime.field
+			return 3042
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3042)
+			else
+				super(3042, data)
+			end
+		end
+	end
+
+	class TestStepEndOffsetPeriod < Quickfix::IntField
+		def TestStepEndOffsetPeriod.field
+			return 3043
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3043)
+			else
+				super(3043, data)
+			end
+		end
+	end
+
+	class TestStepEndOffsetUnit < Quickfix::IntField
+		def TestStepEndOffsetUnit.field
+			return 3044
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3044)
+			else
+				super(3044, data)
+			end
+		end
+	end
+
+	class NoTestStepParameters < Quickfix::IntField
+		def NoTestStepParameters.field
+			return 3045
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3045)
+			else
+				super(3045, data)
+			end
+		end
+	end
+
+	class TestStepParameterName < Quickfix::StringField
+		def TestStepParameterName.field
+			return 3046
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3046)
+			else
+				super(3046, data)
+			end
+		end
+	end
+
+	class TestStepParameterType < Quickfix::IntField
+		def TestStepParameterType.field
+			return 3047
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3047)
+			else
+				super(3047, data)
+			end
+		end
+	end
+
+	class TestStepParameterValue < Quickfix::StringField
+		def TestStepParameterValue.field
+			return 3048
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3048)
+			else
+				super(3048, data)
+			end
+		end
+	end
+
+	class NoTestSystemModules < Quickfix::IntField
+		def NoTestSystemModules.field
+			return 3049
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3049)
+			else
+				super(3049, data)
+			end
+		end
+	end
+
+	class TestSystemModuleName < Quickfix::StringField
+		def TestSystemModuleName.field
+			return 3050
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3050)
+			else
+				super(3050, data)
+			end
+		end
+	end
+
+	class TestSystemModuleVersion < Quickfix::StringField
+		def TestSystemModuleVersion.field
+			return 3051
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3051)
+			else
+				super(3051, data)
+			end
+		end
+	end
+
+	class NoTestMeasures < Quickfix::IntField
+		def NoTestMeasures.field
+			return 3052
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3052)
+			else
+				super(3052, data)
+			end
+		end
+	end
+
+	class TestMeasureName < Quickfix::StringField
+		def TestMeasureName.field
+			return 3053
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3053)
+			else
+				super(3053, data)
+			end
+		end
+	end
+
+	class TestMeasureDesc < Quickfix::StringField
+		def TestMeasureDesc.field
+			return 3054
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3054)
+			else
+				super(3054, data)
+			end
+		end
+	end
+
+	class TestMeasureType < Quickfix::IntField
+		def TestMeasureType.field
+			return 3055
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3055)
+			else
+				super(3055, data)
+			end
+		end
+	end
+
+	class TestMeasurePrecision < Quickfix::IntField
+		def TestMeasurePrecision.field
+			return 3056
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3056)
+			else
+				super(3056, data)
+			end
+		end
+	end
+
+	class TestMeasureResult < Quickfix::IntField
+		def TestMeasureResult.field
+			return 3057
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3057)
+			else
+				super(3057, data)
+			end
+		end
+	end
+
+	class TestThresholdType < Quickfix::IntField
+		def TestThresholdType.field
+			return 3058
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3058)
+			else
+				super(3058, data)
+			end
+		end
+	end
+
+	class TestWarningLevelValue < Quickfix::DoubleField
+		def TestWarningLevelValue.field
+			return 3059
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3059)
+			else
+				super(3059, data)
+			end
+		end
+	end
+
+	class TestFailLevelValue < Quickfix::DoubleField
+		def TestFailLevelValue.field
+			return 3060
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3060)
+			else
+				super(3060, data)
+			end
+		end
+	end
+
+	class TestPeakLevelValue < Quickfix::DoubleField
+		def TestPeakLevelValue.field
+			return 3061
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3061)
+			else
+				super(3061, data)
+			end
+		end
+	end
+
+	class TestSuiteRequestID < Quickfix::StringField
+		def TestSuiteRequestID.field
+			return 3062
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3062)
+			else
+				super(3062, data)
+			end
+		end
+	end
+
+	class TestSuiteRequestRefID < Quickfix::StringField
+		def TestSuiteRequestRefID.field
+			return 3063
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3063)
+			else
+				super(3063, data)
+			end
+		end
+	end
+
+	class TestSuiteRequestTransType < Quickfix::IntField
+		def TestSuiteRequestTransType.field
+			return 3064
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3064)
+			else
+				super(3064, data)
+			end
+		end
+	end
+
+	class TestSuiteRequestStatus < Quickfix::IntField
+		def TestSuiteRequestStatus.field
+			return 3065
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3065)
+			else
+				super(3065, data)
+			end
+		end
+	end
+
+	class TestActionRequestID < Quickfix::StringField
+		def TestActionRequestID.field
+			return 3066
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3066)
+			else
+				super(3066, data)
+			end
+		end
+	end
+
+	class TestActionType < Quickfix::IntField
+		def TestActionType.field
+			return 3067
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3067)
+			else
+				super(3067, data)
+			end
+		end
+	end
+
+	class TestActionRequestStatus < Quickfix::IntField
+		def TestActionRequestStatus.field
+			return 3068
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3068)
+			else
+				super(3068, data)
+			end
+		end
+	end
+
+	class TestSuiteActivityState < Quickfix::IntField
+		def TestSuiteActivityState.field
+			return 3069
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3069)
+			else
+				super(3069, data)
+			end
+		end
+	end
+
+	class TestSuiteStatus < Quickfix::IntField
+		def TestSuiteStatus.field
+			return 3070
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3070)
+			else
+				super(3070, data)
+			end
+		end
+	end
+
+	class TestActionReportID < Quickfix::StringField
+		def TestActionReportID.field
+			return 3071
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3071)
+			else
+				super(3071, data)
+			end
+		end
+	end
+
+	class RateSourceSymbol < Quickfix::StringField
+		def RateSourceSymbol.field
+			return 3072
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3072)
+			else
+				super(3072, data)
+			end
+		end
+	end
+
+	class FXBenchmark < Quickfix::IntField
+		def FXBenchmark.field
+			return 3073
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3073)
+			else
+				super(3073, data)
+			end
+		end
+	end
+
+	class FXBenchmarkDate < Quickfix::StringField
+		def FXBenchmarkDate.field
+			return 3074
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3074)
+			else
+				super(3074, data)
+			end
+		end
+	end
+
+	class FXBenchmarkTime < Quickfix::StringField
+		def FXBenchmarkTime.field
+			return 3075
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3075)
+			else
+				super(3075, data)
+			end
+		end
+	end
+
+	class FXBenchmarkBusinessCenter < Quickfix::StringField
+		def FXBenchmarkBusinessCenter.field
+			return 3076
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3076)
+			else
+				super(3076, data)
+			end
+		end
+	end
+
+	class AlgoCertificateRequestType < Quickfix::IntField
+		def AlgoCertificateRequestType.field
+			return 3077
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3077)
+			else
+				super(3077, data)
+			end
+		end
+	end
+
+	class AlgoCertificateReportType < Quickfix::IntField
+		def AlgoCertificateReportType.field
+			return 3078
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3078)
+			else
+				super(3078, data)
+			end
+		end
+	end
+
+	class TestScenarioGroupID < Quickfix::StringField
+		def TestScenarioGroupID.field
+			return 3079
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3079)
+			else
+				super(3079, data)
+			end
+		end
+	end
+
+	class AlgoSystemModuleLastUpdateTime < Quickfix::UtcTimeStampField
+		def AlgoSystemModuleLastUpdateTime.field
+			return 3080
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3080)
+			else
+				super(3080, data)
+			end
+		end
+	end
+
+	class TestSystemModuleLastUpdateTime < Quickfix::UtcTimeStampField
+		def TestSystemModuleLastUpdateTime.field
+			return 3081
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3081)
+			else
+				super(3081, data)
+			end
+		end
+	end
+
+	class NoTestOrders < Quickfix::IntField
+		def NoTestOrders.field
+			return 3082
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3082)
+			else
+				super(3082, data)
+			end
+		end
+	end
+
+	class TestOrderID < Quickfix::StringField
+		def TestOrderID.field
+			return 3083
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3083)
+			else
+				super(3083, data)
+			end
+		end
+	end
+
+	class TestOrderSymbol < Quickfix::StringField
+		def TestOrderSymbol.field
+			return 3084
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3084)
+			else
+				super(3084, data)
+			end
+		end
+	end
+
+	class TestOrderSecurityID < Quickfix::StringField
+		def TestOrderSecurityID.field
+			return 3085
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3085)
+			else
+				super(3085, data)
+			end
+		end
+	end
+
+	class TestOrderSecurityIDSource < Quickfix::StringField
+		def TestOrderSecurityIDSource.field
+			return 3086
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3086)
+			else
+				super(3086, data)
+			end
+		end
+	end
+
+	class TestOrderPrice < Quickfix::DoubleField
+		def TestOrderPrice.field
+			return 3087
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3087)
+			else
+				super(3087, data)
+			end
+		end
+	end
+
+	class TestOrderPriceType < Quickfix::IntField
+		def TestOrderPriceType.field
+			return 3088
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3088)
+			else
+				super(3088, data)
+			end
+		end
+	end
+
+	class TestOrderQty < Quickfix::DoubleField
+		def TestOrderQty.field
+			return 3089
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3089)
+			else
+				super(3089, data)
+			end
+		end
+	end
+
+	class TestOrderOffsetPeriod < Quickfix::IntField
+		def TestOrderOffsetPeriod.field
+			return 3090
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3090)
+			else
+				super(3090, data)
+			end
+		end
+	end
+
+	class TestOrderOffsetUnit < Quickfix::IntField
+		def TestOrderOffsetUnit.field
+			return 3091
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3091)
+			else
+				super(3091, data)
+			end
+		end
+	end
+
+	class NoTestGatewayDetails < Quickfix::IntField
+		def NoTestGatewayDetails.field
+			return 3092
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3092)
+			else
+				super(3092, data)
+			end
+		end
+	end
+
+	class TestGatewayDetailName < Quickfix::StringField
+		def TestGatewayDetailName.field
+			return 3093
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3093)
+			else
+				super(3093, data)
+			end
+		end
+	end
+
+	class TestGatewayDetailType < Quickfix::IntField
+		def TestGatewayDetailType.field
+			return 3094
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3094)
+			else
+				super(3094, data)
+			end
+		end
+	end
+
+	class TestGatewayDetailValue < Quickfix::StringField
+		def TestGatewayDetailValue.field
+			return 3095
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3095)
+			else
+				super(3095, data)
+			end
+		end
+	end
+
+	class TestGatewayMarketID < Quickfix::StringField
+		def TestGatewayMarketID.field
+			return 3096
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3096)
+			else
+				super(3096, data)
+			end
+		end
+	end
+
+	class AlgoTrialID < Quickfix::StringField
+		def AlgoTrialID.field
+			return 3097
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3097)
+			else
+				super(3097, data)
+			end
+		end
+	end
+
+	class LastAlgoID < Quickfix::StringField
+		def LastAlgoID.field
+			return 3098
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3098)
+			else
+				super(3098, data)
+			end
+		end
+	end
+
+	class NoIndividualAllocSubQtyAttributes < Quickfix::IntField
+		def NoIndividualAllocSubQtyAttributes.field
+			return 3099
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3099)
+			else
+				super(3099, data)
+			end
+		end
+	end
+
+	class IndividualAllocSubQtyType < Quickfix::IntField
+		def IndividualAllocSubQtyType.field
+			return 3100
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3100)
+			else
+				super(3100, data)
+			end
+		end
+	end
+
+	class IndividualAllocSubQtyValue < Quickfix::StringField
+		def IndividualAllocSubQtyValue.field
+			return 3101
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3101)
+			else
+				super(3101, data)
+			end
+		end
+	end
+
+	class MostLiquidMarketID < Quickfix::StringField
+		def MostLiquidMarketID.field
+			return 3102
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3102)
+			else
+				super(3102, data)
+			end
+		end
+	end
+
+	class MostLiquidMarketIndicator < Quickfix::BoolField
+		def MostLiquidMarketIndicator.field
+			return 3103
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3103)
+			else
+				super(3103, data)
+			end
+		end
+	end
+
+	class NumberOfTrades < Quickfix::IntField
+		def NumberOfTrades.field
+			return 3104
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3104)
+			else
+				super(3104, data)
+			end
+		end
+	end
+
+	class MDQualityIndicator < Quickfix::IntField
+		def MDQualityIndicator.field
+			return 3105
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3105)
+			else
+				super(3105, data)
+			end
+		end
+	end
+
+	class MDEntryStatus < Quickfix::IntField
+		def MDEntryStatus.field
+			return 3106
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3106)
+			else
+				super(3106, data)
+			end
+		end
+	end
+
+	class MDEntryStatusText < Quickfix::StringField
+		def MDEntryStatusText.field
+			return 3107
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3107)
+			else
+				super(3107, data)
+			end
+		end
+	end
+
+	class EncodedMDEntryStatusTextLen < Quickfix::IntField
+		def EncodedMDEntryStatusTextLen.field
+			return 3108
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3108)
+			else
+				super(3108, data)
+			end
+		end
+	end
+
+	class EncodedMDEntryStatusText < Quickfix::StringField
+		def EncodedMDEntryStatusText.field
+			return 3109
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3109)
+			else
+				super(3109, data)
+			end
+		end
+	end
+
+	class MDMsgID < Quickfix::StringField
+		def MDMsgID.field
+			return 3110
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3110)
+			else
+				super(3110, data)
+			end
+		end
+	end
+
+	class SecurityStatusReportID < Quickfix::StringField
+		def SecurityStatusReportID.field
+			return 3111
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3111)
+			else
+				super(3111, data)
+			end
+		end
+	end
+
+	class TradingSessionStatusReportID < Quickfix::StringField
+		def TradingSessionStatusReportID.field
+			return 3112
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3112)
+			else
+				super(3112, data)
+			end
+		end
+	end
+
+	class ReportStatus < Quickfix::IntField
+		def ReportStatus.field
+			return 3113
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(3113)
+			else
+				super(3113, data)
+			end
+		end
+	end
+
 	class NoAdditionalTermBondRefs < Quickfix::IntField
 		def NoAdditionalTermBondRefs.field
 			return 40000
@@ -27594,32 +40997,6 @@ module Quickfix
 				super(40024)
 			else
 				super(40024, data)
-			end
-		end
-	end
-
-	class CashSettlValuationSubsequentBusinessDaysOffset < Quickfix::IntField
-		def CashSettlValuationSubsequentBusinessDaysOffset.field
-			return 40916
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40916)
-			else
-				super(40916, data)
-			end
-		end
-	end
-
-	class CashSettlNumOfValuationDates < Quickfix::IntField
-		def CashSettlNumOfValuationDates.field
-			return 40917
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40917)
-			else
-				super(40917, data)
 			end
 		end
 	end
@@ -30194,6 +43571,19 @@ module Quickfix
 				super(40222)
 			else
 				super(40222, data)
+			end
+		end
+	end
+
+	class LegMarketDisruptionValue < Quickfix::StringField
+		def LegMarketDisruptionValue.field
+			return 40223
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(40223)
+			else
+				super(40223, data)
 			end
 		end
 	end
@@ -39194,6 +52584,45 @@ module Quickfix
 		end
 	end
 
+	class CashSettlValuationSubsequentBusinessDaysOffset < Quickfix::IntField
+		def CashSettlValuationSubsequentBusinessDaysOffset.field
+			return 40916
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(40916)
+			else
+				super(40916, data)
+			end
+		end
+	end
+
+	class CashSettlNumOfValuationDates < Quickfix::IntField
+		def CashSettlNumOfValuationDates.field
+			return 40917
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(40917)
+			else
+				super(40917, data)
+			end
+		end
+	end
+
+	class UnderlyingProvisionPartyRoleQualifier < Quickfix::IntField
+		def UnderlyingProvisionPartyRoleQualifier.field
+			return 40918
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(40918)
+			else
+				super(40918, data)
+			end
+		end
+	end
+
 	class PaymentPriceType < Quickfix::IntField
 		def PaymentPriceType.field
 			return 40919
@@ -40117,574 +53546,54 @@ module Quickfix
 		end
 	end
 
-	class ProvisionCashSettlQuoteReferencePage < Quickfix::StringField
-		def ProvisionCashSettlQuoteReferencePage.field
-			return 41406
+	class LegMarketDisruptionFallbackValue < Quickfix::StringField
+		def LegMarketDisruptionFallbackValue.field
+			return 40990
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(41406)
+				super(40990)
 			else
-				super(41406, data)
+				super(40990, data)
 			end
 		end
 	end
 
-	class LegProvisionCashSettlQuoteReferencePage < Quickfix::StringField
-		def LegProvisionCashSettlQuoteReferencePage.field
-			return 41407
+	class MarketDisruptionValue < Quickfix::StringField
+		def MarketDisruptionValue.field
+			return 40991
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(41407)
+				super(40991)
 			else
-				super(41407, data)
+				super(40991, data)
 			end
 		end
 	end
 
-	class EventMonthYear < Quickfix::StringField
-		def EventMonthYear.field
-			return 2340
+	class MarketDisruptionFallbackValue < Quickfix::StringField
+		def MarketDisruptionFallbackValue.field
+			return 40992
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2340)
+				super(40992)
 			else
-				super(2340, data)
+				super(40992, data)
 			end
 		end
 	end
 
-	class LegEventMonthYear < Quickfix::StringField
-		def LegEventMonthYear.field
-			return 2341
+	class PaymentSubType < Quickfix::IntField
+		def PaymentSubType.field
+			return 40993
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2341)
+				super(40993)
 			else
-				super(2341, data)
-			end
-		end
-	end
-
-	class UnderlyingEventMonthYear < Quickfix::StringField
-		def UnderlyingEventMonthYear.field
-			return 2342
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2342)
-			else
-				super(2342, data)
-			end
-		end
-	end
-
-	class PreviousClearingBusinessDate < Quickfix::StringField
-		def PreviousClearingBusinessDate.field
-			return 2084
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2084)
-			else
-				super(2084, data)
-			end
-		end
-	end
-
-	class ValuationDate < Quickfix::StringField
-		def ValuationDate.field
-			return 2085
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2085)
-			else
-				super(2085, data)
-			end
-		end
-	end
-
-	class ValuationTime < Quickfix::StringField
-		def ValuationTime.field
-			return 2086
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2086)
-			else
-				super(2086, data)
-			end
-		end
-	end
-
-	class ValuationBusinessCenter < Quickfix::StringField
-		def ValuationBusinessCenter.field
-			return 2087
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2087)
-			else
-				super(2087, data)
-			end
-		end
-	end
-
-	class MarginAmtFXRate < Quickfix::DoubleField
-		def MarginAmtFXRate.field
-			return 2088
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2088)
-			else
-				super(2088, data)
-			end
-		end
-	end
-
-	class MarginAmtFXRateCalc < Quickfix::CharField
-		def MarginAmtFXRateCalc.field
-			return 2089
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2089)
-			else
-				super(2089, data)
-			end
-		end
-	end
-
-	class CollateralFXRate < Quickfix::DoubleField
-		def CollateralFXRate.field
-			return 2090
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2090)
-			else
-				super(2090, data)
-			end
-		end
-	end
-
-	class CollateralFXRateCalc < Quickfix::CharField
-		def CollateralFXRateCalc.field
-			return 2091
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2091)
-			else
-				super(2091, data)
-			end
-		end
-	end
-
-	class CollateralAmountMarketSegmentID < Quickfix::StringField
-		def CollateralAmountMarketSegmentID.field
-			return 2092
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2092)
-			else
-				super(2092, data)
-			end
-		end
-	end
-
-	class CollateralAmountMarketID < Quickfix::StringField
-		def CollateralAmountMarketID.field
-			return 2093
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2093)
-			else
-				super(2093, data)
-			end
-		end
-	end
-
-	class PayCollectFXRate < Quickfix::DoubleField
-		def PayCollectFXRate.field
-			return 2094
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2094)
-			else
-				super(2094, data)
-			end
-		end
-	end
-
-	class PayCollectFXRateCalc < Quickfix::CharField
-		def PayCollectFXRateCalc.field
-			return 2095
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2095)
-			else
-				super(2095, data)
-			end
-		end
-	end
-
-	class PosAmtStreamDesc < Quickfix::StringField
-		def PosAmtStreamDesc.field
-			return 2096
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2096)
-			else
-				super(2096, data)
-			end
-		end
-	end
-
-	class PositionFXRate < Quickfix::DoubleField
-		def PositionFXRate.field
-			return 2097
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2097)
-			else
-				super(2097, data)
-			end
-		end
-	end
-
-	class PositionFXRateCalc < Quickfix::CharField
-		def PositionFXRateCalc.field
-			return 2098
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2098)
-			else
-				super(2098, data)
-			end
-		end
-	end
-
-	class PosAmtMarketSegmentID < Quickfix::StringField
-		def PosAmtMarketSegmentID.field
-			return 2099
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2099)
-			else
-				super(2099, data)
-			end
-		end
-	end
-
-	class PosAmtMarketID < Quickfix::StringField
-		def PosAmtMarketID.field
-			return 2100
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2100)
-			else
-				super(2100, data)
-			end
-		end
-	end
-
-	class TerminatedIndicator < Quickfix::BoolField
-		def TerminatedIndicator.field
-			return 2101
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2101)
-			else
-				super(2101, data)
-			end
-		end
-	end
-
-	class ShortMarkingExemptIndicator < Quickfix::BoolField
-		def ShortMarkingExemptIndicator.field
-			return 2102
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2102)
-			else
-				super(2102, data)
-			end
-		end
-	end
-
-	class RelatedRegulatoryTradeIDSource < Quickfix::StringField
-		def RelatedRegulatoryTradeIDSource.field
-			return 2103
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2103)
-			else
-				super(2103, data)
-			end
-		end
-	end
-
-	class NoAttachments < Quickfix::IntField
-		def NoAttachments.field
-			return 2104
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2104)
-			else
-				super(2104, data)
-			end
-		end
-	end
-
-	class AttachmentName < Quickfix::StringField
-		def AttachmentName.field
-			return 2105
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2105)
-			else
-				super(2105, data)
-			end
-		end
-	end
-
-	class AttachmentMediaType < Quickfix::StringField
-		def AttachmentMediaType.field
-			return 2106
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2106)
-			else
-				super(2106, data)
-			end
-		end
-	end
-
-	class AttachmentClassification < Quickfix::StringField
-		def AttachmentClassification.field
-			return 2107
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2107)
-			else
-				super(2107, data)
-			end
-		end
-	end
-
-	class AttachmentExternalURL < Quickfix::StringField
-		def AttachmentExternalURL.field
-			return 2108
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2108)
-			else
-				super(2108, data)
-			end
-		end
-	end
-
-	class AttachmentEncodingType < Quickfix::IntField
-		def AttachmentEncodingType.field
-			return 2109
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2109)
-			else
-				super(2109, data)
-			end
-		end
-	end
-
-	class UnencodedAttachmentLen < Quickfix::IntField
-		def UnencodedAttachmentLen.field
-			return 2110
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2110)
-			else
-				super(2110, data)
-			end
-		end
-	end
-
-	class EncodedAttachmentLen < Quickfix::IntField
-		def EncodedAttachmentLen.field
-			return 2111
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2111)
-			else
-				super(2111, data)
-			end
-		end
-	end
-
-	class EncodedAttachment < Quickfix::StringField
-		def EncodedAttachment.field
-			return 2112
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2112)
-			else
-				super(2112, data)
-			end
-		end
-	end
-
-	class NoAttachmentKeywords < Quickfix::IntField
-		def NoAttachmentKeywords.field
-			return 2113
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2113)
-			else
-				super(2113, data)
-			end
-		end
-	end
-
-	class AttachmentKeyword < Quickfix::StringField
-		def AttachmentKeyword.field
-			return 2114
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2114)
-			else
-				super(2114, data)
-			end
-		end
-	end
-
-	class NegotiationMethod < Quickfix::IntField
-		def NegotiationMethod.field
-			return 2115
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2115)
-			else
-				super(2115, data)
-			end
-		end
-	end
-
-	class NextAuctionTime < Quickfix::UtcTimeStampField
-		def NextAuctionTime.field
-			return 2116
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2116)
-			else
-				super(2116, data)
-			end
-		end
-	end
-
-	class NoAssetAttributes < Quickfix::IntField
-		def NoAssetAttributes.field
-			return 2304
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2304)
-			else
-				super(2304, data)
-			end
-		end
-	end
-
-	class AssetAttributeType < Quickfix::StringField
-		def AssetAttributeType.field
-			return 2305
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2305)
-			else
-				super(2305, data)
-			end
-		end
-	end
-
-	class AssetAttributeValue < Quickfix::StringField
-		def AssetAttributeValue.field
-			return 2306
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2306)
-			else
-				super(2306, data)
-			end
-		end
-	end
-
-	class AssetAttributeLimit < Quickfix::StringField
-		def AssetAttributeLimit.field
-			return 2307
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2307)
-			else
-				super(2307, data)
-			end
-		end
-	end
-
-	class CommRate < Quickfix::DoubleField
-		def CommRate.field
-			return 1233
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1233)
-			else
-				super(1233, data)
-			end
-		end
-	end
-
-	class CommUnitOfMeasure < Quickfix::StringField
-		def CommUnitOfMeasure.field
-			return 1238
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1238)
-			else
-				super(1238, data)
+				super(40993, data)
 			end
 		end
 	end
@@ -41170,305 +54079,6 @@ module Quickfix
 		end
 	end
 
-	class ComplexOptPayoutPaySide < Quickfix::IntField
-		def ComplexOptPayoutPaySide.field
-			return 2117
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2117)
-			else
-				super(2117, data)
-			end
-		end
-	end
-
-	class ComplexOptPayoutReceiveSide < Quickfix::IntField
-		def ComplexOptPayoutReceiveSide.field
-			return 2118
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2118)
-			else
-				super(2118, data)
-			end
-		end
-	end
-
-	class ComplexOptPayoutUnderlier < Quickfix::StringField
-		def ComplexOptPayoutUnderlier.field
-			return 2119
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2119)
-			else
-				super(2119, data)
-			end
-		end
-	end
-
-	class ComplexOptPayoutPercentage < Quickfix::DoubleField
-		def ComplexOptPayoutPercentage.field
-			return 2120
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2120)
-			else
-				super(2120, data)
-			end
-		end
-	end
-
-	class ComplexOptPayoutTime < Quickfix::IntField
-		def ComplexOptPayoutTime.field
-			return 2121
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2121)
-			else
-				super(2121, data)
-			end
-		end
-	end
-
-	class ComplexOptPayoutCurrency < Quickfix::StringField
-		def ComplexOptPayoutCurrency.field
-			return 2122
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2122)
-			else
-				super(2122, data)
-			end
-		end
-	end
-
-	class ComplexEventPricePercentage < Quickfix::DoubleField
-		def ComplexEventPricePercentage.field
-			return 2123
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2123)
-			else
-				super(2123, data)
-			end
-		end
-	end
-
-	class ComplexEventCurrencyOne < Quickfix::StringField
-		def ComplexEventCurrencyOne.field
-			return 2124
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2124)
-			else
-				super(2124, data)
-			end
-		end
-	end
-
-	class ComplexEventCurrencyTwo < Quickfix::StringField
-		def ComplexEventCurrencyTwo.field
-			return 2125
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2125)
-			else
-				super(2125, data)
-			end
-		end
-	end
-
-	class ComplexEventQuoteBasis < Quickfix::IntField
-		def ComplexEventQuoteBasis.field
-			return 2126
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2126)
-			else
-				super(2126, data)
-			end
-		end
-	end
-
-	class ComplexEventFixedFXRate < Quickfix::DoubleField
-		def ComplexEventFixedFXRate.field
-			return 2127
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2127)
-			else
-				super(2127, data)
-			end
-		end
-	end
-
-	class ComplexEventDeterminationMethod < Quickfix::StringField
-		def ComplexEventDeterminationMethod.field
-			return 2128
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2128)
-			else
-				super(2128, data)
-			end
-		end
-	end
-
-	class ComplexEventCalculationAgent < Quickfix::IntField
-		def ComplexEventCalculationAgent.field
-			return 2129
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2129)
-			else
-				super(2129, data)
-			end
-		end
-	end
-
-	class ComplexEventStrikePrice < Quickfix::DoubleField
-		def ComplexEventStrikePrice.field
-			return 2130
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2130)
-			else
-				super(2130, data)
-			end
-		end
-	end
-
-	class ComplexEventStrikeFactor < Quickfix::DoubleField
-		def ComplexEventStrikeFactor.field
-			return 2131
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2131)
-			else
-				super(2131, data)
-			end
-		end
-	end
-
-	class ComplexEventStrikeNumberOfOptions < Quickfix::IntField
-		def ComplexEventStrikeNumberOfOptions.field
-			return 2132
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2132)
-			else
-				super(2132, data)
-			end
-		end
-	end
-
-	class ComplexEventCreditEventsXIDRef < Quickfix::StringField
-		def ComplexEventCreditEventsXIDRef.field
-			return 2133
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2133)
-			else
-				super(2133, data)
-			end
-		end
-	end
-
-	class ComplexEventCreditEventNotifyingParty < Quickfix::IntField
-		def ComplexEventCreditEventNotifyingParty.field
-			return 2134
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2134)
-			else
-				super(2134, data)
-			end
-		end
-	end
-
-	class ComplexEventCreditEventBusinessCenter < Quickfix::StringField
-		def ComplexEventCreditEventBusinessCenter.field
-			return 2135
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2135)
-			else
-				super(2135, data)
-			end
-		end
-	end
-
-	class ComplexEventCreditEventStandardSources < Quickfix::BoolField
-		def ComplexEventCreditEventStandardSources.field
-			return 2136
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2136)
-			else
-				super(2136, data)
-			end
-		end
-	end
-
-	class ComplexEventCreditEventMinimumSources < Quickfix::IntField
-		def ComplexEventCreditEventMinimumSources.field
-			return 2137
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2137)
-			else
-				super(2137, data)
-			end
-		end
-	end
-
-	class ComplexEventXID < Quickfix::StringField
-		def ComplexEventXID.field
-			return 2138
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2138)
-			else
-				super(2138, data)
-			end
-		end
-	end
-
-	class ComplexEventXIDRef < Quickfix::StringField
-		def ComplexEventXIDRef.field
-			return 2139
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2139)
-			else
-				super(2139, data)
-			end
-		end
-	end
-
 	class NoComplexEventSchedules < Quickfix::IntField
 		def NoComplexEventSchedules.field
 			return 41031
@@ -41950,19 +54560,6 @@ module Quickfix
 		end
 	end
 
-	class DeliveryStreamRiskApportionmentSource < Quickfix::StringField
-		def DeliveryStreamRiskApportionmentSource.field
-			return 41218
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41218)
-			else
-				super(41218, data)
-			end
-		end
-	end
-
 	class DeliveryStreamTitleTransferLocation < Quickfix::StringField
 		def DeliveryStreamTitleTransferLocation.field
 			return 41068
@@ -42210,1137 +54807,6 @@ module Quickfix
 		end
 	end
 
-	class DocumentationText < Quickfix::StringField
-		def DocumentationText.field
-			return 1513
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1513)
-			else
-				super(1513, data)
-			end
-		end
-	end
-
-	class EncodedDocumentationTextLen < Quickfix::IntField
-		def EncodedDocumentationTextLen.field
-			return 1525
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1525)
-			else
-				super(1525, data)
-			end
-		end
-	end
-
-	class EncodedDocumentationText < Quickfix::StringField
-		def EncodedDocumentationText.field
-			return 1527
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1527)
-			else
-				super(1527, data)
-			end
-		end
-	end
-
-	class SwapSubClass < Quickfix::StringField
-		def SwapSubClass.field
-			return 1575
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1575)
-			else
-				super(1575, data)
-			end
-		end
-	end
-
-	class SettlRateIndex < Quickfix::StringField
-		def SettlRateIndex.field
-			return 1577
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1577)
-			else
-				super(1577, data)
-			end
-		end
-	end
-
-	class SettlRateIndexLocation < Quickfix::StringField
-		def SettlRateIndexLocation.field
-			return 1580
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1580)
-			else
-				super(1580, data)
-			end
-		end
-	end
-
-	class OptionExpirationDesc < Quickfix::StringField
-		def OptionExpirationDesc.field
-			return 1581
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1581)
-			else
-				super(1581, data)
-			end
-		end
-	end
-
-	class EncodedOptionExpirationDescLen < Quickfix::IntField
-		def EncodedOptionExpirationDescLen.field
-			return 1678
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1678)
-			else
-				super(1678, data)
-			end
-		end
-	end
-
-	class EncodedOptionExpirationDesc < Quickfix::StringField
-		def EncodedOptionExpirationDesc.field
-			return 1697
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1697)
-			else
-				super(1697, data)
-			end
-		end
-	end
-
-	class StrikeUnitOfMeasure < Quickfix::StringField
-		def StrikeUnitOfMeasure.field
-			return 1698
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1698)
-			else
-				super(1698, data)
-			end
-		end
-	end
-
-	class StrikeIndex < Quickfix::StringField
-		def StrikeIndex.field
-			return 1866
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(1866)
-			else
-				super(1866, data)
-			end
-		end
-	end
-
-	class StrikeIndexSpread < Quickfix::DoubleField
-		def StrikeIndexSpread.field
-			return 2001
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2001)
-			else
-				super(2001, data)
-			end
-		end
-	end
-
-	class ValuationSource < Quickfix::StringField
-		def ValuationSource.field
-			return 2002
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2002)
-			else
-				super(2002, data)
-			end
-		end
-	end
-
-	class ValuationReferenceModel < Quickfix::StringField
-		def ValuationReferenceModel.field
-			return 2140
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2140)
-			else
-				super(2140, data)
-			end
-		end
-	end
-
-	class StrategyType < Quickfix::StringField
-		def StrategyType.field
-			return 2141
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2141)
-			else
-				super(2141, data)
-			end
-		end
-	end
-
-	class CommonPricingIndicator < Quickfix::BoolField
-		def CommonPricingIndicator.field
-			return 2142
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2142)
-			else
-				super(2142, data)
-			end
-		end
-	end
-
-	class SettlDisruptionProvision < Quickfix::IntField
-		def SettlDisruptionProvision.field
-			return 2143
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2143)
-			else
-				super(2143, data)
-			end
-		end
-	end
-
-	class InstrumentRoundingDirection < Quickfix::CharField
-		def InstrumentRoundingDirection.field
-			return 2144
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2144)
-			else
-				super(2144, data)
-			end
-		end
-	end
-
-	class InstrumentRoundingPrecision < Quickfix::IntField
-		def InstrumentRoundingPrecision.field
-			return 2145
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2145)
-			else
-				super(2145, data)
-			end
-		end
-	end
-
-	class LegSettleOnOpenFlag < Quickfix::StringField
-		def LegSettleOnOpenFlag.field
-			return 2146
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2146)
-			else
-				super(2146, data)
-			end
-		end
-	end
-
-	class LegInstrmtAssignmentMethod < Quickfix::CharField
-		def LegInstrmtAssignmentMethod.field
-			return 2147
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2147)
-			else
-				super(2147, data)
-			end
-		end
-	end
-
-	class LegSecurityStatus < Quickfix::StringField
-		def LegSecurityStatus.field
-			return 2148
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2148)
-			else
-				super(2148, data)
-			end
-		end
-	end
-
-	class LegRestructuringType < Quickfix::StringField
-		def LegRestructuringType.field
-			return 2149
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2149)
-			else
-				super(2149, data)
-			end
-		end
-	end
-
-	class LegSeniority < Quickfix::StringField
-		def LegSeniority.field
-			return 2150
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2150)
-			else
-				super(2150, data)
-			end
-		end
-	end
-
-	class LegNotionalPercentageOutstanding < Quickfix::DoubleField
-		def LegNotionalPercentageOutstanding.field
-			return 2151
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2151)
-			else
-				super(2151, data)
-			end
-		end
-	end
-
-	class LegOriginalNotionalPercentageOutstanding < Quickfix::DoubleField
-		def LegOriginalNotionalPercentageOutstanding.field
-			return 2152
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2152)
-			else
-				super(2152, data)
-			end
-		end
-	end
-
-	class LegAttachmentPoint < Quickfix::DoubleField
-		def LegAttachmentPoint.field
-			return 2153
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2153)
-			else
-				super(2153, data)
-			end
-		end
-	end
-
-	class LegDetachmentPoint < Quickfix::DoubleField
-		def LegDetachmentPoint.field
-			return 2154
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2154)
-			else
-				super(2154, data)
-			end
-		end
-	end
-
-	class LegObligationType < Quickfix::StringField
-		def LegObligationType.field
-			return 2155
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2155)
-			else
-				super(2155, data)
-			end
-		end
-	end
-
-	class LegSwapSubClass < Quickfix::StringField
-		def LegSwapSubClass.field
-			return 2156
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2156)
-			else
-				super(2156, data)
-			end
-		end
-	end
-
-	class LegNthToDefault < Quickfix::IntField
-		def LegNthToDefault.field
-			return 2157
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2157)
-			else
-				super(2157, data)
-			end
-		end
-	end
-
-	class LegMthToDefault < Quickfix::IntField
-		def LegMthToDefault.field
-			return 2158
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2158)
-			else
-				super(2158, data)
-			end
-		end
-	end
-
-	class LegSettledEntityMatrixSource < Quickfix::StringField
-		def LegSettledEntityMatrixSource.field
-			return 2159
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2159)
-			else
-				super(2159, data)
-			end
-		end
-	end
-
-	class LegSettledEntityMatrixPublicationDate < Quickfix::StringField
-		def LegSettledEntityMatrixPublicationDate.field
-			return 2160
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2160)
-			else
-				super(2160, data)
-			end
-		end
-	end
-
-	class LegCouponType < Quickfix::IntField
-		def LegCouponType.field
-			return 2161
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2161)
-			else
-				super(2161, data)
-			end
-		end
-	end
-
-	class LegTotalIssuedAmount < Quickfix::DoubleField
-		def LegTotalIssuedAmount.field
-			return 2162
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2162)
-			else
-				super(2162, data)
-			end
-		end
-	end
-
-	class LegCouponFrequencyPeriod < Quickfix::IntField
-		def LegCouponFrequencyPeriod.field
-			return 2163
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2163)
-			else
-				super(2163, data)
-			end
-		end
-	end
-
-	class LegCouponFrequencyUnit < Quickfix::StringField
-		def LegCouponFrequencyUnit.field
-			return 2164
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2164)
-			else
-				super(2164, data)
-			end
-		end
-	end
-
-	class LegCouponDayCount < Quickfix::IntField
-		def LegCouponDayCount.field
-			return 2165
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2165)
-			else
-				super(2165, data)
-			end
-		end
-	end
-
-	class LegConvertibleBondEquityID < Quickfix::StringField
-		def LegConvertibleBondEquityID.field
-			return 2166
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2166)
-			else
-				super(2166, data)
-			end
-		end
-	end
-
-	class LegConvertibleBondEquityIDSource < Quickfix::StringField
-		def LegConvertibleBondEquityIDSource.field
-			return 2167
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2167)
-			else
-				super(2167, data)
-			end
-		end
-	end
-
-	class LegContractPriceRefMonth < Quickfix::StringField
-		def LegContractPriceRefMonth.field
-			return 2168
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2168)
-			else
-				super(2168, data)
-			end
-		end
-	end
-
-	class LegLienSeniority < Quickfix::IntField
-		def LegLienSeniority.field
-			return 2169
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2169)
-			else
-				super(2169, data)
-			end
-		end
-	end
-
-	class LegLoanFacility < Quickfix::IntField
-		def LegLoanFacility.field
-			return 2170
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2170)
-			else
-				super(2170, data)
-			end
-		end
-	end
-
-	class LegReferenceEntityType < Quickfix::IntField
-		def LegReferenceEntityType.field
-			return 2171
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2171)
-			else
-				super(2171, data)
-			end
-		end
-	end
-
-	class LegIndexSeries < Quickfix::IntField
-		def LegIndexSeries.field
-			return 2172
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2172)
-			else
-				super(2172, data)
-			end
-		end
-	end
-
-	class LegIndexAnnexVersion < Quickfix::IntField
-		def LegIndexAnnexVersion.field
-			return 2173
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2173)
-			else
-				super(2173, data)
-			end
-		end
-	end
-
-	class LegIndexAnnexDate < Quickfix::StringField
-		def LegIndexAnnexDate.field
-			return 2174
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2174)
-			else
-				super(2174, data)
-			end
-		end
-	end
-
-	class LegIndexAnnexSource < Quickfix::StringField
-		def LegIndexAnnexSource.field
-			return 2175
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2175)
-			else
-				super(2175, data)
-			end
-		end
-	end
-
-	class LegSettlRateIndex < Quickfix::StringField
-		def LegSettlRateIndex.field
-			return 2176
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2176)
-			else
-				super(2176, data)
-			end
-		end
-	end
-
-	class LegSettlRateIndexLocation < Quickfix::StringField
-		def LegSettlRateIndexLocation.field
-			return 2177
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2177)
-			else
-				super(2177, data)
-			end
-		end
-	end
-
-	class LegOptionExpirationDesc < Quickfix::StringField
-		def LegOptionExpirationDesc.field
-			return 2178
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2178)
-			else
-				super(2178, data)
-			end
-		end
-	end
-
-	class EncodedLegOptionExpirationDescLen < Quickfix::IntField
-		def EncodedLegOptionExpirationDescLen.field
-			return 2179
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2179)
-			else
-				super(2179, data)
-			end
-		end
-	end
-
-	class EncodedLegOptionExpirationDesc < Quickfix::StringField
-		def EncodedLegOptionExpirationDesc.field
-			return 2180
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2180)
-			else
-				super(2180, data)
-			end
-		end
-	end
-
-	class LegStrikeMultiplier < Quickfix::DoubleField
-		def LegStrikeMultiplier.field
-			return 2181
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2181)
-			else
-				super(2181, data)
-			end
-		end
-	end
-
-	class LegStrikeValue < Quickfix::DoubleField
-		def LegStrikeValue.field
-			return 2182
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2182)
-			else
-				super(2182, data)
-			end
-		end
-	end
-
-	class LegStrikeUnitOfMeasure < Quickfix::StringField
-		def LegStrikeUnitOfMeasure.field
-			return 2183
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2183)
-			else
-				super(2183, data)
-			end
-		end
-	end
-
-	class LegStrikeIndex < Quickfix::StringField
-		def LegStrikeIndex.field
-			return 2184
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2184)
-			else
-				super(2184, data)
-			end
-		end
-	end
-
-	class LegStrikeIndexSpread < Quickfix::DoubleField
-		def LegStrikeIndexSpread.field
-			return 2185
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2185)
-			else
-				super(2185, data)
-			end
-		end
-	end
-
-	class LegStrikePriceDeterminationMethod < Quickfix::IntField
-		def LegStrikePriceDeterminationMethod.field
-			return 2186
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2186)
-			else
-				super(2186, data)
-			end
-		end
-	end
-
-	class LegStrikePriceBoundaryMethod < Quickfix::IntField
-		def LegStrikePriceBoundaryMethod.field
-			return 2187
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2187)
-			else
-				super(2187, data)
-			end
-		end
-	end
-
-	class LegStrikePriceBoundaryPrecision < Quickfix::DoubleField
-		def LegStrikePriceBoundaryPrecision.field
-			return 2188
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2188)
-			else
-				super(2188, data)
-			end
-		end
-	end
-
-	class LegUnderlyingPriceDeterminationMethod < Quickfix::IntField
-		def LegUnderlyingPriceDeterminationMethod.field
-			return 2189
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2189)
-			else
-				super(2189, data)
-			end
-		end
-	end
-
-	class LegMinPriceIncrement < Quickfix::DoubleField
-		def LegMinPriceIncrement.field
-			return 2190
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2190)
-			else
-				super(2190, data)
-			end
-		end
-	end
-
-	class LegMinPriceIncrementAmount < Quickfix::DoubleField
-		def LegMinPriceIncrementAmount.field
-			return 2191
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2191)
-			else
-				super(2191, data)
-			end
-		end
-	end
-
-	class LegSettlMethod < Quickfix::StringField
-		def LegSettlMethod.field
-			return 2192
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2192)
-			else
-				super(2192, data)
-			end
-		end
-	end
-
-	class LegOptPayoutType < Quickfix::IntField
-		def LegOptPayoutType.field
-			return 2193
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2193)
-			else
-				super(2193, data)
-			end
-		end
-	end
-
-	class LegOptPayoutAmount < Quickfix::DoubleField
-		def LegOptPayoutAmount.field
-			return 2194
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2194)
-			else
-				super(2194, data)
-			end
-		end
-	end
-
-	class LegPriceQuoteMethod < Quickfix::StringField
-		def LegPriceQuoteMethod.field
-			return 2195
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2195)
-			else
-				super(2195, data)
-			end
-		end
-	end
-
-	class LegValuationMethod < Quickfix::StringField
-		def LegValuationMethod.field
-			return 2196
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2196)
-			else
-				super(2196, data)
-			end
-		end
-	end
-
-	class LegValuationSource < Quickfix::StringField
-		def LegValuationSource.field
-			return 2197
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2197)
-			else
-				super(2197, data)
-			end
-		end
-	end
-
-	class LegValuationReferenceModel < Quickfix::StringField
-		def LegValuationReferenceModel.field
-			return 2198
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2198)
-			else
-				super(2198, data)
-			end
-		end
-	end
-
-	class LegListMethod < Quickfix::IntField
-		def LegListMethod.field
-			return 2199
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2199)
-			else
-				super(2199, data)
-			end
-		end
-	end
-
-	class LegCapPrice < Quickfix::DoubleField
-		def LegCapPrice.field
-			return 2200
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2200)
-			else
-				super(2200, data)
-			end
-		end
-	end
-
-	class LegFloorPrice < Quickfix::DoubleField
-		def LegFloorPrice.field
-			return 2201
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2201)
-			else
-				super(2201, data)
-			end
-		end
-	end
-
-	class LegFlexibleIndicator < Quickfix::BoolField
-		def LegFlexibleIndicator.field
-			return 2202
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2202)
-			else
-				super(2202, data)
-			end
-		end
-	end
-
-	class LegFlexProductEligibilityIndicator < Quickfix::BoolField
-		def LegFlexProductEligibilityIndicator.field
-			return 2203
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2203)
-			else
-				super(2203, data)
-			end
-		end
-	end
-
-	class LegPositionLimit < Quickfix::IntField
-		def LegPositionLimit.field
-			return 2205
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2205)
-			else
-				super(2205, data)
-			end
-		end
-	end
-
-	class LegNTPositionLimit < Quickfix::IntField
-		def LegNTPositionLimit.field
-			return 2206
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2206)
-			else
-				super(2206, data)
-			end
-		end
-	end
-
-	class LegCPProgram < Quickfix::IntField
-		def LegCPProgram.field
-			return 2207
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2207)
-			else
-				super(2207, data)
-			end
-		end
-	end
-
-	class LegCPRegType < Quickfix::StringField
-		def LegCPRegType.field
-			return 2208
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2208)
-			else
-				super(2208, data)
-			end
-		end
-	end
-
-	class LegShortSaleRestriction < Quickfix::IntField
-		def LegShortSaleRestriction.field
-			return 2209
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2209)
-			else
-				super(2209, data)
-			end
-		end
-	end
-
-	class LegStrategyType < Quickfix::StringField
-		def LegStrategyType.field
-			return 2211
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2211)
-			else
-				super(2211, data)
-			end
-		end
-	end
-
-	class LegCommonPricingIndicator < Quickfix::BoolField
-		def LegCommonPricingIndicator.field
-			return 2212
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2212)
-			else
-				super(2212, data)
-			end
-		end
-	end
-
-	class LegSettlDisruptionProvision < Quickfix::IntField
-		def LegSettlDisruptionProvision.field
-			return 2213
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2213)
-			else
-				super(2213, data)
-			end
-		end
-	end
-
-	class LegInstrumentRoundingDirection < Quickfix::CharField
-		def LegInstrumentRoundingDirection.field
-			return 2214
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2214)
-			else
-				super(2214, data)
-			end
-		end
-	end
-
-	class LegInstrumentRoundingPrecision < Quickfix::IntField
-		def LegInstrumentRoundingPrecision.field
-			return 2215
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2215)
-			else
-				super(2215, data)
-			end
-		end
-	end
-
 	class MarketDisruptionProvision < Quickfix::IntField
 		def MarketDisruptionProvision.field
 			return 41087
@@ -43584,32 +55050,6 @@ module Quickfix
 				super(41105)
 			else
 				super(41105, data)
-			end
-		end
-	end
-
-	class MiscFeeRate < Quickfix::DoubleField
-		def MiscFeeRate.field
-			return 2216
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2216)
-			else
-				super(2216, data)
-			end
-		end
-	end
-
-	class MiscFeeAmountDue < Quickfix::DoubleField
-		def MiscFeeAmountDue.field
-			return 2217
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2217)
-			else
-				super(2217, data)
 			end
 		end
 	end
@@ -45070,6 +56510,32 @@ module Quickfix
 		end
 	end
 
+	class DeliveryStreamRiskApportionmentSource < Quickfix::StringField
+		def DeliveryStreamRiskApportionmentSource.field
+			return 41218
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41218)
+			else
+				super(41218, data)
+			end
+		end
+	end
+
+	class LegDeliveryStreamRiskApportionmentSource < Quickfix::StringField
+		def LegDeliveryStreamRiskApportionmentSource.field
+			return 41219
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41219)
+			else
+				super(41219, data)
+			end
+		end
+	end
+
 	class NoPaymentStreamPaymentDates < Quickfix::IntField
 		def NoPaymentStreamPaymentDates.field
 			return 41220
@@ -45967,19 +57433,6 @@ module Quickfix
 		end
 	end
 
-	class StreamCommoditySettlTimeType < Quickfix::IntField
-		def StreamCommoditySettlTimeType.field
-			return 41588
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41588)
-			else
-				super(41588, data)
-			end
-		end
-	end
-
 	class NoStreamCommoditySettlPeriods < Quickfix::IntField
 		def NoStreamCommoditySettlPeriods.field
 			return 41289
@@ -46175,6 +57628,19 @@ module Quickfix
 		end
 	end
 
+	class PaymentLegRefID < Quickfix::StringField
+		def PaymentLegRefID.field
+			return 41304
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41304)
+			else
+				super(41304, data)
+			end
+		end
+	end
+
 	class StreamNotionalXIDRef < Quickfix::StringField
 		def StreamNotionalXIDRef.field
 			return 41305
@@ -46292,41 +57758,28 @@ module Quickfix
 		end
 	end
 
-	class LastQtyChanged < Quickfix::DoubleField
-		def LastQtyChanged.field
-			return 2301
+	class UnderlyingProtectionTermXIDRef < Quickfix::StringField
+		def UnderlyingProtectionTermXIDRef.field
+			return 41314
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2301)
+				super(41314)
 			else
-				super(2301, data)
+				super(41314, data)
 			end
 		end
 	end
 
-	class TradeVersion < Quickfix::StringField
-		def TradeVersion.field
-			return 2302
+	class UnderlyingSettlTermXIDRef < Quickfix::StringField
+		def UnderlyingSettlTermXIDRef.field
+			return 41315
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2302)
+				super(41315)
 			else
-				super(2302, data)
-			end
-		end
-	end
-
-	class HistoricalReportIndicator < Quickfix::BoolField
-		def HistoricalReportIndicator.field
-			return 2303
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2303)
-			else
-				super(2303, data)
+				super(41315, data)
 			end
 		end
 	end
@@ -46617,54 +58070,54 @@ module Quickfix
 		end
 	end
 
-	class NoLegAssetAttributes < Quickfix::IntField
-		def NoLegAssetAttributes.field
-			return 2308
+	class UnderlyingMarketDisruptionValue < Quickfix::StringField
+		def UnderlyingMarketDisruptionValue.field
+			return 41338
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2308)
+				super(41338)
 			else
-				super(2308, data)
+				super(41338, data)
 			end
 		end
 	end
 
-	class LegAssetAttributeType < Quickfix::StringField
-		def LegAssetAttributeType.field
-			return 2309
+	class UnderlyingMarketDisruptionFallbackValue < Quickfix::StringField
+		def UnderlyingMarketDisruptionFallbackValue.field
+			return 41339
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2309)
+				super(41339)
 			else
-				super(2309, data)
+				super(41339, data)
 			end
 		end
 	end
 
-	class LegAssetAttributeValue < Quickfix::StringField
-		def LegAssetAttributeValue.field
-			return 2310
+	class NoUnderlyingAdditionalTermBondRefs < Quickfix::IntField
+		def NoUnderlyingAdditionalTermBondRefs.field
+			return 41340
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2310)
+				super(41340)
 			else
-				super(2310, data)
+				super(41340, data)
 			end
 		end
 	end
 
-	class LegAssetAttributeLimit < Quickfix::StringField
-		def LegAssetAttributeLimit.field
-			return 2311
+	class UnderlyingAdditionalTermBondSecurityID < Quickfix::StringField
+		def UnderlyingAdditionalTermBondSecurityID.field
+			return 41341
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2311)
+				super(41341)
 			else
-				super(2311, data)
+				super(41341, data)
 			end
 		end
 	end
@@ -47423,487 +58876,6 @@ module Quickfix
 		end
 	end
 
-	class NoLegComplexEvents < Quickfix::IntField
-		def NoLegComplexEvents.field
-			return 2218
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2218)
-			else
-				super(2218, data)
-			end
-		end
-	end
-
-	class LegComplexEventType < Quickfix::IntField
-		def LegComplexEventType.field
-			return 2219
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2219)
-			else
-				super(2219, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutPaySide < Quickfix::IntField
-		def LegComplexOptPayoutPaySide.field
-			return 2220
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2220)
-			else
-				super(2220, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutReceiveSide < Quickfix::IntField
-		def LegComplexOptPayoutReceiveSide.field
-			return 2221
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2221)
-			else
-				super(2221, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutUnderlier < Quickfix::StringField
-		def LegComplexOptPayoutUnderlier.field
-			return 2222
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2222)
-			else
-				super(2222, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutAmount < Quickfix::DoubleField
-		def LegComplexOptPayoutAmount.field
-			return 2223
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2223)
-			else
-				super(2223, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutPercentage < Quickfix::DoubleField
-		def LegComplexOptPayoutPercentage.field
-			return 2224
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2224)
-			else
-				super(2224, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutTime < Quickfix::IntField
-		def LegComplexOptPayoutTime.field
-			return 2225
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2225)
-			else
-				super(2225, data)
-			end
-		end
-	end
-
-	class LegComplexOptPayoutCurrency < Quickfix::StringField
-		def LegComplexOptPayoutCurrency.field
-			return 2226
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2226)
-			else
-				super(2226, data)
-			end
-		end
-	end
-
-	class LegComplexEventPrice < Quickfix::DoubleField
-		def LegComplexEventPrice.field
-			return 2227
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2227)
-			else
-				super(2227, data)
-			end
-		end
-	end
-
-	class LegComplexEventPricePercentage < Quickfix::DoubleField
-		def LegComplexEventPricePercentage.field
-			return 2228
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2228)
-			else
-				super(2228, data)
-			end
-		end
-	end
-
-	class LegComplexEventPriceBoundaryMethod < Quickfix::IntField
-		def LegComplexEventPriceBoundaryMethod.field
-			return 2229
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2229)
-			else
-				super(2229, data)
-			end
-		end
-	end
-
-	class LegComplexEventPriceBoundaryPrecision < Quickfix::DoubleField
-		def LegComplexEventPriceBoundaryPrecision.field
-			return 2230
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2230)
-			else
-				super(2230, data)
-			end
-		end
-	end
-
-	class LegComplexEventPriceTimeType < Quickfix::IntField
-		def LegComplexEventPriceTimeType.field
-			return 2231
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2231)
-			else
-				super(2231, data)
-			end
-		end
-	end
-
-	class LegComplexEventCondition < Quickfix::IntField
-		def LegComplexEventCondition.field
-			return 2232
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2232)
-			else
-				super(2232, data)
-			end
-		end
-	end
-
-	class LegComplexEventCurrencyOne < Quickfix::StringField
-		def LegComplexEventCurrencyOne.field
-			return 2233
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2233)
-			else
-				super(2233, data)
-			end
-		end
-	end
-
-	class LegComplexEventCurrencyTwo < Quickfix::StringField
-		def LegComplexEventCurrencyTwo.field
-			return 2234
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2234)
-			else
-				super(2234, data)
-			end
-		end
-	end
-
-	class LegComplexEventQuoteBasis < Quickfix::IntField
-		def LegComplexEventQuoteBasis.field
-			return 2235
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2235)
-			else
-				super(2235, data)
-			end
-		end
-	end
-
-	class LegComplexEventFixedFXRate < Quickfix::DoubleField
-		def LegComplexEventFixedFXRate.field
-			return 2236
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2236)
-			else
-				super(2236, data)
-			end
-		end
-	end
-
-	class LegComplexEventDeterminationMethod < Quickfix::StringField
-		def LegComplexEventDeterminationMethod.field
-			return 2237
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2237)
-			else
-				super(2237, data)
-			end
-		end
-	end
-
-	class LegComplexEventCalculationAgent < Quickfix::IntField
-		def LegComplexEventCalculationAgent.field
-			return 2238
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2238)
-			else
-				super(2238, data)
-			end
-		end
-	end
-
-	class LegComplexEventStrikePrice < Quickfix::DoubleField
-		def LegComplexEventStrikePrice.field
-			return 2239
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2239)
-			else
-				super(2239, data)
-			end
-		end
-	end
-
-	class LegComplexEventStrikeFactor < Quickfix::DoubleField
-		def LegComplexEventStrikeFactor.field
-			return 2240
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2240)
-			else
-				super(2240, data)
-			end
-		end
-	end
-
-	class LegComplexEventStrikeNumberOfOptions < Quickfix::IntField
-		def LegComplexEventStrikeNumberOfOptions.field
-			return 2241
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2241)
-			else
-				super(2241, data)
-			end
-		end
-	end
-
-	class LegComplexEventCreditEventsXIDRef < Quickfix::StringField
-		def LegComplexEventCreditEventsXIDRef.field
-			return 2242
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2242)
-			else
-				super(2242, data)
-			end
-		end
-	end
-
-	class LegComplexEventCreditEventNotifyingParty < Quickfix::IntField
-		def LegComplexEventCreditEventNotifyingParty.field
-			return 2243
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2243)
-			else
-				super(2243, data)
-			end
-		end
-	end
-
-	class LegComplexEventCreditEventBusinessCenter < Quickfix::StringField
-		def LegComplexEventCreditEventBusinessCenter.field
-			return 2244
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2244)
-			else
-				super(2244, data)
-			end
-		end
-	end
-
-	class LegComplexEventCreditEventStandardSources < Quickfix::BoolField
-		def LegComplexEventCreditEventStandardSources.field
-			return 2245
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2245)
-			else
-				super(2245, data)
-			end
-		end
-	end
-
-	class LegComplexEventCreditEventMinimumSources < Quickfix::IntField
-		def LegComplexEventCreditEventMinimumSources.field
-			return 2246
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2246)
-			else
-				super(2246, data)
-			end
-		end
-	end
-
-	class LegComplexEventXID < Quickfix::StringField
-		def LegComplexEventXID.field
-			return 2248
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2248)
-			else
-				super(2248, data)
-			end
-		end
-	end
-
-	class LegComplexEventXIDRef < Quickfix::StringField
-		def LegComplexEventXIDRef.field
-			return 2249
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2249)
-			else
-				super(2249, data)
-			end
-		end
-	end
-
-	class NoLegComplexEventDates < Quickfix::IntField
-		def NoLegComplexEventDates.field
-			return 2250
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2250)
-			else
-				super(2250, data)
-			end
-		end
-	end
-
-	class LegComplexEventStartDate < Quickfix::UtcDateField
-		def LegComplexEventStartDate.field
-			return 2251
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2251)
-			else
-				super(2251, data)
-			end
-		end
-	end
-
-	class LegComplexEventEndDate < Quickfix::UtcDateField
-		def LegComplexEventEndDate.field
-			return 2252
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2252)
-			else
-				super(2252, data)
-			end
-		end
-	end
-
-	class NoLegComplexEventTimes < Quickfix::IntField
-		def NoLegComplexEventTimes.field
-			return 2253
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2253)
-			else
-				super(2253, data)
-			end
-		end
-	end
-
-	class LegComplexEventStartTime < Quickfix::UtcTimeOnlyField
-		def LegComplexEventStartTime.field
-			return 2204
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2204)
-			else
-				super(2204, data)
-			end
-		end
-	end
-
-	class LegComplexEventEndTime < Quickfix::UtcTimeOnlyField
-		def LegComplexEventEndTime.field
-			return 2247
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2247)
-			else
-				super(2247, data)
-			end
-		end
-	end
-
 	class NoLegComplexEventSchedules < Quickfix::IntField
 		def NoLegComplexEventSchedules.field
 			return 41400
@@ -47978,6 +58950,32 @@ module Quickfix
 				super(41405)
 			else
 				super(41405, data)
+			end
+		end
+	end
+
+	class ProvisionCashSettlQuoteReferencePage < Quickfix::StringField
+		def ProvisionCashSettlQuoteReferencePage.field
+			return 41406
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41406)
+			else
+				super(41406, data)
+			end
+		end
+	end
+
+	class LegProvisionCashSettlQuoteReferencePage < Quickfix::StringField
+		def LegProvisionCashSettlQuoteReferencePage.field
+			return 41407
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41407)
+			else
+				super(41407, data)
 			end
 		end
 	end
@@ -48385,19 +59383,6 @@ module Quickfix
 		end
 	end
 
-	class LegDeliveryStreamRiskApportionmentSource < Quickfix::StringField
-		def LegDeliveryStreamRiskApportionmentSource.field
-			return 41219
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41219)
-			else
-				super(41219, data)
-			end
-		end
-	end
-
 	class LegDeliveryStreamTitleTransferLocation < Quickfix::StringField
 		def LegDeliveryStreamTitleTransferLocation.field
 			return 41439
@@ -48693,97 +59678,6 @@ module Quickfix
 				super(41461)
 			else
 				super(41461, data)
-			end
-		end
-	end
-
-	class NoLegInstrumentParties < Quickfix::IntField
-		def NoLegInstrumentParties.field
-			return 2254
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2254)
-			else
-				super(2254, data)
-			end
-		end
-	end
-
-	class LegInstrumentPartyID < Quickfix::StringField
-		def LegInstrumentPartyID.field
-			return 2255
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2255)
-			else
-				super(2255, data)
-			end
-		end
-	end
-
-	class LegInstrumentPartyIDSource < Quickfix::CharField
-		def LegInstrumentPartyIDSource.field
-			return 2256
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2256)
-			else
-				super(2256, data)
-			end
-		end
-	end
-
-	class LegInstrumentPartyRole < Quickfix::IntField
-		def LegInstrumentPartyRole.field
-			return 2257
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2257)
-			else
-				super(2257, data)
-			end
-		end
-	end
-
-	class NoLegInstrumentPartySubIDs < Quickfix::IntField
-		def NoLegInstrumentPartySubIDs.field
-			return 2258
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2258)
-			else
-				super(2258, data)
-			end
-		end
-	end
-
-	class LegInstrumentPartySubID < Quickfix::StringField
-		def LegInstrumentPartySubID.field
-			return 2259
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2259)
-			else
-				super(2259, data)
-			end
-		end
-	end
-
-	class LegInstrumentPartySubIDType < Quickfix::IntField
-		def LegInstrumentPartySubIDType.field
-			return 2260
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2260)
-			else
-				super(2260, data)
 			end
 		end
 	end
@@ -50413,6 +61307,32 @@ module Quickfix
 		end
 	end
 
+	class UnderlyingDeliveryStreamRiskApportionmentSource < Quickfix::StringField
+		def UnderlyingDeliveryStreamRiskApportionmentSource.field
+			return 41587
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41587)
+			else
+				super(41587, data)
+			end
+		end
+	end
+
+	class StreamCommoditySettlTimeType < Quickfix::IntField
+		def StreamCommoditySettlTimeType.field
+			return 41588
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41588)
+			else
+				super(41588, data)
+			end
+		end
+	end
+
 	class NoLegPaymentStreamPaymentDates < Quickfix::IntField
 		def NoLegPaymentStreamPaymentDates.field
 			return 41589
@@ -51674,19 +62594,6 @@ module Quickfix
 		end
 	end
 
-	class LegStreamCommoditySettlTimeType < Quickfix::IntField
-		def LegStreamCommoditySettlTimeType.field
-			return 41935
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41935)
-			else
-				super(41935, data)
-			end
-		end
-	end
-
 	class NoLegStreamCommoditySettlPeriods < Quickfix::IntField
 		def NoLegStreamCommoditySettlPeriods.field
 			return 41686
@@ -51882,6 +62789,19 @@ module Quickfix
 		end
 	end
 
+	class UnderlyingAdditionalTermBondSecurityIDSource < Quickfix::StringField
+		def UnderlyingAdditionalTermBondSecurityIDSource.field
+			return 41701
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41701)
+			else
+				super(41701, data)
+			end
+		end
+	end
+
 	class LegStreamNotionalXIDRef < Quickfix::StringField
 		def LegStreamNotionalXIDRef.field
 			return 41702
@@ -51973,54 +62893,54 @@ module Quickfix
 		end
 	end
 
-	class NoUnderlyingAssetAttributes < Quickfix::IntField
-		def NoUnderlyingAssetAttributes.field
-			return 2312
+	class UnderlyingAdditionalTermBondDesc < Quickfix::StringField
+		def UnderlyingAdditionalTermBondDesc.field
+			return 41709
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2312)
+				super(41709)
 			else
-				super(2312, data)
+				super(41709, data)
 			end
 		end
 	end
 
-	class UnderlyingAssetAttributeType < Quickfix::StringField
-		def UnderlyingAssetAttributeType.field
-			return 2313
+	class EncodedUnderlyingAdditionalTermBondDescLen < Quickfix::IntField
+		def EncodedUnderlyingAdditionalTermBondDescLen.field
+			return 41710
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2313)
+				super(41710)
 			else
-				super(2313, data)
+				super(41710, data)
 			end
 		end
 	end
 
-	class UnderlyingAssetAttributeValue < Quickfix::StringField
-		def UnderlyingAssetAttributeValue.field
-			return 2314
+	class EncodedUnderlyingAdditionalTermBondDesc < Quickfix::StringField
+		def EncodedUnderlyingAdditionalTermBondDesc.field
+			return 41711
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2314)
+				super(41711)
 			else
-				super(2314, data)
+				super(41711, data)
 			end
 		end
 	end
 
-	class UnderlyingAssetAttributeLimit < Quickfix::StringField
-		def UnderlyingAssetAttributeLimit.field
-			return 2315
+	class UnderlyingAdditionalTermBondCurrency < Quickfix::StringField
+		def UnderlyingAdditionalTermBondCurrency.field
+			return 41712
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2315)
+				super(41712)
 			else
-				super(2315, data)
+				super(41712, data)
 			end
 		end
 	end
@@ -52506,305 +63426,6 @@ module Quickfix
 		end
 	end
 
-	class UnderlyingComplexOptPayoutPaySide < Quickfix::IntField
-		def UnderlyingComplexOptPayoutPaySide.field
-			return 2261
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2261)
-			else
-				super(2261, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexOptPayoutReceiveSide < Quickfix::IntField
-		def UnderlyingComplexOptPayoutReceiveSide.field
-			return 2262
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2262)
-			else
-				super(2262, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexOptPayoutUnderlier < Quickfix::StringField
-		def UnderlyingComplexOptPayoutUnderlier.field
-			return 2263
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2263)
-			else
-				super(2263, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexOptPayoutPercentage < Quickfix::DoubleField
-		def UnderlyingComplexOptPayoutPercentage.field
-			return 2264
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2264)
-			else
-				super(2264, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexOptPayoutTime < Quickfix::IntField
-		def UnderlyingComplexOptPayoutTime.field
-			return 2265
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2265)
-			else
-				super(2265, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexOptPayoutCurrency < Quickfix::StringField
-		def UnderlyingComplexOptPayoutCurrency.field
-			return 2266
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2266)
-			else
-				super(2266, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventPricePercentage < Quickfix::DoubleField
-		def UnderlyingComplexEventPricePercentage.field
-			return 2267
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2267)
-			else
-				super(2267, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCurrencyOne < Quickfix::StringField
-		def UnderlyingComplexEventCurrencyOne.field
-			return 2268
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2268)
-			else
-				super(2268, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCurrencyTwo < Quickfix::StringField
-		def UnderlyingComplexEventCurrencyTwo.field
-			return 2269
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2269)
-			else
-				super(2269, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventQuoteBasis < Quickfix::IntField
-		def UnderlyingComplexEventQuoteBasis.field
-			return 2270
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2270)
-			else
-				super(2270, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventFixedFXRate < Quickfix::DoubleField
-		def UnderlyingComplexEventFixedFXRate.field
-			return 2271
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2271)
-			else
-				super(2271, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventDeterminationMethod < Quickfix::StringField
-		def UnderlyingComplexEventDeterminationMethod.field
-			return 2272
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2272)
-			else
-				super(2272, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCalculationAgent < Quickfix::IntField
-		def UnderlyingComplexEventCalculationAgent.field
-			return 2273
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2273)
-			else
-				super(2273, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventStrikePrice < Quickfix::DoubleField
-		def UnderlyingComplexEventStrikePrice.field
-			return 2274
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2274)
-			else
-				super(2274, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventStrikeFactor < Quickfix::DoubleField
-		def UnderlyingComplexEventStrikeFactor.field
-			return 2275
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2275)
-			else
-				super(2275, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventStrikeNumberOfOptions < Quickfix::IntField
-		def UnderlyingComplexEventStrikeNumberOfOptions.field
-			return 2276
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2276)
-			else
-				super(2276, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCreditEventsXIDRef < Quickfix::StringField
-		def UnderlyingComplexEventCreditEventsXIDRef.field
-			return 2277
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2277)
-			else
-				super(2277, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCreditEventNotifyingParty < Quickfix::IntField
-		def UnderlyingComplexEventCreditEventNotifyingParty.field
-			return 2278
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2278)
-			else
-				super(2278, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCreditEventBusinessCenter < Quickfix::StringField
-		def UnderlyingComplexEventCreditEventBusinessCenter.field
-			return 2279
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2279)
-			else
-				super(2279, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCreditEventStandardSources < Quickfix::BoolField
-		def UnderlyingComplexEventCreditEventStandardSources.field
-			return 2280
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2280)
-			else
-				super(2280, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventCreditEventMinimumSources < Quickfix::IntField
-		def UnderlyingComplexEventCreditEventMinimumSources.field
-			return 2281
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2281)
-			else
-				super(2281, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventXID < Quickfix::StringField
-		def UnderlyingComplexEventXID.field
-			return 2282
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2282)
-			else
-				super(2282, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventXIDRef < Quickfix::StringField
-		def UnderlyingComplexEventXIDRef.field
-			return 2283
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2283)
-			else
-				super(2283, data)
-			end
-		end
-	end
-
 	class NoUnderlyingComplexEventSchedules < Quickfix::IntField
 		def NoUnderlyingComplexEventSchedules.field
 			return 41750
@@ -53282,19 +63903,6 @@ module Quickfix
 				super(41786)
 			else
 				super(41786, data)
-			end
-		end
-	end
-
-	class UnderlyingDeliveryStreamRiskApportionmentSource < Quickfix::StringField
-		def UnderlyingDeliveryStreamRiskApportionmentSource.field
-			return 41587
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41587)
-			else
-				super(41587, data)
 			end
 		end
 	end
@@ -54231,214 +64839,6 @@ module Quickfix
 				super(41858)
 			else
 				super(41858, data)
-			end
-		end
-	end
-
-	class UnderlyingSettlRateIndex < Quickfix::StringField
-		def UnderlyingSettlRateIndex.field
-			return 2284
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2284)
-			else
-				super(2284, data)
-			end
-		end
-	end
-
-	class UnderlyingSettlRateIndexLocation < Quickfix::StringField
-		def UnderlyingSettlRateIndexLocation.field
-			return 2285
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2285)
-			else
-				super(2285, data)
-			end
-		end
-	end
-
-	class UnderlyingOptionExpirationDesc < Quickfix::StringField
-		def UnderlyingOptionExpirationDesc.field
-			return 2286
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2286)
-			else
-				super(2286, data)
-			end
-		end
-	end
-
-	class EncodedUnderlyingOptionExpirationDescLen < Quickfix::IntField
-		def EncodedUnderlyingOptionExpirationDescLen.field
-			return 2287
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2287)
-			else
-				super(2287, data)
-			end
-		end
-	end
-
-	class EncodedUnderlyingOptionExpirationDesc < Quickfix::StringField
-		def EncodedUnderlyingOptionExpirationDesc.field
-			return 2288
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2288)
-			else
-				super(2288, data)
-			end
-		end
-	end
-
-	class UnderlyingSwapSubClass < Quickfix::StringField
-		def UnderlyingSwapSubClass.field
-			return 2289
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2289)
-			else
-				super(2289, data)
-			end
-		end
-	end
-
-	class UnderlyingStrikeUnitOfMeasure < Quickfix::StringField
-		def UnderlyingStrikeUnitOfMeasure.field
-			return 2290
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2290)
-			else
-				super(2290, data)
-			end
-		end
-	end
-
-	class UnderlyingStrikeIndex < Quickfix::StringField
-		def UnderlyingStrikeIndex.field
-			return 2291
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2291)
-			else
-				super(2291, data)
-			end
-		end
-	end
-
-	class UnderlyingStrikeIndexSpread < Quickfix::DoubleField
-		def UnderlyingStrikeIndexSpread.field
-			return 2292
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2292)
-			else
-				super(2292, data)
-			end
-		end
-	end
-
-	class UnderlyingValuationSource < Quickfix::StringField
-		def UnderlyingValuationSource.field
-			return 2293
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2293)
-			else
-				super(2293, data)
-			end
-		end
-	end
-
-	class UnderlyingValuationReferenceModel < Quickfix::StringField
-		def UnderlyingValuationReferenceModel.field
-			return 2294
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2294)
-			else
-				super(2294, data)
-			end
-		end
-	end
-
-	class UnderlyingStrategyType < Quickfix::StringField
-		def UnderlyingStrategyType.field
-			return 2295
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2295)
-			else
-				super(2295, data)
-			end
-		end
-	end
-
-	class UnderlyingCommonPricingIndicator < Quickfix::BoolField
-		def UnderlyingCommonPricingIndicator.field
-			return 2296
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2296)
-			else
-				super(2296, data)
-			end
-		end
-	end
-
-	class UnderlyingSettlDisruptionProvision < Quickfix::IntField
-		def UnderlyingSettlDisruptionProvision.field
-			return 2297
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2297)
-			else
-				super(2297, data)
-			end
-		end
-	end
-
-	class UnderlyingInstrumentRoundingDirection < Quickfix::CharField
-		def UnderlyingInstrumentRoundingDirection.field
-			return 2298
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2298)
-			else
-				super(2298, data)
-			end
-		end
-	end
-
-	class UnderlyingInstrumentRoundingPrecision < Quickfix::IntField
-		def UnderlyingInstrumentRoundingPrecision.field
-			return 2299
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2299)
-			else
-				super(2299, data)
 			end
 		end
 	end
@@ -55431,6 +65831,32 @@ module Quickfix
 		end
 	end
 
+	class LegStreamCommoditySettlTimeType < Quickfix::IntField
+		def LegStreamCommoditySettlTimeType.field
+			return 41935
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41935)
+			else
+				super(41935, data)
+			end
+		end
+	end
+
+	class UnderlyingStreamCommoditySettlTimeType < Quickfix::IntField
+		def UnderlyingStreamCommoditySettlTimeType.field
+			return 41936
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(41936)
+			else
+				super(41936, data)
+			end
+		end
+	end
+
 	class NoUnderlyingPaymentStreamPaymentDates < Quickfix::IntField
 		def NoUnderlyingPaymentStreamPaymentDates.field
 			return 41937
@@ -56276,19 +66702,6 @@ module Quickfix
 		end
 	end
 
-	class UnderlyingStreamCommoditySettlTimeType < Quickfix::IntField
-		def UnderlyingStreamCommoditySettlTimeType.field
-			return 41936
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41936)
-			else
-				super(41936, data)
-			end
-		end
-	end
-
 	class NoUnderlyingStreamCommoditySettlPeriods < Quickfix::IntField
 		def NoUnderlyingStreamCommoditySettlPeriods.field
 			return 42002
@@ -56484,6 +66897,19 @@ module Quickfix
 		end
 	end
 
+	class UnderlyingAdditionalTermBondIssuer < Quickfix::StringField
+		def UnderlyingAdditionalTermBondIssuer.field
+			return 42017
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(42017)
+			else
+				super(42017, data)
+			end
+		end
+	end
+
 	class UnderlyingStreamNotionalXIDRef < Quickfix::StringField
 		def UnderlyingStreamNotionalXIDRef.field
 			return 42018
@@ -56571,1579 +66997,6 @@ module Quickfix
 				super(42024)
 			else
 				super(42024, data)
-			end
-		end
-	end
-
-	class AllocGrossTradeAmt < Quickfix::DoubleField
-		def AllocGrossTradeAmt.field
-			return 2300
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2300)
-			else
-				super(2300, data)
-			end
-		end
-	end
-
-	class RiskLimitReportStatus < Quickfix::IntField
-		def RiskLimitReportStatus.field
-			return 2316
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2316)
-			else
-				super(2316, data)
-			end
-		end
-	end
-
-	class RiskLimitReportRejectReason < Quickfix::IntField
-		def RiskLimitReportRejectReason.field
-			return 2317
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2317)
-			else
-				super(2317, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckRequestID < Quickfix::StringField
-		def RiskLimitCheckRequestID.field
-			return 2318
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2318)
-			else
-				super(2318, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckID < Quickfix::StringField
-		def RiskLimitCheckID.field
-			return 2319
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2319)
-			else
-				super(2319, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckTransType < Quickfix::IntField
-		def RiskLimitCheckTransType.field
-			return 2320
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2320)
-			else
-				super(2320, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckType < Quickfix::IntField
-		def RiskLimitCheckType.field
-			return 2321
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2321)
-			else
-				super(2321, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckRequestRefID < Quickfix::IntField
-		def RiskLimitCheckRequestRefID.field
-			return 2322
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2322)
-			else
-				super(2322, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckRequestType < Quickfix::IntField
-		def RiskLimitCheckRequestType.field
-			return 2323
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2323)
-			else
-				super(2323, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckAmount < Quickfix::DoubleField
-		def RiskLimitCheckAmount.field
-			return 2324
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2324)
-			else
-				super(2324, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckRequestStatus < Quickfix::IntField
-		def RiskLimitCheckRequestStatus.field
-			return 2325
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2325)
-			else
-				super(2325, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckRequestResult < Quickfix::IntField
-		def RiskLimitCheckRequestResult.field
-			return 2326
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2326)
-			else
-				super(2326, data)
-			end
-		end
-	end
-
-	class RiskLimitApprovedAmount < Quickfix::DoubleField
-		def RiskLimitApprovedAmount.field
-			return 2327
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2327)
-			else
-				super(2327, data)
-			end
-		end
-	end
-
-	class PartyActionRequestID < Quickfix::StringField
-		def PartyActionRequestID.field
-			return 2328
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2328)
-			else
-				super(2328, data)
-			end
-		end
-	end
-
-	class PartyActionType < Quickfix::IntField
-		def PartyActionType.field
-			return 2329
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2329)
-			else
-				super(2329, data)
-			end
-		end
-	end
-
-	class ApplTestMessageIndicator < Quickfix::BoolField
-		def ApplTestMessageIndicator.field
-			return 2330
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2330)
-			else
-				super(2330, data)
-			end
-		end
-	end
-
-	class PartyActionReportID < Quickfix::StringField
-		def PartyActionReportID.field
-			return 2331
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2331)
-			else
-				super(2331, data)
-			end
-		end
-	end
-
-	class PartyActionResponse < Quickfix::IntField
-		def PartyActionResponse.field
-			return 2332
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2332)
-			else
-				super(2332, data)
-			end
-		end
-	end
-
-	class PartyActionRejectReason < Quickfix::IntField
-		def PartyActionRejectReason.field
-			return 2333
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2333)
-			else
-				super(2333, data)
-			end
-		end
-	end
-
-	class RefRiskLimitCheckID < Quickfix::StringField
-		def RefRiskLimitCheckID.field
-			return 2334
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2334)
-			else
-				super(2334, data)
-			end
-		end
-	end
-
-	class RefRiskLimitCheckIDType < Quickfix::IntField
-		def RefRiskLimitCheckIDType.field
-			return 2335
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2335)
-			else
-				super(2335, data)
-			end
-		end
-	end
-
-	class RiskLimitVelocityPeriod < Quickfix::IntField
-		def RiskLimitVelocityPeriod.field
-			return 2336
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2336)
-			else
-				super(2336, data)
-			end
-		end
-	end
-
-	class RiskLimitVelocityUnit < Quickfix::StringField
-		def RiskLimitVelocityUnit.field
-			return 2337
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2337)
-			else
-				super(2337, data)
-			end
-		end
-	end
-
-	class RequestingPartyRoleQualifier < Quickfix::IntField
-		def RequestingPartyRoleQualifier.field
-			return 2338
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2338)
-			else
-				super(2338, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckModelType < Quickfix::IntField
-		def RiskLimitCheckModelType.field
-			return 2339
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2339)
-			else
-				super(2339, data)
-			end
-		end
-	end
-
-	class RiskLimitCheckStatus < Quickfix::IntField
-		def RiskLimitCheckStatus.field
-			return 2343
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2343)
-			else
-				super(2343, data)
-			end
-		end
-	end
-
-	class SideRiskLimitCheckStatus < Quickfix::IntField
-		def SideRiskLimitCheckStatus.field
-			return 2344
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2344)
-			else
-				super(2344, data)
-			end
-		end
-	end
-
-	class NoEntitlementTypes < Quickfix::IntField
-		def NoEntitlementTypes.field
-			return 2345
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2345)
-			else
-				super(2345, data)
-			end
-		end
-	end
-
-	class LegMidPx < Quickfix::DoubleField
-		def LegMidPx.field
-			return 2346
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2346)
-			else
-				super(2346, data)
-			end
-		end
-	end
-
-	class RegulatoryTransactionType < Quickfix::IntField
-		def RegulatoryTransactionType.field
-			return 2347
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2347)
-			else
-				super(2347, data)
-			end
-		end
-	end
-
-	class BatchID < Quickfix::StringField
-		def BatchID.field
-			return 50000
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(50000)
-			else
-				super(50000, data)
-			end
-		end
-	end
-
-	class BatchTotalMessages < Quickfix::IntField
-		def BatchTotalMessages.field
-			return 50001
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(50001)
-			else
-				super(50001, data)
-			end
-		end
-	end
-
-	class BatchProcessMode < Quickfix::IntField
-		def BatchProcessMode.field
-			return 50002
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(50002)
-			else
-				super(50002, data)
-			end
-		end
-	end
-
-	class CollateralPortfolioID < Quickfix::StringField
-		def CollateralPortfolioID.field
-			return 2350
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2350)
-			else
-				super(2350, data)
-			end
-		end
-	end
-
-	class DeliveryStreamDeliveryPointSource < Quickfix::IntField
-		def DeliveryStreamDeliveryPointSource.field
-			return 42192
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42192)
-			else
-				super(42192, data)
-			end
-		end
-	end
-
-	class DeliveryStreamDeliveryPointDesc < Quickfix::StringField
-		def DeliveryStreamDeliveryPointDesc.field
-			return 42193
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42193)
-			else
-				super(42193, data)
-			end
-		end
-	end
-
-	class TradingUnitPeriodMultiplier < Quickfix::IntField
-		def TradingUnitPeriodMultiplier.field
-			return 2353
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2353)
-			else
-				super(2353, data)
-			end
-		end
-	end
-
-	class LegTradingUnitPeriodMultiplier < Quickfix::IntField
-		def LegTradingUnitPeriodMultiplier.field
-			return 2354
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2354)
-			else
-				super(2354, data)
-			end
-		end
-	end
-
-	class LegDeliveryStreamDeliveryPointDesc < Quickfix::StringField
-		def LegDeliveryStreamDeliveryPointDesc.field
-			return 42195
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42195)
-			else
-				super(42195, data)
-			end
-		end
-	end
-
-	class LegDeliveryStreamDeliveryPointSource < Quickfix::IntField
-		def LegDeliveryStreamDeliveryPointSource.field
-			return 42194
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42194)
-			else
-				super(42194, data)
-			end
-		end
-	end
-
-	class LegTotalTradeQty < Quickfix::DoubleField
-		def LegTotalTradeQty.field
-			return 2357
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2357)
-			else
-				super(2357, data)
-			end
-		end
-	end
-
-	class LegLastMultipliedQty < Quickfix::DoubleField
-		def LegLastMultipliedQty.field
-			return 2358
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2358)
-			else
-				super(2358, data)
-			end
-		end
-	end
-
-	class LegTotalGrossTradeAmt < Quickfix::DoubleField
-		def LegTotalGrossTradeAmt.field
-			return 2359
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2359)
-			else
-				super(2359, data)
-			end
-		end
-	end
-
-	class LegTotalTradeMultipliedQty < Quickfix::DoubleField
-		def LegTotalTradeMultipliedQty.field
-			return 2360
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2360)
-			else
-				super(2360, data)
-			end
-		end
-	end
-
-	class UnderlyingDeliveryStreamDeliveryPointDesc < Quickfix::StringField
-		def UnderlyingDeliveryStreamDeliveryPointDesc.field
-			return 42197
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42197)
-			else
-				super(42197, data)
-			end
-		end
-	end
-
-	class UnderlyingDeliveryStreamDeliveryPointSource < Quickfix::IntField
-		def UnderlyingDeliveryStreamDeliveryPointSource.field
-			return 42196
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42196)
-			else
-				super(42196, data)
-			end
-		end
-	end
-
-	class UnderlyingTradingUnitPeriodMultiplier < Quickfix::IntField
-		def UnderlyingTradingUnitPeriodMultiplier.field
-			return 2363
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2363)
-			else
-				super(2363, data)
-			end
-		end
-	end
-
-	class PosReportAction < Quickfix::IntField
-		def PosReportAction.field
-			return 2364
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2364)
-			else
-				super(2364, data)
-			end
-		end
-	end
-
-	class SettlForwardPoints < Quickfix::DoubleField
-		def SettlForwardPoints.field
-			return 2365
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2365)
-			else
-				super(2365, data)
-			end
-		end
-	end
-
-	class SettlPriceFxRateCalc < Quickfix::CharField
-		def SettlPriceFxRateCalc.field
-			return 2366
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2366)
-			else
-				super(2366, data)
-			end
-		end
-	end
-
-	class TotalTradeQty < Quickfix::DoubleField
-		def TotalTradeQty.field
-			return 2367
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2367)
-			else
-				super(2367, data)
-			end
-		end
-	end
-
-	class LastMultipliedQty < Quickfix::DoubleField
-		def LastMultipliedQty.field
-			return 2368
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2368)
-			else
-				super(2368, data)
-			end
-		end
-	end
-
-	class TotalGrossTradeAmt < Quickfix::DoubleField
-		def TotalGrossTradeAmt.field
-			return 2369
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2369)
-			else
-				super(2369, data)
-			end
-		end
-	end
-
-	class TotalTradeMultipliedQty < Quickfix::DoubleField
-		def TotalTradeMultipliedQty.field
-			return 2370
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2370)
-			else
-				super(2370, data)
-			end
-		end
-	end
-
-	class EncodedTradeContinuationText < Quickfix::StringField
-		def EncodedTradeContinuationText.field
-			return 2371
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2371)
-			else
-				super(2371, data)
-			end
-		end
-	end
-
-	class EncodedTradeContinuationTextLen < Quickfix::IntField
-		def EncodedTradeContinuationTextLen.field
-			return 2372
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2372)
-			else
-				super(2372, data)
-			end
-		end
-	end
-
-	class IntraFirmTradeIndicator < Quickfix::BoolField
-		def IntraFirmTradeIndicator.field
-			return 2373
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2373)
-			else
-				super(2373, data)
-			end
-		end
-	end
-
-	class TradeContinuationText < Quickfix::StringField
-		def TradeContinuationText.field
-			return 2374
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2374)
-			else
-				super(2374, data)
-			end
-		end
-	end
-
-	class TaxonomyType < Quickfix::CharField
-		def TaxonomyType.field
-			return 2375
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2375)
-			else
-				super(2375, data)
-			end
-		end
-	end
-
-	class PartyRoleQualifier < Quickfix::IntField
-		def PartyRoleQualifier.field
-			return 2376
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2376)
-			else
-				super(2376, data)
-			end
-		end
-	end
-
-	class DerivativeInstrumentPartyRoleQualifier < Quickfix::IntField
-		def DerivativeInstrumentPartyRoleQualifier.field
-			return 2377
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2377)
-			else
-				super(2377, data)
-			end
-		end
-	end
-
-	class InstrumentPartyRoleQualifier < Quickfix::IntField
-		def InstrumentPartyRoleQualifier.field
-			return 2378
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2378)
-			else
-				super(2378, data)
-			end
-		end
-	end
-
-	class LegInstrumentPartyRoleQualifier < Quickfix::IntField
-		def LegInstrumentPartyRoleQualifier.field
-			return 2379
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2379)
-			else
-				super(2379, data)
-			end
-		end
-	end
-
-	class LegProvisionPartyRoleQualifier < Quickfix::IntField
-		def LegProvisionPartyRoleQualifier.field
-			return 2380
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2380)
-			else
-				super(2380, data)
-			end
-		end
-	end
-
-	class Nested2PartyRoleQualifier < Quickfix::IntField
-		def Nested2PartyRoleQualifier.field
-			return 2381
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2381)
-			else
-				super(2381, data)
-			end
-		end
-	end
-
-	class Nested3PartyRoleQualifier < Quickfix::IntField
-		def Nested3PartyRoleQualifier.field
-			return 2382
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2382)
-			else
-				super(2382, data)
-			end
-		end
-	end
-
-	class Nested4PartyRoleQualifier < Quickfix::IntField
-		def Nested4PartyRoleQualifier.field
-			return 2383
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2383)
-			else
-				super(2383, data)
-			end
-		end
-	end
-
-	class NestedPartyRoleQualifier < Quickfix::IntField
-		def NestedPartyRoleQualifier.field
-			return 2384
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2384)
-			else
-				super(2384, data)
-			end
-		end
-	end
-
-	class ProvisionPartyRoleQualifier < Quickfix::IntField
-		def ProvisionPartyRoleQualifier.field
-			return 2385
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2385)
-			else
-				super(2385, data)
-			end
-		end
-	end
-
-	class RequestedPartyRoleQualifier < Quickfix::IntField
-		def RequestedPartyRoleQualifier.field
-			return 2386
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2386)
-			else
-				super(2386, data)
-			end
-		end
-	end
-
-	class RootPartyRoleQualifier < Quickfix::IntField
-		def RootPartyRoleQualifier.field
-			return 2388
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2388)
-			else
-				super(2388, data)
-			end
-		end
-	end
-
-	class SettlPartyRoleQualifier < Quickfix::IntField
-		def SettlPartyRoleQualifier.field
-			return 2389
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2389)
-			else
-				super(2389, data)
-			end
-		end
-	end
-
-	class UnderlyingInstrumentPartyRoleQualifier < Quickfix::IntField
-		def UnderlyingInstrumentPartyRoleQualifier.field
-			return 2391
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2391)
-			else
-				super(2391, data)
-			end
-		end
-	end
-
-	class AllocRefRiskLimitCheckID < Quickfix::StringField
-		def AllocRefRiskLimitCheckID.field
-			return 2392
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2392)
-			else
-				super(2392, data)
-			end
-		end
-	end
-
-	class AllocRefRiskLimitCheckIDType < Quickfix::IntField
-		def AllocRefRiskLimitCheckIDType.field
-			return 2393
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2393)
-			else
-				super(2393, data)
-			end
-		end
-	end
-
-	class LimitUtilizationAmt < Quickfix::DoubleField
-		def LimitUtilizationAmt.field
-			return 2394
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2394)
-			else
-				super(2394, data)
-			end
-		end
-	end
-
-	class LimitAmt < Quickfix::DoubleField
-		def LimitAmt.field
-			return 2395
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2395)
-			else
-				super(2395, data)
-			end
-		end
-	end
-
-	class LimitRole < Quickfix::IntField
-		def LimitRole.field
-			return 2396
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2396)
-			else
-				super(2396, data)
-			end
-		end
-	end
-
-	class RegulatoryTradeIDScope < Quickfix::IntField
-		def RegulatoryTradeIDScope.field
-			return 2397
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2397)
-			else
-				super(2397, data)
-			end
-		end
-	end
-
-	class SideRegulatoryTradeIDScope < Quickfix::IntField
-		def SideRegulatoryTradeIDScope.field
-			return 2398
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2398)
-			else
-				super(2398, data)
-			end
-		end
-	end
-
-	class AllocRegulatoryTradeIDScope < Quickfix::IntField
-		def AllocRegulatoryTradeIDScope.field
-			return 2399
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2399)
-			else
-				super(2399, data)
-			end
-		end
-	end
-
-	class AllocRegulatoryLegRefID < Quickfix::StringField
-		def AllocRegulatoryLegRefID.field
-			return 2406
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2406)
-			else
-				super(2406, data)
-			end
-		end
-	end
-
-	class RegulatoryLegRefID < Quickfix::StringField
-		def RegulatoryLegRefID.field
-			return 2411
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2411)
-			else
-				super(2411, data)
-			end
-		end
-	end
-
-	class SideRegulatoryLegRefID < Quickfix::StringField
-		def SideRegulatoryLegRefID.field
-			return 2416
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2416)
-			else
-				super(2416, data)
-			end
-		end
-	end
-
-	class EffectiveBusinessDate < Quickfix::StringField
-		def EffectiveBusinessDate.field
-			return 2400
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2400)
-			else
-				super(2400, data)
-			end
-		end
-	end
-
-	class ListManualOrderIndicator < Quickfix::BoolField
-		def ListManualOrderIndicator.field
-			return 2401
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2401)
-			else
-				super(2401, data)
-			end
-		end
-	end
-
-	class EntitlementSubType < Quickfix::IntField
-		def EntitlementSubType.field
-			return 2402
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2402)
-			else
-				super(2402, data)
-			end
-		end
-	end
-
-	class QuoteModelType < Quickfix::IntField
-		def QuoteModelType.field
-			return 2403
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2403)
-			else
-				super(2403, data)
-			end
-		end
-	end
-
-	class ComplianceText < Quickfix::StringField
-		def ComplianceText.field
-			return 2404
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2404)
-			else
-				super(2404, data)
-			end
-		end
-	end
-
-	class EncodedComplianceTextLen < Quickfix::IntField
-		def EncodedComplianceTextLen.field
-			return 2351
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2351)
-			else
-				super(2351, data)
-			end
-		end
-	end
-
-	class EncodedComplianceText < Quickfix::StringField
-		def EncodedComplianceText.field
-			return 2352
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2352)
-			else
-				super(2352, data)
-			end
-		end
-	end
-
-	class ExecMethod < Quickfix::IntField
-		def ExecMethod.field
-			return 2405
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2405)
-			else
-				super(2405, data)
-			end
-		end
-	end
-
-	class PricePrecision < Quickfix::IntField
-		def PricePrecision.field
-			return 2349
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2349)
-			else
-				super(2349, data)
-			end
-		end
-	end
-
-	class TradeContingency < Quickfix::IntField
-		def TradeContingency.field
-			return 2387
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2387)
-			else
-				super(2387, data)
-			end
-		end
-	end
-
-	class ComplexEventSpotRate < Quickfix::DoubleField
-		def ComplexEventSpotRate.field
-			return 2407
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2407)
-			else
-				super(2407, data)
-			end
-		end
-	end
-
-	class ComplexEventForwardPoints < Quickfix::DoubleField
-		def ComplexEventForwardPoints.field
-			return 2408
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2408)
-			else
-				super(2408, data)
-			end
-		end
-	end
-
-	class LegComplexEventSpotRate < Quickfix::DoubleField
-		def LegComplexEventSpotRate.field
-			return 2409
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2409)
-			else
-				super(2409, data)
-			end
-		end
-	end
-
-	class LegComplexEventForwardPoints < Quickfix::DoubleField
-		def LegComplexEventForwardPoints.field
-			return 2410
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2410)
-			else
-				super(2410, data)
-			end
-		end
-	end
-
-	class RateSourceReferemcePageHeading < Quickfix::StringField
-		def RateSourceReferemcePageHeading.field
-			return 2412
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2412)
-			else
-				super(2412, data)
-			end
-		end
-	end
-
-	class RelatedToSecurityID < Quickfix::StringField
-		def RelatedToSecurityID.field
-			return 2413
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2413)
-			else
-				super(2413, data)
-			end
-		end
-	end
-
-	class RelatedToSecurityIDSource < Quickfix::StringField
-		def RelatedToSecurityIDSource.field
-			return 2414
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2414)
-			else
-				super(2414, data)
-			end
-		end
-	end
-
-	class RelatedToStreamXIDRef < Quickfix::StringField
-		def RelatedToStreamXIDRef.field
-			return 2415
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2415)
-			else
-				super(2415, data)
-			end
-		end
-	end
-
-	class FirmTradeEventID < Quickfix::StringField
-		def FirmTradeEventID.field
-			return 2418
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2418)
-			else
-				super(2418, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventSpotRate < Quickfix::DoubleField
-		def UnderlyingComplexEventSpotRate.field
-			return 2419
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2419)
-			else
-				super(2419, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventForwardPoints < Quickfix::DoubleField
-		def UnderlyingComplexEventForwardPoints.field
-			return 2420
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2420)
-			else
-				super(2420, data)
-			end
-		end
-	end
-
-	class LegMarketDisruptionValue < Quickfix::StringField
-		def LegMarketDisruptionValue.field
-			return 40223
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40223)
-			else
-				super(40223, data)
-			end
-		end
-	end
-
-	class LegMarketDisruptionFallbackValue < Quickfix::StringField
-		def LegMarketDisruptionFallbackValue.field
-			return 40990
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40990)
-			else
-				super(40990, data)
-			end
-		end
-	end
-
-	class MarketDisruptionValue < Quickfix::StringField
-		def MarketDisruptionValue.field
-			return 40991
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40991)
-			else
-				super(40991, data)
-			end
-		end
-	end
-
-	class MarketDisruptionFallbackValue < Quickfix::StringField
-		def MarketDisruptionFallbackValue.field
-			return 40992
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40992)
-			else
-				super(40992, data)
-			end
-		end
-	end
-
-	class PaymentSubType < Quickfix::IntField
-		def PaymentSubType.field
-			return 40993
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40993)
-			else
-				super(40993, data)
-			end
-		end
-	end
-
-	class PaymentLegRefID < Quickfix::StringField
-		def PaymentLegRefID.field
-			return 41304
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41304)
-			else
-				super(41304, data)
-			end
-		end
-	end
-
-	class UnderlyingMarketDisruptionValue < Quickfix::StringField
-		def UnderlyingMarketDisruptionValue.field
-			return 41338
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41338)
-			else
-				super(41338, data)
-			end
-		end
-	end
-
-	class UnderlyingMarketDisruptionFallbackValue < Quickfix::StringField
-		def UnderlyingMarketDisruptionFallbackValue.field
-			return 41339
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41339)
-			else
-				super(41339, data)
-			end
-		end
-	end
-
-	class NoUnderlyingAdditionalTermBondRefs < Quickfix::IntField
-		def NoUnderlyingAdditionalTermBondRefs.field
-			return 41340
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41340)
-			else
-				super(41340, data)
-			end
-		end
-	end
-
-	class UnderlyingAdditionalTermBondSecurityID < Quickfix::StringField
-		def UnderlyingAdditionalTermBondSecurityID.field
-			return 41341
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41341)
-			else
-				super(41341, data)
-			end
-		end
-	end
-
-	class UnderlyingAdditionalTermBondSecurityIDSource < Quickfix::StringField
-		def UnderlyingAdditionalTermBondSecurityIDSource.field
-			return 41701
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41701)
-			else
-				super(41701, data)
-			end
-		end
-	end
-
-	class UnderlyingAdditionalTermBondDesc < Quickfix::StringField
-		def UnderlyingAdditionalTermBondDesc.field
-			return 41709
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41709)
-			else
-				super(41709, data)
-			end
-		end
-	end
-
-	class EncodedUnderlyingAdditionalTermBondDescLen < Quickfix::IntField
-		def EncodedUnderlyingAdditionalTermBondDescLen.field
-			return 41710
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41710)
-			else
-				super(41710, data)
-			end
-		end
-	end
-
-	class EncodedUnderlyingAdditionalTermBondDesc < Quickfix::StringField
-		def EncodedUnderlyingAdditionalTermBondDesc.field
-			return 41711
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41711)
-			else
-				super(41711, data)
-			end
-		end
-	end
-
-	class UnderlyingAdditionalTermBondCurrency < Quickfix::StringField
-		def UnderlyingAdditionalTermBondCurrency.field
-			return 41712
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(41712)
-			else
-				super(41712, data)
-			end
-		end
-	end
-
-	class UnderlyingAdditionalTermBondIssuer < Quickfix::StringField
-		def UnderlyingAdditionalTermBondIssuer.field
-			return 42017
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42017)
-			else
-				super(42017, data)
 			end
 		end
 	end
@@ -60124,19 +68977,6 @@ module Quickfix
 		end
 	end
 
-	class UnderlyingProvisionPartyRoleQualifier < Quickfix::IntField
-		def UnderlyingProvisionPartyRoleQualifier.field
-			return 40918
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(40918)
-			else
-				super(40918, data)
-			end
-		end
-	end
-
 	class NoUnderlyingProvisionPartySubIDs < Quickfix::IntField
 		def NoUnderlyingProvisionPartySubIDs.field
 			return 42177
@@ -60332,860 +69172,80 @@ module Quickfix
 		end
 	end
 
-	class FillRefID < Quickfix::StringField
-		def FillRefID.field
-			return 2421
+	class DeliveryStreamDeliveryPointSource < Quickfix::IntField
+		def DeliveryStreamDeliveryPointSource.field
+			return 42192
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2421)
+				super(42192)
 			else
-				super(2421, data)
+				super(42192, data)
 			end
 		end
 	end
 
-	class OrderRequestID < Quickfix::IntField
-		def OrderRequestID.field
-			return 2422
+	class DeliveryStreamDeliveryPointDesc < Quickfix::StringField
+		def DeliveryStreamDeliveryPointDesc.field
+			return 42193
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2422)
+				super(42193)
 			else
-				super(2422, data)
+				super(42193, data)
 			end
 		end
 	end
 
-	class MassOrderRequestID < Quickfix::StringField
-		def MassOrderRequestID.field
-			return 2423
+	class LegDeliveryStreamDeliveryPointSource < Quickfix::IntField
+		def LegDeliveryStreamDeliveryPointSource.field
+			return 42194
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2423)
+				super(42194)
 			else
-				super(2423, data)
+				super(42194, data)
 			end
 		end
 	end
 
-	class MassOrderReportID < Quickfix::StringField
-		def MassOrderReportID.field
-			return 2424
+	class LegDeliveryStreamDeliveryPointDesc < Quickfix::StringField
+		def LegDeliveryStreamDeliveryPointDesc.field
+			return 42195
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2424)
+				super(42195)
 			else
-				super(2424, data)
+				super(42195, data)
 			end
 		end
 	end
 
-	class MassOrderRequestStatus < Quickfix::IntField
-		def MassOrderRequestStatus.field
-			return 2425
+	class UnderlyingDeliveryStreamDeliveryPointSource < Quickfix::IntField
+		def UnderlyingDeliveryStreamDeliveryPointSource.field
+			return 42196
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2425)
+				super(42196)
 			else
-				super(2425, data)
+				super(42196, data)
 			end
 		end
 	end
 
-	class MassOrderRequestResult < Quickfix::IntField
-		def MassOrderRequestResult.field
-			return 2426
+	class UnderlyingDeliveryStreamDeliveryPointDesc < Quickfix::StringField
+		def UnderlyingDeliveryStreamDeliveryPointDesc.field
+			return 42197
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2426)
+				super(42197)
 			else
-				super(2426, data)
-			end
-		end
-	end
-
-	class OrderResponseLevel < Quickfix::IntField
-		def OrderResponseLevel.field
-			return 2427
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2427)
-			else
-				super(2427, data)
-			end
-		end
-	end
-
-	class NoOrderEntries < Quickfix::IntField
-		def NoOrderEntries.field
-			return 2428
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2428)
-			else
-				super(2428, data)
-			end
-		end
-	end
-
-	class OrderEntryAction < Quickfix::CharField
-		def OrderEntryAction.field
-			return 2429
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2429)
-			else
-				super(2429, data)
-			end
-		end
-	end
-
-	class OrderEntryID < Quickfix::IntField
-		def OrderEntryID.field
-			return 2430
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2430)
-			else
-				super(2430, data)
-			end
-		end
-	end
-
-	class ExecTypeReason < Quickfix::IntField
-		def ExecTypeReason.field
-			return 2431
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2431)
-			else
-				super(2431, data)
-			end
-		end
-	end
-
-	class TotNoOrderEntries < Quickfix::IntField
-		def TotNoOrderEntries.field
-			return 2432
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2432)
-			else
-				super(2432, data)
-			end
-		end
-	end
-
-	class NoTargetPartySubIDs < Quickfix::IntField
-		def NoTargetPartySubIDs.field
-			return 2433
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2433)
-			else
-				super(2433, data)
-			end
-		end
-	end
-
-	class TargetPartySubID < Quickfix::StringField
-		def TargetPartySubID.field
-			return 2434
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2434)
-			else
-				super(2434, data)
-			end
-		end
-	end
-
-	class TargetPartySubIDType < Quickfix::IntField
-		def TargetPartySubIDType.field
-			return 2435
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2435)
-			else
-				super(2435, data)
-			end
-		end
-	end
-
-	class TransferInstructionID < Quickfix::StringField
-		def TransferInstructionID.field
-			return 2436
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2436)
-			else
-				super(2436, data)
-			end
-		end
-	end
-
-	class TransferID < Quickfix::StringField
-		def TransferID.field
-			return 2437
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2437)
-			else
-				super(2437, data)
-			end
-		end
-	end
-
-	class TransferReportID < Quickfix::StringField
-		def TransferReportID.field
-			return 2438
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2438)
-			else
-				super(2438, data)
-			end
-		end
-	end
-
-	class TransferTransType < Quickfix::IntField
-		def TransferTransType.field
-			return 2439
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2439)
-			else
-				super(2439, data)
-			end
-		end
-	end
-
-	class TransferType < Quickfix::IntField
-		def TransferType.field
-			return 2440
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2440)
-			else
-				super(2440, data)
-			end
-		end
-	end
-
-	class TransferScope < Quickfix::IntField
-		def TransferScope.field
-			return 2441
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2441)
-			else
-				super(2441, data)
-			end
-		end
-	end
-
-	class TransferStatus < Quickfix::IntField
-		def TransferStatus.field
-			return 2442
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2442)
-			else
-				super(2442, data)
-			end
-		end
-	end
-
-	class TransferRejectReason < Quickfix::IntField
-		def TransferRejectReason.field
-			return 2443
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2443)
-			else
-				super(2443, data)
-			end
-		end
-	end
-
-	class TransferReportType < Quickfix::IntField
-		def TransferReportType.field
-			return 2444
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2444)
-			else
-				super(2444, data)
-			end
-		end
-	end
-
-	class AggressorTime < Quickfix::UtcTimeStampField
-		def AggressorTime.field
-			return 2445
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2445)
-			else
-				super(2445, data)
-			end
-		end
-	end
-
-	class AggressorSide < Quickfix::CharField
-		def AggressorSide.field
-			return 2446
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2446)
-			else
-				super(2446, data)
-			end
-		end
-	end
-
-	class FastMarketIndicator < Quickfix::BoolField
-		def FastMarketIndicator.field
-			return 2447
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2447)
-			else
-				super(2447, data)
-			end
-		end
-	end
-
-	class LinkageHandlingIndicator < Quickfix::BoolField
-		def LinkageHandlingIndicator.field
-			return 2448
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2448)
-			else
-				super(2448, data)
-			end
-		end
-	end
-
-	class NumberOfBuyOrders < Quickfix::IntField
-		def NumberOfBuyOrders.field
-			return 2449
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2449)
-			else
-				super(2449, data)
-			end
-		end
-	end
-
-	class NumberOfSellOrders < Quickfix::IntField
-		def NumberOfSellOrders.field
-			return 2450
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2450)
-			else
-				super(2450, data)
-			end
-		end
-	end
-
-	class SettlPriceDeterminationMethod < Quickfix::IntField
-		def SettlPriceDeterminationMethod.field
-			return 2451
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2451)
-			else
-				super(2451, data)
-			end
-		end
-	end
-
-	class MDStatisticReqID < Quickfix::StringField
-		def MDStatisticReqID.field
-			return 2452
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2452)
-			else
-				super(2452, data)
-			end
-		end
-	end
-
-	class MDStatisticRptID < Quickfix::StringField
-		def MDStatisticRptID.field
-			return 2453
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2453)
-			else
-				super(2453, data)
-			end
-		end
-	end
-
-	class MDStatisticName < Quickfix::StringField
-		def MDStatisticName.field
-			return 2454
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2454)
-			else
-				super(2454, data)
-			end
-		end
-	end
-
-	class MDStatisticDesc < Quickfix::StringField
-		def MDStatisticDesc.field
-			return 2455
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2455)
-			else
-				super(2455, data)
-			end
-		end
-	end
-
-	class MDStatisticType < Quickfix::IntField
-		def MDStatisticType.field
-			return 2456
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2456)
-			else
-				super(2456, data)
-			end
-		end
-	end
-
-	class MDStatisticScope < Quickfix::IntField
-		def MDStatisticScope.field
-			return 2457
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2457)
-			else
-				super(2457, data)
-			end
-		end
-	end
-
-	class MDStatisticSubScope < Quickfix::IntField
-		def MDStatisticSubScope.field
-			return 2458
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2458)
-			else
-				super(2458, data)
-			end
-		end
-	end
-
-	class MDStatisticScopeType < Quickfix::IntField
-		def MDStatisticScopeType.field
-			return 2459
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2459)
-			else
-				super(2459, data)
-			end
-		end
-	end
-
-	class MDStatisticFrequencyPeriod < Quickfix::IntField
-		def MDStatisticFrequencyPeriod.field
-			return 2460
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2460)
-			else
-				super(2460, data)
-			end
-		end
-	end
-
-	class MDStatisticFrequencyUnit < Quickfix::IntField
-		def MDStatisticFrequencyUnit.field
-			return 2461
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2461)
-			else
-				super(2461, data)
-			end
-		end
-	end
-
-	class MDStatisticDelayPeriod < Quickfix::IntField
-		def MDStatisticDelayPeriod.field
-			return 2462
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2462)
-			else
-				super(2462, data)
-			end
-		end
-	end
-
-	class MDStatisticDelayUnit < Quickfix::IntField
-		def MDStatisticDelayUnit.field
-			return 2463
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2463)
-			else
-				super(2463, data)
-			end
-		end
-	end
-
-	class MDStatisticIntervalType < Quickfix::IntField
-		def MDStatisticIntervalType.field
-			return 2464
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2464)
-			else
-				super(2464, data)
-			end
-		end
-	end
-
-	class MDStatisticIntervalTypeUnit < Quickfix::StringField
-		def MDStatisticIntervalTypeUnit.field
-			return 2465
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2465)
-			else
-				super(2465, data)
-			end
-		end
-	end
-
-	class MDStatisticIntervalPeriod < Quickfix::IntField
-		def MDStatisticIntervalPeriod.field
-			return 2466
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2466)
-			else
-				super(2466, data)
-			end
-		end
-	end
-
-	class MDStatisticIntervalUnit < Quickfix::IntField
-		def MDStatisticIntervalUnit.field
-			return 2467
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2467)
-			else
-				super(2467, data)
-			end
-		end
-	end
-
-	class MDStatisticStartDate < Quickfix::UtcTimeStampField
-		def MDStatisticStartDate.field
-			return 2468
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2468)
-			else
-				super(2468, data)
-			end
-		end
-	end
-
-	class MDStatisticEndDate < Quickfix::UtcTimeStampField
-		def MDStatisticEndDate.field
-			return 2469
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2469)
-			else
-				super(2469, data)
-			end
-		end
-	end
-
-	class MDStatisticStartTime < Quickfix::UtcTimeOnlyField
-		def MDStatisticStartTime.field
-			return 2470
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2470)
-			else
-				super(2470, data)
-			end
-		end
-	end
-
-	class MDStatisticEndTime < Quickfix::UtcTimeOnlyField
-		def MDStatisticEndTime.field
-			return 2471
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2471)
-			else
-				super(2471, data)
-			end
-		end
-	end
-
-	class MDStatisticRatioType < Quickfix::IntField
-		def MDStatisticRatioType.field
-			return 2472
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2472)
-			else
-				super(2472, data)
-			end
-		end
-	end
-
-	class MDStatisticRequestResult < Quickfix::IntField
-		def MDStatisticRequestResult.field
-			return 2473
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2473)
-			else
-				super(2473, data)
-			end
-		end
-	end
-
-	class NoMDStatistics < Quickfix::IntField
-		def NoMDStatistics.field
-			return 2474
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2474)
-			else
-				super(2474, data)
-			end
-		end
-	end
-
-	class MDStatisticID < Quickfix::StringField
-		def MDStatisticID.field
-			return 2475
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2475)
-			else
-				super(2475, data)
-			end
-		end
-	end
-
-	class MDStatisticTime < Quickfix::UtcTimeStampField
-		def MDStatisticTime.field
-			return 2476
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2476)
-			else
-				super(2476, data)
-			end
-		end
-	end
-
-	class MDStatisticStatus < Quickfix::IntField
-		def MDStatisticStatus.field
-			return 2477
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2477)
-			else
-				super(2477, data)
-			end
-		end
-	end
-
-	class MDStatisticValue < Quickfix::DoubleField
-		def MDStatisticValue.field
-			return 2478
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2478)
-			else
-				super(2478, data)
-			end
-		end
-	end
-
-	class MDStatisticValueType < Quickfix::IntField
-		def MDStatisticValueType.field
-			return 2479
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2479)
-			else
-				super(2479, data)
-			end
-		end
-	end
-
-	class MDStatisticValueUnit < Quickfix::IntField
-		def MDStatisticValueUnit.field
-			return 2480
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2480)
-			else
-				super(2480, data)
-			end
-		end
-	end
-
-	class EncodedMDStatisticDescLen < Quickfix::IntField
-		def EncodedMDStatisticDescLen.field
-			return 2481
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2481)
-			else
-				super(2481, data)
-			end
-		end
-	end
-
-	class EncodedMDStatisticDesc < Quickfix::StringField
-		def EncodedMDStatisticDesc.field
-			return 2482
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2482)
-			else
-				super(2482, data)
-			end
-		end
-	end
-
-	class AllocRiskLimitCheckStatus < Quickfix::IntField
-		def AllocRiskLimitCheckStatus.field
-			return 2483
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2483)
-			else
-				super(2483, data)
-			end
-		end
-	end
-
-	class AssetGroup < Quickfix::IntField
-		def AssetGroup.field
-			return 2210
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2210)
-			else
-				super(2210, data)
-			end
-		end
-	end
-
-	class LegAssetGroup < Quickfix::IntField
-		def LegAssetGroup.field
-			return 2348
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2348)
-			else
-				super(2348, data)
-			end
-		end
-	end
-
-	class LegContractualDefinition < Quickfix::StringField
-		def LegContractualDefinition.field
-			return 42199
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42199)
-			else
-				super(42199, data)
+				super(42197, data)
 			end
 		end
 	end
@@ -61203,366 +69263,15 @@ module Quickfix
 		end
 	end
 
-	class LegContractualMatrixDate < Quickfix::StringField
-		def LegContractualMatrixDate.field
-			return 42205
+	class LegContractualDefinition < Quickfix::StringField
+		def LegContractualDefinition.field
+			return 42199
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(42205)
+				super(42199)
 			else
-				super(42205, data)
-			end
-		end
-	end
-
-	class LegContractualMatrixSource < Quickfix::StringField
-		def LegContractualMatrixSource.field
-			return 42204
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42204)
-			else
-				super(42204, data)
-			end
-		end
-	end
-
-	class LegContractualMatrixTerm < Quickfix::StringField
-		def LegContractualMatrixTerm.field
-			return 42206
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42206)
-			else
-				super(42206, data)
-			end
-		end
-	end
-
-	class NoLegContractualMatrices < Quickfix::IntField
-		def NoLegContractualMatrices.field
-			return 42203
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42203)
-			else
-				super(42203, data)
-			end
-		end
-	end
-
-	class EncodedLegDocumentationText < Quickfix::StringField
-		def EncodedLegDocumentationText.field
-			return 2493
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2493)
-			else
-				super(2493, data)
-			end
-		end
-	end
-
-	class EncodedLegDocumentationTextLen < Quickfix::IntField
-		def EncodedLegDocumentationTextLen.field
-			return 2494
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2494)
-			else
-				super(2494, data)
-			end
-		end
-	end
-
-	class LegAgreementCurrency < Quickfix::StringField
-		def LegAgreementCurrency.field
-			return 2495
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2495)
-			else
-				super(2495, data)
-			end
-		end
-	end
-
-	class LegAgreementDate < Quickfix::StringField
-		def LegAgreementDate.field
-			return 2496
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2496)
-			else
-				super(2496, data)
-			end
-		end
-	end
-
-	class LegAgreementDesc < Quickfix::StringField
-		def LegAgreementDesc.field
-			return 2497
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2497)
-			else
-				super(2497, data)
-			end
-		end
-	end
-
-	class LegAgreementID < Quickfix::StringField
-		def LegAgreementID.field
-			return 2498
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2498)
-			else
-				super(2498, data)
-			end
-		end
-	end
-
-	class LegAgreementVersion < Quickfix::StringField
-		def LegAgreementVersion.field
-			return 2499
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2499)
-			else
-				super(2499, data)
-			end
-		end
-	end
-
-	class LegBrokerConfirmationDesc < Quickfix::StringField
-		def LegBrokerConfirmationDesc.field
-			return 2500
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2500)
-			else
-				super(2500, data)
-			end
-		end
-	end
-
-	class LegCreditSupportAgreementDate < Quickfix::StringField
-		def LegCreditSupportAgreementDate.field
-			return 2501
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2501)
-			else
-				super(2501, data)
-			end
-		end
-	end
-
-	class LegCreditSupportAgreementDesc < Quickfix::StringField
-		def LegCreditSupportAgreementDesc.field
-			return 2502
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2502)
-			else
-				super(2502, data)
-			end
-		end
-	end
-
-	class LegCreditSupportAgreementID < Quickfix::StringField
-		def LegCreditSupportAgreementID.field
-			return 2503
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2503)
-			else
-				super(2503, data)
-			end
-		end
-	end
-
-	class LegDeliveryType < Quickfix::IntField
-		def LegDeliveryType.field
-			return 2504
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2504)
-			else
-				super(2504, data)
-			end
-		end
-	end
-
-	class LegDocumentationText < Quickfix::StringField
-		def LegDocumentationText.field
-			return 2505
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2505)
-			else
-				super(2505, data)
-			end
-		end
-	end
-
-	class LegEndDate < Quickfix::StringField
-		def LegEndDate.field
-			return 2506
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2506)
-			else
-				super(2506, data)
-			end
-		end
-	end
-
-	class LegGoverningLaw < Quickfix::StringField
-		def LegGoverningLaw.field
-			return 2507
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2507)
-			else
-				super(2507, data)
-			end
-		end
-	end
-
-	class LegMarginRatio < Quickfix::DoubleField
-		def LegMarginRatio.field
-			return 2508
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2508)
-			else
-				super(2508, data)
-			end
-		end
-	end
-
-	class LegMasterConfirmationAnnexDate < Quickfix::StringField
-		def LegMasterConfirmationAnnexDate.field
-			return 2509
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2509)
-			else
-				super(2509, data)
-			end
-		end
-	end
-
-	class LegMasterConfirmationDate < Quickfix::StringField
-		def LegMasterConfirmationDate.field
-			return 2510
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2510)
-			else
-				super(2510, data)
-			end
-		end
-	end
-
-	class LegMasterConfirmationDesc < Quickfix::StringField
-		def LegMasterConfirmationDesc.field
-			return 2511
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2511)
-			else
-				super(2511, data)
-			end
-		end
-	end
-
-	class LegMasterConfirmationAnnexDesc < Quickfix::StringField
-		def LegMasterConfirmationAnnexDesc.field
-			return 2512
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2512)
-			else
-				super(2512, data)
-			end
-		end
-	end
-
-	class LegStartDate < Quickfix::StringField
-		def LegStartDate.field
-			return 2513
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2513)
-			else
-				super(2513, data)
-			end
-		end
-	end
-
-	class LegTerminationType < Quickfix::IntField
-		def LegTerminationType.field
-			return 2514
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2514)
-			else
-				super(2514, data)
-			end
-		end
-	end
-
-	class LegFinancingTermSupplementDate < Quickfix::StringField
-		def LegFinancingTermSupplementDate.field
-			return 42202
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42202)
-			else
-				super(42202, data)
-			end
-		end
-	end
-
-	class LegFinancingTermSupplementDesc < Quickfix::StringField
-		def LegFinancingTermSupplementDesc.field
-			return 42201
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42201)
-			else
-				super(42201, data)
+				super(42199, data)
 			end
 		end
 	end
@@ -61580,1627 +69289,80 @@ module Quickfix
 		end
 	end
 
-	class UnderlyingAssetGroup < Quickfix::IntField
-		def UnderlyingAssetGroup.field
-			return 2491
+	class LegFinancingTermSupplementDesc < Quickfix::StringField
+		def LegFinancingTermSupplementDesc.field
+			return 42201
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2491)
+				super(42201)
 			else
-				super(2491, data)
+				super(42201, data)
 			end
 		end
 	end
 
-	class FirmTransactionID < Quickfix::StringField
-		def FirmTransactionID.field
-			return 2484
+	class LegFinancingTermSupplementDate < Quickfix::StringField
+		def LegFinancingTermSupplementDate.field
+			return 42202
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2484)
+				super(42202)
 			else
-				super(2484, data)
+				super(42202, data)
 			end
 		end
 	end
 
-	class TransactionID < Quickfix::StringField
-		def TransactionID.field
-			return 2485
+	class NoLegContractualMatrices < Quickfix::IntField
+		def NoLegContractualMatrices.field
+			return 42203
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2485)
+				super(42203)
 			else
-				super(2485, data)
+				super(42203, data)
 			end
 		end
 	end
 
-	class WireReference < Quickfix::StringField
-		def WireReference.field
-			return 2486
+	class LegContractualMatrixSource < Quickfix::StringField
+		def LegContractualMatrixSource.field
+			return 42204
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2486)
+				super(42204)
 			else
-				super(2486, data)
+				super(42204, data)
 			end
 		end
 	end
 
-	class CollRptRejectReason < Quickfix::IntField
-		def CollRptRejectReason.field
-			return 2487
+	class LegContractualMatrixDate < Quickfix::StringField
+		def LegContractualMatrixDate.field
+			return 42205
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2487)
+				super(42205)
 			else
-				super(2487, data)
+				super(42205, data)
 			end
 		end
 	end
 
-	class CollRptStatus < Quickfix::IntField
-		def CollRptStatus.field
-			return 2488
+	class LegContractualMatrixTerm < Quickfix::StringField
+		def LegContractualMatrixTerm.field
+			return 42206
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2488)
+				super(42206)
 			else
-				super(2488, data)
-			end
-		end
-	end
-
-	class PackageID < Quickfix::StringField
-		def PackageID.field
-			return 2489
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2489)
-			else
-				super(2489, data)
-			end
-		end
-	end
-
-	class TradeNumber < Quickfix::IntField
-		def TradeNumber.field
-			return 2490
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2490)
-			else
-				super(2490, data)
-			end
-		end
-	end
-
-	class AllocCalculatedCcyQty < Quickfix::DoubleField
-		def AllocCalculatedCcyQty.field
-			return 2515
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2515)
-			else
-				super(2515, data)
-			end
-		end
-	end
-
-	class CollateralRequestInstruction < Quickfix::StringField
-		def CollateralRequestInstruction.field
-			return 2516
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2516)
-			else
-				super(2516, data)
-			end
-		end
-	end
-
-	class CollateralRequestLinkID < Quickfix::StringField
-		def CollateralRequestLinkID.field
-			return 2517
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2517)
-			else
-				super(2517, data)
-			end
-		end
-	end
-
-	class CollateralRequestNumber < Quickfix::IntField
-		def CollateralRequestNumber.field
-			return 2518
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2518)
-			else
-				super(2518, data)
-			end
-		end
-	end
-
-	class TotNumCollateralRequests < Quickfix::IntField
-		def TotNumCollateralRequests.field
-			return 2519
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2519)
-			else
-				super(2519, data)
-			end
-		end
-	end
-
-	class WarningText < Quickfix::StringField
-		def WarningText.field
-			return 2520
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2520)
-			else
-				super(2520, data)
-			end
-		end
-	end
-
-	class EncodedWarningText < Quickfix::StringField
-		def EncodedWarningText.field
-			return 2521
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2521)
-			else
-				super(2521, data)
-			end
-		end
-	end
-
-	class EncodedWarningTextLen < Quickfix::IntField
-		def EncodedWarningTextLen.field
-			return 2522
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2522)
-			else
-				super(2522, data)
-			end
-		end
-	end
-
-	class LegStreamCommodityDeliveryPricingRegion < Quickfix::StringField
-		def LegStreamCommodityDeliveryPricingRegion.field
-			return 42588
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42588)
-			else
-				super(42588, data)
-			end
-		end
-	end
-
-	class StreamCommodityDeliveryPricingRegion < Quickfix::StringField
-		def StreamCommodityDeliveryPricingRegion.field
-			return 42587
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42587)
-			else
-				super(42587, data)
-			end
-		end
-	end
-
-	class AffiliatedFirmsTradeIndicator < Quickfix::BoolField
-		def AffiliatedFirmsTradeIndicator.field
-			return 2525
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2525)
-			else
-				super(2525, data)
-			end
-		end
-	end
-
-	class InternationalSwapIndicator < Quickfix::BoolField
-		def InternationalSwapIndicator.field
-			return 2526
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2526)
-			else
-				super(2526, data)
-			end
-		end
-	end
-
-	class MultiAssetSwapIndicator < Quickfix::BoolField
-		def MultiAssetSwapIndicator.field
-			return 2527
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2527)
-			else
-				super(2527, data)
-			end
-		end
-	end
-
-	class UnderlyingStreamCommodityDeliveryPricingRegion < Quickfix::StringField
-		def UnderlyingStreamCommodityDeliveryPricingRegion.field
-			return 42589
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(42589)
-			else
-				super(42589, data)
-			end
-		end
-	end
-
-	class NoRelativeValues < Quickfix::IntField
-		def NoRelativeValues.field
-			return 2529
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2529)
-			else
-				super(2529, data)
-			end
-		end
-	end
-
-	class RelativeValueType < Quickfix::IntField
-		def RelativeValueType.field
-			return 2530
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2530)
-			else
-				super(2530, data)
-			end
-		end
-	end
-
-	class RelativeValue < Quickfix::DoubleField
-		def RelativeValue.field
-			return 2531
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2531)
-			else
-				super(2531, data)
-			end
-		end
-	end
-
-	class RelativeValueSide < Quickfix::IntField
-		def RelativeValueSide.field
-			return 2532
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2532)
-			else
-				super(2532, data)
-			end
-		end
-	end
-
-	class BidSpread < Quickfix::DoubleField
-		def BidSpread.field
-			return 2533
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2533)
-			else
-				super(2533, data)
-			end
-		end
-	end
-
-	class OfferSpread < Quickfix::DoubleField
-		def OfferSpread.field
-			return 2534
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2534)
-			else
-				super(2534, data)
-			end
-		end
-	end
-
-	class ClearingSettlPrice < Quickfix::DoubleField
-		def ClearingSettlPrice.field
-			return 2528
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2528)
-			else
-				super(2528, data)
-			end
-		end
-	end
-
-	class MDReportEvent < Quickfix::IntField
-		def MDReportEvent.field
-			return 2535
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2535)
-			else
-				super(2535, data)
-			end
-		end
-	end
-
-	class MDReportCount < Quickfix::IntField
-		def MDReportCount.field
-			return 2536
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2536)
-			else
-				super(2536, data)
-			end
-		end
-	end
-
-	class TotNoMarketSegmentReports < Quickfix::IntField
-		def TotNoMarketSegmentReports.field
-			return 2537
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2537)
-			else
-				super(2537, data)
-			end
-		end
-	end
-
-	class TotNoInstrumentReports < Quickfix::IntField
-		def TotNoInstrumentReports.field
-			return 2538
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2538)
-			else
-				super(2538, data)
-			end
-		end
-	end
-
-	class TotNoPartyDetailReports < Quickfix::IntField
-		def TotNoPartyDetailReports.field
-			return 2539
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2539)
-			else
-				super(2539, data)
-			end
-		end
-	end
-
-	class TotNoEntitlementReports < Quickfix::IntField
-		def TotNoEntitlementReports.field
-			return 2540
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2540)
-			else
-				super(2540, data)
-			end
-		end
-	end
-
-	class TotNoRiskLimitReports < Quickfix::IntField
-		def TotNoRiskLimitReports.field
-			return 2541
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2541)
-			else
-				super(2541, data)
-			end
-		end
-	end
-
-	class MarketSegmentStatus < Quickfix::IntField
-		def MarketSegmentStatus.field
-			return 2542
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2542)
-			else
-				super(2542, data)
-			end
-		end
-	end
-
-	class MarketSegmentType < Quickfix::IntField
-		def MarketSegmentType.field
-			return 2543
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2543)
-			else
-				super(2543, data)
-			end
-		end
-	end
-
-	class MarketSegmentSubType < Quickfix::IntField
-		def MarketSegmentSubType.field
-			return 2544
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2544)
-			else
-				super(2544, data)
-			end
-		end
-	end
-
-	class NoRelatedMarketSegments < Quickfix::IntField
-		def NoRelatedMarketSegments.field
-			return 2545
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2545)
-			else
-				super(2545, data)
-			end
-		end
-	end
-
-	class RelatedMarketSegmentID < Quickfix::StringField
-		def RelatedMarketSegmentID.field
-			return 2546
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2546)
-			else
-				super(2546, data)
-			end
-		end
-	end
-
-	class MarketSegmentRelationship < Quickfix::IntField
-		def MarketSegmentRelationship.field
-			return 2547
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2547)
-			else
-				super(2547, data)
-			end
-		end
-	end
-
-	class NoAuctionTypeRules < Quickfix::IntField
-		def NoAuctionTypeRules.field
-			return 2548
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2548)
-			else
-				super(2548, data)
-			end
-		end
-	end
-
-	class AuctionTypeProductComplex < Quickfix::StringField
-		def AuctionTypeProductComplex.field
-			return 2549
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2549)
-			else
-				super(2549, data)
-			end
-		end
-	end
-
-	class NoPriceRangeRules < Quickfix::IntField
-		def NoPriceRangeRules.field
-			return 2550
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2550)
-			else
-				super(2550, data)
-			end
-		end
-	end
-
-	class StartPriceRange < Quickfix::DoubleField
-		def StartPriceRange.field
-			return 2551
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2551)
-			else
-				super(2551, data)
-			end
-		end
-	end
-
-	class EndPriceRange < Quickfix::DoubleField
-		def EndPriceRange.field
-			return 2552
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2552)
-			else
-				super(2552, data)
-			end
-		end
-	end
-
-	class PriceRangeValue < Quickfix::DoubleField
-		def PriceRangeValue.field
-			return 2553
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2553)
-			else
-				super(2553, data)
-			end
-		end
-	end
-
-	class PriceRangePercentage < Quickfix::DoubleField
-		def PriceRangePercentage.field
-			return 2554
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2554)
-			else
-				super(2554, data)
-			end
-		end
-	end
-
-	class PriceRangeProductComplex < Quickfix::StringField
-		def PriceRangeProductComplex.field
-			return 2555
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2555)
-			else
-				super(2555, data)
-			end
-		end
-	end
-
-	class PriceRangeRuleID < Quickfix::StringField
-		def PriceRangeRuleID.field
-			return 2556
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2556)
-			else
-				super(2556, data)
-			end
-		end
-	end
-
-	class FastMarketPercentage < Quickfix::DoubleField
-		def FastMarketPercentage.field
-			return 2557
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2557)
-			else
-				super(2557, data)
-			end
-		end
-	end
-
-	class NoQuoteSizeRules < Quickfix::IntField
-		def NoQuoteSizeRules.field
-			return 2558
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2558)
-			else
-				super(2558, data)
-			end
-		end
-	end
-
-	class QuoteSideIndicator < Quickfix::BoolField
-		def QuoteSideIndicator.field
-			return 2559
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2559)
-			else
-				super(2559, data)
-			end
-		end
-	end
-
-	class NoFlexProductEligibilities < Quickfix::IntField
-		def NoFlexProductEligibilities.field
-			return 2560
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2560)
-			else
-				super(2560, data)
-			end
-		end
-	end
-
-	class FlexProductEligibilityComplex < Quickfix::StringField
-		def FlexProductEligibilityComplex.field
-			return 2561
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2561)
-			else
-				super(2561, data)
-			end
-		end
-	end
-
-	class NumOfComplexInstruments < Quickfix::IntField
-		def NumOfComplexInstruments.field
-			return 2562
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2562)
-			else
-				super(2562, data)
-			end
-		end
-	end
-
-	class MarketDepthTimeInterval < Quickfix::IntField
-		def MarketDepthTimeInterval.field
-			return 2563
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2563)
-			else
-				super(2563, data)
-			end
-		end
-	end
-
-	class MarketDepthTimeIntervalUnit < Quickfix::IntField
-		def MarketDepthTimeIntervalUnit.field
-			return 2564
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2564)
-			else
-				super(2564, data)
-			end
-		end
-	end
-
-	class MDRecoveryTimeInterval < Quickfix::IntField
-		def MDRecoveryTimeInterval.field
-			return 2565
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2565)
-			else
-				super(2565, data)
-			end
-		end
-	end
-
-	class MDRecoveryTimeIntervalUnit < Quickfix::IntField
-		def MDRecoveryTimeIntervalUnit.field
-			return 2566
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2566)
-			else
-				super(2566, data)
-			end
-		end
-	end
-
-	class PrimaryServiceLocationID < Quickfix::StringField
-		def PrimaryServiceLocationID.field
-			return 2567
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2567)
-			else
-				super(2567, data)
-			end
-		end
-	end
-
-	class SecondaryServiceLocationID < Quickfix::StringField
-		def SecondaryServiceLocationID.field
-			return 2568
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2568)
-			else
-				super(2568, data)
-			end
-		end
-	end
-
-	class MatchRuleProductComplex < Quickfix::StringField
-		def MatchRuleProductComplex.field
-			return 2569
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2569)
-			else
-				super(2569, data)
-			end
-		end
-	end
-
-	class CustomerPriority < Quickfix::IntField
-		def CustomerPriority.field
-			return 2570
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2570)
-			else
-				super(2570, data)
-			end
-		end
-	end
-
-	class TickRuleProductComplex < Quickfix::StringField
-		def TickRuleProductComplex.field
-			return 2571
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2571)
-			else
-				super(2571, data)
-			end
-		end
-	end
-
-	class PreviousAdjustedOpenInterest < Quickfix::DoubleField
-		def PreviousAdjustedOpenInterest.field
-			return 2572
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2572)
-			else
-				super(2572, data)
-			end
-		end
-	end
-
-	class PreviousUnadjustedOpenInterest < Quickfix::DoubleField
-		def PreviousUnadjustedOpenInterest.field
-			return 2573
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2573)
-			else
-				super(2573, data)
-			end
-		end
-	end
-
-	class LowExercisePriceOptionIndicator < Quickfix::BoolField
-		def LowExercisePriceOptionIndicator.field
-			return 2574
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2574)
-			else
-				super(2574, data)
-			end
-		end
-	end
-
-	class BlockTradeEligibilityIndicator < Quickfix::BoolField
-		def BlockTradeEligibilityIndicator.field
-			return 2575
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2575)
-			else
-				super(2575, data)
-			end
-		end
-	end
-
-	class InstrumentPricePrecision < Quickfix::IntField
-		def InstrumentPricePrecision.field
-			return 2576
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2576)
-			else
-				super(2576, data)
-			end
-		end
-	end
-
-	class StrikePricePrecision < Quickfix::IntField
-		def StrikePricePrecision.field
-			return 2577
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2577)
-			else
-				super(2577, data)
-			end
-		end
-	end
-
-	class OrigStrikePrice < Quickfix::DoubleField
-		def OrigStrikePrice.field
-			return 2578
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2578)
-			else
-				super(2578, data)
-			end
-		end
-	end
-
-	class SettlSubMethod < Quickfix::IntField
-		def SettlSubMethod.field
-			return 2579
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2579)
-			else
-				super(2579, data)
-			end
-		end
-	end
-
-	class NoClearingPriceParameters < Quickfix::IntField
-		def NoClearingPriceParameters.field
-			return 2580
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2580)
-			else
-				super(2580, data)
-			end
-		end
-	end
-
-	class BusinessDayType < Quickfix::IntField
-		def BusinessDayType.field
-			return 2581
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2581)
-			else
-				super(2581, data)
-			end
-		end
-	end
-
-	class ClearingPriceOffset < Quickfix::DoubleField
-		def ClearingPriceOffset.field
-			return 2582
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2582)
-			else
-				super(2582, data)
-			end
-		end
-	end
-
-	class VegaMultiplier < Quickfix::DoubleField
-		def VegaMultiplier.field
-			return 2583
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2583)
-			else
-				super(2583, data)
-			end
-		end
-	end
-
-	class AnnualTradingBusinessDays < Quickfix::IntField
-		def AnnualTradingBusinessDays.field
-			return 2584
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2584)
-			else
-				super(2584, data)
-			end
-		end
-	end
-
-	class TotalTradingBusinessDays < Quickfix::IntField
-		def TotalTradingBusinessDays.field
-			return 2585
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2585)
-			else
-				super(2585, data)
-			end
-		end
-	end
-
-	class TradingBusinessDays < Quickfix::IntField
-		def TradingBusinessDays.field
-			return 2586
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2586)
-			else
-				super(2586, data)
-			end
-		end
-	end
-
-	class RealizedVariance < Quickfix::DoubleField
-		def RealizedVariance.field
-			return 2587
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2587)
-			else
-				super(2587, data)
-			end
-		end
-	end
-
-	class StandardVariance < Quickfix::DoubleField
-		def StandardVariance.field
-			return 2588
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2588)
-			else
-				super(2588, data)
-			end
-		end
-	end
-
-	class RelatedClosePrice < Quickfix::DoubleField
-		def RelatedClosePrice.field
-			return 2589
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2589)
-			else
-				super(2589, data)
-			end
-		end
-	end
-
-	class OvernightInterestRate < Quickfix::DoubleField
-		def OvernightInterestRate.field
-			return 2590
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2590)
-			else
-				super(2590, data)
-			end
-		end
-	end
-
-	class AccumulatedReturnModifiedVariationMargin < Quickfix::DoubleField
-		def AccumulatedReturnModifiedVariationMargin.field
-			return 2591
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2591)
-			else
-				super(2591, data)
-			end
-		end
-	end
-
-	class CalculationMethod < Quickfix::IntField
-		def CalculationMethod.field
-			return 2592
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2592)
-			else
-				super(2592, data)
-			end
-		end
-	end
-
-	class NoMiscFeeSubTypes < Quickfix::IntField
-		def NoMiscFeeSubTypes.field
-			return 2633
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2633)
-			else
-				super(2633, data)
-			end
-		end
-	end
-
-	class MiscFeeSubType < Quickfix::StringField
-		def MiscFeeSubType.field
-			return 2634
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2634)
-			else
-				super(2634, data)
-			end
-		end
-	end
-
-	class MiscFeeSubTypeAmt < Quickfix::DoubleField
-		def MiscFeeSubTypeAmt.field
-			return 2635
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2635)
-			else
-				super(2635, data)
-			end
-		end
-	end
-
-	class MiscFeeSubTypeDesc < Quickfix::StringField
-		def MiscFeeSubTypeDesc.field
-			return 2636
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2636)
-			else
-				super(2636, data)
-			end
-		end
-	end
-
-	class EncodedMiscFeeSubTypeDescLen < Quickfix::IntField
-		def EncodedMiscFeeSubTypeDescLen.field
-			return 2637
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2637)
-			else
-				super(2637, data)
-			end
-		end
-	end
-
-	class EncodedMiscFeeSubTypeDesc < Quickfix::StringField
-		def EncodedMiscFeeSubTypeDesc.field
-			return 2638
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2638)
-			else
-				super(2638, data)
-			end
-		end
-	end
-
-	class CollateralAmountType < Quickfix::IntField
-		def CollateralAmountType.field
-			return 2632
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2632)
-			else
-				super(2632, data)
-			end
-		end
-	end
-
-	class PositionID < Quickfix::StringField
-		def PositionID.field
-			return 2618
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2618)
-			else
-				super(2618, data)
-			end
-		end
-	end
-
-	class PaymentDesc < Quickfix::StringField
-		def PaymentDesc.field
-			return 43087
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(43087)
-			else
-				super(43087, data)
-			end
-		end
-	end
-
-	class NoCommissions < Quickfix::IntField
-		def NoCommissions.field
-			return 2639
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2639)
-			else
-				super(2639, data)
-			end
-		end
-	end
-
-	class CommissionAmount < Quickfix::DoubleField
-		def CommissionAmount.field
-			return 2640
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2640)
-			else
-				super(2640, data)
-			end
-		end
-	end
-
-	class CommissionAmountType < Quickfix::IntField
-		def CommissionAmountType.field
-			return 2641
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2641)
-			else
-				super(2641, data)
-			end
-		end
-	end
-
-	class CommissionBasis < Quickfix::CharField
-		def CommissionBasis.field
-			return 2642
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2642)
-			else
-				super(2642, data)
-			end
-		end
-	end
-
-	class CommissionCurrency < Quickfix::StringField
-		def CommissionCurrency.field
-			return 2643
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2643)
-			else
-				super(2643, data)
-			end
-		end
-	end
-
-	class CommissionUnitOfMeasure < Quickfix::StringField
-		def CommissionUnitOfMeasure.field
-			return 2644
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2644)
-			else
-				super(2644, data)
-			end
-		end
-	end
-
-	class CommissionUnitOfMeasureCurrency < Quickfix::StringField
-		def CommissionUnitOfMeasureCurrency.field
-			return 2645
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2645)
-			else
-				super(2645, data)
-			end
-		end
-	end
-
-	class CommissionRate < Quickfix::DoubleField
-		def CommissionRate.field
-			return 2646
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2646)
-			else
-				super(2646, data)
-			end
-		end
-	end
-
-	class CommissionSharedIndicator < Quickfix::BoolField
-		def CommissionSharedIndicator.field
-			return 2647
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2647)
-			else
-				super(2647, data)
-			end
-		end
-	end
-
-	class CommissionAmountShared < Quickfix::DoubleField
-		def CommissionAmountShared.field
-			return 2648
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2648)
-			else
-				super(2648, data)
-			end
-		end
-	end
-
-	class CommissionLegRefID < Quickfix::StringField
-		def CommissionLegRefID.field
-			return 2649
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2649)
-			else
-				super(2649, data)
-			end
-		end
-	end
-
-	class CommissionDesc < Quickfix::StringField
-		def CommissionDesc.field
-			return 2650
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2650)
-			else
-				super(2650, data)
-			end
-		end
-	end
-
-	class EncodedCommissionDescLen < Quickfix::IntField
-		def EncodedCommissionDescLen.field
-			return 2651
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2651)
-			else
-				super(2651, data)
-			end
-		end
-	end
-
-	class EncodedCommissionDesc < Quickfix::StringField
-		def EncodedCommissionDesc.field
-			return 2652
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2652)
-			else
-				super(2652, data)
-			end
-		end
-	end
-
-	class NoAllocCommissions < Quickfix::IntField
-		def NoAllocCommissions.field
-			return 2653
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2653)
-			else
-				super(2653, data)
-			end
-		end
-	end
-
-	class AllocCommissionAmount < Quickfix::DoubleField
-		def AllocCommissionAmount.field
-			return 2654
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2654)
-			else
-				super(2654, data)
-			end
-		end
-	end
-
-	class AllocCommissionAmountType < Quickfix::IntField
-		def AllocCommissionAmountType.field
-			return 2655
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2655)
-			else
-				super(2655, data)
-			end
-		end
-	end
-
-	class AllocCommissionBasis < Quickfix::CharField
-		def AllocCommissionBasis.field
-			return 2656
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2656)
-			else
-				super(2656, data)
-			end
-		end
-	end
-
-	class AllocCommissionCurrency < Quickfix::StringField
-		def AllocCommissionCurrency.field
-			return 2657
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2657)
-			else
-				super(2657, data)
-			end
-		end
-	end
-
-	class AllocCommissionUnitOfMeasure < Quickfix::StringField
-		def AllocCommissionUnitOfMeasure.field
-			return 2658
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2658)
-			else
-				super(2658, data)
-			end
-		end
-	end
-
-	class AllocCommissionUnitOfMeasureCurrency < Quickfix::StringField
-		def AllocCommissionUnitOfMeasureCurrency.field
-			return 2659
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2659)
-			else
-				super(2659, data)
-			end
-		end
-	end
-
-	class AllocCommissionRate < Quickfix::DoubleField
-		def AllocCommissionRate.field
-			return 2660
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2660)
-			else
-				super(2660, data)
-			end
-		end
-	end
-
-	class AllocCommissionSharedIndicator < Quickfix::BoolField
-		def AllocCommissionSharedIndicator.field
-			return 2661
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2661)
-			else
-				super(2661, data)
-			end
-		end
-	end
-
-	class AllocCommissionAmountShared < Quickfix::DoubleField
-		def AllocCommissionAmountShared.field
-			return 2662
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2662)
-			else
-				super(2662, data)
-			end
-		end
-	end
-
-	class AllocCommissionLegRefID < Quickfix::StringField
-		def AllocCommissionLegRefID.field
-			return 2663
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2663)
-			else
-				super(2663, data)
-			end
-		end
-	end
-
-	class AllocCommissionDesc < Quickfix::StringField
-		def AllocCommissionDesc.field
-			return 2664
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2664)
-			else
-				super(2664, data)
-			end
-		end
-	end
-
-	class EncodedAllocCommissionDescLen < Quickfix::IntField
-		def EncodedAllocCommissionDescLen.field
-			return 2665
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2665)
-			else
-				super(2665, data)
-			end
-		end
-	end
-
-	class EncodedAllocCommissionDesc < Quickfix::StringField
-		def EncodedAllocCommissionDesc.field
-			return 2666
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2666)
-			else
-				super(2666, data)
-			end
-		end
-	end
-
-	class DeltaCrossed < Quickfix::BoolField
-		def DeltaCrossed.field
-			return 2596
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2596)
-			else
-				super(2596, data)
+				super(42206, data)
 			end
 		end
 	end
@@ -63344,45 +69506,6 @@ module Quickfix
 				super(42217)
 			else
 				super(42217, data)
-			end
-		end
-	end
-
-	class ComplexEventFuturesPriceValuation < Quickfix::BoolField
-		def ComplexEventFuturesPriceValuation.field
-			return 2597
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2597)
-			else
-				super(2597, data)
-			end
-		end
-	end
-
-	class ComplexEventOptionsPriceValuation < Quickfix::BoolField
-		def ComplexEventOptionsPriceValuation.field
-			return 2598
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2598)
-			else
-				super(2598, data)
-			end
-		end
-	end
-
-	class ComplexEventPVFinalPriceElectionFallback < Quickfix::IntField
-		def ComplexEventPVFinalPriceElectionFallback.field
-			return 2599
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2599)
-			else
-				super(2599, data)
 			end
 		end
 	end
@@ -64440,110 +70563,6 @@ module Quickfix
 		end
 	end
 
-	class StrikeIndexCurvePoint < Quickfix::StringField
-		def StrikeIndexCurvePoint.field
-			return 2600
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2600)
-			else
-				super(2600, data)
-			end
-		end
-	end
-
-	class StrikeIndexQuote < Quickfix::IntField
-		def StrikeIndexQuote.field
-			return 2601
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2601)
-			else
-				super(2601, data)
-			end
-		end
-	end
-
-	class ExtraordinaryEventAdjustmentMethod < Quickfix::IntField
-		def ExtraordinaryEventAdjustmentMethod.field
-			return 2602
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2602)
-			else
-				super(2602, data)
-			end
-		end
-	end
-
-	class ExchangeLookAlike < Quickfix::BoolField
-		def ExchangeLookAlike.field
-			return 2603
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2603)
-			else
-				super(2603, data)
-			end
-		end
-	end
-
-	class LegStrikeIndexCurvePoint < Quickfix::StringField
-		def LegStrikeIndexCurvePoint.field
-			return 2604
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2604)
-			else
-				super(2604, data)
-			end
-		end
-	end
-
-	class LegStrikeIndexQuote < Quickfix::IntField
-		def LegStrikeIndexQuote.field
-			return 2605
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2605)
-			else
-				super(2605, data)
-			end
-		end
-	end
-
-	class LegExtraordinaryEventAdjustmentMethod < Quickfix::IntField
-		def LegExtraordinaryEventAdjustmentMethod.field
-			return 2606
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2606)
-			else
-				super(2606, data)
-			end
-		end
-	end
-
-	class LegExchangeLookAlike < Quickfix::BoolField
-		def LegExchangeLookAlike.field
-			return 2607
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2607)
-			else
-				super(2607, data)
-			end
-		end
-	end
-
 	class LegCashSettlDateUnadjusted < Quickfix::StringField
 		def LegCashSettlDateUnadjusted.field
 			return 42299
@@ -64683,45 +70702,6 @@ module Quickfix
 				super(42309)
 			else
 				super(42309, data)
-			end
-		end
-	end
-
-	class LegComplexEventFuturesPriceValuation < Quickfix::BoolField
-		def LegComplexEventFuturesPriceValuation.field
-			return 2608
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2608)
-			else
-				super(2608, data)
-			end
-		end
-	end
-
-	class LegComplexEventOptionsPriceValuation < Quickfix::BoolField
-		def LegComplexEventOptionsPriceValuation.field
-			return 2609
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2609)
-			else
-				super(2609, data)
-			end
-		end
-	end
-
-	class LegComplexEventPVFinalPriceElectionFallback < Quickfix::IntField
-		def LegComplexEventPVFinalPriceElectionFallback.field
-			return 2610
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2610)
-			else
-				super(2610, data)
 			end
 		end
 	end
@@ -68327,6 +74307,45 @@ module Quickfix
 		end
 	end
 
+	class StreamCommodityDeliveryPricingRegion < Quickfix::StringField
+		def StreamCommodityDeliveryPricingRegion.field
+			return 42587
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(42587)
+			else
+				super(42587, data)
+			end
+		end
+	end
+
+	class LegStreamCommodityDeliveryPricingRegion < Quickfix::StringField
+		def LegStreamCommodityDeliveryPricingRegion.field
+			return 42588
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(42588)
+			else
+				super(42588, data)
+			end
+		end
+	end
+
+	class UnderlyingStreamCommodityDeliveryPricingRegion < Quickfix::StringField
+		def UnderlyingStreamCommodityDeliveryPricingRegion.field
+			return 42589
+		end
+		def initialize(data = nil)
+			if( data == nil )
+				super(42589)
+			else
+				super(42589, data)
+			end
+		end
+	end
+
 	class SettlMethodElectingPartySide < Quickfix::IntField
 		def SettlMethodElectingPartySide.field
 			return 42590
@@ -69874,19 +75893,6 @@ module Quickfix
 		end
 	end
 
-	class RelatedToDividendPeriodXIDRef < Quickfix::StringField
-		def RelatedToDividendPeriodXIDRef.field
-			return 2417
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2417)
-			else
-				super(2417, data)
-			end
-		end
-	end
-
 	class NoReturnRateDates < Quickfix::IntField
 		def NoReturnRateDates.field
 			return 42709
@@ -71057,45 +77063,6 @@ module Quickfix
 		end
 	end
 
-	class UnderlyingComplexEventFuturesPriceValuation < Quickfix::BoolField
-		def UnderlyingComplexEventFuturesPriceValuation.field
-			return 2611
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2611)
-			else
-				super(2611, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventOptionsPriceValuation < Quickfix::BoolField
-		def UnderlyingComplexEventOptionsPriceValuation.field
-			return 2612
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2612)
-			else
-				super(2612, data)
-			end
-		end
-	end
-
-	class UnderlyingComplexEventPVFinalPriceElectionFallback < Quickfix::IntField
-		def UnderlyingComplexEventPVFinalPriceElectionFallback.field
-			return 2613
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2613)
-			else
-				super(2613, data)
-			end
-		end
-	end
-
 	class NoUnderlyingDividendAccrualPaymentDateBusinessCenters < Quickfix::IntField
 		def NoUnderlyingDividendAccrualPaymentDateBusinessCenters.field
 			return 42799
@@ -72236,227 +78203,6 @@ module Quickfix
 				super(42886)
 			else
 				super(42886, data)
-			end
-		end
-	end
-
-	class UnderlyingNotional < Quickfix::DoubleField
-		def UnderlyingNotional.field
-			return 2614
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2614)
-			else
-				super(2614, data)
-			end
-		end
-	end
-
-	class UnderlyingNotionalCurrency < Quickfix::StringField
-		def UnderlyingNotionalCurrency.field
-			return 2615
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2615)
-			else
-				super(2615, data)
-			end
-		end
-	end
-
-	class UnderlyingNotionalDeterminationMethod < Quickfix::StringField
-		def UnderlyingNotionalDeterminationMethod.field
-			return 2616
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2616)
-			else
-				super(2616, data)
-			end
-		end
-	end
-
-	class UnderlyingNotionalAdjustments < Quickfix::IntField
-		def UnderlyingNotionalAdjustments.field
-			return 2617
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2617)
-			else
-				super(2617, data)
-			end
-		end
-	end
-
-	class UnderlyingNotionalXIDRef < Quickfix::StringField
-		def UnderlyingNotionalXIDRef.field
-			return 2619
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2619)
-			else
-				super(2619, data)
-			end
-		end
-	end
-
-	class UnderlyingFutureID < Quickfix::StringField
-		def UnderlyingFutureID.field
-			return 2620
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2620)
-			else
-				super(2620, data)
-			end
-		end
-	end
-
-	class UnderlyingFutureIDSource < Quickfix::StringField
-		def UnderlyingFutureIDSource.field
-			return 2621
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2621)
-			else
-				super(2621, data)
-			end
-		end
-	end
-
-	class UnderlyingStrikeIndexCurvePoint < Quickfix::StringField
-		def UnderlyingStrikeIndexCurvePoint.field
-			return 2622
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2622)
-			else
-				super(2622, data)
-			end
-		end
-	end
-
-	class UnderlyingStrikeIndexQuote < Quickfix::IntField
-		def UnderlyingStrikeIndexQuote.field
-			return 2623
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2623)
-			else
-				super(2623, data)
-			end
-		end
-	end
-
-	class UnderlyingExtraordinaryEventAdjustmentMethod < Quickfix::IntField
-		def UnderlyingExtraordinaryEventAdjustmentMethod.field
-			return 2624
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2624)
-			else
-				super(2624, data)
-			end
-		end
-	end
-
-	class UnderlyingExchangeLookAlike < Quickfix::BoolField
-		def UnderlyingExchangeLookAlike.field
-			return 2625
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2625)
-			else
-				super(2625, data)
-			end
-		end
-	end
-
-	class UnderlyingAverageVolumeLimitationPercentage < Quickfix::DoubleField
-		def UnderlyingAverageVolumeLimitationPercentage.field
-			return 2626
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2626)
-			else
-				super(2626, data)
-			end
-		end
-	end
-
-	class UnderlyingAverageVolumeLimitationPeriodDays < Quickfix::IntField
-		def UnderlyingAverageVolumeLimitationPeriodDays.field
-			return 2627
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2627)
-			else
-				super(2627, data)
-			end
-		end
-	end
-
-	class UnderlyingDepositoryReceiptIndicator < Quickfix::BoolField
-		def UnderlyingDepositoryReceiptIndicator.field
-			return 2628
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2628)
-			else
-				super(2628, data)
-			end
-		end
-	end
-
-	class UnderlyingOpenUnits < Quickfix::DoubleField
-		def UnderlyingOpenUnits.field
-			return 2629
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2629)
-			else
-				super(2629, data)
-			end
-		end
-	end
-
-	class UnderlyingBasketDivisor < Quickfix::DoubleField
-		def UnderlyingBasketDivisor.field
-			return 2630
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2630)
-			else
-				super(2630, data)
-			end
-		end
-	end
-
-	class UnderlyingInstrumentXID < Quickfix::StringField
-		def UnderlyingInstrumentXID.field
-			return 2631
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2631)
-			else
-				super(2631, data)
 			end
 		end
 	end
@@ -75061,1107 +80807,15 @@ module Quickfix
 		end
 	end
 
-	class RemunerationIndicator < Quickfix::IntField
-		def RemunerationIndicator.field
-			return 2356
+	class PaymentDesc < Quickfix::StringField
+		def PaymentDesc.field
+			return 43087
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2356)
+				super(43087)
 			else
-				super(2356, data)
-			end
-		end
-	end
-
-	class CompressionGroupID < Quickfix::StringField
-		def CompressionGroupID.field
-			return 2361
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2361)
-			else
-				super(2361, data)
-			end
-		end
-	end
-
-	class SelfMatchPreventionID < Quickfix::StringField
-		def SelfMatchPreventionID.field
-			return 2362
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2362)
-			else
-				super(2362, data)
-			end
-		end
-	end
-
-	class PartyRiskLimitStatus < Quickfix::IntField
-		def PartyRiskLimitStatus.field
-			return 2355
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2355)
-			else
-				super(2355, data)
-			end
-		end
-	end
-
-	class TradeConfirmationReferenceID < Quickfix::StringField
-		def TradeConfirmationReferenceID.field
-			return 2390
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2390)
-			else
-				super(2390, data)
-			end
-		end
-	end
-
-	class AlgorithmicTradeIndicator < Quickfix::IntField
-		def AlgorithmicTradeIndicator.field
-			return 2667
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2667)
-			else
-				super(2667, data)
-			end
-		end
-	end
-
-	class NoTrdRegPublications < Quickfix::IntField
-		def NoTrdRegPublications.field
-			return 2668
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2668)
-			else
-				super(2668, data)
-			end
-		end
-	end
-
-	class TrdRegPublicationType < Quickfix::IntField
-		def TrdRegPublicationType.field
-			return 2669
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2669)
-			else
-				super(2669, data)
-			end
-		end
-	end
-
-	class TrdRegPublicationReason < Quickfix::IntField
-		def TrdRegPublicationReason.field
-			return 2670
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2670)
-			else
-				super(2670, data)
-			end
-		end
-	end
-
-	class LegDifferentialPrice < Quickfix::DoubleField
-		def LegDifferentialPrice.field
-			return 2492
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2492)
-			else
-				super(2492, data)
-			end
-		end
-	end
-
-	class CrossedIndicator < Quickfix::IntField
-		def CrossedIndicator.field
-			return 2523
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2523)
-			else
-				super(2523, data)
-			end
-		end
-	end
-
-	class NoOrderAttributes < Quickfix::IntField
-		def NoOrderAttributes.field
-			return 2593
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2593)
-			else
-				super(2593, data)
-			end
-		end
-	end
-
-	class OrderAttributeType < Quickfix::IntField
-		def OrderAttributeType.field
-			return 2594
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2594)
-			else
-				super(2594, data)
-			end
-		end
-	end
-
-	class OrderAttributeValue < Quickfix::StringField
-		def OrderAttributeValue.field
-			return 2595
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2595)
-			else
-				super(2595, data)
-			end
-		end
-	end
-
-	class TradeReportingIndicator < Quickfix::IntField
-		def TradeReportingIndicator.field
-			return 2524
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2524)
-			else
-				super(2524, data)
-			end
-		end
-	end
-
-	class SideTradeReportingIndicator < Quickfix::IntField
-		def SideTradeReportingIndicator.field
-			return 2671
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2671)
-			else
-				super(2671, data)
-			end
-		end
-	end
-
-	class CrossRequestID < Quickfix::StringField
-		def CrossRequestID.field
-			return 2672
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2672)
-			else
-				super(2672, data)
-			end
-		end
-	end
-
-	class FillMatchID < Quickfix::StringField
-		def FillMatchID.field
-			return 2673
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2673)
-			else
-				super(2673, data)
-			end
-		end
-	end
-
-	class FillMatchSubID < Quickfix::StringField
-		def FillMatchSubID.field
-			return 2674
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2674)
-			else
-				super(2674, data)
-			end
-		end
-	end
-
-	class MassActionReason < Quickfix::IntField
-		def MassActionReason.field
-			return 2675
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2675)
-			else
-				super(2675, data)
-			end
-		end
-	end
-
-	class MaximumPriceDeviation < Quickfix::DoubleField
-		def MaximumPriceDeviation.field
-			return 2676
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2676)
-			else
-				super(2676, data)
-			end
-		end
-	end
-
-	class NotAffectedReason < Quickfix::IntField
-		def NotAffectedReason.field
-			return 2677
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2677)
-			else
-				super(2677, data)
-			end
-		end
-	end
-
-	class TotalNotAffectedOrders < Quickfix::IntField
-		def TotalNotAffectedOrders.field
-			return 2678
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2678)
-			else
-				super(2678, data)
-			end
-		end
-	end
-
-	class OrderOwnershipIndicator < Quickfix::IntField
-		def OrderOwnershipIndicator.field
-			return 2679
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2679)
-			else
-				super(2679, data)
-			end
-		end
-	end
-
-	class LegAccount < Quickfix::StringField
-		def LegAccount.field
-			return 2680
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2680)
-			else
-				super(2680, data)
-			end
-		end
-	end
-
-	class InTheMoneyCondition < Quickfix::IntField
-		def InTheMoneyCondition.field
-			return 2681
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2681)
-			else
-				super(2681, data)
-			end
-		end
-	end
-
-	class LegInTheMoneyCondition < Quickfix::IntField
-		def LegInTheMoneyCondition.field
-			return 2682
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2682)
-			else
-				super(2682, data)
-			end
-		end
-	end
-
-	class UnderlyingInTheMoneyCondition < Quickfix::IntField
-		def UnderlyingInTheMoneyCondition.field
-			return 2683
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2683)
-			else
-				super(2683, data)
-			end
-		end
-	end
-
-	class DerivativeInTheMoneyCondition < Quickfix::IntField
-		def DerivativeInTheMoneyCondition.field
-			return 2684
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2684)
-			else
-				super(2684, data)
-			end
-		end
-	end
-
-	class ContraryInstructionEligibilityIndicator < Quickfix::BoolField
-		def ContraryInstructionEligibilityIndicator.field
-			return 2685
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2685)
-			else
-				super(2685, data)
-			end
-		end
-	end
-
-	class LegContraryInstructionEligibilityIndicator < Quickfix::BoolField
-		def LegContraryInstructionEligibilityIndicator.field
-			return 2686
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2686)
-			else
-				super(2686, data)
-			end
-		end
-	end
-
-	class UnderlyingContraryInstructionEligibilityIndicator < Quickfix::BoolField
-		def UnderlyingContraryInstructionEligibilityIndicator.field
-			return 2687
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2687)
-			else
-				super(2687, data)
-			end
-		end
-	end
-
-	class DerivativeContraryInstructionEligibilityIndicator < Quickfix::BoolField
-		def DerivativeContraryInstructionEligibilityIndicator.field
-			return 2688
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2688)
-			else
-				super(2688, data)
-			end
-		end
-	end
-
-	class CollateralMarketPrice < Quickfix::DoubleField
-		def CollateralMarketPrice.field
-			return 2689
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2689)
-			else
-				super(2689, data)
-			end
-		end
-	end
-
-	class CollateralPercentOverage < Quickfix::DoubleField
-		def CollateralPercentOverage.field
-			return 2690
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2690)
-			else
-				super(2690, data)
-			end
-		end
-	end
-
-	class NoSideCollateralAmounts < Quickfix::IntField
-		def NoSideCollateralAmounts.field
-			return 2691
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2691)
-			else
-				super(2691, data)
-			end
-		end
-	end
-
-	class SideCollateralAmountMarketID < Quickfix::StringField
-		def SideCollateralAmountMarketID.field
-			return 2692
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2692)
-			else
-				super(2692, data)
-			end
-		end
-	end
-
-	class SideCollateralAmountMarketSegmentID < Quickfix::StringField
-		def SideCollateralAmountMarketSegmentID.field
-			return 2693
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2693)
-			else
-				super(2693, data)
-			end
-		end
-	end
-
-	class SideCollateralAmountType < Quickfix::IntField
-		def SideCollateralAmountType.field
-			return 2694
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2694)
-			else
-				super(2694, data)
-			end
-		end
-	end
-
-	class SideCollateralCurrency < Quickfix::StringField
-		def SideCollateralCurrency.field
-			return 2695
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2695)
-			else
-				super(2695, data)
-			end
-		end
-	end
-
-	class SideCollateralFXRate < Quickfix::DoubleField
-		def SideCollateralFXRate.field
-			return 2696
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2696)
-			else
-				super(2696, data)
-			end
-		end
-	end
-
-	class SideCollateralFXRateCalc < Quickfix::CharField
-		def SideCollateralFXRateCalc.field
-			return 2697
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2697)
-			else
-				super(2697, data)
-			end
-		end
-	end
-
-	class SideCollateralMarketPrice < Quickfix::DoubleField
-		def SideCollateralMarketPrice.field
-			return 2698
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2698)
-			else
-				super(2698, data)
-			end
-		end
-	end
-
-	class SideCollateralPercentOverage < Quickfix::DoubleField
-		def SideCollateralPercentOverage.field
-			return 2699
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2699)
-			else
-				super(2699, data)
-			end
-		end
-	end
-
-	class SideCollateralPortfolioID < Quickfix::StringField
-		def SideCollateralPortfolioID.field
-			return 2700
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2700)
-			else
-				super(2700, data)
-			end
-		end
-	end
-
-	class SideCollateralType < Quickfix::StringField
-		def SideCollateralType.field
-			return 2701
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2701)
-			else
-				super(2701, data)
-			end
-		end
-	end
-
-	class SideCurrentCollateralAmount < Quickfix::DoubleField
-		def SideCurrentCollateralAmount.field
-			return 2702
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2702)
-			else
-				super(2702, data)
-			end
-		end
-	end
-
-	class SideHaircutIndicator < Quickfix::BoolField
-		def SideHaircutIndicator.field
-			return 2703
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2703)
-			else
-				super(2703, data)
-			end
-		end
-	end
-
-	class ExDestinationType < Quickfix::IntField
-		def ExDestinationType.field
-			return 2704
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2704)
-			else
-				super(2704, data)
-			end
-		end
-	end
-
-	class MarketCondition < Quickfix::IntField
-		def MarketCondition.field
-			return 2705
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2705)
-			else
-				super(2705, data)
-			end
-		end
-	end
-
-	class NoQuoteAttributes < Quickfix::IntField
-		def NoQuoteAttributes.field
-			return 2706
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2706)
-			else
-				super(2706, data)
-			end
-		end
-	end
-
-	class QuoteAttributeType < Quickfix::IntField
-		def QuoteAttributeType.field
-			return 2707
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2707)
-			else
-				super(2707, data)
-			end
-		end
-	end
-
-	class QuoteAttributeValue < Quickfix::StringField
-		def QuoteAttributeValue.field
-			return 2708
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2708)
-			else
-				super(2708, data)
-			end
-		end
-	end
-
-	class NoPriceQualifiers < Quickfix::IntField
-		def NoPriceQualifiers.field
-			return 2709
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2709)
-			else
-				super(2709, data)
-			end
-		end
-	end
-
-	class PriceQualifier < Quickfix::IntField
-		def PriceQualifier.field
-			return 2710
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2710)
-			else
-				super(2710, data)
-			end
-		end
-	end
-
-	class MDValueTier < Quickfix::IntField
-		def MDValueTier.field
-			return 2711
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2711)
-			else
-				super(2711, data)
-			end
-		end
-	end
-
-	class MiscFeeQualifier < Quickfix::IntField
-		def MiscFeeQualifier.field
-			return 2712
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2712)
-			else
-				super(2712, data)
-			end
-		end
-	end
-
-	class MiscFeeDesc < Quickfix::StringField
-		def MiscFeeDesc.field
-			return 2713
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2713)
-			else
-				super(2713, data)
-			end
-		end
-	end
-
-	class FinancialInstrumentFullName < Quickfix::StringField
-		def FinancialInstrumentFullName.field
-			return 2714
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2714)
-			else
-				super(2714, data)
-			end
-		end
-	end
-
-	class EncodedFinancialInstrumentFullNameLen < Quickfix::IntField
-		def EncodedFinancialInstrumentFullNameLen.field
-			return 2715
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2715)
-			else
-				super(2715, data)
-			end
-		end
-	end
-
-	class EncodedFinancialInstrumentFullName < Quickfix::StringField
-		def EncodedFinancialInstrumentFullName.field
-			return 2716
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2716)
-			else
-				super(2716, data)
-			end
-		end
-	end
-
-	class LegFinancialInstrumentFullName < Quickfix::StringField
-		def LegFinancialInstrumentFullName.field
-			return 2717
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2717)
-			else
-				super(2717, data)
-			end
-		end
-	end
-
-	class EncodedLegFinancialInstrumentFullNameLen < Quickfix::IntField
-		def EncodedLegFinancialInstrumentFullNameLen.field
-			return 2718
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2718)
-			else
-				super(2718, data)
-			end
-		end
-	end
-
-	class EncodedLegFinancialInstrumentFullName < Quickfix::StringField
-		def EncodedLegFinancialInstrumentFullName.field
-			return 2719
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2719)
-			else
-				super(2719, data)
-			end
-		end
-	end
-
-	class UnderlyingFinancialInstrumentFullName < Quickfix::StringField
-		def UnderlyingFinancialInstrumentFullName.field
-			return 2720
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2720)
-			else
-				super(2720, data)
-			end
-		end
-	end
-
-	class EncodedUnderlyingFinancialInstrumentFullNameLen < Quickfix::IntField
-		def EncodedUnderlyingFinancialInstrumentFullNameLen.field
-			return 2721
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2721)
-			else
-				super(2721, data)
-			end
-		end
-	end
-
-	class EncodedUnderlyingFinancialInstrumentFullName < Quickfix::StringField
-		def EncodedUnderlyingFinancialInstrumentFullName.field
-			return 2722
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2722)
-			else
-				super(2722, data)
-			end
-		end
-	end
-
-	class UnderlyingIndexCurveUnit < Quickfix::StringField
-		def UnderlyingIndexCurveUnit.field
-			return 2723
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2723)
-			else
-				super(2723, data)
-			end
-		end
-	end
-
-	class UnderlyingIndexCurvePeriod < Quickfix::IntField
-		def UnderlyingIndexCurvePeriod.field
-			return 2724
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2724)
-			else
-				super(2724, data)
-			end
-		end
-	end
-
-	class CommissionAmountSubType < Quickfix::IntField
-		def CommissionAmountSubType.field
-			return 2725
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2725)
-			else
-				super(2725, data)
-			end
-		end
-	end
-
-	class AllocCommissionAmountSubType < Quickfix::IntField
-		def AllocCommissionAmountSubType.field
-			return 2726
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2726)
-			else
-				super(2726, data)
-			end
-		end
-	end
-
-	class AllocLegRefID < Quickfix::StringField
-		def AllocLegRefID.field
-			return 2727
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2727)
-			else
-				super(2727, data)
-			end
-		end
-	end
-
-	class FloatingRateIndexCurvePeriod < Quickfix::IntField
-		def FloatingRateIndexCurvePeriod.field
-			return 2728
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2728)
-			else
-				super(2728, data)
-			end
-		end
-	end
-
-	class FloatingRateIndexCurveSpread < Quickfix::DoubleField
-		def FloatingRateIndexCurveSpread.field
-			return 2729
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2729)
-			else
-				super(2729, data)
-			end
-		end
-	end
-
-	class FloatingRateIndexCurveUnit < Quickfix::StringField
-		def FloatingRateIndexCurveUnit.field
-			return 2730
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2730)
-			else
-				super(2730, data)
-			end
-		end
-	end
-
-	class FloatingRateIndexID < Quickfix::StringField
-		def FloatingRateIndexID.field
-			return 2731
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2731)
-			else
-				super(2731, data)
-			end
-		end
-	end
-
-	class FloatingRateIndexIDSource < Quickfix::StringField
-		def FloatingRateIndexIDSource.field
-			return 2732
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2732)
-			else
-				super(2732, data)
-			end
-		end
-	end
-
-	class IndexRollMonth < Quickfix::StringField
-		def IndexRollMonth.field
-			return 2733
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2733)
-			else
-				super(2733, data)
-			end
-		end
-	end
-
-	class NoIndexRollMonths < Quickfix::IntField
-		def NoIndexRollMonths.field
-			return 2734
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2734)
-			else
-				super(2734, data)
-			end
-		end
-	end
-
-	class AssetSubType < Quickfix::StringField
-		def AssetSubType.field
-			return 2735
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2735)
-			else
-				super(2735, data)
-			end
-		end
-	end
-
-	class CommodityFinalPriceType < Quickfix::IntField
-		def CommodityFinalPriceType.field
-			return 2736
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2736)
-			else
-				super(2736, data)
-			end
-		end
-	end
-
-	class FinancialInstrumentShortName < Quickfix::StringField
-		def FinancialInstrumentShortName.field
-			return 2737
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2737)
-			else
-				super(2737, data)
-			end
-		end
-	end
-
-	class NextIndexRollDate < Quickfix::StringField
-		def NextIndexRollDate.field
-			return 2738
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2738)
-			else
-				super(2738, data)
-			end
-		end
-	end
-
-	class LegAssetSubType < Quickfix::StringField
-		def LegAssetSubType.field
-			return 2739
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2739)
-			else
-				super(2739, data)
-			end
-		end
-	end
-
-	class LegFinancialInstrumentShortName < Quickfix::StringField
-		def LegFinancialInstrumentShortName.field
-			return 2740
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2740)
-			else
-				super(2740, data)
+				super(43087, data)
 			end
 		end
 	end
@@ -76192,19 +80846,6 @@ module Quickfix
 		end
 	end
 
-	class LegSecondaryAssetSubType < Quickfix::StringField
-		def LegSecondaryAssetSubType.field
-			return 2743
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2743)
-			else
-				super(2743, data)
-			end
-		end
-	end
-
 	class PaymentStreamRateIndexID < Quickfix::StringField
 		def PaymentStreamRateIndexID.field
 			return 43090
@@ -76231,84 +80872,6 @@ module Quickfix
 		end
 	end
 
-	class NoReferenceDataDates < Quickfix::IntField
-		def NoReferenceDataDates.field
-			return 2746
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2746)
-			else
-				super(2746, data)
-			end
-		end
-	end
-
-	class ReferenceDataDate < Quickfix::UtcTimeStampField
-		def ReferenceDataDate.field
-			return 2747
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2747)
-			else
-				super(2747, data)
-			end
-		end
-	end
-
-	class ReferenceDataDateType < Quickfix::IntField
-		def ReferenceDataDateType.field
-			return 2748
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2748)
-			else
-				super(2748, data)
-			end
-		end
-	end
-
-	class SecondaryAssetSubType < Quickfix::StringField
-		def SecondaryAssetSubType.field
-			return 2741
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2741)
-			else
-				super(2741, data)
-			end
-		end
-	end
-
-	class UnderlyingFinancialInstrumentShortName < Quickfix::StringField
-		def UnderlyingFinancialInstrumentShortName.field
-			return 2742
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2742)
-			else
-				super(2742, data)
-			end
-		end
-	end
-
-	class UnderlyingAssetSubType < Quickfix::StringField
-		def UnderlyingAssetSubType.field
-			return 2744
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2744)
-			else
-				super(2744, data)
-			end
-		end
-	end
-
 	class UnderlyingPaymentStreamRateIndexID < Quickfix::StringField
 		def UnderlyingPaymentStreamRateIndexID.field
 			return 43092
@@ -76331,19 +80894,6 @@ module Quickfix
 				super(43093)
 			else
 				super(43093, data)
-			end
-		end
-	end
-
-	class UnderlyingSecondaryAssetSubType < Quickfix::StringField
-		def UnderlyingSecondaryAssetSubType.field
-			return 2745
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2745)
-			else
-				super(2745, data)
 			end
 		end
 	end
@@ -76383,1345 +80933,6 @@ module Quickfix
 				super(43096)
 			else
 				super(43096, data)
-			end
-		end
-	end
-
-	class ExecutionTimestamp < Quickfix::UtcTimeStampField
-		def ExecutionTimestamp.field
-			return 2749
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2749)
-			else
-				super(2749, data)
-			end
-		end
-	end
-
-	class ReportingPx < Quickfix::DoubleField
-		def ReportingPx.field
-			return 2750
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2750)
-			else
-				super(2750, data)
-			end
-		end
-	end
-
-	class ReportingQty < Quickfix::DoubleField
-		def ReportingQty.field
-			return 2751
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2751)
-			else
-				super(2751, data)
-			end
-		end
-	end
-
-	class DeliveryRouteOrCharter < Quickfix::StringField
-		def DeliveryRouteOrCharter.field
-			return 2752
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2752)
-			else
-				super(2752, data)
-			end
-		end
-	end
-
-	class ReturnTrigger < Quickfix::IntField
-		def ReturnTrigger.field
-			return 2753
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2753)
-			else
-				super(2753, data)
-			end
-		end
-	end
-
-	class LegDeliveryRouteOrCharter < Quickfix::StringField
-		def LegDeliveryRouteOrCharter.field
-			return 2754
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2754)
-			else
-				super(2754, data)
-			end
-		end
-	end
-
-	class LegReturnTrigger < Quickfix::IntField
-		def LegReturnTrigger.field
-			return 2755
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2755)
-			else
-				super(2755, data)
-			end
-		end
-	end
-
-	class UnderlyingDeliveryRouteOrCharter < Quickfix::StringField
-		def UnderlyingDeliveryRouteOrCharter.field
-			return 2756
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2756)
-			else
-				super(2756, data)
-			end
-		end
-	end
-
-	class UnderlyingReturnTrigger < Quickfix::IntField
-		def UnderlyingReturnTrigger.field
-			return 2757
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2757)
-			else
-				super(2757, data)
-			end
-		end
-	end
-
-	class AllocRequestID < Quickfix::StringField
-		def AllocRequestID.field
-			return 2758
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2758)
-			else
-				super(2758, data)
-			end
-		end
-	end
-
-	class GroupAmount < Quickfix::DoubleField
-		def GroupAmount.field
-			return 2759
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2759)
-			else
-				super(2759, data)
-			end
-		end
-	end
-
-	class GroupRemainingAmount < Quickfix::DoubleField
-		def GroupRemainingAmount.field
-			return 2760
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2760)
-			else
-				super(2760, data)
-			end
-		end
-	end
-
-	class AllocGroupAmount < Quickfix::DoubleField
-		def AllocGroupAmount.field
-			return 2761
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2761)
-			else
-				super(2761, data)
-			end
-		end
-	end
-
-	class PriceMarkup < Quickfix::DoubleField
-		def PriceMarkup.field
-			return 2762
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2762)
-			else
-				super(2762, data)
-			end
-		end
-	end
-
-	class AveragePriceType < Quickfix::IntField
-		def AveragePriceType.field
-			return 2763
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2763)
-			else
-				super(2763, data)
-			end
-		end
-	end
-
-	class AveragePriceStartTime < Quickfix::UtcTimeStampField
-		def AveragePriceStartTime.field
-			return 2764
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2764)
-			else
-				super(2764, data)
-			end
-		end
-	end
-
-	class AveragePriceEndTime < Quickfix::UtcTimeStampField
-		def AveragePriceEndTime.field
-			return 2765
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2765)
-			else
-				super(2765, data)
-			end
-		end
-	end
-
-	class OrderPercentOfTotalVolume < Quickfix::DoubleField
-		def OrderPercentOfTotalVolume.field
-			return 2766
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2766)
-			else
-				super(2766, data)
-			end
-		end
-	end
-
-	class AllocGroupStatus < Quickfix::IntField
-		def AllocGroupStatus.field
-			return 2767
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2767)
-			else
-				super(2767, data)
-			end
-		end
-	end
-
-	class AllocRequestStatus < Quickfix::IntField
-		def AllocRequestStatus.field
-			return 2768
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2768)
-			else
-				super(2768, data)
-			end
-		end
-	end
-
-	class AllocAvgPxIndicator < Quickfix::IntField
-		def AllocAvgPxIndicator.field
-			return 2769
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2769)
-			else
-				super(2769, data)
-			end
-		end
-	end
-
-	class AllocAvgPxGroupID < Quickfix::StringField
-		def AllocAvgPxGroupID.field
-			return 2770
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2770)
-			else
-				super(2770, data)
-			end
-		end
-	end
-
-	class PreviousAllocGroupID < Quickfix::StringField
-		def PreviousAllocGroupID.field
-			return 2771
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2771)
-			else
-				super(2771, data)
-			end
-		end
-	end
-
-	class NoMatchExceptions < Quickfix::IntField
-		def NoMatchExceptions.field
-			return 2772
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2772)
-			else
-				super(2772, data)
-			end
-		end
-	end
-
-	class MatchExceptionType < Quickfix::IntField
-		def MatchExceptionType.field
-			return 2773
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2773)
-			else
-				super(2773, data)
-			end
-		end
-	end
-
-	class MatchExceptionElementType < Quickfix::IntField
-		def MatchExceptionElementType.field
-			return 2774
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2774)
-			else
-				super(2774, data)
-			end
-		end
-	end
-
-	class MatchExceptionElementName < Quickfix::StringField
-		def MatchExceptionElementName.field
-			return 2775
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2775)
-			else
-				super(2775, data)
-			end
-		end
-	end
-
-	class MatchExceptionAllocValue < Quickfix::StringField
-		def MatchExceptionAllocValue.field
-			return 2776
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2776)
-			else
-				super(2776, data)
-			end
-		end
-	end
-
-	class MatchExceptionConfirmValue < Quickfix::StringField
-		def MatchExceptionConfirmValue.field
-			return 2777
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2777)
-			else
-				super(2777, data)
-			end
-		end
-	end
-
-	class MatchExceptionToleranceValue < Quickfix::DoubleField
-		def MatchExceptionToleranceValue.field
-			return 2778
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2778)
-			else
-				super(2778, data)
-			end
-		end
-	end
-
-	class MatchExceptionToleranceValueType < Quickfix::IntField
-		def MatchExceptionToleranceValueType.field
-			return 2779
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2779)
-			else
-				super(2779, data)
-			end
-		end
-	end
-
-	class MatchExceptionText < Quickfix::StringField
-		def MatchExceptionText.field
-			return 2780
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2780)
-			else
-				super(2780, data)
-			end
-		end
-	end
-
-	class NoMatchingDataPoints < Quickfix::IntField
-		def NoMatchingDataPoints.field
-			return 2781
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2781)
-			else
-				super(2781, data)
-			end
-		end
-	end
-
-	class MatchingDataPointIndicator < Quickfix::IntField
-		def MatchingDataPointIndicator.field
-			return 2782
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2782)
-			else
-				super(2782, data)
-			end
-		end
-	end
-
-	class MatchingDataPointValue < Quickfix::StringField
-		def MatchingDataPointValue.field
-			return 2783
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2783)
-			else
-				super(2783, data)
-			end
-		end
-	end
-
-	class MatchingDataPointType < Quickfix::IntField
-		def MatchingDataPointType.field
-			return 2784
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2784)
-			else
-				super(2784, data)
-			end
-		end
-	end
-
-	class MatchingDataPointName < Quickfix::StringField
-		def MatchingDataPointName.field
-			return 2785
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2785)
-			else
-				super(2785, data)
-			end
-		end
-	end
-
-	class EncodedMatchExceptionTextLen < Quickfix::IntField
-		def EncodedMatchExceptionTextLen.field
-			return 2797
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2797)
-			else
-				super(2797, data)
-			end
-		end
-	end
-
-	class EncodedMatchExceptionText < Quickfix::StringField
-		def EncodedMatchExceptionText.field
-			return 2798
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2798)
-			else
-				super(2798, data)
-			end
-		end
-	end
-
-	class TradeAggregationRequestID < Quickfix::StringField
-		def TradeAggregationRequestID.field
-			return 2786
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2786)
-			else
-				super(2786, data)
-			end
-		end
-	end
-
-	class TradeAggregationRequestRefID < Quickfix::StringField
-		def TradeAggregationRequestRefID.field
-			return 2787
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2787)
-			else
-				super(2787, data)
-			end
-		end
-	end
-
-	class TradeAggregationTransType < Quickfix::IntField
-		def TradeAggregationTransType.field
-			return 2788
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2788)
-			else
-				super(2788, data)
-			end
-		end
-	end
-
-	class AggregatedQty < Quickfix::DoubleField
-		def AggregatedQty.field
-			return 2789
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2789)
-			else
-				super(2789, data)
-			end
-		end
-	end
-
-	class TradeAggregationRequestStatus < Quickfix::IntField
-		def TradeAggregationRequestStatus.field
-			return 2790
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2790)
-			else
-				super(2790, data)
-			end
-		end
-	end
-
-	class TradeAggregationRejectReason < Quickfix::IntField
-		def TradeAggregationRejectReason.field
-			return 2791
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2791)
-			else
-				super(2791, data)
-			end
-		end
-	end
-
-	class TradeAggregationReportID < Quickfix::StringField
-		def TradeAggregationReportID.field
-			return 2792
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2792)
-			else
-				super(2792, data)
-			end
-		end
-	end
-
-	class AvgSpotRate < Quickfix::DoubleField
-		def AvgSpotRate.field
-			return 2793
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2793)
-			else
-				super(2793, data)
-			end
-		end
-	end
-
-	class AvgForwardPoints < Quickfix::DoubleField
-		def AvgForwardPoints.field
-			return 2794
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2794)
-			else
-				super(2794, data)
-			end
-		end
-	end
-
-	class OffshoreIndicator < Quickfix::IntField
-		def OffshoreIndicator.field
-			return 2795
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2795)
-			else
-				super(2795, data)
-			end
-		end
-	end
-
-	class FXBenchmarkRateFix < Quickfix::StringField
-		def FXBenchmarkRateFix.field
-			return 2796
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2796)
-			else
-				super(2796, data)
-			end
-		end
-	end
-
-	class PayReportID < Quickfix::StringField
-		def PayReportID.field
-			return 2799
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2799)
-			else
-				super(2799, data)
-			end
-		end
-	end
-
-	class PayDisputeReason < Quickfix::IntField
-		def PayDisputeReason.field
-			return 2800
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2800)
-			else
-				super(2800, data)
-			end
-		end
-	end
-
-	class EncodedReplaceText < Quickfix::StringField
-		def EncodedReplaceText.field
-			return 2801
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2801)
-			else
-				super(2801, data)
-			end
-		end
-	end
-
-	class EncodedReplaceTextLen < Quickfix::IntField
-		def EncodedReplaceTextLen.field
-			return 2802
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2802)
-			else
-				super(2802, data)
-			end
-		end
-	end
-
-	class PayReportRefID < Quickfix::StringField
-		def PayReportRefID.field
-			return 2803
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2803)
-			else
-				super(2803, data)
-			end
-		end
-	end
-
-	class PayReportTransType < Quickfix::IntField
-		def PayReportTransType.field
-			return 2804
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2804)
-			else
-				super(2804, data)
-			end
-		end
-	end
-
-	class ReplaceText < Quickfix::StringField
-		def ReplaceText.field
-			return 2805
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2805)
-			else
-				super(2805, data)
-			end
-		end
-	end
-
-	class PayReportStatus < Quickfix::IntField
-		def PayReportStatus.field
-			return 2806
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2806)
-			else
-				super(2806, data)
-			end
-		end
-	end
-
-	class CancelText < Quickfix::StringField
-		def CancelText.field
-			return 2807
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2807)
-			else
-				super(2807, data)
-			end
-		end
-	end
-
-	class EncodedCancelText < Quickfix::StringField
-		def EncodedCancelText.field
-			return 2808
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2808)
-			else
-				super(2808, data)
-			end
-		end
-	end
-
-	class EncodedCancelTextLen < Quickfix::IntField
-		def EncodedCancelTextLen.field
-			return 2809
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2809)
-			else
-				super(2809, data)
-			end
-		end
-	end
-
-	class PayRequestRefID < Quickfix::StringField
-		def PayRequestRefID.field
-			return 2810
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2810)
-			else
-				super(2810, data)
-			end
-		end
-	end
-
-	class PayRequestTransType < Quickfix::IntField
-		def PayRequestTransType.field
-			return 2811
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2811)
-			else
-				super(2811, data)
-			end
-		end
-	end
-
-	class PayRequestID < Quickfix::StringField
-		def PayRequestID.field
-			return 2812
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2812)
-			else
-				super(2812, data)
-			end
-		end
-	end
-
-	class PayRequestStatus < Quickfix::IntField
-		def PayRequestStatus.field
-			return 2813
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2813)
-			else
-				super(2813, data)
-			end
-		end
-	end
-
-	class EncodedPostTradePaymentDesc < Quickfix::StringField
-		def EncodedPostTradePaymentDesc.field
-			return 2814
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2814)
-			else
-				super(2814, data)
-			end
-		end
-	end
-
-	class EncodedPostTradePaymentDescLen < Quickfix::IntField
-		def EncodedPostTradePaymentDescLen.field
-			return 2815
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2815)
-			else
-				super(2815, data)
-			end
-		end
-	end
-
-	class PostTradePaymentAccount < Quickfix::StringField
-		def PostTradePaymentAccount.field
-			return 2816
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2816)
-			else
-				super(2816, data)
-			end
-		end
-	end
-
-	class PostTradePaymentAmount < Quickfix::DoubleField
-		def PostTradePaymentAmount.field
-			return 2817
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2817)
-			else
-				super(2817, data)
-			end
-		end
-	end
-
-	class PostTradePaymentCurrency < Quickfix::StringField
-		def PostTradePaymentCurrency.field
-			return 2818
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2818)
-			else
-				super(2818, data)
-			end
-		end
-	end
-
-	class PostTradePaymentDebitOrCredit < Quickfix::IntField
-		def PostTradePaymentDebitOrCredit.field
-			return 2819
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2819)
-			else
-				super(2819, data)
-			end
-		end
-	end
-
-	class PostTradePaymentDesc < Quickfix::StringField
-		def PostTradePaymentDesc.field
-			return 2820
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2820)
-			else
-				super(2820, data)
-			end
-		end
-	end
-
-	class PostTradePaymentID < Quickfix::StringField
-		def PostTradePaymentID.field
-			return 2821
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2821)
-			else
-				super(2821, data)
-			end
-		end
-	end
-
-	class PostTradePaymentLinkID < Quickfix::StringField
-		def PostTradePaymentLinkID.field
-			return 2822
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2822)
-			else
-				super(2822, data)
-			end
-		end
-	end
-
-	class PostTradePaymentStatus < Quickfix::IntField
-		def PostTradePaymentStatus.field
-			return 2823
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2823)
-			else
-				super(2823, data)
-			end
-		end
-	end
-
-	class PostTradePaymentType < Quickfix::StringField
-		def PostTradePaymentType.field
-			return 2824
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2824)
-			else
-				super(2824, data)
-			end
-		end
-	end
-
-	class PostTradePaymentCalculationDate < Quickfix::StringField
-		def PostTradePaymentCalculationDate.field
-			return 2825
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2825)
-			else
-				super(2825, data)
-			end
-		end
-	end
-
-	class PostTradePaymentValueDate < Quickfix::StringField
-		def PostTradePaymentValueDate.field
-			return 2826
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2826)
-			else
-				super(2826, data)
-			end
-		end
-	end
-
-	class PostTradePaymentFinalValueDate < Quickfix::StringField
-		def PostTradePaymentFinalValueDate.field
-			return 2827
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2827)
-			else
-				super(2827, data)
-			end
-		end
-	end
-
-	class CurrentDisplayPrice < Quickfix::DoubleField
-		def CurrentDisplayPrice.field
-			return 2828
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2828)
-			else
-				super(2828, data)
-			end
-		end
-	end
-
-	class DuplicateClOrdIDIndicator < Quickfix::BoolField
-		def DuplicateClOrdIDIndicator.field
-			return 2829
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2829)
-			else
-				super(2829, data)
-			end
-		end
-	end
-
-	class EventInitiatorType < Quickfix::CharField
-		def EventInitiatorType.field
-			return 2830
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2830)
-			else
-				super(2830, data)
-			end
-		end
-	end
-
-	class NBBOEntryType < Quickfix::IntField
-		def NBBOEntryType.field
-			return 2831
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2831)
-			else
-				super(2831, data)
-			end
-		end
-	end
-
-	class NBBOPrice < Quickfix::DoubleField
-		def NBBOPrice.field
-			return 2832
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2832)
-			else
-				super(2832, data)
-			end
-		end
-	end
-
-	class NBBOQty < Quickfix::DoubleField
-		def NBBOQty.field
-			return 2833
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2833)
-			else
-				super(2833, data)
-			end
-		end
-	end
-
-	class NBBOSource < Quickfix::IntField
-		def NBBOSource.field
-			return 2834
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2834)
-			else
-				super(2834, data)
-			end
-		end
-	end
-
-	class OrderOriginationFirmID < Quickfix::StringField
-		def OrderOriginationFirmID.field
-			return 2835
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2835)
-			else
-				super(2835, data)
-			end
-		end
-	end
-
-	class RelatedOrderTime < Quickfix::UtcTimeStampField
-		def RelatedOrderTime.field
-			return 2836
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2836)
-			else
-				super(2836, data)
-			end
-		end
-	end
-
-	class SingleQuoteIndicator < Quickfix::BoolField
-		def SingleQuoteIndicator.field
-			return 2837
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2837)
-			else
-				super(2837, data)
-			end
-		end
-	end
-
-	class CurrentWorkingPrice < Quickfix::DoubleField
-		def CurrentWorkingPrice.field
-			return 2838
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2838)
-			else
-				super(2838, data)
-			end
-		end
-	end
-
-	class TrdRegTimestampManualIndicator < Quickfix::BoolField
-		def TrdRegTimestampManualIndicator.field
-			return 2839
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2839)
-			else
-				super(2839, data)
-			end
-		end
-	end
-
-	class CollateralReinvestmentRate < Quickfix::DoubleField
-		def CollateralReinvestmentRate.field
-			return 2840
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2840)
-			else
-				super(2840, data)
-			end
-		end
-	end
-
-	class UnderlyingRefID < Quickfix::StringField
-		def UnderlyingRefID.field
-			return 2841
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2841)
-			else
-				super(2841, data)
-			end
-		end
-	end
-
-	class CollateralReinvestmentAmount < Quickfix::DoubleField
-		def CollateralReinvestmentAmount.field
-			return 2842
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2842)
-			else
-				super(2842, data)
-			end
-		end
-	end
-
-	class CollateralReinvestmentCurrency < Quickfix::StringField
-		def CollateralReinvestmentCurrency.field
-			return 2843
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2843)
-			else
-				super(2843, data)
-			end
-		end
-	end
-
-	class CollateralReinvestmentType < Quickfix::IntField
-		def CollateralReinvestmentType.field
-			return 2844
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2844)
-			else
-				super(2844, data)
-			end
-		end
-	end
-
-	class NoCollateralReinvestments < Quickfix::IntField
-		def NoCollateralReinvestments.field
-			return 2845
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2845)
-			else
-				super(2845, data)
-			end
-		end
-	end
-
-	class FundingSource < Quickfix::IntField
-		def FundingSource.field
-			return 2846
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2846)
-			else
-				super(2846, data)
-			end
-		end
-	end
-
-	class FundingSourceCurrency < Quickfix::StringField
-		def FundingSourceCurrency.field
-			return 2847
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2847)
-			else
-				super(2847, data)
-			end
-		end
-	end
-
-	class FundingSourceMarketValue < Quickfix::DoubleField
-		def FundingSourceMarketValue.field
-			return 2848
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2848)
-			else
-				super(2848, data)
-			end
-		end
-	end
-
-	class NoFundingSources < Quickfix::IntField
-		def NoFundingSources.field
-			return 2849
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2849)
-			else
-				super(2849, data)
-			end
-		end
-	end
-
-	class LegPaymentStreamOtherDayCount < Quickfix::StringField
-		def LegPaymentStreamOtherDayCount.field
-			return 43108
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(43108)
-			else
-				super(43108, data)
-			end
-		end
-	end
-
-	class MarginDirection < Quickfix::IntField
-		def MarginDirection.field
-			return 2851
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2851)
-			else
-				super(2851, data)
 			end
 		end
 	end
@@ -77856,175 +81067,6 @@ module Quickfix
 		end
 	end
 
-	class SideCollateralReinvestmentRate < Quickfix::DoubleField
-		def SideCollateralReinvestmentRate.field
-			return 2862
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2862)
-			else
-				super(2862, data)
-			end
-		end
-	end
-
-	class SideUnderlyingRefID < Quickfix::StringField
-		def SideUnderlyingRefID.field
-			return 2863
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2863)
-			else
-				super(2863, data)
-			end
-		end
-	end
-
-	class NoSideCollateralReinvestments < Quickfix::IntField
-		def NoSideCollateralReinvestments.field
-			return 2864
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2864)
-			else
-				super(2864, data)
-			end
-		end
-	end
-
-	class SideCollateralReinvestmentAmount < Quickfix::DoubleField
-		def SideCollateralReinvestmentAmount.field
-			return 2865
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2865)
-			else
-				super(2865, data)
-			end
-		end
-	end
-
-	class SideCollateralReinvestmentCurrency < Quickfix::StringField
-		def SideCollateralReinvestmentCurrency.field
-			return 2866
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2866)
-			else
-				super(2866, data)
-			end
-		end
-	end
-
-	class SideCollateralReinvestmentType < Quickfix::IntField
-		def SideCollateralReinvestmentType.field
-			return 2867
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2867)
-			else
-				super(2867, data)
-			end
-		end
-	end
-
-	class CollateralizationValueDate < Quickfix::StringField
-		def CollateralizationValueDate.field
-			return 2868
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2868)
-			else
-				super(2868, data)
-			end
-		end
-	end
-
-	class RegulatoryReportTypeBusinessDate < Quickfix::StringField
-		def RegulatoryReportTypeBusinessDate.field
-			return 2869
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2869)
-			else
-				super(2869, data)
-			end
-		end
-	end
-
-	class ClearingPortfolioID < Quickfix::StringField
-		def ClearingPortfolioID.field
-			return 2870
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2870)
-			else
-				super(2870, data)
-			end
-		end
-	end
-
-	class NoTransactionAttributes < Quickfix::IntField
-		def NoTransactionAttributes.field
-			return 2871
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2871)
-			else
-				super(2871, data)
-			end
-		end
-	end
-
-	class TransactionAttributeType < Quickfix::IntField
-		def TransactionAttributeType.field
-			return 2872
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2872)
-			else
-				super(2872, data)
-			end
-		end
-	end
-
-	class TransactionAttributeValue < Quickfix::StringField
-		def TransactionAttributeValue.field
-			return 2873
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2873)
-			else
-				super(2873, data)
-			end
-		end
-	end
-
-	class UnderlyingID < Quickfix::StringField
-		def UnderlyingID.field
-			return 2874
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2874)
-			else
-				super(2874, data)
-			end
-		end
-	end
-
 	class UnderlyingPaymentStreamOtherDayCount < Quickfix::StringField
 		def UnderlyingPaymentStreamOtherDayCount.field
 			return 43107
@@ -78038,119 +81080,15 @@ module Quickfix
 		end
 	end
 
-	class PosAmtPrice < Quickfix::DoubleField
-		def PosAmtPrice.field
-			return 2876
+	class LegPaymentStreamOtherDayCount < Quickfix::StringField
+		def LegPaymentStreamOtherDayCount.field
+			return 43108
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2876)
+				super(43108)
 			else
-				super(2876, data)
-			end
-		end
-	end
-
-	class PosAmtPriceType < Quickfix::IntField
-		def PosAmtPriceType.field
-			return 2877
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2877)
-			else
-				super(2877, data)
-			end
-		end
-	end
-
-	class TerminationDate < Quickfix::StringField
-		def TerminationDate.field
-			return 2878
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2878)
-			else
-				super(2878, data)
-			end
-		end
-	end
-
-	class CouponOtherDayCount < Quickfix::StringField
-		def CouponOtherDayCount.field
-			return 2879
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2879)
-			else
-				super(2879, data)
-			end
-		end
-	end
-
-	class LegCouponOtherDayCount < Quickfix::StringField
-		def LegCouponOtherDayCount.field
-			return 2880
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2880)
-			else
-				super(2880, data)
-			end
-		end
-	end
-
-	class UnderlyingCouponOtherDayCount < Quickfix::StringField
-		def UnderlyingCouponOtherDayCount.field
-			return 2881
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2881)
-			else
-				super(2881, data)
-			end
-		end
-	end
-
-	class ContraOrderOrigination < Quickfix::IntField
-		def ContraOrderOrigination.field
-			return 2882
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2882)
-			else
-				super(2882, data)
-			end
-		end
-	end
-
-	class RoutingArrangmentIndicator < Quickfix::IntField
-		def RoutingArrangmentIndicator.field
-			return 2883
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2883)
-			else
-				super(2883, data)
-			end
-		end
-	end
-
-	class ContraRoutingArrangmentIndicator < Quickfix::IntField
-		def ContraRoutingArrangmentIndicator.field
-			return 2884
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2884)
-			else
-				super(2884, data)
+				super(43108, data)
 			end
 		end
 	end
@@ -78190,162 +81128,6 @@ module Quickfix
 				super(43111)
 			else
 				super(43111, data)
-			end
-		end
-	end
-
-	class UnderlyingAccruedInterestAmt < Quickfix::DoubleField
-		def UnderlyingAccruedInterestAmt.field
-			return 2885
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2885)
-			else
-				super(2885, data)
-			end
-		end
-	end
-
-	class UnderlyingNumDaysInterest < Quickfix::IntField
-		def UnderlyingNumDaysInterest.field
-			return 2886
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2886)
-			else
-				super(2886, data)
-			end
-		end
-	end
-
-	class RelatedOrderID < Quickfix::StringField
-		def RelatedOrderID.field
-			return 2887
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2887)
-			else
-				super(2887, data)
-			end
-		end
-	end
-
-	class RelatedOrderIDSource < Quickfix::IntField
-		def RelatedOrderIDSource.field
-			return 2888
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2888)
-			else
-				super(2888, data)
-			end
-		end
-	end
-
-	class RelatedOrderQty < Quickfix::DoubleField
-		def RelatedOrderQty.field
-			return 2889
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2889)
-			else
-				super(2889, data)
-			end
-		end
-	end
-
-	class OrderRelationship < Quickfix::IntField
-		def OrderRelationship.field
-			return 2890
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2890)
-			else
-				super(2890, data)
-			end
-		end
-	end
-
-	class UPICode < Quickfix::StringField
-		def UPICode.field
-			return 2891
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2891)
-			else
-				super(2891, data)
-			end
-		end
-	end
-
-	class DerivativeUPICode < Quickfix::StringField
-		def DerivativeUPICode.field
-			return 2892
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2892)
-			else
-				super(2892, data)
-			end
-		end
-	end
-
-	class LegUPICode < Quickfix::StringField
-		def LegUPICode.field
-			return 2893
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2893)
-			else
-				super(2893, data)
-			end
-		end
-	end
-
-	class UnderlyingUPICode < Quickfix::StringField
-		def UnderlyingUPICode.field
-			return 2894
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2894)
-			else
-				super(2894, data)
-			end
-		end
-	end
-
-	class InstrumentScopeUPICode < Quickfix::StringField
-		def InstrumentScopeUPICode.field
-			return 2895
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2895)
-			else
-				super(2895, data)
-			end
-		end
-	end
-
-	class TertiaryTrdType < Quickfix::IntField
-		def TertiaryTrdType.field
-			return 2896
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2896)
-			else
-				super(2896, data)
 			end
 		end
 	end
@@ -78506,886 +81288,795 @@ module Quickfix
 		end
 	end
 
-	class CurrencyCodeSource < Quickfix::StringField
-		def CurrencyCodeSource.field
-			return 2897
+	class BatchID < Quickfix::StringField
+		def BatchID.field
+			return 50000
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2897)
+				super(50000)
 			else
-				super(2897, data)
+				super(50000, data)
 			end
 		end
 	end
 
-	class LegCurrencyCodeSource < Quickfix::StringField
-		def LegCurrencyCodeSource.field
-			return 2898
+	class BatchTotalMessages < Quickfix::IntField
+		def BatchTotalMessages.field
+			return 50001
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2898)
+				super(50001)
 			else
-				super(2898, data)
+				super(50001, data)
 			end
 		end
 	end
 
-	class SettlCurrencyCodeSource < Quickfix::StringField
-		def SettlCurrencyCodeSource.field
-			return 2899
+	class BatchProcessMode < Quickfix::IntField
+		def BatchProcessMode.field
+			return 50002
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2899)
+				super(50002)
 			else
-				super(2899, data)
+				super(50002, data)
 			end
 		end
 	end
 
-	class LegSettlCurrencyCodeSource < Quickfix::StringField
-		def LegSettlCurrencyCodeSource.field
-			return 2900
+	class MarginPrice < Quickfix::DoubleField
+		def MarginPrice.field
+			return 3114
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2900)
+				super(3114)
 			else
-				super(2900, data)
+				super(3114, data)
 			end
 		end
 	end
 
-	class SideCurrencyCodeSource < Quickfix::StringField
-		def SideCurrencyCodeSource.field
-			return 2901
+	class DividendPayoutRatio < Quickfix::DoubleField
+		def DividendPayoutRatio.field
+			return 3115
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2901)
+				super(3115)
 			else
-				super(2901, data)
+				super(3115, data)
 			end
 		end
 	end
 
-	class SideSettlCurrencyCodeSource < Quickfix::StringField
-		def SideSettlCurrencyCodeSource.field
-			return 2902
+	class NoLegRateSources < Quickfix::IntField
+		def NoLegRateSources.field
+			return 3116
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2902)
+				super(3116)
 			else
-				super(2902, data)
+				super(3116, data)
 			end
 		end
 	end
 
-	class SettlementAmountCurrencyCodeSource < Quickfix::StringField
-		def SettlementAmountCurrencyCodeSource.field
-			return 2903
+	class LegRateSource < Quickfix::IntField
+		def LegRateSource.field
+			return 3117
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2903)
+				super(3117)
 			else
-				super(2903, data)
+				super(3117, data)
 			end
 		end
 	end
 
-	class StrikeCurrencyCodeSource < Quickfix::StringField
-		def StrikeCurrencyCodeSource.field
-			return 2904
+	class LegRateSourceType < Quickfix::IntField
+		def LegRateSourceType.field
+			return 3118
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2904)
+				super(3118)
 			else
-				super(2904, data)
+				super(3118, data)
 			end
 		end
 	end
 
-	class UnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def UnitOfMeasureCurrencyCodeSource.field
-			return 2905
+	class LegReferencePage < Quickfix::StringField
+		def LegReferencePage.field
+			return 3119
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2905)
+				super(3119)
 			else
-				super(2905, data)
+				super(3119, data)
 			end
 		end
 	end
 
-	class PriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def PriceUnitOfMeasureCurrencyCodeSource.field
-			return 2906
+	class LegRateSourceReferencePageHeading < Quickfix::StringField
+		def LegRateSourceReferencePageHeading.field
+			return 3120
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2906)
+				super(3120)
 			else
-				super(2906, data)
+				super(3120, data)
 			end
 		end
 	end
 
-	class PriceQuoteCurrencyCodeSource < Quickfix::StringField
-		def PriceQuoteCurrencyCodeSource.field
-			return 2907
+	class LegRateSourceSymbol < Quickfix::StringField
+		def LegRateSourceSymbol.field
+			return 3121
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2907)
+				super(3121)
 			else
-				super(2907, data)
+				super(3121, data)
 			end
 		end
 	end
 
-	class LegStrikeCurrencyCodeSource < Quickfix::StringField
-		def LegStrikeCurrencyCodeSource.field
-			return 2908
+	class LegFXBenchmark < Quickfix::IntField
+		def LegFXBenchmark.field
+			return 3122
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2908)
+				super(3122)
 			else
-				super(2908, data)
+				super(3122, data)
 			end
 		end
 	end
 
-	class LegUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def LegUnitOfMeasureCurrencyCodeSource.field
-			return 2909
+	class LegFXBenchmarkDate < Quickfix::StringField
+		def LegFXBenchmarkDate.field
+			return 3123
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2909)
+				super(3123)
 			else
-				super(2909, data)
+				super(3123, data)
 			end
 		end
 	end
 
-	class LegPriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def LegPriceUnitOfMeasureCurrencyCodeSource.field
-			return 2910
+	class LegFXBenchmarkTime < Quickfix::StringField
+		def LegFXBenchmarkTime.field
+			return 3124
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2910)
+				super(3124)
 			else
-				super(2910, data)
+				super(3124, data)
 			end
 		end
 	end
 
-	class LegPriceQuoteCurrencyCodeSource < Quickfix::StringField
-		def LegPriceQuoteCurrencyCodeSource.field
-			return 2911
+	class LegFXBenchmarkBusinessCenter < Quickfix::StringField
+		def LegFXBenchmarkBusinessCenter.field
+			return 3125
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2911)
+				super(3125)
 			else
-				super(2911, data)
+				super(3125, data)
 			end
 		end
 	end
 
-	class DerivativeStrikeCurrencyCodeSource < Quickfix::StringField
-		def DerivativeStrikeCurrencyCodeSource.field
-			return 2912
+	class NoTestSuiteParameters < Quickfix::IntField
+		def NoTestSuiteParameters.field
+			return 3126
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2912)
+				super(3126)
 			else
-				super(2912, data)
+				super(3126, data)
 			end
 		end
 	end
 
-	class DerivativeUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def DerivativeUnitOfMeasureCurrencyCodeSource.field
-			return 2913
+	class TestSuiteParameterName < Quickfix::StringField
+		def TestSuiteParameterName.field
+			return 3127
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2913)
+				super(3127)
 			else
-				super(2913, data)
+				super(3127, data)
 			end
 		end
 	end
 
-	class DerivativePriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def DerivativePriceUnitOfMeasureCurrencyCodeSource.field
-			return 2914
+	class TestSuiteParameterType < Quickfix::IntField
+		def TestSuiteParameterType.field
+			return 3128
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2914)
+				super(3128)
 			else
-				super(2914, data)
+				super(3128, data)
 			end
 		end
 	end
 
-	class DerivativePriceQuoteCurrencyCodeSource < Quickfix::StringField
-		def DerivativePriceQuoteCurrencyCodeSource.field
-			return 2915
+	class TestSuiteParameterValue < Quickfix::StringField
+		def TestSuiteParameterValue.field
+			return 3129
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2915)
+				super(3129)
 			else
-				super(2915, data)
+				super(3129, data)
 			end
 		end
 	end
 
-	class UnderlyingCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingCurrencyCodeSource.field
-			return 2916
+	class NoTestScenarioParameters < Quickfix::IntField
+		def NoTestScenarioParameters.field
+			return 3130
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2916)
+				super(3130)
 			else
-				super(2916, data)
+				super(3130, data)
 			end
 		end
 	end
 
-	class UnderlyingStrikeCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingStrikeCurrencyCodeSource.field
-			return 2917
+	class TestScenarioParameterName < Quickfix::StringField
+		def TestScenarioParameterName.field
+			return 3131
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2917)
+				super(3131)
 			else
-				super(2917, data)
+				super(3131, data)
 			end
 		end
 	end
 
-	class UnderlyingUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingUnitOfMeasureCurrencyCodeSource.field
-			return 2918
+	class TestScenarioParameterType < Quickfix::IntField
+		def TestScenarioParameterType.field
+			return 3132
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2918)
+				super(3132)
 			else
-				super(2918, data)
+				super(3132, data)
 			end
 		end
 	end
 
-	class UnderlyingPriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingPriceUnitOfMeasureCurrencyCodeSource.field
-			return 2919
+	class TestScenarioParameterValue < Quickfix::StringField
+		def TestScenarioParameterValue.field
+			return 3133
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2919)
+				super(3133)
 			else
-				super(2919, data)
+				super(3133, data)
 			end
 		end
 	end
 
-	class UnderlyingPriceQuoteCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingPriceQuoteCurrencyCodeSource.field
-			return 2920
+	class NoTradingServices < Quickfix::IntField
+		def NoTradingServices.field
+			return 3134
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2920)
+				super(3134)
 			else
-				super(2920, data)
+				super(3134, data)
 			end
 		end
 	end
 
-	class UnderlyingNotionalCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingNotionalCurrencyCodeSource.field
-			return 2921
+	class TradingServiceType < Quickfix::IntField
+		def TradingServiceType.field
+			return 3135
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2921)
+				super(3135)
 			else
-				super(2921, data)
+				super(3135, data)
 			end
 		end
 	end
 
-	class CommCurrencyCodeSource < Quickfix::StringField
-		def CommCurrencyCodeSource.field
-			return 2922
+	class TradingServiceDesc < Quickfix::StringField
+		def TradingServiceDesc.field
+			return 3136
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2922)
+				super(3136)
 			else
-				super(2922, data)
+				super(3136, data)
 			end
 		end
 	end
 
-	class CommissionCurrencyCodeSource < Quickfix::StringField
-		def CommissionCurrencyCodeSource.field
-			return 2923
+	class OutageReason < Quickfix::IntField
+		def OutageReason.field
+			return 3137
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2923)
+				super(3137)
 			else
-				super(2923, data)
+				super(3137, data)
 			end
 		end
 	end
 
-	class CommissionUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def CommissionUnitOfMeasureCurrencyCodeSource.field
-			return 2924
+	class HaltActionType < Quickfix::IntField
+		def HaltActionType.field
+			return 3138
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2924)
+				super(3138)
 			else
-				super(2924, data)
+				super(3138, data)
 			end
 		end
 	end
 
-	class AllocCommissionCurrencyCodeSource < Quickfix::StringField
-		def AllocCommissionCurrencyCodeSource.field
-			return 2925
+	class TradingSessionEnvironment < Quickfix::StringField
+		def TradingSessionEnvironment.field
+			return 3139
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2925)
+				super(3139)
 			else
-				super(2925, data)
+				super(3139, data)
 			end
 		end
 	end
 
-	class AllocCommissionUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def AllocCommissionUnitOfMeasureCurrencyCodeSource.field
-			return 2926
+	class UnderlyingSettlDate < Quickfix::StringField
+		def UnderlyingSettlDate.field
+			return 3167
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2926)
+				super(3167)
 			else
-				super(2926, data)
+				super(3167, data)
 			end
 		end
 	end
 
-	class AllocSettlCurrencyCodeSource < Quickfix::StringField
-		def AllocSettlCurrencyCodeSource.field
-			return 2927
+	class OrderSubStatus < Quickfix::IntField
+		def OrderSubStatus.field
+			return 3168
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2927)
+				super(3168)
 			else
-				super(2927, data)
+				super(3168, data)
 			end
 		end
 	end
 
-	class LegAllocSettlCurrencyCodeSource < Quickfix::StringField
-		def LegAllocSettlCurrencyCodeSource.field
-			return 2928
+	class FirmTransferID < Quickfix::StringField
+		def FirmTransferID.field
+			return 3140
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2928)
+				super(3140)
 			else
-				super(2928, data)
+				super(3140, data)
 			end
 		end
 	end
 
-	class CollateralCurrencyCodeSource < Quickfix::StringField
-		def CollateralCurrencyCodeSource.field
-			return 2929
+	class FirmTransferLinkID < Quickfix::StringField
+		def FirmTransferLinkID.field
+			return 3141
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2929)
+				super(3141)
 			else
-				super(2929, data)
+				super(3141, data)
 			end
 		end
 	end
 
-	class SideCollateralCurrencyCodeSource < Quickfix::StringField
-		def SideCollateralCurrencyCodeSource.field
-			return 2930
+	class TransferSubScope < Quickfix::IntField
+		def TransferSubScope.field
+			return 3142
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2930)
+				super(3142)
 			else
-				super(2930, data)
+				super(3142, data)
 			end
 		end
 	end
 
-	class CollateralReinvestmentCurrencyCodeSource < Quickfix::StringField
-		def CollateralReinvestmentCurrencyCodeSource.field
-			return 2931
+	class TradeDateQualifier < Quickfix::IntField
+		def TradeDateQualifier.field
+			return 3143
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2931)
+				super(3143)
 			else
-				super(2931, data)
+				super(3143, data)
 			end
 		end
 	end
 
-	class SideCollateralReinvestmentCurrencyCodeSource < Quickfix::StringField
-		def SideCollateralReinvestmentCurrencyCodeSource.field
-			return 2932
+	class ItemNumber < Quickfix::IntField
+		def ItemNumber.field
+			return 3144
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2932)
+				super(3144)
 			else
-				super(2932, data)
+				super(3144, data)
 			end
 		end
 	end
 
-	class TradeAllocCurrencyCodeSource < Quickfix::StringField
-		def TradeAllocCurrencyCodeSource.field
-			return 2933
+	class TotNumItems < Quickfix::IntField
+		def TotNumItems.field
+			return 3145
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2933)
+				super(3145)
 			else
-				super(2933, data)
+				super(3145, data)
 			end
 		end
 	end
 
-	class TradingCurrencyCodeSource < Quickfix::StringField
-		def TradingCurrencyCodeSource.field
-			return 2934
+	class NoTransferAttributes < Quickfix::IntField
+		def NoTransferAttributes.field
+			return 3146
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2934)
+				super(3146)
 			else
-				super(2934, data)
+				super(3146, data)
 			end
 		end
 	end
 
-	class LimitAmtCurrencyCodeSource < Quickfix::StringField
-		def LimitAmtCurrencyCodeSource.field
-			return 2935
+	class TransferAttributeType < Quickfix::IntField
+		def TransferAttributeType.field
+			return 3147
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2935)
+				super(3147)
 			else
-				super(2935, data)
+				super(3147, data)
 			end
 		end
 	end
 
-	class PosQtyUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def PosQtyUnitOfMeasureCurrencyCodeSource.field
-			return 2936
+	class TransferAttributeValue < Quickfix::StringField
+		def TransferAttributeValue.field
+			return 3148
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2936)
+				super(3148)
 			else
-				super(2936, data)
+				super(3148, data)
 			end
 		end
 	end
 
-	class PositionCurrencyCodeSource < Quickfix::StringField
-		def PositionCurrencyCodeSource.field
-			return 2937
+	class MarginAmtCurrencyCodeSource < Quickfix::StringField
+		def MarginAmtCurrencyCodeSource.field
+			return 3169
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2937)
+				super(3169)
 			else
-				super(2937, data)
+				super(3169, data)
 			end
 		end
 	end
 
-	class LegPosCurrencyCodeSource < Quickfix::StringField
-		def LegPosCurrencyCodeSource.field
-			return 2938
+	class ParameterSetRequestID < Quickfix::StringField
+		def ParameterSetRequestID.field
+			return 3149
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2938)
+				super(3149)
 			else
-				super(2938, data)
+				super(3149, data)
 			end
 		end
 	end
 
-	class RiskLimitCurrencyCodeSource < Quickfix::StringField
-		def RiskLimitCurrencyCodeSource.field
-			return 2939
+	class ParameterSetID < Quickfix::StringField
+		def ParameterSetID.field
+			return 3150
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2939)
+				super(3150)
 			else
-				super(2939, data)
+				super(3150, data)
 			end
 		end
 	end
 
-	class EntitlementAttribCurrencyCodeSource < Quickfix::StringField
-		def EntitlementAttribCurrencyCodeSource.field
-			return 2940
+	class ParameterSetName < Quickfix::StringField
+		def ParameterSetName.field
+			return 3151
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2940)
+				super(3151)
 			else
-				super(2940, data)
+				super(3151, data)
 			end
 		end
 	end
 
-	class ComplexOptPayoutCurrencyCodeSource < Quickfix::StringField
-		def ComplexOptPayoutCurrencyCodeSource.field
-			return 2941
+	class ParameterSetType < Quickfix::IntField
+		def ParameterSetType.field
+			return 3152
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2941)
+				super(3152)
 			else
-				super(2941, data)
+				super(3152, data)
 			end
 		end
 	end
 
-	class ComplexEventCurrencyOneCodeSource < Quickfix::StringField
-		def ComplexEventCurrencyOneCodeSource.field
-			return 2942
+	class ParameterSetValidityStartDate < Quickfix::StringField
+		def ParameterSetValidityStartDate.field
+			return 3153
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2942)
+				super(3153)
 			else
-				super(2942, data)
+				super(3153, data)
 			end
 		end
 	end
 
-	class ComplexEventCurrencyTwoCodeSource < Quickfix::StringField
-		def ComplexEventCurrencyTwoCodeSource.field
-			return 2943
+	class ParameterSetValidityEndDate < Quickfix::StringField
+		def ParameterSetValidityEndDate.field
+			return 3154
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2943)
+				super(3154)
 			else
-				super(2943, data)
+				super(3154, data)
 			end
 		end
 	end
 
-	class LegComplexOptPayoutCurrencyCodeSource < Quickfix::StringField
-		def LegComplexOptPayoutCurrencyCodeSource.field
-			return 2944
+	class ParameterSetRequestStatus < Quickfix::IntField
+		def ParameterSetRequestStatus.field
+			return 3155
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2944)
+				super(3155)
 			else
-				super(2944, data)
+				super(3155, data)
 			end
 		end
 	end
 
-	class LegComplexEventCurrencyOneCodeSource < Quickfix::StringField
-		def LegComplexEventCurrencyOneCodeSource.field
-			return 2945
+	class ParameterSetReportID < Quickfix::StringField
+		def ParameterSetReportID.field
+			return 3165
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2945)
+				super(3165)
 			else
-				super(2945, data)
+				super(3165, data)
 			end
 		end
 	end
 
-	class LegComplexEventCurrencyTwoCodeSource < Quickfix::StringField
-		def LegComplexEventCurrencyTwoCodeSource.field
-			return 2946
+	class ParameterSetDesc < Quickfix::StringField
+		def ParameterSetDesc.field
+			return 3166
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2946)
+				super(3166)
 			else
-				super(2946, data)
+				super(3166, data)
 			end
 		end
 	end
 
-	class UnderlyingComplexOptPayoutCurrencyCodeSource < Quickfix::StringField
-		def UnderlyingComplexOptPayoutCurrencyCodeSource.field
-			return 2947
+	class NoParameterValues < Quickfix::IntField
+		def NoParameterValues.field
+			return 3156
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2947)
+				super(3156)
 			else
-				super(2947, data)
+				super(3156, data)
 			end
 		end
 	end
 
-	class UnderlyingComplexEventCurrencyOneCodeSource < Quickfix::StringField
-		def UnderlyingComplexEventCurrencyOneCodeSource.field
-			return 2948
+	class ParameterValue < Quickfix::StringField
+		def ParameterValue.field
+			return 3157
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2948)
+				super(3157)
 			else
-				super(2948, data)
+				super(3157, data)
 			end
 		end
 	end
 
-	class UnderlyingComplexEventCurrencyTwoCodeSource < Quickfix::StringField
-		def UnderlyingComplexEventCurrencyTwoCodeSource.field
-			return 2949
+	class ParameterValueUpdateAction < Quickfix::CharField
+		def ParameterValueUpdateAction.field
+			return 3170
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2949)
+				super(3170)
 			else
-				super(2949, data)
+				super(3170, data)
 			end
 		end
 	end
 
-	class BenchmarkCurveCurrencyCodeSource < Quickfix::StringField
-		def BenchmarkCurveCurrencyCodeSource.field
-			return 2950
+	class NoParameters < Quickfix::IntField
+		def NoParameters.field
+			return 3158
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2950)
+				super(3158)
 			else
-				super(2950, data)
+				super(3158, data)
 			end
 		end
 	end
 
-	class LegBenchmarkCurveCurrencyCodeSource < Quickfix::StringField
-		def LegBenchmarkCurveCurrencyCodeSource.field
-			return 2951
+	class ParameterName < Quickfix::StringField
+		def ParameterName.field
+			return 3159
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2951)
+				super(3159)
 			else
-				super(2951, data)
+				super(3159, data)
 			end
 		end
 	end
 
-	class AgreementCurrencyCodeSource < Quickfix::StringField
-		def AgreementCurrencyCodeSource.field
-			return 2952
+	class ParameterType < Quickfix::IntField
+		def ParameterType.field
+			return 3160
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2952)
+				super(3160)
 			else
-				super(2952, data)
+				super(3160, data)
 			end
 		end
 	end
 
-	class LegAgreementCurrencyCodeSource < Quickfix::StringField
-		def LegAgreementCurrencyCodeSource.field
-			return 2953
+	class ParameterTagID < Quickfix::StringField
+		def ParameterTagID.field
+			return 3171
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2953)
+				super(3171)
 			else
-				super(2953, data)
+				super(3171, data)
 			end
 		end
 	end
 
-	class FundingSourceCurrencyCodeSource < Quickfix::StringField
-		def FundingSourceCurrencyCodeSource.field
-			return 2954
+	class StrategyIndicator < Quickfix::IntField
+		def StrategyIndicator.field
+			return 3161
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2954)
+				super(3161)
 			else
-				super(2954, data)
+				super(3161, data)
 			end
 		end
 	end
 
-	class PayCollectCurrencyCodeSource < Quickfix::StringField
-		def PayCollectCurrencyCodeSource.field
-			return 2955
+	class ParameterMinimumValue < Quickfix::IntField
+		def ParameterMinimumValue.field
+			return 3162
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2955)
+				super(3162)
 			else
-				super(2955, data)
+				super(3162, data)
 			end
 		end
 	end
 
-	class PostTradePaymentCurrencyCodeSource < Quickfix::StringField
-		def PostTradePaymentCurrencyCodeSource.field
-			return 2956
+	class ParameterMaximumValue < Quickfix::IntField
+		def ParameterMaximumValue.field
+			return 3163
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2956)
+				super(3163)
 			else
-				super(2956, data)
+				super(3163, data)
 			end
 		end
 	end
 
-	class SymbolPositionNumber < Quickfix::IntField
-		def SymbolPositionNumber.field
-			return 2957
+	class ParameterDesc < Quickfix::StringField
+		def ParameterDesc.field
+			return 3164
 		end
 		def initialize(data = nil)
 			if( data == nil )
-				super(2957)
+				super(3164)
 			else
-				super(2957, data)
-			end
-		end
-	end
-
-	class LegSymbolPositionNumber < Quickfix::IntField
-		def LegSymbolPositionNumber.field
-			return 2958
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2958)
-			else
-				super(2958, data)
-			end
-		end
-	end
-
-	class UnderlyingSymbolPositionNumber < Quickfix::IntField
-		def UnderlyingSymbolPositionNumber.field
-			return 2959
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2959)
-			else
-				super(2959, data)
-			end
-		end
-	end
-
-	class SettlPriceUnitOfMeasureCurrencyCodeSource < Quickfix::StringField
-		def SettlPriceUnitOfMeasureCurrencyCodeSource.field
-			return 2960
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2960)
-			else
-				super(2960, data)
-			end
-		end
-	end
-
-	class AnonymousTradeIndicator < Quickfix::BoolField
-		def AnonymousTradeIndicator.field
-			return 2961
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2961)
-			else
-				super(2961, data)
-			end
-		end
-	end
-
-	class SecurityReferenceDataSupplement < Quickfix::StringField
-		def SecurityReferenceDataSupplement.field
-			return 2962
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2962)
-			else
-				super(2962, data)
-			end
-		end
-	end
-
-	class MultiJurisdictionReportingIndicator < Quickfix::IntField
-		def MultiJurisdictionReportingIndicator.field
-			return 2963
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2963)
-			else
-				super(2963, data)
-			end
-		end
-	end
-
-	class SelfMatchPreventionInstruction < Quickfix::IntField
-		def SelfMatchPreventionInstruction.field
-			return 2964
-		end
-		def initialize(data = nil)
-			if( data == nil )
-				super(2964)
-			else
-				super(2964, data)
+				super(3164, data)
 			end
 		end
 	end

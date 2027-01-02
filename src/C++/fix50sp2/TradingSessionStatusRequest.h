@@ -30,10 +30,20 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::TradSesReqID);
     FIELD_SET(*this, FIX::MarketID);
     FIELD_SET(*this, FIX::MarketSegmentID);
+    FIELD_SET(*this, FIX::VenueType);
     FIELD_SET(*this, FIX::TradingSessionID);
     FIELD_SET(*this, FIX::TradingSessionSubID);
     FIELD_SET(*this, FIX::TradSesMethod);
     FIELD_SET(*this, FIX::TradSesMode);
+    FIELD_SET(*this, FIX::TradingSessionEnvironment);
+    FIELD_SET(*this, FIX::NoTradingServices);
+    class NoTradingServices: public FIX::Group
+    {
+    public:
+    NoTradingServices() : FIX::Group(3134,3135,FIX::message_order(3135,3136,0)) {}
+      FIELD_SET(*this, FIX::TradingServiceType);
+      FIELD_SET(*this, FIX::TradingServiceDesc);
+    };
     FIELD_SET(*this, FIX::SubscriptionRequestType);
     FIELD_SET(*this, FIX::SecurityExchange);
   };

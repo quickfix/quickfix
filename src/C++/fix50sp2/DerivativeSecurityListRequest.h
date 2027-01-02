@@ -56,6 +56,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::UnderlyingMaturityMonthYear);
     FIELD_SET(*this, FIX::UnderlyingMaturityDate);
     FIELD_SET(*this, FIX::UnderlyingMaturityTime);
+    FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::UnderlyingContractPriceRefMonth);
     FIELD_SET(*this, FIX::UnderlyingCouponPaymentDate);
     FIELD_SET(*this, FIX::UnderlyingRestructuringType);
@@ -122,6 +124,7 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::UnderlyingCurrencyCodeSource);
     FIELD_SET(*this, FIX::UnderlyingQty);
     FIELD_SET(*this, FIX::UnderlyingSettlementType);
+    FIELD_SET(*this, FIX::UnderlyingSettlDate);
     FIELD_SET(*this, FIX::UnderlyingCashAmount);
     FIELD_SET(*this, FIX::UnderlyingCashType);
     FIELD_SET(*this, FIX::UnderlyingPx);
@@ -1923,7 +1926,7 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::DerivativeInTheMoneyCondition);
     FIELD_SET(*this, FIX::DerivativeContraryInstructionEligibilityIndicator);
     FIELD_SET(*this, FIX::DerivativeExerciseStyle);
-    FIELD_SET(*this, FIX::DerivativeOptPayAmount);
+    FIELD_SET(*this, FIX::DerivativeOptPayoutAmount);
     FIELD_SET(*this, FIX::DerivativeTimeUnit);
     FIELD_SET(*this, FIX::DerivativeSecurityExchange);
     FIELD_SET(*this, FIX::DerivativePositionLimit);

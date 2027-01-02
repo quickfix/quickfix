@@ -6,6 +6,7 @@
 # correction may no longer be needed.
 module SpecCorrections
   LONG_VALUES = "Some values are longer than one character"
+  TRADE_TYPE = "FIX 5.0 SP2 uses TradeType for field 3006, and later versions call 418 BidTradeType"
   TRAILING_SPACE = "The value has a trailing space"
 
   CHANGES = [
@@ -13,6 +14,8 @@ module SpecCorrections
     { spec: "FIX41", field: "167", type: ["CHAR", "STRING"], reason: LONG_VALUES },
     { spec: "FIX42", field: "297", name: ["QuoteAckStatus", "QuoteStatus"],
       reason: "FIX 5.0 SP2 uses QuoteAckStatus for field 1865, and later versions call 297 QuoteStatus" },
+    { spec: "FIX42", field: "418", name: ["TradeType", "BidTradeType"], reason: TRADE_TYPE },
+    { spec: "FIX43", field: "418", name: ["TradeType", "BidTradeType"], reason: TRADE_TYPE },
     { spec: "FIX44", field: "139", type: ["CHAR", "STRING"], reason: LONG_VALUES },
     { spec: "FIX44", field: "532", type: ["CHAR", "STRING"], reason: LONG_VALUES },
     { spec: "FIX50", field: "276", value: "f ", enum: ["f ", "f"], reason: TRAILING_SPACE },

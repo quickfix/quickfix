@@ -145,6 +145,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::MaturityMonthYear);
     FIELD_SET(*this, FIX::MaturityDate);
     FIELD_SET(*this, FIX::MaturityTime);
+    FIELD_SET(*this, FIX::MaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::MaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::SettleOnOpenFlag);
     FIELD_SET(*this, FIX::InstrmtAssignmentMethod);
     FIELD_SET(*this, FIX::SecurityStatus);
@@ -1915,6 +1917,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::UnderlyingMaturityMonthYear);
     FIELD_SET(*this, FIX::UnderlyingMaturityDate);
     FIELD_SET(*this, FIX::UnderlyingMaturityTime);
+    FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::UnderlyingContractPriceRefMonth);
     FIELD_SET(*this, FIX::UnderlyingCouponPaymentDate);
     FIELD_SET(*this, FIX::UnderlyingRestructuringType);
@@ -1981,6 +1985,7 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::UnderlyingCurrencyCodeSource);
     FIELD_SET(*this, FIX::UnderlyingQty);
     FIELD_SET(*this, FIX::UnderlyingSettlementType);
+    FIELD_SET(*this, FIX::UnderlyingSettlDate);
     FIELD_SET(*this, FIX::UnderlyingCashAmount);
     FIELD_SET(*this, FIX::UnderlyingCashType);
     FIELD_SET(*this, FIX::UnderlyingPx);
