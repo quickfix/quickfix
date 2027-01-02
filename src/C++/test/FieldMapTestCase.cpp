@@ -171,4 +171,29 @@ TEST_CASE("FieldMapTests") {
     auto endSeqNo = fieldMap.getFieldOptional<FIX::EndSeqNo>();
     CHECK(!endSeqNo.has_value());
   }
+
+  SECTION("getValidField_validValue_fieldReturned") {
+    FieldMap fieldMap;
+    fieldMap.setField(FIX::HeartBtInt(30));
+    fieldMap.setField(FIX::ResetSeqNumFlag(true));
+    fieldMap.setField(FIELD::Price, "1.5");
+    CHECK(30 == fieldMap.getValidField<FIX::HeartBtInt>());
+    CHECK(fieldMap.getValidField<FIX::ResetSeqNumFlag>());
+    CHECK("1.5" == fieldMap.getValidField<FIX::Price>().getString());
+  }
+
+  SECTION("getValidField_invalidValue_throwsIncorrectDataFormat") {
+    FieldMap fieldMap;
+    fieldMap.setField(FIELD::HeartBtInt, GENERATE("abc", "", "1.5"));
+    fieldMap.setField(FIELD::ResetSeqNumFlag, "maybe");
+    fieldMap.setField(FIELD::TransactTime, "yesterday");
+    CHECK_THROWS_AS(fieldMap.getValidField<FIX::HeartBtInt>(), IncorrectDataFormat);
+    CHECK_THROWS_AS(fieldMap.getValidField<FIX::ResetSeqNumFlag>(), IncorrectDataFormat);
+    CHECK_THROWS_AS(fieldMap.getValidField<FIX::TransactTime>(), IncorrectDataFormat);
+  }
+
+  SECTION("getValidField_missingField_throwsFieldNotFound") {
+    FieldMap fieldMap;
+    CHECK_THROWS_AS(fieldMap.getValidField<FIX::HeartBtInt>(), FieldNotFound);
+  }
 }

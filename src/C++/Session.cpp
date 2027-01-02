@@ -202,6 +202,11 @@ void Session::nextLogon(const Message &logon, const UtcTimeStamp &now) {
 
   ResetSeqNumFlag resetSeqNumFlag(false);
   logon.getFieldIfSet(resetSeqNumFlag);
+
+  // Get the field before the logon changes any state, because an invalid logon must not reset the sequence numbers
+  const bool isLogonRequest = !m_state.initiate() || (resetSeqNumFlag && !m_state.sentReset());
+  const HeartBtInt &heartBtInt = isLogonRequest ? logon.getValidField<HeartBtInt>() : m_state.heartBtInt();
+
   m_state.receivedReset(resetSeqNumFlag);
 
   if (m_state.receivedReset()) {
@@ -242,8 +247,8 @@ void Session::nextLogon(const Message &logon, const UtcTimeStamp &now) {
     }
   }
 
-  if (!m_state.initiate() || (m_state.receivedReset() && !m_state.sentReset())) {
-    logon.getFieldIfSet(m_state.heartBtInt());
+  if (isLogonRequest) {
+    m_state.heartBtInt(heartBtInt);
     m_state.onEvent("Received logon request");
     generateLogon(logon);
     m_state.onEvent("Responding to logon request");
