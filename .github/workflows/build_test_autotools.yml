@@ -16,8 +16,6 @@ jobs:
               include:
                 - runner: ubuntu-latest
                   compiler-settings: CXX=clang++ CC=clang
-                - runner: macos-latest
-                  compiler-settings: CXX=g++ CC=gcc
       steps:
       - name: Install dependencies
         uses: actions/setup-python@v7

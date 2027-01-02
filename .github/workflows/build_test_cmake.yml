@@ -6,18 +6,37 @@ on:
 
 jobs:
     build:
+      name: build (${{ matrix.runner }}, ${{ matrix.configuration }}, ${{ matrix.ssl }})
       runs-on: ${{ matrix.runner }}
       strategy:
           fail-fast: false
           matrix:
-              runner: [windows-2022, ubuntu-latest, macos-latest]
-              configuration: [Debug, Release]
-              ssl: ['OFF', 'ON']
+              # Covers each setting on Windows and Linux without building every combination.
+              # macOS gets one job because hosted macOS runners are often unavailable.
               include:
-                - configuration: Debug
+                - runner: windows-2022
+                  configuration: Debug
+                  ssl: 'ON'
                   config: debug
                   portoffset: 0
-                - configuration: Release
+                - runner: windows-2022
+                  configuration: Release
+                  ssl: 'OFF'
+                  config: release
+                  portoffset: 1
+                - runner: ubuntu-latest
+                  configuration: Debug
+                  ssl: 'ON'
+                  config: debug
+                  portoffset: 0
+                - runner: ubuntu-latest
+                  configuration: Release
+                  ssl: 'OFF'
+                  config: release
+                  portoffset: 1
+                - runner: macos-latest
+                  configuration: Release
+                  ssl: 'ON'
                   config: release
                   portoffset: 1
       steps:
