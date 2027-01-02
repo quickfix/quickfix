@@ -9,6 +9,7 @@
 # Then run this script, generate.sh and the swig.sh scripts in src.
 require "rexml/document"
 require "rexml/xpath"
+require_relative "SharedValues"
 require_relative "SpecCorrections"
 
 class String
@@ -46,6 +47,7 @@ class DataDictionary
       raise "Latest/FixRepository.xml must contain FIX Latest only"
     end
     puts "FIX 5.0 SP2 is #{latest[0][0]}"
+    @sharedValues = SharedValues.new((unified + latest).map { |_, fixElement| fixElement })
 
     unified.each { |version, inputFixElement| processSpec(version, inputFixElement) }
     processSpec("FIX.5.0SP2", latest[0][1])
@@ -83,6 +85,7 @@ class DataDictionary
     end
 
     SpecCorrections.apply(spec, outputFixElement)
+    @sharedValues.apply(inputFixElement, outputFixElement)
 
     format = OrderedAttributes.new(indentation = 1, true)
     puts " -> #{file.path}"

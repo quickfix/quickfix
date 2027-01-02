@@ -308,7 +308,7 @@ class Processor
         @generators.each { |generator|
           generator.fields(name, number, type, values)
         }
-        fixTTFields[name] = name
+        fixTTFields[name] = type
       }
     end
 
@@ -325,11 +325,16 @@ class Processor
         end
       end
 
-      if (!fixTTFields.has_key?(name))
-        @generators.each { |generator|
-          generator.fields(name, number, type, values)
-        }
+      # Values.h defines the BeginString constants
+      if (number == "8")
+        values = Hash.new
       end
+
+      # FIXT 1.1 decides the type of a field, but later versions can add values
+      type = fixTTFields.fetch(name, type)
+      @generators.each { |generator|
+        generator.fields(name, number, type, values)
+      }
     }
 
     @generators.each { |generator|

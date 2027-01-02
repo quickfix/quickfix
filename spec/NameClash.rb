@@ -6,10 +6,20 @@ module NameClash
   # constant has the value that was read last.
   KNOWN = [
     "BenchmarkCurveName_EURIBOR",
+    "DerivativeInstrumentPartyRole_GIVEUP_CLEARING_FIRM",
+    "InstrumentPartyRole_GIVEUP_CLEARING_FIRM",
+    "LegBenchmarkCurveName_EURIBOR",
+    "Nested2PartyRole_GIVEUP_CLEARING_FIRM",
+    "Nested3PartyRole_GIVEUP_CLEARING_FIRM",
+    "Nested4PartyRole_GIVEUP_CLEARING_FIRM",
+    "NestedPartyRole_GIVEUP_CLEARING_FIRM",
     "PartyRole_GIVEUP_CLEARING_FIRM",
+    "RootPartyRole_GIVEUP_CLEARING_FIRM",
+    "SettlPartyRole_GIVEUP_CLEARING_FIRM",
     "TradeReportTransType_CANCEL",
     "TradeReportTransType_NEW",
     "TradeReportTransType_REPLACE",
+    "TrdRepPartyRole_GIVEUP_CLEARING_FIRM",
     "YieldType_YIELD_VALUE_OF32NDS"
   ]
 

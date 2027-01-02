@@ -223,11 +223,36 @@
    <value enum='7' description='FIX50' />
    <value enum='8' description='FIX50_SP1' />
    <value enum='9' description='FIX50_SP2' />
+   <value enum='10' description='FIX_LATEST' />
   </field>
   <field number='1129' name='CstmApplVerID' type='STRING' />
-  <field number='1130' name='RefApplVerID' type='STRING' />
+  <field number='1130' name='RefApplVerID' type='STRING'>
+   <value enum='0' description='FIX27' />
+   <value enum='1' description='FIX30' />
+   <value enum='2' description='FIX40' />
+   <value enum='3' description='FIX41' />
+   <value enum='4' description='FIX42' />
+   <value enum='5' description='FIX43' />
+   <value enum='6' description='FIX44' />
+   <value enum='7' description='FIX50' />
+   <value enum='8' description='FIX50_SP1' />
+   <value enum='9' description='FIX50_SP2' />
+   <value enum='10' description='FIX_LATEST' />
+  </field>
   <field number='1131' name='RefCstmApplVerID' type='STRING' />
-  <field number='1137' name='DefaultApplVerID' type='STRING' />
+  <field number='1137' name='DefaultApplVerID' type='STRING'>
+   <value enum='0' description='FIX27' />
+   <value enum='1' description='FIX30' />
+   <value enum='2' description='FIX40' />
+   <value enum='3' description='FIX41' />
+   <value enum='4' description='FIX42' />
+   <value enum='5' description='FIX43' />
+   <value enum='6' description='FIX44' />
+   <value enum='7' description='FIX50' />
+   <value enum='8' description='FIX50_SP1' />
+   <value enum='9' description='FIX50_SP2' />
+   <value enum='10' description='FIX_LATEST' />
+  </field>
   <field number='1156' name='ApplExtID' type='INT' />
   <field number='1400' name='EncryptedPasswordMethod' type='INT' />
   <field number='1401' name='EncryptedPasswordLen' type='LENGTH' />
