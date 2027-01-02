@@ -1283,7 +1283,7 @@
    <field name='ForexReq' required='N' />
    <field name='NumBidders' required='N' />
    <field name='TradeDate' required='N' />
-   <field name='TradeType' required='Y' />
+   <field name='BidTradeType' required='Y' />
    <field name='BasisPxType' required='Y' />
    <field name='StrikeTime' required='N' />
    <field name='Text' required='N' />
@@ -3533,7 +3533,7 @@
    <value enum='1' description='NET' />
   </field>
   <field number='417' name='NumBidders' type='INT' />
-  <field number='418' name='TradeType' type='CHAR'>
+  <field number='418' name='BidTradeType' type='CHAR'>
    <value enum='G' description='VWAP_GUARANTEE' />
    <value enum='A' description='AGENCY' />
    <value enum='J' description='GUARANTEED_CLOSE' />

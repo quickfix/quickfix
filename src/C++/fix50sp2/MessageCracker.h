@@ -129,20 +129,20 @@ namespace FIX50SP2
   class MarketDefinitionRequest; 
   class MarketDefinition; 
   class MarketDefinitionUpdateReport; 
-  class UserNotification; 
-  class OrderMassActionReport; 
-  class OrderMassActionRequest; 
   class ApplicationMessageRequest; 
   class ApplicationMessageRequestAck; 
   class ApplicationMessageReport; 
+  class OrderMassActionReport; 
+  class OrderMassActionRequest; 
+  class UserNotification; 
   class StreamAssignmentRequest; 
   class StreamAssignmentReport; 
   class StreamAssignmentReportACK; 
+  class PartyDetailsListRequest; 
+  class PartyDetailsListReport; 
   class MarginRequirementInquiry; 
   class MarginRequirementInquiryAck; 
   class MarginRequirementReport; 
-  class PartyDetailsListRequest; 
-  class PartyDetailsListReport; 
   class PartyDetailsListUpdateReport; 
   class PartyRiskLimitsRequest; 
   class PartyRiskLimitsReport; 
@@ -185,7 +185,28 @@ namespace FIX50SP2
   class PayManagementReport; 
   class PayManagementReportAck; 
   class PayManagementRequest; 
-  class PayManagementRequestAck;
+  class PayManagementRequestAck; 
+  class SettlementStatusRequest; 
+  class SettlementStatusRequestAck; 
+  class SettlementStatusReport; 
+  class SettlementStatusReportAck; 
+  class SecurityRiskMetricsReport; 
+  class AlgoCertificateRequest; 
+  class AlgoCertificateRequestAck; 
+  class AlgoCertificateReport; 
+  class AlgoCertificateReportAck; 
+  class TestSuiteDefinitionRequest; 
+  class TestSuiteDefinitionRequestAck; 
+  class TestActionRequest; 
+  class TestActionRequestAck; 
+  class TestActionReport; 
+  class MarketDataAck; 
+  class SecurityStatusAck; 
+  class TradingSessionStatusAck; 
+  class ParameterSetRequest; 
+  class ParameterSetRequestAck; 
+  class ParameterSetReport; 
+  class ParameterSetReportAck;
 
   class MessageCracker
   {
@@ -393,17 +414,17 @@ namespace FIX50SP2
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const MarketDefinitionUpdateReport&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
-  virtual void onMessage( const UserNotification&, const FIX::SessionID& ) 
-    { throw FIX::UnsupportedMessageType(); }
-  virtual void onMessage( const OrderMassActionReport&, const FIX::SessionID& ) 
-    { throw FIX::UnsupportedMessageType(); }
-  virtual void onMessage( const OrderMassActionRequest&, const FIX::SessionID& ) 
-    { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const ApplicationMessageRequest&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const ApplicationMessageRequestAck&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const ApplicationMessageReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const OrderMassActionReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const OrderMassActionRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const UserNotification&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const StreamAssignmentRequest&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
@@ -411,15 +432,15 @@ namespace FIX50SP2
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const StreamAssignmentReportACK&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const PartyDetailsListRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const PartyDetailsListReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const MarginRequirementInquiry&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const MarginRequirementInquiryAck&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const MarginRequirementReport&, const FIX::SessionID& ) 
-    { throw FIX::UnsupportedMessageType(); }
-  virtual void onMessage( const PartyDetailsListRequest&, const FIX::SessionID& ) 
-    { throw FIX::UnsupportedMessageType(); }
-  virtual void onMessage( const PartyDetailsListReport&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const PartyDetailsListUpdateReport&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
@@ -506,6 +527,48 @@ namespace FIX50SP2
   virtual void onMessage( const PayManagementRequest&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( const PayManagementRequestAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const SettlementStatusRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const SettlementStatusRequestAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const SettlementStatusReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const SettlementStatusReportAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const SecurityRiskMetricsReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const AlgoCertificateRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const AlgoCertificateRequestAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const AlgoCertificateReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const AlgoCertificateReportAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const TestSuiteDefinitionRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const TestSuiteDefinitionRequestAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const TestActionRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const TestActionRequestAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const TestActionReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const MarketDataAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const SecurityStatusAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const TradingSessionStatusAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const ParameterSetRequest&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const ParameterSetRequestAck&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const ParameterSetReport&, const FIX::SessionID& ) 
+    { throw FIX::UnsupportedMessageType(); }
+  virtual void onMessage( const ParameterSetReportAck&, const FIX::SessionID& ) 
     { throw FIX::UnsupportedMessageType(); }
   virtual void onMessage( IOI&, const FIX::SessionID& ) {} 
  virtual void onMessage( Advertisement&, const FIX::SessionID& ) {} 
@@ -606,20 +669,20 @@ namespace FIX50SP2
  virtual void onMessage( MarketDefinitionRequest&, const FIX::SessionID& ) {} 
  virtual void onMessage( MarketDefinition&, const FIX::SessionID& ) {} 
  virtual void onMessage( MarketDefinitionUpdateReport&, const FIX::SessionID& ) {} 
- virtual void onMessage( UserNotification&, const FIX::SessionID& ) {} 
- virtual void onMessage( OrderMassActionReport&, const FIX::SessionID& ) {} 
- virtual void onMessage( OrderMassActionRequest&, const FIX::SessionID& ) {} 
  virtual void onMessage( ApplicationMessageRequest&, const FIX::SessionID& ) {} 
  virtual void onMessage( ApplicationMessageRequestAck&, const FIX::SessionID& ) {} 
  virtual void onMessage( ApplicationMessageReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( OrderMassActionReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( OrderMassActionRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( UserNotification&, const FIX::SessionID& ) {} 
  virtual void onMessage( StreamAssignmentRequest&, const FIX::SessionID& ) {} 
  virtual void onMessage( StreamAssignmentReport&, const FIX::SessionID& ) {} 
  virtual void onMessage( StreamAssignmentReportACK&, const FIX::SessionID& ) {} 
+ virtual void onMessage( PartyDetailsListRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( PartyDetailsListReport&, const FIX::SessionID& ) {} 
  virtual void onMessage( MarginRequirementInquiry&, const FIX::SessionID& ) {} 
  virtual void onMessage( MarginRequirementInquiryAck&, const FIX::SessionID& ) {} 
  virtual void onMessage( MarginRequirementReport&, const FIX::SessionID& ) {} 
- virtual void onMessage( PartyDetailsListRequest&, const FIX::SessionID& ) {} 
- virtual void onMessage( PartyDetailsListReport&, const FIX::SessionID& ) {} 
  virtual void onMessage( PartyDetailsListUpdateReport&, const FIX::SessionID& ) {} 
  virtual void onMessage( PartyRiskLimitsRequest&, const FIX::SessionID& ) {} 
  virtual void onMessage( PartyRiskLimitsReport&, const FIX::SessionID& ) {} 
@@ -663,6 +726,27 @@ namespace FIX50SP2
  virtual void onMessage( PayManagementReportAck&, const FIX::SessionID& ) {} 
  virtual void onMessage( PayManagementRequest&, const FIX::SessionID& ) {} 
  virtual void onMessage( PayManagementRequestAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( SettlementStatusRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( SettlementStatusRequestAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( SettlementStatusReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( SettlementStatusReportAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( SecurityRiskMetricsReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( AlgoCertificateRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( AlgoCertificateRequestAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( AlgoCertificateReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( AlgoCertificateReportAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( TestSuiteDefinitionRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( TestSuiteDefinitionRequestAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( TestActionRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( TestActionRequestAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( TestActionReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( MarketDataAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( SecurityStatusAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( TradingSessionStatusAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( ParameterSetRequest&, const FIX::SessionID& ) {} 
+ virtual void onMessage( ParameterSetRequestAck&, const FIX::SessionID& ) {} 
+ virtual void onMessage( ParameterSetReport&, const FIX::SessionID& ) {} 
+ virtual void onMessage( ParameterSetReportAck&, const FIX::SessionID& ) {} 
 
 public:
   void crack( const Message& message, 
@@ -969,15 +1053,6 @@ public:
     if( msgTypeValue == "BV" )
       return onMessage( (const MarketDefinitionUpdateReport&)message, sessionID );
     
-    if( msgTypeValue == "CB" )
-      return onMessage( (const UserNotification&)message, sessionID );
-    
-    if( msgTypeValue == "BZ" )
-      return onMessage( (const OrderMassActionReport&)message, sessionID );
-    
-    if( msgTypeValue == "CA" )
-      return onMessage( (const OrderMassActionRequest&)message, sessionID );
-    
     if( msgTypeValue == "BW" )
       return onMessage( (const ApplicationMessageRequest&)message, sessionID );
     
@@ -986,6 +1061,15 @@ public:
     
     if( msgTypeValue == "BY" )
       return onMessage( (const ApplicationMessageReport&)message, sessionID );
+    
+    if( msgTypeValue == "BZ" )
+      return onMessage( (const OrderMassActionReport&)message, sessionID );
+    
+    if( msgTypeValue == "CA" )
+      return onMessage( (const OrderMassActionRequest&)message, sessionID );
+    
+    if( msgTypeValue == "CB" )
+      return onMessage( (const UserNotification&)message, sessionID );
     
     if( msgTypeValue == "CC" )
       return onMessage( (const StreamAssignmentRequest&)message, sessionID );
@@ -996,6 +1080,12 @@ public:
     if( msgTypeValue == "CE" )
       return onMessage( (const StreamAssignmentReportACK&)message, sessionID );
     
+    if( msgTypeValue == "CF" )
+      return onMessage( (const PartyDetailsListRequest&)message, sessionID );
+    
+    if( msgTypeValue == "CG" )
+      return onMessage( (const PartyDetailsListReport&)message, sessionID );
+    
     if( msgTypeValue == "CH" )
       return onMessage( (const MarginRequirementInquiry&)message, sessionID );
     
@@ -1004,12 +1094,6 @@ public:
     
     if( msgTypeValue == "CJ" )
       return onMessage( (const MarginRequirementReport&)message, sessionID );
-    
-    if( msgTypeValue == "CF" )
-      return onMessage( (const PartyDetailsListRequest&)message, sessionID );
-    
-    if( msgTypeValue == "CG" )
-      return onMessage( (const PartyDetailsListReport&)message, sessionID );
     
     if( msgTypeValue == "CK" )
       return onMessage( (const PartyDetailsListUpdateReport&)message, sessionID );
@@ -1139,6 +1223,69 @@ public:
     
     if( msgTypeValue == "DZ" )
       return onMessage( (const PayManagementRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EC" )
+      return onMessage( (const SettlementStatusRequest&)message, sessionID );
+    
+    if( msgTypeValue == "ED" )
+      return onMessage( (const SettlementStatusRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EE" )
+      return onMessage( (const SettlementStatusReport&)message, sessionID );
+    
+    if( msgTypeValue == "EF" )
+      return onMessage( (const SettlementStatusReportAck&)message, sessionID );
+    
+    if( msgTypeValue == "EG" )
+      return onMessage( (const SecurityRiskMetricsReport&)message, sessionID );
+    
+    if( msgTypeValue == "EH" )
+      return onMessage( (const AlgoCertificateRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EI" )
+      return onMessage( (const AlgoCertificateRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EJ" )
+      return onMessage( (const AlgoCertificateReport&)message, sessionID );
+    
+    if( msgTypeValue == "EK" )
+      return onMessage( (const AlgoCertificateReportAck&)message, sessionID );
+    
+    if( msgTypeValue == "EL" )
+      return onMessage( (const TestSuiteDefinitionRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EM" )
+      return onMessage( (const TestSuiteDefinitionRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EN" )
+      return onMessage( (const TestActionRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EO" )
+      return onMessage( (const TestActionRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EP" )
+      return onMessage( (const TestActionReport&)message, sessionID );
+    
+    if( msgTypeValue == "EQ" )
+      return onMessage( (const MarketDataAck&)message, sessionID );
+    
+    if( msgTypeValue == "ER" )
+      return onMessage( (const SecurityStatusAck&)message, sessionID );
+    
+    if( msgTypeValue == "ES" )
+      return onMessage( (const TradingSessionStatusAck&)message, sessionID );
+    
+    if( msgTypeValue == "ET" )
+      return onMessage( (const ParameterSetRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EU" )
+      return onMessage( (const ParameterSetRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EV" )
+      return onMessage( (const ParameterSetReport&)message, sessionID );
+    
+    if( msgTypeValue == "EW" )
+      return onMessage( (const ParameterSetReportAck&)message, sessionID );
     
     return onMessage( message, sessionID );
   }
@@ -1447,15 +1594,6 @@ void crack( Message& message,
     if( msgTypeValue == "BV" )
       return onMessage( (MarketDefinitionUpdateReport&)message, sessionID );
     
-    if( msgTypeValue == "CB" )
-      return onMessage( (UserNotification&)message, sessionID );
-    
-    if( msgTypeValue == "BZ" )
-      return onMessage( (OrderMassActionReport&)message, sessionID );
-    
-    if( msgTypeValue == "CA" )
-      return onMessage( (OrderMassActionRequest&)message, sessionID );
-    
     if( msgTypeValue == "BW" )
       return onMessage( (ApplicationMessageRequest&)message, sessionID );
     
@@ -1464,6 +1602,15 @@ void crack( Message& message,
     
     if( msgTypeValue == "BY" )
       return onMessage( (ApplicationMessageReport&)message, sessionID );
+    
+    if( msgTypeValue == "BZ" )
+      return onMessage( (OrderMassActionReport&)message, sessionID );
+    
+    if( msgTypeValue == "CA" )
+      return onMessage( (OrderMassActionRequest&)message, sessionID );
+    
+    if( msgTypeValue == "CB" )
+      return onMessage( (UserNotification&)message, sessionID );
     
     if( msgTypeValue == "CC" )
       return onMessage( (StreamAssignmentRequest&)message, sessionID );
@@ -1474,6 +1621,12 @@ void crack( Message& message,
     if( msgTypeValue == "CE" )
       return onMessage( (StreamAssignmentReportACK&)message, sessionID );
     
+    if( msgTypeValue == "CF" )
+      return onMessage( (PartyDetailsListRequest&)message, sessionID );
+    
+    if( msgTypeValue == "CG" )
+      return onMessage( (PartyDetailsListReport&)message, sessionID );
+    
     if( msgTypeValue == "CH" )
       return onMessage( (MarginRequirementInquiry&)message, sessionID );
     
@@ -1482,12 +1635,6 @@ void crack( Message& message,
     
     if( msgTypeValue == "CJ" )
       return onMessage( (MarginRequirementReport&)message, sessionID );
-    
-    if( msgTypeValue == "CF" )
-      return onMessage( (PartyDetailsListRequest&)message, sessionID );
-    
-    if( msgTypeValue == "CG" )
-      return onMessage( (PartyDetailsListReport&)message, sessionID );
     
     if( msgTypeValue == "CK" )
       return onMessage( (PartyDetailsListUpdateReport&)message, sessionID );
@@ -1617,6 +1764,69 @@ void crack( Message& message,
     
     if( msgTypeValue == "DZ" )
       return onMessage( (PayManagementRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EC" )
+      return onMessage( (SettlementStatusRequest&)message, sessionID );
+    
+    if( msgTypeValue == "ED" )
+      return onMessage( (SettlementStatusRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EE" )
+      return onMessage( (SettlementStatusReport&)message, sessionID );
+    
+    if( msgTypeValue == "EF" )
+      return onMessage( (SettlementStatusReportAck&)message, sessionID );
+    
+    if( msgTypeValue == "EG" )
+      return onMessage( (SecurityRiskMetricsReport&)message, sessionID );
+    
+    if( msgTypeValue == "EH" )
+      return onMessage( (AlgoCertificateRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EI" )
+      return onMessage( (AlgoCertificateRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EJ" )
+      return onMessage( (AlgoCertificateReport&)message, sessionID );
+    
+    if( msgTypeValue == "EK" )
+      return onMessage( (AlgoCertificateReportAck&)message, sessionID );
+    
+    if( msgTypeValue == "EL" )
+      return onMessage( (TestSuiteDefinitionRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EM" )
+      return onMessage( (TestSuiteDefinitionRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EN" )
+      return onMessage( (TestActionRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EO" )
+      return onMessage( (TestActionRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EP" )
+      return onMessage( (TestActionReport&)message, sessionID );
+    
+    if( msgTypeValue == "EQ" )
+      return onMessage( (MarketDataAck&)message, sessionID );
+    
+    if( msgTypeValue == "ER" )
+      return onMessage( (SecurityStatusAck&)message, sessionID );
+    
+    if( msgTypeValue == "ES" )
+      return onMessage( (TradingSessionStatusAck&)message, sessionID );
+    
+    if( msgTypeValue == "ET" )
+      return onMessage( (ParameterSetRequest&)message, sessionID );
+    
+    if( msgTypeValue == "EU" )
+      return onMessage( (ParameterSetRequestAck&)message, sessionID );
+    
+    if( msgTypeValue == "EV" )
+      return onMessage( (ParameterSetReport&)message, sessionID );
+    
+    if( msgTypeValue == "EW" )
+      return onMessage( (ParameterSetReportAck&)message, sessionID );
     
     return onMessage( message, sessionID );
   }

@@ -43234,6 +43234,24 @@ _wrap_MsgType_StreamAssignmentReportACK_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_MsgType_PartyDetailsListRequest_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_PartyDetailsListRequest);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_PartyDetailsListReport_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_PartyDetailsListReport);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_MsgType_MarginRequirementInquiry_get(VALUE self) {
   VALUE _val;
   
@@ -43256,24 +43274,6 @@ _wrap_MsgType_MarginRequirementReport_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_FromCharPtr(FIX::MsgType_MarginRequirementReport);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MsgType_PartyDetailsListRequest_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::MsgType_PartyDetailsListRequest);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MsgType_PartyDetailsListReport_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::MsgType_PartyDetailsListReport);
   return _val;
 }
 
@@ -43661,6 +43661,195 @@ _wrap_MsgType_PayManagementRequestAck_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_FromCharPtr(FIX::MsgType_PayManagementRequestAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_SettlementStatusRequest_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_SettlementStatusRequest);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_SettlementStatusRequestAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_SettlementStatusRequestAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_SettlementStatusReport_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_SettlementStatusReport);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_SettlementStatusReportAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_SettlementStatusReportAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_SecurityRiskMetricsReport_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_SecurityRiskMetricsReport);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_AlgoCertificateRequest_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_AlgoCertificateRequest);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_AlgoCertificateRequestAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_AlgoCertificateRequestAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_AlgoCertificateReport_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_AlgoCertificateReport);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_AlgoCertificateReportAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_AlgoCertificateReportAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_TestSuiteDefinitionRequest_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_TestSuiteDefinitionRequest);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_TestSuiteDefinitionRequestAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_TestSuiteDefinitionRequestAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_TestActionRequest_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_TestActionRequest);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_TestActionRequestAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_TestActionRequestAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_TestActionReport_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_TestActionReport);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_MarketDataAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_MarketDataAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_SecurityStatusAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_SecurityStatusAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_TradingSessionStatusAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_TradingSessionStatusAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_ParameterSetRequest_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_ParameterSetRequest);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_ParameterSetRequestAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_ParameterSetRequestAck);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_ParameterSetReport_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_ParameterSetReport);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MsgType_ParameterSetReportAck_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::MsgType_ParameterSetReportAck);
   return _val;
 }
 
@@ -45628,6 +45817,15 @@ _wrap_OrdType_STOP_LIMIT_ON_BID_OR_OFFER_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_OrdType_MARKET_WITHIN_PRICE_BAND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::OrdType_MARKET_WITHIN_PRICE_BAND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_Rule80A_AGENCY_SINGLE_ORDER_get(VALUE self) {
   VALUE _val;
   
@@ -47225,6 +47423,51 @@ _wrap_OrdRejReason_EXCEEDED_CS01_LIMIT_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::OrdRejReason_EXCEEDED_CS01_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrdRejReason_LAST_LOOK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrdRejReason_LAST_LOOK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrdRejReason_LAST_LOOK_LATENCY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrdRejReason_LAST_LOOK_LATENCY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrdRejReason_UNAVAILABLE_PRICE_LIQUIDITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrdRejReason_UNAVAILABLE_PRICE_LIQUIDITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrdRejReason_INVALID_MISSING_ENTITLEMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrdRejReason_INVALID_MISSING_ENTITLEMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrdRejReason_MIN_MAX_SIZE_EXCEEDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrdRejReason_MIN_MAX_SIZE_EXCEEDED));
   return _val;
 }
 
@@ -50992,6 +51235,15 @@ _wrap_MDEntryType_PREVIOUS_CLOSING_PRICE_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_MDEntryType_CORPORATE_ACTION_REFERENCE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::MDEntryType_CORPORATE_ACTION_REFERENCE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_MDEntryType_THRESHOLD_LIMIT_PRICE_BANDING_get(VALUE self) {
   VALUE _val;
   
@@ -53404,6 +53656,33 @@ _wrap_QuoteRejectReason_EXCEEDED_CS01_LIMIT_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_QuoteRejectReason_UNAVAILABLE_PRICE_LIQUIDITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRejectReason_UNAVAILABLE_PRICE_LIQUIDITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteRejectReason_INVALID_MISSING_ENTITLEMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRejectReason_INVALID_MISSING_ENTITLEMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteRejectReason_UNKNOWN_ACCOUNTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRejectReason_UNKNOWN_ACCOUNTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_QuoteResponseLevel_NO_ACKNOWLEDGEMENT_get(VALUE self) {
   VALUE _val;
   
@@ -53845,6 +54124,15 @@ _wrap_SecurityTradingStatus_CROSS_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_SecurityTradingStatus_RESUMED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingStatus_RESUMED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_SecurityTradingStatus_POST_CLOSE_get(VALUE self) {
   VALUE _val;
   
@@ -53858,6 +54146,33 @@ _wrap_SecurityTradingStatus_NO_CANCEL_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingStatus_NO_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityTradingStatus_OUTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingStatus_OUTAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityTradingStatus_PARTIAL_OUTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingStatus_PARTIAL_OUTAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityTradingStatus_DELAYED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingStatus_DELAYED));
   return _val;
 }
 
@@ -54173,6 +54488,33 @@ _wrap_TradSesStatus_UNKNOWN_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::TradSesStatus_UNKNOWN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradSesStatus_OUTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradSesStatus_OUTAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradSesStatus_PARTIAL_OUTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradSesStatus_PARTIAL_OUTAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradSesStatus_DELAYED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradSesStatus_DELAYED));
   return _val;
 }
 
@@ -54862,37 +55204,37 @@ _wrap_IncTaxInd_GROSS_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_TradeType_AGENCY_get(VALUE self) {
+_wrap_BidTradeType_AGENCY_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_char(static_cast< char >(FIX::TradeType_AGENCY));
+  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_AGENCY));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TradeType_VWAP_GUARANTEE_get(VALUE self) {
+_wrap_BidTradeType_VWAP_GUARANTEE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_char(static_cast< char >(FIX::TradeType_VWAP_GUARANTEE));
+  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_VWAP_GUARANTEE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TradeType_GUARANTEED_CLOSE_get(VALUE self) {
+_wrap_BidTradeType_GUARANTEED_CLOSE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_char(static_cast< char >(FIX::TradeType_GUARANTEED_CLOSE));
+  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_GUARANTEED_CLOSE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TradeType_RISK_TRADE_get(VALUE self) {
+_wrap_BidTradeType_RISK_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_char(static_cast< char >(FIX::TradeType_RISK_TRADE));
+  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_RISK_TRADE));
   return _val;
 }
 
@@ -56257,10 +56599,10 @@ _wrap_BenchmarkCurveName_BKBM_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_BenchmarkCurveName_CD19_D_get(VALUE self) {
+_wrap_BenchmarkCurveName_CD91_D_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_FromCharPtr(FIX::BenchmarkCurveName_CD19_D);
+  _val = SWIG_FromCharPtr(FIX::BenchmarkCurveName_CD91_D);
   return _val;
 }
 
@@ -56423,6 +56765,15 @@ _wrap_BenchmarkCurveName_TONAR_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_FromCharPtr(FIX::BenchmarkCurveName_TONAR);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_BenchmarkCurveName_OBFR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::BenchmarkCurveName_OBFR);
   return _val;
 }
 
@@ -57949,6 +58300,15 @@ _wrap_PartyIDSource_MASTER_SPSAID_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_PartyIDSource_KOREA_SHORT_SELLING_REGISTRATION_NUMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::PartyIDSource_KOREA_SHORT_SELLING_REGISTRATION_NUMBER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_PartyRole_CORRESPONDANT_CLEARING_FIRM_get(VALUE self) {
   VALUE _val;
   
@@ -59069,6 +59429,51 @@ _wrap_PartyRole_CONTRA_INVESTMENT_DECISION_MAKER_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::PartyRole_CONTRA_INVESTMENT_DECISION_MAKER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRole_AUTHORIZING_PERSON_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRole_AUTHORIZING_PERSON));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRole_PRIMARY_PLACE_OF_LISTING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRole_PRIMARY_PLACE_OF_LISTING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRole_SECONDARY_PLACE_OF_LISTING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRole_SECONDARY_PLACE_OF_LISTING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRole_ALGORITHM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRole_ALGORITHM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRole_UNDERWRITER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRole_UNDERWRITER));
   return _val;
 }
 
@@ -62674,6 +63079,24 @@ _wrap_TradingSessionSubID_GROUP_AUCTION_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_TradingSessionSubID_ORDER_INITIATED_AUCTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::TradingSessionSubID_ORDER_INITIATED_AUCTION);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradingSessionSubID_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::TradingSessionSubID_OTHER);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_AllocType_BUYSIDE_READY_TO_BOOK_get(VALUE self) {
   VALUE _val;
   
@@ -63232,6 +63655,42 @@ _wrap_QuoteRequestRejectReason_EXCEEDED_CS01_LIMIT_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_QuoteRequestRejectReason_UNAVAILABLE_PRICE_LIQUIDITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRequestRejectReason_UNAVAILABLE_PRICE_LIQUIDITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteRequestRejectReason_UNMET_REGULATORY_REQUIREMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRequestRejectReason_UNMET_REGULATORY_REQUIREMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteRequestRejectReason_UNKNOWN_ACCOUNTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRequestRejectReason_UNKNOWN_ACCOUNTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteRequestRejectReason_INVALID_MISSING_ENTITLEMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteRequestRejectReason_INVALID_MISSING_ENTITLEMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_SettlType_REGULAR_get(VALUE self) {
   VALUE _val;
   
@@ -63389,42 +63848,6 @@ _wrap_OpenCloseSettlFlag_THEORETICAL_PRICE_VALUE_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_char(static_cast< char >(FIX::OpenCloseSettlFlag_THEORETICAL_PRICE_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_BidTradeType_RISK_TRADE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_RISK_TRADE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_BidTradeType_VWAP_GUARANTEE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_VWAP_GUARANTEE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_BidTradeType_AGENCY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_AGENCY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_BidTradeType_GUARANTEED_CLOSE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::BidTradeType_GUARANTEED_CLOSE));
   return _val;
 }
 
@@ -65725,10 +66148,28 @@ _wrap_TrdRegTimestampType_TRADE_MODIFICATION_TIME_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegTimestampType_REFERENCE_TIME_FOR_NBBO_get(VALUE self) {
+_wrap_TrdRegTimestampType_REFERENCE_TIME_FOR_BBO_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegTimestampType_REFERENCE_TIME_FOR_NBBO));
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegTimestampType_REFERENCE_TIME_FOR_BBO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegTimestampType_AFFIRMED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegTimestampType_AFFIRMED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegTimestampType_UPDATE_TIME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegTimestampType_UPDATE_TIME));
   return _val;
 }
 
@@ -67120,6 +67561,42 @@ _wrap_PartySubIDType_LEGAL_REGISTRATION_COUNTRY_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_PartySubIDType_ALGORITHM_VERSION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartySubIDType_ALGORITHM_VERSION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartySubIDType_CERTIFICATE_REGISTRATION_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartySubIDType_CERTIFICATE_REGISTRATION_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartySubIDType_APPROVAL_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartySubIDType_APPROVAL_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartySubIDType_CUSTOMER_TYPE_INDICATOR_CODE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartySubIDType_CUSTOMER_TYPE_INDICATOR_CODE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_AllocIntermedReqType_PENDING_ACCEPT_get(VALUE self) {
   VALUE _val;
   
@@ -67970,6 +68447,33 @@ _wrap_TrdType_ROLL_TRADE_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::TrdType_ROLL_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdType_CLOSING_PRICE_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdType_CLOSING_PRICE_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdType_INTER_FUND_TRANSFER_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdType_INTER_FUND_TRANSFER_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdType_NET_ASSET_VALUE_CALCULATED_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdType_NET_ASSET_VALUE_CALCULATED_TRADE));
   return _val;
 }
 
@@ -69397,6 +69901,24 @@ _wrap_EventType_TRD_CNTNTN_EFCTV_DT_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_EventType_FRONT_MONTH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EventType_FRONT_MONTH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EventType_LEAD_MONTH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EventType_LEAD_MONTH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_InstrAttribType_FLAT_get(VALUE self) {
   VALUE _val;
   
@@ -69770,6 +70292,24 @@ _wrap_InstrAttribType_AVERAGE_DAILY_NUMBER_TRADES_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::InstrAttribType_AVERAGE_DAILY_NUMBER_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InstrAttribType_PRIMARY_ISSUANCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InstrAttribType_PRIMARY_ISSUANCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InstrAttribType_SECONDARY_ISSUANCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InstrAttribType_SECONDARY_ISSUANCE));
   return _val;
 }
 
@@ -71278,6 +71818,33 @@ _wrap_UnderlyingSettlementType_T_PLUS4_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_UnderlyingSettlementType_S_MINUS0_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingSettlementType_S_MINUS0));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_UnderlyingSettlementType_S_MINUS1_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingSettlementType_S_MINUS1));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_UnderlyingSettlementType_S_MINUS2_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingSettlementType_S_MINUS2));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_SecurityUpdateAction_ADD_get(VALUE self) {
   VALUE _val;
   
@@ -71548,6 +72115,24 @@ _wrap_TimeUnit_QUARTER_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_TimeUnit_END_OF_MONTH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::TimeUnit_END_OF_MONTH);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TimeUnit_FLEXIBLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::TimeUnit_FLEXIBLE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_AllocMethod_AUTOMATIC_get(VALUE self) {
   VALUE _val;
   
@@ -71705,6 +72290,15 @@ _wrap_MDOriginType_HYBRID_MARKET_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::MDOriginType_HYBRID_MARKET));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDOriginType_OTHER_MARKET_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDOriginType_OTHER_MARKET));
   return _val;
 }
 
@@ -72974,6 +73568,15 @@ _wrap_DealingCapacity_RISKLESS_PRINCIPAL_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_char(static_cast< char >(FIX::DealingCapacity_RISKLESS_PRINCIPAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_DealingCapacity_CROSS_AS_PRINCIPAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::DealingCapacity_CROSS_AS_PRINCIPAL));
   return _val;
 }
 
@@ -74905,6 +75508,24 @@ _wrap_SecurityTradingEvent_CORPORATE_ACTION_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_SecurityTradingEvent_RESTATEMENT_OF_SECURITY_TRADING_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingEvent_RESTATEMENT_OF_SECURITY_TRADING_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityTradingEvent_OUTAGE_RESOLVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityTradingEvent_OUTAGE_RESOLVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_StatsType_EXCHANGE_LAST_get(VALUE self) {
   VALUE _val;
   
@@ -75377,6 +75998,33 @@ _wrap_TradSesEvent_CHANGE_OF_TRADING_STATUS_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::TradSesEvent_CHANGE_OF_TRADING_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradSesEvent_CHANGE_OF_SESSION_TIME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradSesEvent_CHANGE_OF_SESSION_TIME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradSesEvent_RESTATEMENT_OF_TRADING_SESSION_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradSesEvent_RESTATEMENT_OF_TRADING_SESSION_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradSesEvent_OUTAGE_RESOLVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradSesEvent_OUTAGE_RESOLVED));
   return _val;
 }
 
@@ -76097,6 +76745,15 @@ _wrap_HaltReasonInt_EQUIPMENT_CHANGEOVER_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::HaltReasonInt_EQUIPMENT_CHANGEOVER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_HaltReasonInt_OUTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::HaltReasonInt_OUTAGE));
   return _val;
 }
 
@@ -77506,6 +78163,1005 @@ _wrap_StreamAsgnAckType_ASSIGNMENT_REJECTED_get(VALUE self) {
 
 
 SWIGINTERN VALUE
+_wrap_RequestResult_VALID_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_VALID_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RequestResult_INVALID_OR_UNSUPPORTED_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_INVALID_OR_UNSUPPORTED_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RequestResult_NO_DATA_FOUND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_NO_DATA_FOUND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RequestResult_NOT_AUTHORIZED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_NOT_AUTHORIZED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RequestResult_DATA_TEMPORARILY_UNAVAILABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_DATA_TEMPORARILY_UNAVAILABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RequestResult_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_IS_ALSO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_IS_ALSO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_CLEARS_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CLEARS_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_CLEARS_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CLEARS_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_TRADES_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_TRADES_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_TRADES_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_TRADES_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_SPONSORS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SPONSORS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_SPONSORED_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SPONSORED_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_PROVIDES_GUARANTEE_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_GUARANTEE_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_IS_GUARANTEED_BY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_IS_GUARANTEED_BY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_MEMBER_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_MEMBER_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_HAS_MEMBERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_HAS_MEMBERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_PROVIDES_MARKETPLACE_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_MARKETPLACE_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_PARTICIPANT_OF_MARKETPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PARTICIPANT_OF_MARKETPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_CARRIES_POSITIONS_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CARRIES_POSITIONS_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_POSTS_TRADES_TO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_POSTS_TRADES_TO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_ENTERS_TRADES_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_ENTERS_TRADES_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_ENTERS_TRADES_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_ENTERS_TRADES_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_PROVIDES_QUOTES_TO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_QUOTES_TO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_REQUESTS_QUOTES_FROM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_REQUESTS_QUOTES_FROM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_INVESTS_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_INVESTS_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_INVESTS_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_INVESTS_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_BROKERS_TRADES_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_BROKERS_TRADES_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_BROKERS_TRADES_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_BROKERS_TRADES_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_PROVIDES_TRADING_SERVICES_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_TRADING_SERVICES_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_USES_TRADING_SERVICES_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_USES_TRADING_SERVICES_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_APPROVES_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_APPROVES_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_APPROVED_BY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_APPROVED_BY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_PARENT_FIRM_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PARENT_FIRM_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_SUBSIDIARY_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SUBSIDIARY_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_REGULATORY_OWNER_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_REGULATORY_OWNER_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_OWNED_BY_REGULATORY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_OWNED_BY_REGULATORY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_CONTROLS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CONTROLS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_IS_CONTROLLED_BY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_IS_CONTROLLED_BY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_LEGAL_OWNER_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_LEGAL_OWNER_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_OWNED_BY_LEGAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_OWNED_BY_LEGAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_BENEFICIAL_OWNER_OF_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_BENEFICIAL_OWNER_OF));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_OWNED_BY_BENEFICIAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_OWNED_BY_BENEFICIAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_SETTLES_FOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SETTLES_FOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRelationship_SETTLES_THROUGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SETTLES_THROUGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdAckStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdAckStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdAckStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdAckStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdAckStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdAckStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_CREDIT_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CREDIT_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_GROSS_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_GROSS_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_NET_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_NET_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_EXPOSURE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_EXPOSURE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_LONG_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_LONG_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_SHORT_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_SHORT_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_CASH_MARGIN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CASH_MARGIN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_ADDITIONAL_MARGIN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_ADDITIONAL_MARGIN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_TOTAL_MARGIN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_TOTAL_MARGIN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_LIMIT_CONSUMED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_LIMIT_CONSUMED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_CLIP_SIZE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CLIP_SIZE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_MAX_NOTIONAL_ORDER_SIZE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_MAX_NOTIONAL_ORDER_SIZE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_DV01_PV01_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_DV01_PV01_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_CS01_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CS01_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InstrumentScopeOperator_INCLUDE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InstrumentScopeOperator_INCLUDE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InstrumentScopeOperator_EXCLUDE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InstrumentScopeOperator_EXCLUDE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SwapSubClass_AMORTIZING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::SwapSubClass_AMORTIZING);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SwapSubClass_COMPOUNDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::SwapSubClass_COMPOUNDING);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_FEE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_FEE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_CREDIT_CONTROLS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_CREDIT_CONTROLS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_MARGIN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_MARGIN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_MARKET_DATA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_MARKET_DATA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_ACCOUNT_SELECTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_ACCOUNT_SELECTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_DELIVERY_PROCESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_DELIVERY_PROCESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityClassificationReason_SECTOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_SECTOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_OPTIONS_SETTLEMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_OPTIONS_SETTLEMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_PENDING_EROSION_ADJUSTMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_PENDING_EROSION_ADJUSTMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_FINAL_EROSION_ADJUSTMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_FINAL_EROSION_ADJUSTMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_TEAR_UP_COUPON_AMOUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_TEAR_UP_COUPON_AMOUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_PRICE_ALIGNMENT_INTEREST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_PRICE_ALIGNMENT_INTEREST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_DELIVERY_INVOICE_CHARGES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_DELIVERY_INVOICE_CHARGES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PosAmtReason_DELIVERY_STORAGE_CHARGES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_DELIVERY_STORAGE_CHARGES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleAction_QUEUE_INBOUND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_QUEUE_INBOUND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleAction_QUEUE_OUTBOUND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_QUEUE_OUTBOUND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleAction_REJECT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_REJECT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleAction_DISCONNECT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_DISCONNECT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleAction_WARNING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_WARNING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleType_INBOUND_RATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleType_INBOUND_RATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ThrottleType_OUTSTANDING_REQUESTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleType_OUTSTANDING_REQUESTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
 _wrap_StreamAsgnType_ASSIGNMENT_get(VALUE self) {
   VALUE _val;
   
@@ -78217,600 +79873,6 @@ _wrap_MarketMakerActivity_BOTH_BUY_AND_SELL_PARTICIPATION_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_RequestResult_VALID_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_VALID_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RequestResult_INVALID_OR_UNSUPPORTED_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_INVALID_OR_UNSUPPORTED_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RequestResult_NO_DATA_FOUND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_NO_DATA_FOUND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RequestResult_NOT_AUTHORIZED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_NOT_AUTHORIZED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RequestResult_DATA_TEMPORARILY_UNAVAILABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_DATA_TEMPORARILY_UNAVAILABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RequestResult_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RequestResult_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_IS_ALSO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_IS_ALSO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_CLEARS_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CLEARS_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_CLEARS_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CLEARS_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_TRADES_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_TRADES_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_TRADES_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_TRADES_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_SPONSORS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SPONSORS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_SPONSORED_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SPONSORED_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_PROVIDES_GUARANTEE_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_GUARANTEE_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_IS_GUARANTEED_BY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_IS_GUARANTEED_BY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_MEMBER_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_MEMBER_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_HAS_MEMBERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_HAS_MEMBERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_PROVIDES_MARKETPLACE_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_MARKETPLACE_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_PARTICIPANT_OF_MARKETPLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PARTICIPANT_OF_MARKETPLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_CARRIES_POSITIONS_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CARRIES_POSITIONS_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_POSTS_TRADES_TO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_POSTS_TRADES_TO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_ENTERS_TRADES_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_ENTERS_TRADES_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_ENTERS_TRADES_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_ENTERS_TRADES_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_PROVIDES_QUOTES_TO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_QUOTES_TO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_REQUESTS_QUOTES_FROM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_REQUESTS_QUOTES_FROM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_INVESTS_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_INVESTS_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_INVESTS_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_INVESTS_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_BROKERS_TRADES_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_BROKERS_TRADES_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_BROKERS_TRADES_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_BROKERS_TRADES_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_PROVIDES_TRADING_SERVICES_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PROVIDES_TRADING_SERVICES_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_USES_TRADING_SERVICES_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_USES_TRADING_SERVICES_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_APPROVES_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_APPROVES_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_APPROVED_BY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_APPROVED_BY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_PARENT_FIRM_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_PARENT_FIRM_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_SUBSIDIARY_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SUBSIDIARY_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_REGULATORY_OWNER_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_REGULATORY_OWNER_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_OWNED_BY_REGULATORY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_OWNED_BY_REGULATORY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_CONTROLS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_CONTROLS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_IS_CONTROLLED_BY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_IS_CONTROLLED_BY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_LEGAL_OWNER_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_LEGAL_OWNER_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_OWNED_BY_LEGAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_OWNED_BY_LEGAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_BENEFICIAL_OWNER_OF_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_BENEFICIAL_OWNER_OF));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_OWNED_BY_BENEFICIAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_OWNED_BY_BENEFICIAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_SETTLES_FOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SETTLES_FOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyRelationship_SETTLES_THROUGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRelationship_SETTLES_THROUGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_CREDIT_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CREDIT_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_GROSS_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_GROSS_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_NET_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_NET_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_EXPOSURE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_EXPOSURE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_LONG_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_LONG_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_SHORT_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_SHORT_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_CASH_MARGIN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CASH_MARGIN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_ADDITIONAL_MARGIN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_ADDITIONAL_MARGIN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_TOTAL_MARGIN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_TOTAL_MARGIN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_LIMIT_CONSUMED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_LIMIT_CONSUMED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_CLIP_SIZE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CLIP_SIZE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_MAX_NOTIONAL_ORDER_SIZE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_MAX_NOTIONAL_ORDER_SIZE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_DV01_PV01_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_DV01_PV01_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_CS01_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_CS01_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_InstrumentScopeOperator_INCLUDE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::InstrumentScopeOperator_INCLUDE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_InstrumentScopeOperator_EXCLUDE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::InstrumentScopeOperator_EXCLUDE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
 _wrap_PartyDetailStatus_ACTIVE_get(VALUE self) {
   VALUE _val;
   
@@ -79117,366 +80179,6 @@ _wrap_PartyDetailRoleQualifier_EXEMPT_FROM_TRADE_REPORTING_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_TrdAckStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdAckStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TrdAckStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdAckStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TrdAckStatus_RECEIVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdAckStatus_RECEIVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_FEE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_FEE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_CREDIT_CONTROLS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_CREDIT_CONTROLS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_MARGIN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_MARGIN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_MARKET_DATA_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_MARKET_DATA));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_ACCOUNT_SELECTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_ACCOUNT_SELECTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_DELIVERY_PROCESS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_DELIVERY_PROCESS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityClassificationReason_SECTOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityClassificationReason_SECTOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_OPTIONS_SETTLEMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_OPTIONS_SETTLEMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_PENDING_EROSION_ADJUSTMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_PENDING_EROSION_ADJUSTMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_FINAL_EROSION_ADJUSTMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_FINAL_EROSION_ADJUSTMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_TEAR_UP_COUPON_AMOUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_TEAR_UP_COUPON_AMOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_PRICE_ALIGNMENT_INTEREST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_PRICE_ALIGNMENT_INTEREST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_DELIVERY_INVOICE_CHARGES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_DELIVERY_INVOICE_CHARGES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PosAmtReason_DELIVERY_STORAGE_CHARGES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PosAmtReason_DELIVERY_STORAGE_CHARGES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleAction_QUEUE_INBOUND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_QUEUE_INBOUND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleAction_QUEUE_OUTBOUND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_QUEUE_OUTBOUND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleAction_REJECT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_REJECT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleAction_DISCONNECT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_DISCONNECT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleAction_WARNING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleAction_WARNING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleType_INBOUND_RATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleType_INBOUND_RATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ThrottleType_OUTSTANDING_REQUESTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ThrottleType_OUTSTANDING_REQUESTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
 _wrap_ThrottleInst_REJECT_IF_THROTTLE_LIMIT_EXCEEDED_get(VALUE self) {
   VALUE _val;
   
@@ -79508,6 +80210,195 @@ _wrap_ThrottleCountIndicator_OUTSTANDING_REQUESTS_DECREASED_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::ThrottleCountIndicator_OUTSTANDING_REQUESTS_DECREASED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleRestriction_NO_RESTRICTIONS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_NO_RESTRICTIONS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_SECURITY_NOT_SHORTABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_INCOMING_SSE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_INCOMING_SSE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_DELAYED_DELIVERY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_DELAYED_DELIVERY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_ODD_LOT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_ODD_LOT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_DOMESTIC_ARBITRAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_DOMESTIC_ARBITRAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_RISKLESS_PRINCIPAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_RISKLESS_PRINCIPAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ShortSaleExemptionReason_VWAP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_VWAP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE));
   return _val;
 }
 
@@ -79670,132 +80561,6 @@ _wrap_UpfrontPriceType_FIXED_AMOUNT_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::UpfrontPriceType_FIXED_AMOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleRestriction_NO_RESTRICTIONS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_NO_RESTRICTIONS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_SECURITY_NOT_SHORTABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_INCOMING_SSE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_INCOMING_SSE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_DELAYED_DELIVERY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_DELAYED_DELIVERY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_ODD_LOT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_ODD_LOT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_DOMESTIC_ARBITRAGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_DOMESTIC_ARBITRAGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_RISKLESS_PRINCIPAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_RISKLESS_PRINCIPAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ShortSaleExemptionReason_VWAP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ShortSaleExemptionReason_VWAP));
   return _val;
 }
 
@@ -81277,69 +82042,6 @@ _wrap_EventTimeUnit_YEAR_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
 _wrap_ClearedIndicator_NOT_CLEARED_get(VALUE self) {
   VALUE _val;
   
@@ -81772,33 +82474,6 @@ _wrap_OffsetInstruction_ONSET_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_SideAvgPxIndicator_NO_AVG_PRICING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SideAvgPxIndicator_NO_AVG_PRICING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SideAvgPxIndicator_TRADE_IS_PART_AVG_PRICE_GRP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SideAvgPxIndicator_TRADE_IS_PART_AVG_PRICE_GRP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SideAvgPxIndicator_LAST_TRADE_IS_PART_AVG_PRICE_GRP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SideAvgPxIndicator_LAST_TRADE_IS_PART_AVG_PRICE_GRP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
 _wrap_RelatedTradeIDSource_NON_FIX_SOURCE_get(VALUE self) {
   VALUE _val;
   
@@ -81889,10 +82564,10 @@ _wrap_RelatedPositionIDSource_POSITION_ENTITY_ID_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_get(VALUE self) {
+_wrap_QuoteAckStatus_RECEIVED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED));
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAckStatus_RECEIVED));
   return _val;
 }
 
@@ -82294,10 +82969,10 @@ _wrap_EntitlementStatus_DEFERRED_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_TradeMatchAckStatus_RECEIVED_NOT_PROCESSED_get(VALUE self) {
+_wrap_TradeMatchAckStatus_RECEIVED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeMatchAckStatus_RECEIVED_NOT_PROCESSED));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeMatchAckStatus_RECEIVED));
   return _val;
 }
 
@@ -82370,24 +83045,6 @@ _wrap_TradeMatchRejectReason_OTHER_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::TradeMatchRejectReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PriceMovementType_AMOUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PriceMovementType_AMOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PriceMovementType_PERCENTAGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PriceMovementType_PERCENTAGE));
   return _val;
 }
 
@@ -82514,6 +83171,33 @@ _wrap_RegulatoryTradeIDType_TRADING_VENUE_TRANSACTION_IDENTIFIER_get(VALUE self)
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTradeIDType_TRADING_VENUE_TRANSACTION_IDENTIFIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RegulatoryTradeIDType_REPORT_TRACKING_NUMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTradeIDType_REPORT_TRACKING_NUMBER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceMovementType_AMOUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceMovementType_AMOUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceMovementType_PERCENTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceMovementType_PERCENTAGE));
   return _val;
 }
 
@@ -82762,100 +83446,100 @@ _wrap_RegulatoryReportType_PST_TRD_EVNT_RT_REPORTABLE_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_LMTF_get(VALUE self) {
+_wrap_RegulatoryReportType_LIMITED_DETAILS_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_LMTF));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_LIMITED_DETAILS_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_DATF_get(VALUE self) {
+_wrap_RegulatoryReportType_DAILY_AGGREGATED_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_DATF));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_DAILY_AGGREGATED_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_VOLO_get(VALUE self) {
+_wrap_RegulatoryReportType_VOLUME_OMISSION_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_VOLO));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_VOLUME_OMISSION_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_FWAF_get(VALUE self) {
+_wrap_RegulatoryReportType_FOUR_WEEKS_AGGREGATION_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FWAF));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FOUR_WEEKS_AGGREGATION_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_IDAF_get(VALUE self) {
+_wrap_RegulatoryReportType_INDEFINITE_AGGREGATION_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_IDAF));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_INDEFINITE_AGGREGATION_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_VOLW_get(VALUE self) {
+_wrap_RegulatoryReportType_VOLUME_OMISSION_TRADE_ENRICHMENT_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_VOLW));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_VOLUME_OMISSION_TRADE_ENRICHMENT));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_FULF_get(VALUE self) {
+_wrap_RegulatoryReportType_FULL_DETAILS_LIMITED_DETAILS_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULF));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULL_DETAILS_LIMITED_DETAILS_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_FULA_get(VALUE self) {
+_wrap_RegulatoryReportType_FULL_DETAILS_DAILY_AGGREGATED_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULA));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULL_DETAILS_DAILY_AGGREGATED_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_FULV_get(VALUE self) {
+_wrap_RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULV));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_FULJ_get(VALUE self) {
+_wrap_RegulatoryReportType_FULL_DETAILS_FOUR_WEEKS_AGGREGATION_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULJ));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULL_DETAILS_FOUR_WEEKS_AGGREGATION_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RegulatoryReportType_COAF_get(VALUE self) {
+_wrap_RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE_ENRICHMENT_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_COAF));
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE_ENRICHMENT));
   return _val;
 }
 
@@ -84458,6 +85142,6927 @@ _wrap_UnderlyingObligationType_LOAN_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_FromCharPtr(FIX::UnderlyingObligationType_LOAN);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AttachmentEncodingType_BASE64_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AttachmentEncodingType_BASE64));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AttachmentEncodingType_RAW_BINARY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AttachmentEncodingType_RAW_BINARY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NegotiationMethod_AUTO_SPOT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NegotiationMethod_AUTO_SPOT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NegotiationMethod_NEGOTIATED_SPOT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NegotiationMethod_NEGOTIATED_SPOT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NegotiationMethod_PHONE_SPOT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NegotiationMethod_PHONE_SPOT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_CLOSE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_CLOSE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_OPEN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_OPEN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_OFFICIAL_SETTL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_OFFICIAL_SETTL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_VALUATION_TIME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_VALUATION_TIME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_DERIVATIVES_CLOSE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_DERIVATIVES_CLOSE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexOptPayoutTime_AS_SPECIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_AS_SPECIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrategyType_STRADDLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::StrategyType_STRADDLE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrategyType_STRANGLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::StrategyType_STRANGLE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrategyType_BUTTERFLY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::StrategyType_BUTTERFLY);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrategyType_CONDOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::StrategyType_CONDOR);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrategyType_CALLABLE_INVERSIBLE_SNOWBALL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::StrategyType_CALLABLE_INVERSIBLE_SNOWBALL);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrategyType_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::StrategyType_OTHER);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlDisruptionProvision_NEGOTIATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlDisruptionProvision_NEGOTIATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlDisruptionProvision_CANCELLATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlDisruptionProvision_CANCELLATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetGroup_FINANCIALS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetGroup_FINANCIALS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetGroup_COMMODITIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetGroup_COMMODITIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetGroup_ALTERNATIVE_INVESTMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetGroup_ALTERNATIVE_INVESTMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitReportStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitReportStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitReportRejectReason_UNK_PTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportRejectReason_UNK_PTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitReportRejectReason_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportRejectReason_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckTransType_REPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckTransType_REPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckType_SUBMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckType_SUBMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckType_LIMIT_CONSUMED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckType_LIMIT_CONSUMED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestType_ALL_OR_NONE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestType_ALL_OR_NONE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestType_PARTIAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestType_PARTIAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestStatus_APPROVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_APPROVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestStatus_PARTIALLY_APPROVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_PARTIALLY_APPROVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestStatus_APPROVAL_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_APPROVAL_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestStatus_CANCELLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_CANCELLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestResult_SUCCESSFUL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_SUCCESSFUL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestResult_INVALID_PARTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_INVALID_PARTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckRequestResult_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionType_SUSPEND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionType_SUSPEND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionType_HALT_TRADING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionType_HALT_TRADING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionType_REINSTATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionType_REINSTATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionResponse_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionResponse_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionResponse_COMPLETED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionResponse_COMPLETED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionResponse_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionResponse_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionRejectReason_INVALID_PARTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_INVALID_PARTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionRejectReason_UNK_REQ_PARTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_UNK_REQ_PARTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionRejectReason_NOT_AUTHORIZED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_NOT_AUTHORIZED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyActionRejectReason_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RefRiskLimitCheckIDType_OUT_OF_BAND_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RefRiskLimitCheckIDType_OUT_OF_BAND_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckModelType_NONE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_NONE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckModelType_PLUS_ONE_MODEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_PLUS_ONE_MODEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckModelType_PING_MODEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_PING_MODEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckModelType_PUSH_MODEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_PUSH_MODEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_CLAIM_REQUIRED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_CLAIM_REQUIRED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RegulatoryTransactionType_NONE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTransactionType_NONE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRiskLimitStatus_DISABLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRiskLimitStatus_DISABLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PartyRiskLimitStatus_ENABLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PartyRiskLimitStatus_ENABLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RemunerationIndicator_NO_REMUNERATION_PAID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RemunerationIndicator_NO_REMUNERATION_PAID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RemunerationIndicator_REMUNERATION_PAID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RemunerationIndicator_REMUNERATION_PAID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TaxonomyType_ISIN_OR_ALT_INSTRMT_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::TaxonomyType_ISIN_OR_ALT_INSTRMT_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TaxonomyType_INTERIM_TAXONOMY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::TaxonomyType_INTERIM_TAXONOMY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeContingency_DOES_NOT_APPLY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeContingency_DOES_NOT_APPLY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeContingency_CONTINGENT_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeContingency_CONTINGENT_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeContingency_NON_CONTINGENT_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeContingency_NON_CONTINGENT_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RegulatoryTradeIDScope_CLEARING_MEMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTradeIDScope_CLEARING_MEMBER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RegulatoryTradeIDScope_CLIENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTradeIDScope_CLIENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_ORDER_ENTRY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_ORDER_ENTRY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_H_IT_LIFT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_H_IT_LIFT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_VIEW_INDICATIVE_PX_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_VIEW_INDICATIVE_PX));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_VIEW_EXECUTABLE_PX_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_VIEW_EXECUTABLE_PX));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_SINGLE_QUOTE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_SINGLE_QUOTE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_STREAMING_QUOTES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_STREAMING_QUOTES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_SINGLE_BROKER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_SINGLE_BROKER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EntitlementSubType_MULTI_BROKERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_MULTI_BROKERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteModelType_QUOTE_ENTRY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteModelType_QUOTE_ENTRY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteModelType_QUOTE_MODIFICATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteModelType_QUOTE_MODIFICATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecMethod_UNSPECIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_UNSPECIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecMethod_MANUAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_MANUAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecMethod_AUTOMATED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_AUTOMATED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecMethod_VOICE_BROKERED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_VOICE_BROKERED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestResult_SUCCESSFUL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_SUCCESSFUL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestResult_INVALID_MARKET_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_INVALID_MARKET));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestResult_INVALID_MARKET_SEGMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_INVALID_MARKET_SEGMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassOrderRequestResult_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderResponseLevel_NO_ACK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_NO_ACK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderResponseLevel_MINIMUM_ACK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_MINIMUM_ACK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderResponseLevel_ACK_EACH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_ACK_EACH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderResponseLevel_SUMMARY_ACK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_SUMMARY_ACK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderEntryAction_ADD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_ADD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderEntryAction_MODIFY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_MODIFY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderEntryAction_DELETE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_DELETE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderEntryAction_SUSPEND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_SUSPEND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderEntryAction_RELEASE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_RELEASE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ORD_ADDED_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_ADDED_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ORD_REPLACED_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_REPLACED_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ORD_CXLD_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_CXLD_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_UNSOLICITED_ORD_CXL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_UNSOLICITED_ORD_CXL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ORD_CXL_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_CXL_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_PENDING_CXL_EXECUTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_PENDING_CXL_EXECUTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_RESTING_ORD_TRIGGERED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_RESTING_ORD_TRIGGERED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_SUSPENDED_ORD_ACTIVATED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_SUSPENDED_ORD_ACTIVATED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ACTIVE_ORD_SUSPENDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ACTIVE_ORD_SUSPENDED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExecTypeReason_ORD_EXPIRED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_EXPIRED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferTransType_REPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferTransType_REPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferType_REQUEST_TRANSFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferType_REQUEST_TRANSFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferType_ACCEPT_TRANSFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferType_ACCEPT_TRANSFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferType_DECLINE_TRANSFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferType_DECLINE_TRANSFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferScope_INTER_FIRM_TRANSFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferScope_INTER_FIRM_TRANSFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferScope_INTRA_FIRM_TRANSFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferScope_INTRA_FIRM_TRANSFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferScope_CMTA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferScope_CMTA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_REJECTED_BY_INTERMEDIARY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_REJECTED_BY_INTERMEDIARY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_ACCEPT_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_ACCEPT_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_DECLINED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_DECLINED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_CANCELLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_CANCELLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_CANCEL_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_CANCEL_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_APPROVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_APPROVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_DISAPPROVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_DISAPPROVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_DECLINED_BY_INTERMEDIARY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_DECLINED_BY_INTERMEDIARY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferStatus_ACCEPTED_BY_INTERMEDIARY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_ACCEPTED_BY_INTERMEDIARY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_SUCCESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_SUCCESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_INVALID_PARTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_INVALID_PARTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_UNKNOWN_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_UNKNOWN_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_INSUFFICIENT_POSITION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_INSUFFICIENT_POSITION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_INVALID_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_INVALID_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_FUNDING_ISSUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_FUNDING_ISSUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_POSITION_RISK_LIMIT_VIOLATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_POSITION_RISK_LIMIT_VIOLATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_TRANSFER_PROHIBITED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_TRANSFER_PROHIBITED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_INVALID_QUANTITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_INVALID_QUANTITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferRejectReason_INVALID_TRADE_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_INVALID_TRADE_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferReportType_SUBMIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferReportType_SUBMIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransferReportType_ALLEGED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferReportType_ALLEGED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_UNKNOWN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_UNKNOWN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_LAST_TRADE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_LAST_TRADE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_LAST_BID_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_LAST_BID_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_LAST_OFFER_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_LAST_OFFER_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_MID_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_MID_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PERIOD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PERIOD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_UNDERLYING_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_UNDERLYING_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_CALCULATED_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_CALCULATED_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlPriceDeterminationMethod_MANUAL_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlPriceDeterminationMethod_MANUAL_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_COUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_COUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_AVERAGE_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_TOTAL_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_DISTRIBUTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_DISTRIBUTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_RATIO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_RATIO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_LIQUIDITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_LIQUIDITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_VWAP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_VWAP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_VOLATILITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_VOLATILITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_DURATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_DURATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_TICK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TICK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_AVERAGE_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_TOTAL_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_HIGH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_HIGH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_LOW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_LOW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_MIDPOINT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_MIDPOINT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_FIRST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_FIRST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_LAST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_LAST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_FINAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_FINAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_EXCHANGE_BEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_EXCHANGE_BEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_EXCHANGE_BEST_WITH_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_EXCHANGE_BEST_WITH_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_CONSOLIDATED_BEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_CONSOLIDATED_BEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_TWAP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TWAP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_AVERAGE_DURATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_DURATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_AVERAGE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_TOTAL_FEES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_FEES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_TOTAL_BENEFITS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_BENEFITS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_MEDIAN_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_MEDIAN_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_AVERAGE_LIQUIDITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_LIQUIDITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticType_MEDIAN_DURATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_MEDIAN_DURATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_BID_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_BID_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_OFFER_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OFFER_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_BID_DEPTH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_BID_DEPTH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_OFFER_DEPTH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OFFER_DEPTH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_ORDERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_ORDERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_QUOTES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_QUOTES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_ORDERS_AND_QUOTES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_ORDERS_AND_QUOTES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TRADE_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADE_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_AUCTION_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_AUCTION_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_OPENING_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OPENING_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_CLOSING_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_CLOSING_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_SETTLEMENT_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_SETTLEMENT_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_UNDERLYING_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_UNDERLYING_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_OPEN_INTEREST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OPEN_INTEREST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_INDEX_VALUES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_INDEX_VALUES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_MARGIN_RATES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_MARGIN_RATES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_OUTAGES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OUTAGES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_SCHEDULED_AUCTIONS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_SCHEDULED_AUCTIONS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_REFERENCE_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_REFERENCE_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TRADE_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADE_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_MARKET_DATA_FEE_ITEMS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_MARKET_DATA_FEE_ITEMS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_REBATES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_REBATES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_DISCOUNTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_DISCOUNTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_PAYMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_PAYMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TAXES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TAXES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_LEVIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_LEVIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_BENEFITS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_BENEFITS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_FEES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_FEES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_ORDERS_RF_QS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_ORDERS_RF_QS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_MARKET_MAKERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_MARKET_MAKERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TRADING_INTERRUPTIONS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADING_INTERRUPTIONS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TRADING_SUSPENSIONS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADING_SUSPENSIONS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_NO_QUOTES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_NO_QUOTES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_REQUEST_FOR_QUOTES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_REQUEST_FOR_QUOTES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScope_TRADE_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADE_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_VISIBLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_VISIBLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_HIDDEN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_HIDDEN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_INDICATIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_INDICATIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_TRADEABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_TRADEABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_PASSIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_PASSIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_MARKET_CONSENSUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MARKET_CONSENSUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_POWER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_POWER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_HARDWARE_ERROR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_HARDWARE_ERROR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_SOFTWARE_ERROR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_SOFTWARE_ERROR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_NETWORK_ERROR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NETWORK_ERROR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_FAILED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_FAILED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_EXECUTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_EXECUTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_ENTERED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_ENTERED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_MODIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MODIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_CANCELLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_CANCELLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_MARKET_DATA_ACCESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MARKET_DATA_ACCESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_TERMINAL_ACCESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_TERMINAL_ACCESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_CLEARED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_CLEARED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_SETTLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_SETTLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_MONETARY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MONETARY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_NON_MONETARY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NON_MONETARY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_GROSS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_GROSS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_LARGE_IN_SCALE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_LARGE_IN_SCALE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_CORPORATE_ACTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_CORPORATE_ACTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_VENUE_DECISION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_VENUE_DECISION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_MINIMUM_TIME_PERIOD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MINIMUM_TIME_PERIOD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_OPEN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_OPEN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_NOT_EXECUTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NOT_EXECUTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_AGGRESSIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_AGGRESSIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticSubScope_DIRECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_DIRECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScopeType_ENTRY_RATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_ENTRY_RATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScopeType_MODIFICATION_RATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_MODIFICATION_RATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScopeType_CANCEL_RATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_CANCEL_RATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScopeType_DOWNWARD_MOVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_DOWNWARD_MOVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticScopeType_UPWARD_MOVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_UPWARD_MOVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_SLIDING_WINDOW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_SLIDING_WINDOW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_SLIDING_WINDOW_PEAK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_SLIDING_WINDOW_PEAK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_FIXED_DATE_RANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_FIXED_DATE_RANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_FIXED_TIME_RANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_FIXED_TIME_RANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_CURRENT_TIME_UNIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_CURRENT_TIME_UNIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_PREVIOUS_TIME_UNIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_PREVIOUS_TIME_UNIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_MAXIMUM_RANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_BUYERS_TO_SELLERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_BUYERS_TO_SELLERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_UPTICKS_TO_DOWNTICKS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_UPTICKS_TO_DOWNTICKS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_ORDERS_TO_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_ORDERS_TO_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_QUOTES_TO_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_QUOTES_TO_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_SUCCESSFUL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_SUCCESSFUL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_PARTIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_PARTIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticRequestResult_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticStatus_ACTIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticStatus_ACTIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticStatus_INACTIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticStatus_INACTIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticValueType_ABSOLUTE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticValueType_ABSOLUTE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDStatisticValueType_PERCENTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticValueType_PERCENTAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptRejectReason_UNKNOWN_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptRejectReason_UNKNOWN_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptRejectReason_UNKNOWN_COUNTERPARTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_COUNTERPARTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptRejectReason_UNKNOWN_POSITION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_POSITION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptRejectReason_UNACCEPTABLE_COLLATERAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNACCEPTABLE_COLLATERAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptRejectReason_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollRptStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollRptStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CrossedIndicator_NO_CROSS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CrossedIndicator_NO_CROSS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CrossedIndicator_CROSS_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CrossedIndicator_CROSS_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CrossedIndicator_CROSS_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CrossedIndicator_CROSS_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_NOT_REPORTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NOT_REPORTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_ON_BOOK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_ON_BOOK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_SI_SELLER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_SI_SELLER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_SI_BUYER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_SI_BUYER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_NON_SI_SELLER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NON_SI_SELLER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_SUB_DELEGATION_BY_FIRM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_SUB_DELEGATION_BY_FIRM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_REPORTABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_REPORTABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_NON_SI_BUYER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NON_SI_BUYER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_OFF_BOOK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_OFF_BOOK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeReportingIndicator_NOT_REPORTABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NOT_REPORTABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_ASW_SPREAD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_ASW_SPREAD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_OIS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_OIS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_Z_SPREAD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_Z_SPREAD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_DISCOUNT_MARGIN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_DISCOUNT_MARGIN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_I_SPREAD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_I_SPREAD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_OAS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_OAS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_G_SPREAD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_G_SPREAD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_CDS_BASIS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_CDS_BASIS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_CDS_INTERPOLATED_BASIS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_CDS_INTERPOLATED_BASIS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_DV01_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_DV01));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_PV01_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_PV01));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueType_CS01_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_CS01));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueSide_BID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueSide_BID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueSide_MID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueSide_MID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelativeValueSide_OFFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueSide_OFFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_INSTRUMENT_REF_DATA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_INSTRUMENT_REF_DATA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_INSTRUMENT_REF_DATA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_INSTRUMENT_REF_DATA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_OFF_MARKET_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_OFF_MARKET_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_OFF_MARKET_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_OFF_MARKET_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_ORDER_BOOK_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_ORDER_BOOK_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_ORDER_BOOK_TRADES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_ORDER_BOOK_TRADES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_OPEN_INTEREST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_OPEN_INTEREST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_OPEN_INTEREST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_OPEN_INTEREST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_SETTLEMENT_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_SETTLEMENT_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_SETTLEMENT_PRICES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_SETTLEMENT_PRICES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_STATS_REF_DATA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_STATS_REF_DATA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_STATS_REF_DATA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_STATS_REF_DATA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_START_STATISTICS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_STATISTICS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDReportEvent_END_STATISTICS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_STATISTICS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentStatus_ACTIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentStatus_ACTIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentStatus_INACTIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentStatus_INACTIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentStatus_PUBLISHED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentStatus_PUBLISHED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentType_POOL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentType_POOL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentType_RETAIL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentType_RETAIL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentType_WHOLESALE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentType_WHOLESALE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentSubType_INTER_PRODUCT_SPREAD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentSubType_INTER_PRODUCT_SPREAD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentRelationship_RETAIL_SEGMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentRelationship_RETAIL_SEGMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketSegmentRelationship_WHOLESALE_SEGMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentRelationship_WHOLESALE_SEGMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteSideIndicator_NO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::QuoteSideIndicator_NO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteSideIndicator_YES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::QuoteSideIndicator_YES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CustomerPriority_NO_PRIORITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CustomerPriority_NO_PRIORITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CustomerPriority_UNCONDITIONAL_PRIORITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CustomerPriority_UNCONDITIONAL_PRIORITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_SHARES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_SHARES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_DERIVATIVES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_DERIVATIVES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_PAYMENT_VS_PAYMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_PAYMENT_VS_PAYMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_NOTIONAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_NOTIONAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_CASCADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_CASCADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_REPURCHASE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_REPURCHASE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlSubMethod_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CalculationMethod_AUTOMATIC_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CalculationMethod_AUTOMATIC));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CalculationMethod_MANUAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CalculationMethod_MANUAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_AGGREGATED_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_AGGREGATED_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_PENDING_ALLOCATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_PENDING_ALLOCATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_RISK_REDUCTION_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_RISK_REDUCTION_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_ALGORITHMIC_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_ALGORITHMIC_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_LARGE_IN_SCALE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_LARGE_IN_SCALE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_HIDDEN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_HIDDEN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_SUBJECT_TO_EUSTO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_SUBJECT_TO_EUSTO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_SUBJECT_TO_UKSTO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_SUBJECT_TO_UKSTO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_REPRESENTATIVE_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_REPRESENTATIVE_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_LINKAGE_TYPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_LINKAGE_TYPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderAttributeType_EXEMPT_FROM_STO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_EXEMPT_FROM_STO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventPVFinalPriceElectionFallback_CLOSE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventPVFinalPriceElectionFallback_CLOSE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrikeIndexQuote_BID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::StrikeIndexQuote_BID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrikeIndexQuote_MID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::StrikeIndexQuote_MID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_StrikeIndexQuote_OFFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::StrikeIndexQuote_OFFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_UnderlyingNotionalAdjustments_EXECUTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingNotionalAdjustments_EXECUTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_UnderlyingNotionalAdjustments_STANDARD_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingNotionalAdjustments_STANDARD));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralAmountType_MARKET_VALUATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_MARKET_VALUATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralAmountType_PORTFOLIO_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_PORTFOLIO_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralAmountType_VALUE_CONFIRMED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_VALUE_CONFIRMED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralAmountType_COLLATERAL_CREDIT_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_COLLATERAL_CREDIT_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralAmountType_ESTIMATED_MARKET_VALUATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_ESTIMATED_MARKET_VALUATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_UNSPECIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_UNSPECIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_ACCEPTANCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_ACCEPTANCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_BROKER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_BROKER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_CLEARING_BROKER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_CLEARING_BROKER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_RETAIL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_RETAIL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_SALES_COMMISSION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_SALES_COMMISSION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_LOCAL_COMMISSION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_LOCAL_COMMISSION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountType_RESEARCH_PAYMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_RESEARCH_PAYMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgorithmicTradeIndicator_ALGORITHMIC_TRADE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgorithmicTradeIndicator_ALGORITHMIC_TRADE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_POST_TRADE_DEFERRAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_POST_TRADE_DEFERRAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_EXEMPT_FROM_PUBLICATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_EXEMPT_FROM_PUBLICATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_NO_PUBLIC_PX_DUE_TO_PRE_TRADE_WAIVER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PX_DUE_TO_PRE_TRADE_WAIVER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_LIQUID_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_LIQUID_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_ILLIQUID_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_ILLIQUID_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_LIQUID_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_LIQUID_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_ILLIQUID_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_ILLIQUID_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_LIQUID_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_LIQUID_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_ILLIQUID_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_ILLIQUID_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_ASSET_CLASS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_ASSET_CLASS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_NONE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_NONE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_TRADING_RISK_CONTROL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_TRADING_RISK_CONTROL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_CLEARING_RISK_CONTROL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_CLEARING_RISK_CONTROL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_MARKET_MAKER_PROTECTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_MARKET_MAKER_PROTECTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_STOP_TRADING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_STOP_TRADING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_EMERGENCY_ACTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_EMERGENCY_ACTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_SESSION_LOSS_LOGOUT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_SESSION_LOSS_LOGOUT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_DUPLICATE_LOGIN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_DUPLICATE_LOGIN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_PRODUCT_NOT_TRADED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_PRODUCT_NOT_TRADED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_INSTRUMENT_NOT_TRADED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_INSTRUMENT_NOT_TRADED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_COMPLE_INSTRUMENT_DELETED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_COMPLE_INSTRUMENT_DELETED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_CIRCUIT_BREAKER_ACTIVATED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_CIRCUIT_BREAKER_ACTIVATED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MassActionReason_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NotAffectedReason_ORDER_SUSPENDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NotAffectedReason_ORDER_SUSPENDED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NotAffectedReason_INSTRUMENT_SUSPENDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NotAffectedReason_INSTRUMENT_SUSPENDED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOwnershipIndicator_NO_CHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_NO_CHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOwnershipIndicator_ENTERING_PARTY_CHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_ENTERING_PARTY_CHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InTheMoneyCondition_STANDARD_ITM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_STANDARD_ITM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InTheMoneyCondition_ATMITM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_ATMITM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InTheMoneyCondition_ATM_CALL_ITM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_ATM_CALL_ITM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_InTheMoneyCondition_ATM_PUT_ITM_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_ATM_PUT_ITM));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExDestinationType_NO_RESTRICTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_NO_RESTRICTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExDestinationType_TRADED_ONLY_ON_SI_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_TRADED_ONLY_ON_SI));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketCondition_NORMAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketCondition_NORMAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketCondition_STRESSED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketCondition_STRESSED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarketCondition_EXCEPTIONAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarketCondition_EXCEPTIONAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteAttributeType_QUOTE_ISSUER_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_ISSUER_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_QuoteAttributeType_BID_OR_ASK_REQUEST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_BID_OR_ASK_REQUEST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_ACCRUED_INTEREST_IS_FACTORED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_ACCRUED_INTEREST_IS_FACTORED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_TAX_IS_FACTORED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_TAX_IS_FACTORED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_BOND_AMORTIZATION_IS_FACTORED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_BOND_AMORTIZATION_IS_FACTORED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_ORIGINAL_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_ORIGINAL_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_CURRENT_DAY_SETTLEMENT_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_CURRENT_DAY_SETTLEMENT_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_PREVIOUS_DAY_SETTLEMENT_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_PREVIOUS_DAY_SETTLEMENT_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PriceQualifier_ZERO_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_ZERO_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDValueTier_RANGE1_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDValueTier_RANGE1));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDValueTier_RANGE2_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDValueTier_RANGE2));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDValueTier_RANGE3_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDValueTier_RANGE3));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MiscFeeQualifier_CONTRIBUTES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MiscFeeQualifier_CONTRIBUTES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MiscFeeQualifier_DOES_NOT_CONTRIBUTE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MiscFeeQualifier_DOES_NOT_CONTRIBUTE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_ARGUS_MC_CLOSKEY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_ARGUS_MC_CLOSKEY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_BALTIC_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_BALTIC));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_EXCHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_EXCHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_GLOBAL_COAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_GLOBAL_COAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_IHS_MC_CLOSKEY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_IHS_MC_CLOSKEY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_PLATTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_PLATTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CommodityFinalPriceType_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReferenceDataDateType_TERMINATION_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_TERMINATION_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_DIVIDEND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_DIVIDEND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_VARIANCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_VARIANCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_VOLATILITY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_VOLATILITY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_TOTAL_RETURN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_TOTAL_RETURN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_CONTRACT_FOR_DIFFERENCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_CONTRACT_FOR_DIFFERENCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_CREDIT_DEFAULT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_CREDIT_DEFAULT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_SPREAD_BET_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_SPREAD_BET));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReturnTrigger_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupStatus_ADDED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_ADDED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupStatus_CANCELED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_CANCELED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupStatus_REPLACED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_REPLACED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupStatus_CHANGED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_CHANGED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupStatus_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_NO_MATCHING_CONFIRMATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_NO_MATCHING_CONFIRMATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_NO_MATCHING_ALLOCATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_NO_MATCHING_ALLOCATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_MATCH_WITHIN_TOLERANCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_MATCH_WITHIN_TOLERANCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionType_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_ACCRUED_INTEREST_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_ACCRUED_INTEREST));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_DEAL_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_DEAL_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_TRADE_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_TRADE_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_SETTLEMENT_DATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SETTLEMENT_DATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_SIDE_INDICATOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SIDE_INDICATOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_TRADED_CURRENCY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_TRADED_CURRENCY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_ACCOUNT_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_ACCOUNT_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_EXECUTING_BROKER_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_EXECUTING_BROKER_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_INVESTMENT_MANAGER_ID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_INVESTMENT_MANAGER_ID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_NET_AMOUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_NET_AMOUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_PLACE_OF_SETTLEMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_PLACE_OF_SETTLEMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_COMMISSIONS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_COMMISSIONS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_SECURITY_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SECURITY_IDENTIFIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_QUALITY_ALLOCATED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_QUALITY_ALLOCATED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_PRINCIPAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_PRINCIPAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_FEES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_FEES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionElementType_TAX_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_TAX));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionToleranceValueType_FIXED_AMOUNT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionToleranceValueType_FIXED_AMOUNT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchExceptionToleranceValueType_PERCENTAGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionToleranceValueType_PERCENTAGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchingDataPointIndicator_MANDATORY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchingDataPointIndicator_MANDATORY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MatchingDataPointIndicator_OPTIONAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MatchingDataPointIndicator_OPTIONAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationTransType_REPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationTransType_REPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationRejectReason_UNKNOWN_ORDERS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRejectReason_UNKNOWN_ORDERS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TradeAggregationRejectReason_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRejectReason_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OffshoreIndicator_REGULAR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OffshoreIndicator_REGULAR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OffshoreIndicator_OFFSHORE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OffshoreIndicator_OFFSHORE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OffshoreIndicator_ONSHORE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OffshoreIndicator_ONSHORE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportTransType_REPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportTransType_REPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportTransType_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportTransType_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayReportStatus_DISPUTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_DISPUTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayRequestTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayRequestTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayRequestStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PayRequestStatus_DISPUTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_DISPUTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentDebitOrCredit_DEBIT_PAY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentDebitOrCredit_DEBIT_PAY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentDebitOrCredit_CREDIT_RECEIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentDebitOrCredit_CREDIT_RECEIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentStatus_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentStatus_INITIATED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_INITIATED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentStatus_PENDING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_PENDING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentStatus_CONFIRMED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_CONFIRMED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PostTradePaymentStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_DuplicateClOrdIDIndicator_NO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::DuplicateClOrdIDIndicator_NO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_DuplicateClOrdIDIndicator_YES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::DuplicateClOrdIDIndicator_YES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EventInitiatorType_CUSTOMER_OR_CLIENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::EventInitiatorType_CUSTOMER_OR_CLIENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_EventInitiatorType_FIRM_OR_BROKER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::EventInitiatorType_FIRM_OR_BROKER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOEntryType_BID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOEntryType_BID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOEntryType_OFFER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOEntryType_OFFER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOEntryType_MID_PRICE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOEntryType_MID_PRICE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOSource_NOT_APPLICABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_NOT_APPLICABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOSource_DIRECT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_DIRECT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOSource_SIP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_SIP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_NBBOSource_HYBRID_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_HYBRID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SingleQuoteIndicator_NO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::SingleQuoteIndicator_NO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SingleQuoteIndicator_YES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::SingleQuoteIndicator_YES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegTimestampManualIndicator_NO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::TrdRegTimestampManualIndicator_NO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TrdRegTimestampManualIndicator_YES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_char(static_cast< char >(FIX::TrdRegTimestampManualIndicator_YES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralReinvestmentType_MONEY_MARKET_FUND_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_MONEY_MARKET_FUND));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralReinvestmentType_OTHER_COMINGLED_POOL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_OTHER_COMINGLED_POOL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralReinvestmentType_REPO_MARKET_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_REPO_MARKET));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CollateralReinvestmentType_OTHER_INVESTMENTS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_OTHER_INVESTMENTS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_REPO_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_REPO));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_CASH_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_CASH));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_FREE_CEDITS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_FREE_CEDITS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_CUSTOMER_SHORT_SALES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_CUSTOMER_SHORT_SALES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_BROKER_SHORT_SALES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_BROKER_SHORT_SALES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_UNSECURED_BORROWING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_UNSECURED_BORROWING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FundingSource_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarginDirection_POSTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarginDirection_POSTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MarginDirection_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MarginDirection_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransactionAttributeType_EXCLUSIVE_ARRANGEMENT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransactionAttributeType_EXCLUSIVE_ARRANGEMENT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransactionAttributeType_COLLATERAL_REUSE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransactionAttributeType_COLLATERAL_REUSE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TransactionAttributeType_COLLATERAL_ARRANGEMENT_TYPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TransactionAttributeType_COLLATERAL_ARRANGEMENT_TYPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RoutingArrangementIndicator_NO_ROUTING_ARRANGEMENT_IN_PLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RoutingArrangementIndicator_NO_ROUTING_ARRANGEMENT_IN_PLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RoutingArrangementIndicator_ROUTING_ARRANGEMENT_IN_PLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RoutingArrangementIndicator_ROUTING_ARRANGEMENT_IN_PLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelatedOrderIDSource_NON_FIX_SOURCE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_NON_FIX_SOURCE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderRelationship_NOT_SPECIFIED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderRelationship_NOT_SPECIFIED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderRelationship_ORDER_AGGREGATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderRelationship_ORDER_AGGREGATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_OrderRelationship_ORDER_SPLIT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderRelationship_ORDER_SPLIT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CurrencyCodeSource_CUSIP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_CUSIP);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CurrencyCodeSource_SEDOL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_SEDOL);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CurrencyCodeSource_ISIN_NUMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_ISIN_NUMBER);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CurrencyCodeSource_ISO_CURRENCY_CODE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_ISO_CURRENCY_CODE);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER);
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SelfMatchPreventionInstruction_CANCEL_PASSIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SelfMatchPreventionInstruction_CANCEL_PASSIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlStatusRequestStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlStatusRequestStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlStatusRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlStatusRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlStatusRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlStatusRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlStatusReportStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlStatusReportStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlStatusReportStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlStatusReportStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_SettlStatusReportStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::SettlStatusReportStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupSubQtyType_TRADE_TYPE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupSubQtyType_TRADE_TYPE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupSubQtyType_TRADE_PUBLICATION_INDICATOR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupSubQtyType_TRADE_PUBLICATION_INDICATOR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AllocGroupSubQtyType_ORDER_HANDLING_INSTRUCTION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupSubQtyType_ORDER_HANDLING_INSTRUCTION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MetricsCalculationPriceSource_REALTIME_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MetricsCalculationPriceSource_REALTIME));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MetricsCalculationPriceSource_END_OF_DAY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MetricsCalculationPriceSource_END_OF_DAY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_BLACK_SCHOLES_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_BLACK_SCHOLES));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_WHALEY_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_WHALEY));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_BACHELIER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_BACHELIER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_KIRK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_KIRK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_CURRAN_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_CURRAN));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_BLACK76_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_BLACK76));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_BINOMIAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_BINOMIAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AssetValuationModel_OTHER_MODEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AssetValuationModel_OTHER_MODEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestTransType_REPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestTransType_REPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportTransType_REPLACE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportTransType_REPLACE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateStatus_DRAFT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateStatus_DRAFT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateStatus_APPROVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateStatus_APPROVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateStatus_SUBMITTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateStatus_SUBMITTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateStatus_REGISTERED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateStatus_REGISTERED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateStatus_CANCELLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateStatus_CANCELLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestThresholdType_UNDER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestThresholdType_UNDER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestThresholdType_OVER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestThresholdType_OVER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteRequestTransType_NEW_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteRequestTransType_NEW));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteRequestTransType_CANCEL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteRequestTransType_CANCEL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteRequestStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteRequestStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestActionType_START_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestActionType_START));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestActionType_STOP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestActionType_STOP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestActionType_STATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestActionType_STATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestActionRequestStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestActionRequestStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestActionRequestStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestActionRequestStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestActionRequestStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestActionRequestStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteActivityState_SCHEDULED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteActivityState_SCHEDULED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteActivityState_RUNNING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteActivityState_RUNNING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteActivityState_COMPLETED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteActivityState_COMPLETED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteActivityState_CANCELLED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteActivityState_CANCELLED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteStatus_UNDEFINED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteStatus_UNDEFINED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteStatus_PASS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteStatus_PASS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteStatus_FAIL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteStatus_FAIL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestSuiteStatus_WARNING_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestSuiteStatus_WARNING));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_BLOOMBERG_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_BLOOMBERG));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_CENTRAL_BANK_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_CENTRAL_BANK));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_WMR_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_WMR));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_MITSUBISHI_UFJ_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_MITSUBISHI_UFJ));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_LONDON_BULLION_MARKET_ASSOCIATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_LONDON_BULLION_MARKET_ASSOCIATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_LONDON_METAL_EXCHANGE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_LONDON_METAL_EXCHANGE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_FXBenchmark_OTHER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::FXBenchmark_OTHER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestType_CERTIFICATE_INFORMATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestType_CERTIFICATE_INFORMATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestType_GENERATE_CERTIFICATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestType_GENERATE_CERTIFICATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestType_CHANGE_CERTIFICATE_STATUS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestType_CHANGE_CERTIFICATE_STATUS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateRequestType_FORWARD_CERTIFICATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateRequestType_FORWARD_CERTIFICATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportType_CERTIFICATE_INFORMATION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportType_CERTIFICATE_INFORMATION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportType_CERTIFICATE_STATE_CHANGED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportType_CERTIFICATE_STATE_CHANGED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_AlgoCertificateReportType_CERTIFICATE_REVOKED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::AlgoCertificateReportType_CERTIFICATE_REVOKED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_IP_ADDRESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_MARKET_DATA_GATEWAY_IP_ADDRESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_PORT_NUMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_MARKET_DATA_GATEWAY_PORT_NUMBER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_DATA_FORMAT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_MARKET_DATA_GATEWAY_DATA_FORMAT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_FORMAT_VERSION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_MARKET_DATA_GATEWAY_FORMAT_VERSION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_ROUTING_IP_ADDRESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_MARKET_DATA_GATEWAY_ROUTING_IP_ADDRESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_IP_ADDRESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_ORDER_ENTRY_GATEWAY_IP_ADDRESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_PORT_NUMBER_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_ORDER_ENTRY_GATEWAY_PORT_NUMBER));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_DATA_FORMAT_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_ORDER_ENTRY_GATEWAY_DATA_FORMAT));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_FORMAT_VERSION_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_ORDER_ENTRY_GATEWAY_FORMAT_VERSION));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_ROUTING_IP_ADDRESS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::TestGatewayDetailType_ORDER_ENTRY_GATEWAY_ROUTING_IP_ADDRESS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDQualityIndicator_NO_QUALITY_ISSUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDQualityIndicator_NO_QUALITY_ISSUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDQualityIndicator_QUALITY_ISSUE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDQualityIndicator_QUALITY_ISSUE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDEntryStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDEntryStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDEntryStatus_ACCEPTED_WITH_ERRORS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDEntryStatus_ACCEPTED_WITH_ERRORS));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_MDEntryStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::MDEntryStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReportStatus_RECEIVED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReportStatus_RECEIVED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReportStatus_ACCEPTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReportStatus_ACCEPTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReportStatus_REJECTED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReportStatus_REJECTED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_ReportStatus_ACCEPTED_WITH_ERRORS_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::ReportStatus_ACCEPTED_WITH_ERRORS));
   return _val;
 }
 
@@ -86668,46 +94273,100 @@ _wrap_DateRollConvention_SUN_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_AttachmentEncodingType_BASE64_get(VALUE self) {
+_wrap_PaymentSubType_INITIAL_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::AttachmentEncodingType_BASE64));
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_INITIAL));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_AttachmentEncodingType_RAW_BINARY_get(VALUE self) {
+_wrap_PaymentSubType_INTERMEDIATE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::AttachmentEncodingType_RAW_BINARY));
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_INTERMEDIATE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_NegotiationMethod_AUTO_SPOT_get(VALUE self) {
+_wrap_PaymentSubType_FINAL_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::NegotiationMethod_AUTO_SPOT));
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FINAL));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_NegotiationMethod_NEGOTIATED_SPOT_get(VALUE self) {
+_wrap_PaymentSubType_PREPAID_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::NegotiationMethod_NEGOTIATED_SPOT));
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_PREPAID));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_NegotiationMethod_PHONE_SPOT_get(VALUE self) {
+_wrap_PaymentSubType_POSTPAID_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::NegotiationMethod_PHONE_SPOT));
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_POSTPAID));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PaymentSubType_VARIABLE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_VARIABLE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PaymentSubType_FIXED_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FIXED));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PaymentSubType_SWAP_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_SWAP));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PaymentSubType_CONDITIONAL_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_CONDITIONAL));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PaymentSubType_FIXED_RATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FIXED_RATE));
+  return _val;
+}
+
+
+SWIGINTERN VALUE
+_wrap_PaymentSubType_FLOATING_RATE_get(VALUE self) {
+  VALUE _val;
+  
+  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FLOATING_RATE));
   return _val;
 }
 
@@ -86816,114 +94475,6 @@ _wrap_ComplexEventDateOffsetDayType_SCHEDULED_TRADING_DAY_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventDateOffsetDayType_SCHEDULED_TRADING_DAY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_CLOSE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_CLOSE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_OPEN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_OPEN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_OFFICIAL_SETTL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_OFFICIAL_SETTL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_VALUATION_TIME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_VALUATION_TIME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_DERIVATIVES_CLOSE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_DERIVATIVES_CLOSE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexOptPayoutTime_AS_SPECIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexOptPayoutTime_AS_SPECIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES));
   return _val;
 }
 
@@ -87275,123 +94826,6 @@ _wrap_DeliveryStreamElectingPartySide_SELLER_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::DeliveryStreamElectingPartySide_SELLER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SwapSubClass_AMORTIZING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::SwapSubClass_AMORTIZING);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SwapSubClass_COMPOUNDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::SwapSubClass_COMPOUNDING);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrategyType_STRADDLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::StrategyType_STRADDLE);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrategyType_STRANGLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::StrategyType_STRANGLE);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrategyType_BUTTERFLY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::StrategyType_BUTTERFLY);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrategyType_CONDOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::StrategyType_CONDOR);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrategyType_CALLABLE_INVERSIBLE_SNOWBALL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::StrategyType_CALLABLE_INVERSIBLE_SNOWBALL);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrategyType_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::StrategyType_OTHER);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlDisruptionProvision_NEGOTIATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlDisruptionProvision_NEGOTIATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlDisruptionProvision_CANCELLATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlDisruptionProvision_CANCELLATION));
   return _val;
 }
 
@@ -87991,546 +95425,6 @@ _wrap_StreamNotionalCommodityFrequency_PER_MONTH_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_RiskLimitReportStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitReportStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitReportRejectReason_UNK_PTY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportRejectReason_UNK_PTY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitReportRejectReason_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitReportRejectReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckTransType_NEW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckTransType_NEW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckTransType_CANCEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckTransType_CANCEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckTransType_REPLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckTransType_REPLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckType_SUBMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckType_SUBMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckType_LIMIT_CONSUMED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckType_LIMIT_CONSUMED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestType_ALL_OR_NONE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestType_ALL_OR_NONE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestType_PARTIAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestType_PARTIAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestStatus_APPROVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_APPROVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestStatus_PARTIALLY_APPROVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_PARTIALLY_APPROVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestStatus_APPROVAL_PENDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_APPROVAL_PENDING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestStatus_CANCELLED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestStatus_CANCELLED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestResult_SUCCESSFUL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_SUCCESSFUL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestResult_INVALID_PARTY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_INVALID_PARTY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckRequestResult_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckRequestResult_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionType_SUSPEND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionType_SUSPEND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionType_HALT_TRADING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionType_HALT_TRADING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionType_REINSTATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionType_REINSTATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionResponse_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionResponse_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionResponse_COMPLETED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionResponse_COMPLETED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionResponse_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionResponse_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionRejectReason_INVALID_PARTY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_INVALID_PARTY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionRejectReason_UNK_REQ_PARTY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_UNK_REQ_PARTY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionRejectReason_NOT_AUTHORIZED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_NOT_AUTHORIZED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PartyActionRejectReason_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyActionRejectReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RefRiskLimitCheckIDType_OUT_OF_BAND_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RefRiskLimitCheckIDType_OUT_OF_BAND_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckModelType_NONE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_NONE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckModelType_PLUS_ONE_MODEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_PLUS_ONE_MODEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckModelType_PING_MODEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_PING_MODEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckModelType_PUSH_MODEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckModelType_PUSH_MODEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_CLAIM_REQUIRED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_CLAIM_REQUIRED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_PENDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PENDING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RegulatoryTransactionType_NONE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTransactionType_NONE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_BatchProcessMode_UPDATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::BatchProcessMode_UPDATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_BatchProcessMode_SNAPSHOT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::BatchProcessMode_SNAPSHOT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
 _wrap_DeliveryStreamDeliveryPointSource_PROPRIETARY_get(VALUE self) {
   VALUE _val;
   
@@ -88549,2823 +95443,6 @@ _wrap_DeliveryStreamDeliveryPointSource_EIC_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_TaxonomyType_ISIN_OR_ALT_INSTRMT_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::TaxonomyType_ISIN_OR_ALT_INSTRMT_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TaxonomyType_INTERIM_TAXONOMY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::TaxonomyType_INTERIM_TAXONOMY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RegulatoryTradeIDScope_CLEARING_MEMBER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTradeIDScope_CLEARING_MEMBER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RegulatoryTradeIDScope_CLIENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RegulatoryTradeIDScope_CLIENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_ORDER_ENTRY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_ORDER_ENTRY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_H_IT_LIFT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_H_IT_LIFT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_VIEW_INDICATIVE_PX_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_VIEW_INDICATIVE_PX));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_VIEW_EXECUTABLE_PX_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_VIEW_EXECUTABLE_PX));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_SINGLE_QUOTE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_SINGLE_QUOTE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_STREAMING_QUOTES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_STREAMING_QUOTES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_SINGLE_BROKER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_SINGLE_BROKER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EntitlementSubType_MULTI_BROKERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::EntitlementSubType_MULTI_BROKERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteModelType_QUOTE_ENTRY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteModelType_QUOTE_ENTRY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteModelType_QUOTE_MODIFICATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteModelType_QUOTE_MODIFICATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecMethod_UNSPECIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_UNSPECIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecMethod_MANUAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_MANUAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecMethod_AUTOMATED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_AUTOMATED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecMethod_VOICE_BROKERED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecMethod_VOICE_BROKERED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeContingency_DOES_NOT_APPLY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeContingency_DOES_NOT_APPLY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeContingency_CONTINGENT_TRADE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeContingency_CONTINGENT_TRADE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeContingency_NON_CONTINGENT_TRADE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeContingency_NON_CONTINGENT_TRADE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_INITIAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_INITIAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_INTERMEDIATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_INTERMEDIATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_FINAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FINAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_PREPAID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_PREPAID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_POSTPAID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_POSTPAID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_VARIABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_VARIABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_FIXED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FIXED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_SWAP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_SWAP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_CONDITIONAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_CONDITIONAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_FIXED_RATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FIXED_RATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PaymentSubType_FLOATING_RATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PaymentSubType_FLOATING_RATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestResult_SUCCESSFUL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_SUCCESSFUL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestResult_INVALID_MARKET_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_INVALID_MARKET));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestResult_INVALID_MARKET_SEGMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_INVALID_MARKET_SEGMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassOrderRequestResult_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassOrderRequestResult_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderResponseLevel_NO_ACK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_NO_ACK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderResponseLevel_MINIMUM_ACK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_MINIMUM_ACK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderResponseLevel_ACK_EACH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_ACK_EACH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderResponseLevel_SUMMARY_ACK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderResponseLevel_SUMMARY_ACK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderEntryAction_ADD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_ADD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderEntryAction_MODIFY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_MODIFY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderEntryAction_DELETE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_DELETE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderEntryAction_SUSPEND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_SUSPEND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderEntryAction_RELEASE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::OrderEntryAction_RELEASE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ORD_ADDED_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_ADDED_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ORD_REPLACED_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_REPLACED_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ORD_CXLD_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_CXLD_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_UNSOLICITED_ORD_CXL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_UNSOLICITED_ORD_CXL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ORD_CXL_PENDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_CXL_PENDING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_PENDING_CXL_EXECUTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_PENDING_CXL_EXECUTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_RESTING_ORD_TRIGGERED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_RESTING_ORD_TRIGGERED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_SUSPENDED_ORD_ACTIVATED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_SUSPENDED_ORD_ACTIVATED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ACTIVE_ORD_SUSPENDED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ACTIVE_ORD_SUSPENDED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExecTypeReason_ORD_EXPIRED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExecTypeReason_ORD_EXPIRED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferTransType_NEW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferTransType_NEW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferTransType_REPLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferTransType_REPLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferTransType_CANCEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferTransType_CANCEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferType_REQUEST_TRANSFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferType_REQUEST_TRANSFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferType_ACCEPT_TRANSFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferType_ACCEPT_TRANSFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferType_DECLINE_TRANSFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferType_DECLINE_TRANSFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferScope_INTER_FIRM_TRANSFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferScope_INTER_FIRM_TRANSFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferScope_INTRA_FIRM_TRANSFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferScope_INTRA_FIRM_TRANSFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferScope_CMTA_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferScope_CMTA));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferStatus_RECEIVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_RECEIVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferStatus_REJECTED_BY_INTERMEDIARY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_REJECTED_BY_INTERMEDIARY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferStatus_ACCEPT_PENDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_ACCEPT_PENDING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferStatus_DECLINED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_DECLINED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferStatus_CANCELLED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferStatus_CANCELLED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferRejectReason_SUCCESS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_SUCCESS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferRejectReason_INVALID_PARTY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_INVALID_PARTY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferRejectReason_UNKNOWN_INSTRUMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_UNKNOWN_INSTRUMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferRejectReason_UNKNOWN_POSITION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_UNKNOWN_POSITION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferRejectReason_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferRejectReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferReportType_SUBMIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferReportType_SUBMIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransferReportType_ALLEGED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransferReportType_ALLEGED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_COUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_COUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_AVERAGE_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_TOTAL_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_DISTRIBUTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_DISTRIBUTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_RATIO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_RATIO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_LIQUIDITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_LIQUIDITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_VWAP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_VWAP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_VOLATILITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_VOLATILITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_DURATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_DURATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_TICK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TICK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_AVERAGE_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_TOTAL_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_HIGH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_HIGH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_LOW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_LOW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_MIDPOINT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_MIDPOINT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_FIRST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_FIRST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_LAST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_LAST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_FINAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_FINAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_EXCHANGE_BEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_EXCHANGE_BEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_EXCHANGE_BEST_WITH_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_EXCHANGE_BEST_WITH_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_CONSOLIDATED_BEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_CONSOLIDATED_BEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_TWAP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TWAP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_AVERAGE_DURATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_DURATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_AVERAGE_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_TOTAL_FEES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_FEES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_TOTAL_BENEFITS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_TOTAL_BENEFITS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_MEDIAN_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_MEDIAN_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_AVERAGE_LIQUIDITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_AVERAGE_LIQUIDITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticType_MEDIAN_DURATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticType_MEDIAN_DURATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_BID_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_BID_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_OFFER_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OFFER_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_BID_DEPTH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_BID_DEPTH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_OFFER_DEPTH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OFFER_DEPTH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_ORDERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_ORDERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_QUOTES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_QUOTES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_ORDERS_AND_QUOTES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_ORDERS_AND_QUOTES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TRADE_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADE_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_AUCTION_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_AUCTION_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_OPENING_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OPENING_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_CLOSING_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_CLOSING_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_SETTLEMENT_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_SETTLEMENT_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_UNDERLYING_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_UNDERLYING_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_OPEN_INTEREST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OPEN_INTEREST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_INDEX_VALUES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_INDEX_VALUES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_MARGIN_RATES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_MARGIN_RATES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_OUTAGES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_OUTAGES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_SCHEDULED_AUCTIONS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_SCHEDULED_AUCTIONS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_REFERENCE_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_REFERENCE_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TRADE_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADE_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_MARKET_DATA_FEE_ITEMS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_MARKET_DATA_FEE_ITEMS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_REBATES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_REBATES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_DISCOUNTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_DISCOUNTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_PAYMENTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_PAYMENTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TAXES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TAXES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_LEVIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_LEVIES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_BENEFITS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_BENEFITS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_FEES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_FEES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_ORDERS_RF_QS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_ORDERS_RF_QS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_MARKET_MAKERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_MARKET_MAKERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TRADING_INTERRUPTIONS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADING_INTERRUPTIONS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TRADING_SUSPENSIONS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADING_SUSPENSIONS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_NO_QUOTES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_NO_QUOTES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_REQUEST_FOR_QUOTES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_REQUEST_FOR_QUOTES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScope_TRADE_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScope_TRADE_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_VISIBLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_VISIBLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_HIDDEN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_HIDDEN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_INDICATIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_INDICATIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_TRADEABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_TRADEABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_PASSIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_PASSIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_MARKET_CONSENSUS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MARKET_CONSENSUS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_POWER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_POWER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_HARDWARE_ERROR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_HARDWARE_ERROR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_SOFTWARE_ERROR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_SOFTWARE_ERROR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_NETWORK_ERROR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NETWORK_ERROR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_FAILED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_FAILED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_EXECUTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_EXECUTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_ENTERED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_ENTERED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_MODIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MODIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_CANCELLED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_CANCELLED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_MARKET_DATA_ACCESS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MARKET_DATA_ACCESS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_TERMINAL_ACCESS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_TERMINAL_ACCESS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_CLEARED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_CLEARED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_SETTLED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_SETTLED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_MONETARY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MONETARY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_NON_MONETARY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NON_MONETARY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_GROSS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_GROSS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_LARGE_IN_SCALE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_LARGE_IN_SCALE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_CORPORATE_ACTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_CORPORATE_ACTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_VENUE_DECISION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_VENUE_DECISION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_MINIMUM_TIME_PERIOD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_MINIMUM_TIME_PERIOD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_OPEN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_OPEN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_NOT_EXECUTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_NOT_EXECUTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_AGGRESSIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_AGGRESSIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticSubScope_DIRECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticSubScope_DIRECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScopeType_ENTRY_RATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_ENTRY_RATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScopeType_MODIFICATION_RATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_MODIFICATION_RATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScopeType_CANCEL_RATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_CANCEL_RATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScopeType_DOWNWARD_MOVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_DOWNWARD_MOVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticScopeType_UPWARD_MOVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticScopeType_UPWARD_MOVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_SLIDING_WINDOW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_SLIDING_WINDOW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_SLIDING_WINDOW_PEAK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_SLIDING_WINDOW_PEAK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_FIXED_DATE_RANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_FIXED_DATE_RANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_FIXED_TIME_RANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_FIXED_TIME_RANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_CURRENT_TIME_UNIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_CURRENT_TIME_UNIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_PREVIOUS_TIME_UNIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_PREVIOUS_TIME_UNIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_MAXIMUM_RANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_BUYERS_TO_SELLERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_BUYERS_TO_SELLERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_UPTICKS_TO_DOWNTICKS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_UPTICKS_TO_DOWNTICKS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_ORDERS_TO_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_ORDERS_TO_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_QUOTES_TO_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_QUOTES_TO_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_SUCCESSFUL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_SUCCESSFUL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_PARTIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_PARTIES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticRequestResult_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticRequestResult_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticStatus_ACTIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticStatus_ACTIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticStatus_INACTIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticStatus_INACTIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticValueType_ABSOLUTE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticValueType_ABSOLUTE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDStatisticValueType_PERCENTAGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDStatisticValueType_PERCENTAGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AssetGroup_FINANCIALS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AssetGroup_FINANCIALS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AssetGroup_COMMODITIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AssetGroup_COMMODITIES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AssetGroup_ALTERNATIVE_INVESTMENTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AssetGroup_ALTERNATIVE_INVESTMENTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptRejectReason_UNKNOWN_TRADE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_TRADE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptRejectReason_UNKNOWN_INSTRUMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_INSTRUMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptRejectReason_UNKNOWN_COUNTERPARTY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_COUNTERPARTY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptRejectReason_UNKNOWN_POSITION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNKNOWN_POSITION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptRejectReason_UNACCEPTABLE_COLLATERAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_UNACCEPTABLE_COLLATERAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptRejectReason_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptRejectReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptStatus_RECEIVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptStatus_RECEIVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollRptStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollRptStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_ASW_SPREAD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_ASW_SPREAD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_OIS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_OIS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_Z_SPREAD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_Z_SPREAD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_DISCOUNT_MARGIN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_DISCOUNT_MARGIN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_I_SPREAD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_I_SPREAD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_OAS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_OAS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_G_SPREAD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_G_SPREAD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_CDS_BASIS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_CDS_BASIS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_CDS_INTERPOLATED_BASIS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_CDS_INTERPOLATED_BASIS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_DV01_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_DV01));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_PV01_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_PV01));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueType_CS01_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueType_CS01));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueSide_BID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueSide_BID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueSide_MID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueSide_MID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelativeValueSide_OFFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelativeValueSide_OFFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_INSTRUMENT_REF_DATA_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_INSTRUMENT_REF_DATA));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_INSTRUMENT_REF_DATA_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_INSTRUMENT_REF_DATA));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_OFF_MARKET_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_OFF_MARKET_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_OFF_MARKET_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_OFF_MARKET_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_ORDER_BOOK_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_ORDER_BOOK_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_ORDER_BOOK_TRADES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_ORDER_BOOK_TRADES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_OPEN_INTEREST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_OPEN_INTEREST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_OPEN_INTEREST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_OPEN_INTEREST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_SETTLEMENT_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_SETTLEMENT_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_SETTLEMENT_PRICES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_SETTLEMENT_PRICES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_STATS_REF_DATA_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_STATS_REF_DATA));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_STATS_REF_DATA_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_STATS_REF_DATA));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_START_STATISTICS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_START_STATISTICS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDReportEvent_END_STATISTICS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDReportEvent_END_STATISTICS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentStatus_ACTIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentStatus_ACTIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentStatus_INACTIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentStatus_INACTIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentStatus_PUBLISHED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentStatus_PUBLISHED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentType_POOL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentType_POOL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentType_RETAIL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentType_RETAIL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentType_WHOLESALE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentType_WHOLESALE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentSubType_INTER_PRODUCT_SPREAD_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentSubType_INTER_PRODUCT_SPREAD));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentRelationship_RETAIL_SEGMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentRelationship_RETAIL_SEGMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketSegmentRelationship_WHOLESALE_SEGMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketSegmentRelationship_WHOLESALE_SEGMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteSideIndicator_NO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::QuoteSideIndicator_NO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteSideIndicator_YES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::QuoteSideIndicator_YES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CustomerPriority_NO_PRIORITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CustomerPriority_NO_PRIORITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CustomerPriority_UNCONDITIONAL_PRIORITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CustomerPriority_UNCONDITIONAL_PRIORITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_SHARES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_SHARES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_DERIVATIVES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_DERIVATIVES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_PAYMENT_VS_PAYMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_PAYMENT_VS_PAYMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_NOTIONAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_NOTIONAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_CASCADE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_CASCADE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_REPURCHASE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_REPURCHASE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SettlSubMethod_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SettlSubMethod_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CalculationMethod_AUTOMATIC_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CalculationMethod_AUTOMATIC));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CalculationMethod_MANUAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CalculationMethod_MANUAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralAmountType_MARKET_VALUATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_MARKET_VALUATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralAmountType_PORTFOLIO_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_PORTFOLIO_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralAmountType_VALUE_CONFIRMED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_VALUE_CONFIRMED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralAmountType_COLLATERAL_CREDIT_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_COLLATERAL_CREDIT_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralAmountType_ESTIMATED_MARKET_VALUATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralAmountType_ESTIMATED_MARKET_VALUATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_UNSPECIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_UNSPECIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_ACCEPTANCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_ACCEPTANCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_BROKER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_BROKER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_CLEARING_BROKER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_CLEARING_BROKER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_RETAIL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_RETAIL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_SALES_COMMISSION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_SALES_COMMISSION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_LOCAL_COMMISSION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_LOCAL_COMMISSION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountType_RESEARCH_PAYMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountType_RESEARCH_PAYMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
 _wrap_CashSettlPriceDefault_CLOSE_get(VALUE self) {
   VALUE _val;
   
@@ -91379,24 +95456,6 @@ _wrap_CashSettlPriceDefault_HEDGE_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::CashSettlPriceDefault_HEDGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventPVFinalPriceElectionFallback_CLOSE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventPVFinalPriceElectionFallback_CLOSE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION));
   return _val;
 }
 
@@ -91487,51 +95546,6 @@ _wrap_DividendComposition_CALCULATION_AGENT_get(VALUE self) {
   VALUE _val;
   
   _val = SWIG_From_int(static_cast< int >(FIX::DividendComposition_CALCULATION_AGENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrikeIndexQuote_BID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::StrikeIndexQuote_BID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrikeIndexQuote_MID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::StrikeIndexQuote_MID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_StrikeIndexQuote_OFFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::StrikeIndexQuote_OFFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE));
   return _val;
 }
 
@@ -91888,2278 +95902,397 @@ _wrap_StreamNotionalAdjustments_STANDARD_get(VALUE self) {
 
 
 SWIGINTERN VALUE
-_wrap_UnderlyingNotionalAdjustments_EXECUTION_get(VALUE self) {
+_wrap_BatchProcessMode_UPDATE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingNotionalAdjustments_EXECUTION));
+  _val = SWIG_From_int(static_cast< int >(FIX::BatchProcessMode_UPDATE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING_get(VALUE self) {
+_wrap_BatchProcessMode_SNAPSHOT_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING));
+  _val = SWIG_From_int(static_cast< int >(FIX::BatchProcessMode_SNAPSHOT));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_UnderlyingNotionalAdjustments_STANDARD_get(VALUE self) {
+_wrap_TradingServiceType_UNKNOWN_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::UnderlyingNotionalAdjustments_STANDARD));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_UNKNOWN));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RemunerationIndicator_NO_REMUNERATION_PAID_get(VALUE self) {
+_wrap_TradingServiceType_TRADING_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RemunerationIndicator_NO_REMUNERATION_PAID));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_TRADING));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_RemunerationIndicator_REMUNERATION_PAID_get(VALUE self) {
+_wrap_TradingServiceType_MARKET_DATA_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::RemunerationIndicator_REMUNERATION_PAID));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_MARKET_DATA));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_PartyRiskLimitStatus_DISABLED_get(VALUE self) {
+_wrap_TradingServiceType_REFERENCE_DATA_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRiskLimitStatus_DISABLED));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_REFERENCE_DATA));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_PartyRiskLimitStatus_ENABLED_get(VALUE self) {
+_wrap_TradingServiceType_POST_TRADE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::PartyRiskLimitStatus_ENABLED));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_POST_TRADE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE_get(VALUE self) {
+_wrap_TradingServiceType_GUI_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_GUI));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_AlgorithmicTradeIndicator_ALGORITHMIC_TRADE_get(VALUE self) {
+_wrap_TradingServiceType_TRADE_REPORTING_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::AlgorithmicTradeIndicator_ALGORITHMIC_TRADE));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_TRADE_REPORTING));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER_get(VALUE self) {
+_wrap_TradingServiceType_REPORT_DISTRIBUTION_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_REPORT_DISTRIBUTION));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_POST_TRADE_DEFERRAL_get(VALUE self) {
+_wrap_TradingServiceType_OTHER_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_POST_TRADE_DEFERRAL));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradingServiceType_OTHER));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_EXEMPT_FROM_PUBLICATION_get(VALUE self) {
+_wrap_OutageReason_UNKNOWN_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_EXEMPT_FROM_PUBLICATION));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_UNKNOWN));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get(VALUE self) {
+_wrap_OutageReason_POWER_OUTAGE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_POWER_OUTAGE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get(VALUE self) {
+_wrap_OutageReason_HARDWARE_ERROR_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_HARDWARE_ERROR));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC_get(VALUE self) {
+_wrap_OutageReason_SOFTWARE_ERROR_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_SOFTWARE_ERROR));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE_get(VALUE self) {
+_wrap_OutageReason_NETWORK_ERROR_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_NETWORK_ERROR));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE_get(VALUE self) {
+_wrap_OutageReason_THIRD_PARTY_ISSUE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_THIRD_PARTY_ISSUE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE_get(VALUE self) {
+_wrap_OutageReason_OTHER_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE));
+  _val = SWIG_From_int(static_cast< int >(FIX::OutageReason_OTHER));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS_get(VALUE self) {
+_wrap_HaltActionType_ORDER_QUOTE_CANCELLATION_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS));
+  _val = SWIG_From_int(static_cast< int >(FIX::HaltActionType_ORDER_QUOTE_CANCELLATION));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE_get(VALUE self) {
+_wrap_HaltActionType_ORDER_QUOTE_SUSPENSION_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE));
+  _val = SWIG_From_int(static_cast< int >(FIX::HaltActionType_ORDER_QUOTE_SUSPENSION));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID_get(VALUE self) {
+_wrap_HaltActionType_EXECUTION_HALTED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID));
+  _val = SWIG_From_int(static_cast< int >(FIX::HaltActionType_EXECUTION_HALTED));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE_get(VALUE self) {
+_wrap_OrderSubStatus_PENDING_APPROVAL_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE));
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderSubStatus_PENDING_APPROVAL));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE_get(VALUE self) {
+_wrap_OrderSubStatus_APPROVED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE));
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderSubStatus_APPROVED));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID_get(VALUE self) {
+_wrap_OrderSubStatus_PRELIMINARY_PRICE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID));
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderSubStatus_PRELIMINARY_PRICE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC_get(VALUE self) {
+_wrap_OrderSubStatus_CALCULATED_PRELIMINARY_PRICE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC));
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderSubStatus_CALCULATED_PRELIMINARY_PRICE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE_get(VALUE self) {
+_wrap_OrderSubStatus_CALCULATED_FINAL_PRICE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE));
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderSubStatus_CALCULATED_FINAL_PRICE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN_get(VALUE self) {
+_wrap_OrderSubStatus_CALCULATED_FINAL_PRICEORRECTED_NAV_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN));
+  _val = SWIG_From_int(static_cast< int >(FIX::OrderSubStatus_CALCULATED_FINAL_PRICEORRECTED_NAV));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION_get(VALUE self) {
+_wrap_TransferSubScope_ENTIRE_PORTFOLIO_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION));
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferSubScope_ENTIRE_PORTFOLIO));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION_get(VALUE self) {
+_wrap_TransferSubScope_PARTIAL_PORTFOLIO_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION));
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferSubScope_PARTIAL_PORTFOLIO));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER_get(VALUE self) {
+_wrap_TradeDateQualifier_ORIGINAL_TRADE_DATE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeDateQualifier_ORIGINAL_TRADE_DATE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY_get(VALUE self) {
+_wrap_TradeDateQualifier_TRANSFER_DATE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeDateQualifier_TRANSFER_DATE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER_get(VALUE self) {
+_wrap_TradeDateQualifier_TRANSFER_DATE_MINUS_ONE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeDateQualifier_TRANSFER_DATE_MINUS_ONE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS_get(VALUE self) {
+_wrap_TradeDateQualifier_OTHER_DATE_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS));
+  _val = SWIG_From_int(static_cast< int >(FIX::TradeDateQualifier_OTHER_DATE));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_CrossedIndicator_NO_CROSS_get(VALUE self) {
+_wrap_TransferAttributeType_CHANGE_IN_BENEFICIAL_OWNERSHIP_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::CrossedIndicator_NO_CROSS));
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferAttributeType_CHANGE_IN_BENEFICIAL_OWNERSHIP));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_CrossedIndicator_CROSS_REJECTED_get(VALUE self) {
+_wrap_TransferAttributeType_CHANGE_IN_OPEN_INTEREST_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::CrossedIndicator_CROSS_REJECTED));
+  _val = SWIG_From_int(static_cast< int >(FIX::TransferAttributeType_CHANGE_IN_OPEN_INTEREST));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_CrossedIndicator_CROSS_ACCEPTED_get(VALUE self) {
+_wrap_ParameterSetType_STRATEGY_PARAMETERS_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::CrossedIndicator_CROSS_ACCEPTED));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetType_STRATEGY_PARAMETERS));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_AGGREGATED_ORDER_get(VALUE self) {
+_wrap_ParameterSetType_TEST_SUITE_PARAMETERS_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_AGGREGATED_ORDER));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetType_TEST_SUITE_PARAMETERS));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_PENDING_ALLOCATION_get(VALUE self) {
+_wrap_ParameterSetType_TEST_SCENARIO_PARAMETERS_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_PENDING_ALLOCATION));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetType_TEST_SCENARIO_PARAMETERS));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER_get(VALUE self) {
+_wrap_ParameterSetType_TEST_STEP_PARAMETERS_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetType_TEST_STEP_PARAMETERS));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_RISK_REDUCTION_ORDER_get(VALUE self) {
+_wrap_ParameterSetRequestStatus_RECEIVED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_RISK_REDUCTION_ORDER));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetRequestStatus_RECEIVED));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_ALGORITHMIC_ORDER_get(VALUE self) {
+_wrap_ParameterSetRequestStatus_ACCEPTED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_ALGORITHMIC_ORDER));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetRequestStatus_ACCEPTED));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER_get(VALUE self) {
+_wrap_ParameterSetRequestStatus_REJECTED_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER));
+  _val = SWIG_From_int(static_cast< int >(FIX::ParameterSetRequestStatus_REJECTED));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA_get(VALUE self) {
+_wrap_StrategyIndicator_OPTIONAL_STRATEGY_DATA_PARAMETER_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA));
+  _val = SWIG_From_int(static_cast< int >(FIX::StrategyIndicator_OPTIONAL_STRATEGY_DATA_PARAMETER));
   return _val;
 }
 
 
 SWIGINTERN VALUE
-_wrap_OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT_get(VALUE self) {
+_wrap_StrategyIndicator_REQUIRED_STRATEGY_DATA_PARAMETER_get(VALUE self) {
   VALUE _val;
   
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_LARGE_IN_SCALE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_LARGE_IN_SCALE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_HIDDEN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_HIDDEN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_SUBJECT_TO_EUSTO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_SUBJECT_TO_EUSTO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_SUBJECT_TO_UKSTO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_SUBJECT_TO_UKSTO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_REPRESENTATIVE_ORDER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_REPRESENTATIVE_ORDER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_LINKAGE_TYPE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_LINKAGE_TYPE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderAttributeType_EXEMPT_FROM_STO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderAttributeType_EXEMPT_FROM_STO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_NOT_REPORTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NOT_REPORTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_ON_BOOK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_ON_BOOK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_SI_SELLER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_SI_SELLER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_SI_BUYER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_SI_BUYER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_NON_SI_SELLER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NON_SI_SELLER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_SUB_DELEGATION_BY_FIRM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_SUB_DELEGATION_BY_FIRM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_REPORTABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_REPORTABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_NON_SI_BUYER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NON_SI_BUYER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_OFF_BOOK_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_OFF_BOOK));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeReportingIndicator_NOT_REPORTABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeReportingIndicator_NOT_REPORTABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_NONE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_NONE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_TRADING_RISK_CONTROL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_TRADING_RISK_CONTROL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_CLEARING_RISK_CONTROL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_CLEARING_RISK_CONTROL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_MARKET_MAKER_PROTECTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_MARKET_MAKER_PROTECTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_STOP_TRADING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_STOP_TRADING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_EMERGENCY_ACTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_EMERGENCY_ACTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_SESSION_LOSS_LOGOUT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_SESSION_LOSS_LOGOUT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_DUPLICATE_LOGIN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_DUPLICATE_LOGIN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_PRODUCT_NOT_TRADED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_PRODUCT_NOT_TRADED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_INSTRUMENT_NOT_TRADED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_INSTRUMENT_NOT_TRADED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_COMPLE_INSTRUMENT_DELETED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_COMPLE_INSTRUMENT_DELETED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_CIRCUIT_BREAKER_ACTIVATED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_CIRCUIT_BREAKER_ACTIVATED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MassActionReason_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MassActionReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NotAffectedReason_ORDER_SUSPENDED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NotAffectedReason_ORDER_SUSPENDED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NotAffectedReason_INSTRUMENT_SUSPENDED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NotAffectedReason_INSTRUMENT_SUSPENDED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOwnershipIndicator_NO_CHANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_NO_CHANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOwnershipIndicator_ENTERING_PARTY_CHANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_ENTERING_PARTY_CHANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_InTheMoneyCondition_STANDARD_ITM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_STANDARD_ITM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_InTheMoneyCondition_ATMITM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_ATMITM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_InTheMoneyCondition_ATM_CALL_ITM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_ATM_CALL_ITM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_InTheMoneyCondition_ATM_PUT_ITM_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::InTheMoneyCondition_ATM_PUT_ITM));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExDestinationType_NO_RESTRICTION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_NO_RESTRICTION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExDestinationType_TRADED_ONLY_ON_SI_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_TRADED_ONLY_ON_SI));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketCondition_NORMAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketCondition_NORMAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketCondition_STRESSED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketCondition_STRESSED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarketCondition_EXCEPTIONAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarketCondition_EXCEPTIONAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteAttributeType_QUOTE_ISSUER_STATUS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_QUOTE_ISSUER_STATUS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_QuoteAttributeType_BID_OR_ASK_REQUEST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::QuoteAttributeType_BID_OR_ASK_REQUEST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PriceQualifier_ACCRUED_INTEREST_IS_FACTORED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_ACCRUED_INTEREST_IS_FACTORED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PriceQualifier_TAX_IS_FACTORED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_TAX_IS_FACTORED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PriceQualifier_BOND_AMORTIZATION_IS_FACTORED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PriceQualifier_BOND_AMORTIZATION_IS_FACTORED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDValueTier_RANGE1_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDValueTier_RANGE1));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDValueTier_RANGE2_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDValueTier_RANGE2));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MDValueTier_RANGE3_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MDValueTier_RANGE3));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MiscFeeQualifier_CONTRIBUTES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MiscFeeQualifier_CONTRIBUTES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MiscFeeQualifier_DOES_NOT_CONTRIBUTE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MiscFeeQualifier_DOES_NOT_CONTRIBUTE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_ARGUS_MC_CLOSKEY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_ARGUS_MC_CLOSKEY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_BALTIC_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_BALTIC));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_EXCHANGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_EXCHANGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_GLOBAL_COAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_GLOBAL_COAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_IHS_MC_CLOSKEY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_IHS_MC_CLOSKEY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_PLATTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_PLATTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CommodityFinalPriceType_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CommodityFinalPriceType_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReferenceDataDateType_TERMINATION_DATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReferenceDataDateType_TERMINATION_DATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_DIVIDEND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_DIVIDEND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_VARIANCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_VARIANCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_VOLATILITY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_VOLATILITY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_TOTAL_RETURN_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_TOTAL_RETURN));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_CONTRACT_FOR_DIFFERENCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_CONTRACT_FOR_DIFFERENCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_CREDIT_DEFAULT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_CREDIT_DEFAULT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_SPREAD_BET_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_SPREAD_BET));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_ReturnTrigger_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::ReturnTrigger_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocGroupStatus_ADDED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_ADDED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocGroupStatus_CANCELED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_CANCELED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocGroupStatus_REPLACED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_REPLACED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocGroupStatus_CHANGED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_CHANGED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocGroupStatus_PENDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocGroupStatus_PENDING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocRequestStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocRequestStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_AllocRequestStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::AllocRequestStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_NO_MATCHING_CONFIRMATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_NO_MATCHING_CONFIRMATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_NO_MATCHING_ALLOCATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_NO_MATCHING_ALLOCATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_MATCH_WITHIN_TOLERANCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_MATCH_WITHIN_TOLERANCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionType_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionType_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_ACCRUED_INTEREST_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_ACCRUED_INTEREST));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_DEAL_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_DEAL_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_TRADE_DATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_TRADE_DATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_SETTLEMENT_DATE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SETTLEMENT_DATE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_SIDE_INDICATOR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SIDE_INDICATOR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_TRADED_CURRENCY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_TRADED_CURRENCY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_ACCOUNT_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_ACCOUNT_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_EXECUTING_BROKER_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_EXECUTING_BROKER_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_INVESTMENT_MANAGER_ID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_INVESTMENT_MANAGER_ID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_NET_AMOUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_NET_AMOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_PLACE_OF_SETTLEMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_PLACE_OF_SETTLEMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_COMMISSIONS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_COMMISSIONS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_SECURITY_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_SECURITY_IDENTIFIER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_QUALITY_ALLOCATED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_QUALITY_ALLOCATED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_PRINCIPAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_PRINCIPAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_FEES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_FEES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionElementType_TAX_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionElementType_TAX));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionToleranceValueType_FIXED_AMOUNT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionToleranceValueType_FIXED_AMOUNT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchExceptionToleranceValueType_PERCENTAGE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchExceptionToleranceValueType_PERCENTAGE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchingDataPointIndicator_MANDATORY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchingDataPointIndicator_MANDATORY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MatchingDataPointIndicator_OPTIONAL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MatchingDataPointIndicator_OPTIONAL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationTransType_NEW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationTransType_NEW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationTransType_CANCEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationTransType_CANCEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationTransType_REPLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationTransType_REPLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationRequestStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRequestStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationRequestStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRequestStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationRejectReason_UNKNOWN_ORDERS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRejectReason_UNKNOWN_ORDERS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TradeAggregationRejectReason_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TradeAggregationRejectReason_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OffshoreIndicator_REGULAR_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OffshoreIndicator_REGULAR));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OffshoreIndicator_OFFSHORE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OffshoreIndicator_OFFSHORE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OffshoreIndicator_ONSHORE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OffshoreIndicator_ONSHORE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportTransType_NEW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportTransType_NEW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportTransType_REPLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportTransType_REPLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportTransType_STATUS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportTransType_STATUS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportStatus_RECEIVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_RECEIVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayReportStatus_DISPUTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayReportStatus_DISPUTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayRequestTransType_NEW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestTransType_NEW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayRequestTransType_CANCEL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestTransType_CANCEL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayRequestStatus_RECEIVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_RECEIVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayRequestStatus_ACCEPTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_ACCEPTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayRequestStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PayRequestStatus_DISPUTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PayRequestStatus_DISPUTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentDebitOrCredit_DEBIT_PAY_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentDebitOrCredit_DEBIT_PAY));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentDebitOrCredit_CREDIT_RECEIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentDebitOrCredit_CREDIT_RECEIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentStatus_NEW_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_NEW));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentStatus_INITIATED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_INITIATED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentStatus_PENDING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_PENDING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentStatus_CONFIRMED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_CONFIRMED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_PostTradePaymentStatus_REJECTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::PostTradePaymentStatus_REJECTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_DuplicateClOrdIDIndicator_NO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::DuplicateClOrdIDIndicator_NO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_DuplicateClOrdIDIndicator_YES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::DuplicateClOrdIDIndicator_YES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EventInitiatorType_CUSTOMER_OR_CLIENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::EventInitiatorType_CUSTOMER_OR_CLIENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_EventInitiatorType_FIRM_OR_BROKER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::EventInitiatorType_FIRM_OR_BROKER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOEntryType_BID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOEntryType_BID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOEntryType_OFFER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOEntryType_OFFER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOEntryType_MID_PRICE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOEntryType_MID_PRICE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOSource_NOT_APPLICABLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_NOT_APPLICABLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOSource_DIRECT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_DIRECT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOSource_SIP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_SIP));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_NBBOSource_HYBRID_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::NBBOSource_HYBRID));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SingleQuoteIndicator_NO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::SingleQuoteIndicator_NO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SingleQuoteIndicator_YES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::SingleQuoteIndicator_YES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TrdRegTimestampManualIndicator_NO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::TrdRegTimestampManualIndicator_NO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TrdRegTimestampManualIndicator_YES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_char(static_cast< char >(FIX::TrdRegTimestampManualIndicator_YES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralReinvestmentType_MONEY_MARKET_FUND_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_MONEY_MARKET_FUND));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralReinvestmentType_OTHER_COMINGLED_POOL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_OTHER_COMINGLED_POOL));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralReinvestmentType_REPO_MARKET_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_REPO_MARKET));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CollateralReinvestmentType_OTHER_INVESTMENTS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::CollateralReinvestmentType_OTHER_INVESTMENTS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_REPO_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_REPO));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_CASH_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_CASH));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_FREE_CEDITS_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_FREE_CEDITS));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_CUSTOMER_SHORT_SALES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_CUSTOMER_SHORT_SALES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_BROKER_SHORT_SALES_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_BROKER_SHORT_SALES));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_UNSECURED_BORROWING_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_UNSECURED_BORROWING));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_FundingSource_OTHER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::FundingSource_OTHER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarginDirection_POSTED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarginDirection_POSTED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MarginDirection_RECEIVED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MarginDirection_RECEIVED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransactionAttributeType_EXCLUSIVE_ARRANGEMENT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransactionAttributeType_EXCLUSIVE_ARRANGEMENT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransactionAttributeType_COLLATERAL_REUSE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransactionAttributeType_COLLATERAL_REUSE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_TransactionAttributeType_COLLATERAL_ARRANGMENT_TYPE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::TransactionAttributeType_COLLATERAL_ARRANGMENT_TYPE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RoutingArrangmentIndicator_NO_ROUTING_ARRANGMENT_IN_PLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RoutingArrangmentIndicator_NO_ROUTING_ARRANGMENT_IN_PLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RoutingArrangmentIndicator_ROUTING_ARRANGEMENT_IN_PLACE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RoutingArrangmentIndicator_ROUTING_ARRANGEMENT_IN_PLACE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelatedOrderIDSource_NON_FIX_SOURCE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_NON_FIX_SOURCE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderRelationship_NOT_SPECIFIED_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderRelationship_NOT_SPECIFIED));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderRelationship_ORDER_AGGREGATION_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderRelationship_ORDER_AGGREGATION));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_OrderRelationship_ORDER_SPLIT_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::OrderRelationship_ORDER_SPLIT));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CurrencyCodeSource_CUSIP_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_CUSIP);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CurrencyCodeSource_SEDOL_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_SEDOL);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CurrencyCodeSource_ISIN_NUMBER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_ISIN_NUMBER);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CurrencyCodeSource_ISO_CURRENCY_CODE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_ISO_CURRENCY_CODE);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_FromCharPtr(FIX::CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER);
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SelfMatchPreventionInstruction_CANCEL_PASSIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SelfMatchPreventionInstruction_CANCEL_PASSIVE));
-  return _val;
-}
-
-
-SWIGINTERN VALUE
-_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE_get(VALUE self) {
-  VALUE _val;
-  
-  _val = SWIG_From_int(static_cast< int >(FIX::SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE));
+  _val = SWIG_From_int(static_cast< int >(FIX::StrategyIndicator_REQUIRED_STRATEGY_DATA_PARAMETER));
   return _val;
 }
 
@@ -125847,11 +127980,11 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "MsgType_StreamAssignmentRequest", VALUEFUNC(_wrap_MsgType_StreamAssignmentRequest_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_StreamAssignmentReport", VALUEFUNC(_wrap_MsgType_StreamAssignmentReport_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_StreamAssignmentReportACK", VALUEFUNC(_wrap_MsgType_StreamAssignmentReportACK_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_PartyDetailsListRequest", VALUEFUNC(_wrap_MsgType_PartyDetailsListRequest_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_PartyDetailsListReport", VALUEFUNC(_wrap_MsgType_PartyDetailsListReport_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_MarginRequirementInquiry", VALUEFUNC(_wrap_MsgType_MarginRequirementInquiry_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_MarginRequirementInquiryAck", VALUEFUNC(_wrap_MsgType_MarginRequirementInquiryAck_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_MarginRequirementReport", VALUEFUNC(_wrap_MsgType_MarginRequirementReport_get), 0);
-  rb_define_singleton_method(mQuickfix, "MsgType_PartyDetailsListRequest", VALUEFUNC(_wrap_MsgType_PartyDetailsListRequest_get), 0);
-  rb_define_singleton_method(mQuickfix, "MsgType_PartyDetailsListReport", VALUEFUNC(_wrap_MsgType_PartyDetailsListReport_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_PartyDetailsListUpdateReport", VALUEFUNC(_wrap_MsgType_PartyDetailsListUpdateReport_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_PartyRiskLimitsRequest", VALUEFUNC(_wrap_MsgType_PartyRiskLimitsRequest_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_PartyRiskLimitsReport", VALUEFUNC(_wrap_MsgType_PartyRiskLimitsReport_get), 0);
@@ -125895,6 +128028,27 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "MsgType_PayManagementReportAck", VALUEFUNC(_wrap_MsgType_PayManagementReportAck_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_PayManagementRequest", VALUEFUNC(_wrap_MsgType_PayManagementRequest_get), 0);
   rb_define_singleton_method(mQuickfix, "MsgType_PayManagementRequestAck", VALUEFUNC(_wrap_MsgType_PayManagementRequestAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_SettlementStatusRequest", VALUEFUNC(_wrap_MsgType_SettlementStatusRequest_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_SettlementStatusRequestAck", VALUEFUNC(_wrap_MsgType_SettlementStatusRequestAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_SettlementStatusReport", VALUEFUNC(_wrap_MsgType_SettlementStatusReport_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_SettlementStatusReportAck", VALUEFUNC(_wrap_MsgType_SettlementStatusReportAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_SecurityRiskMetricsReport", VALUEFUNC(_wrap_MsgType_SecurityRiskMetricsReport_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_AlgoCertificateRequest", VALUEFUNC(_wrap_MsgType_AlgoCertificateRequest_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_AlgoCertificateRequestAck", VALUEFUNC(_wrap_MsgType_AlgoCertificateRequestAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_AlgoCertificateReport", VALUEFUNC(_wrap_MsgType_AlgoCertificateReport_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_AlgoCertificateReportAck", VALUEFUNC(_wrap_MsgType_AlgoCertificateReportAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_TestSuiteDefinitionRequest", VALUEFUNC(_wrap_MsgType_TestSuiteDefinitionRequest_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_TestSuiteDefinitionRequestAck", VALUEFUNC(_wrap_MsgType_TestSuiteDefinitionRequestAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_TestActionRequest", VALUEFUNC(_wrap_MsgType_TestActionRequest_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_TestActionRequestAck", VALUEFUNC(_wrap_MsgType_TestActionRequestAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_TestActionReport", VALUEFUNC(_wrap_MsgType_TestActionReport_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_MarketDataAck", VALUEFUNC(_wrap_MsgType_MarketDataAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_SecurityStatusAck", VALUEFUNC(_wrap_MsgType_SecurityStatusAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_TradingSessionStatusAck", VALUEFUNC(_wrap_MsgType_TradingSessionStatusAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_ParameterSetRequest", VALUEFUNC(_wrap_MsgType_ParameterSetRequest_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_ParameterSetRequestAck", VALUEFUNC(_wrap_MsgType_ParameterSetRequestAck_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_ParameterSetReport", VALUEFUNC(_wrap_MsgType_ParameterSetReport_get), 0);
+  rb_define_singleton_method(mQuickfix, "MsgType_ParameterSetReportAck", VALUEFUNC(_wrap_MsgType_ParameterSetReportAck_get), 0);
   rb_define_singleton_method(mQuickfix, "PossDupFlag_NO", VALUEFUNC(_wrap_PossDupFlag_NO_get), 0);
   rb_define_singleton_method(mQuickfix, "PossDupFlag_YES", VALUEFUNC(_wrap_PossDupFlag_YES_get), 0);
   rb_define_singleton_method(mQuickfix, "PossResend_NO", VALUEFUNC(_wrap_PossResend_NO_get), 0);
@@ -126113,6 +128267,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "OrdType_COUNTER_ORDER_SELECTION", VALUEFUNC(_wrap_OrdType_COUNTER_ORDER_SELECTION_get), 0);
   rb_define_singleton_method(mQuickfix, "OrdType_STOP_ON_BID_OR_OFFER", VALUEFUNC(_wrap_OrdType_STOP_ON_BID_OR_OFFER_get), 0);
   rb_define_singleton_method(mQuickfix, "OrdType_STOP_LIMIT_ON_BID_OR_OFFER", VALUEFUNC(_wrap_OrdType_STOP_LIMIT_ON_BID_OR_OFFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrdType_MARKET_WITHIN_PRICE_BAND", VALUEFUNC(_wrap_OrdType_MARKET_WITHIN_PRICE_BAND_get), 0);
   rb_define_singleton_method(mQuickfix, "Rule80A_AGENCY_SINGLE_ORDER", VALUEFUNC(_wrap_Rule80A_AGENCY_SINGLE_ORDER_get), 0);
   rb_define_singleton_method(mQuickfix, "Rule80A_PROPRIETARY_NON_ALGO", VALUEFUNC(_wrap_Rule80A_PROPRIETARY_NON_ALGO_get), 0);
   rb_define_singleton_method(mQuickfix, "Rule80A_PROGRAM_ORDER_MEMBER", VALUEFUNC(_wrap_Rule80A_PROGRAM_ORDER_MEMBER_get), 0);
@@ -126291,6 +128446,11 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "OrdRejReason_EXCEEDED_MAX_NOTIONAL_ORDER_AMT", VALUEFUNC(_wrap_OrdRejReason_EXCEEDED_MAX_NOTIONAL_ORDER_AMT_get), 0);
   rb_define_singleton_method(mQuickfix, "OrdRejReason_EXCEEDED_DV01_PV01_LIMIT", VALUEFUNC(_wrap_OrdRejReason_EXCEEDED_DV01_PV01_LIMIT_get), 0);
   rb_define_singleton_method(mQuickfix, "OrdRejReason_EXCEEDED_CS01_LIMIT", VALUEFUNC(_wrap_OrdRejReason_EXCEEDED_CS01_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrdRejReason_LAST_LOOK", VALUEFUNC(_wrap_OrdRejReason_LAST_LOOK_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrdRejReason_LAST_LOOK_LATENCY", VALUEFUNC(_wrap_OrdRejReason_LAST_LOOK_LATENCY_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrdRejReason_UNAVAILABLE_PRICE_LIQUIDITY", VALUEFUNC(_wrap_OrdRejReason_UNAVAILABLE_PRICE_LIQUIDITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrdRejReason_INVALID_MISSING_ENTITLEMENTS", VALUEFUNC(_wrap_OrdRejReason_INVALID_MISSING_ENTITLEMENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrdRejReason_MIN_MAX_SIZE_EXCEEDED", VALUEFUNC(_wrap_OrdRejReason_MIN_MAX_SIZE_EXCEEDED_get), 0);
   rb_define_singleton_method(mQuickfix, "IOIQualifier_ALL_OR_NONE", VALUEFUNC(_wrap_IOIQualifier_ALL_OR_NONE_get), 0);
   rb_define_singleton_method(mQuickfix, "IOIQualifier_AT_THE_CLOSE", VALUEFUNC(_wrap_IOIQualifier_AT_THE_CLOSE_get), 0);
   rb_define_singleton_method(mQuickfix, "IOIQualifier_IN_TOUCH_WITH", VALUEFUNC(_wrap_IOIQualifier_IN_TOUCH_WITH_get), 0);
@@ -126709,6 +128869,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "MDEntryType_MARKET_OFFER", VALUEFUNC(_wrap_MDEntryType_MARKET_OFFER_get), 0);
   rb_define_singleton_method(mQuickfix, "MDEntryType_SHORT_SALE_MIN_PRICE", VALUEFUNC(_wrap_MDEntryType_SHORT_SALE_MIN_PRICE_get), 0);
   rb_define_singleton_method(mQuickfix, "MDEntryType_PREVIOUS_CLOSING_PRICE", VALUEFUNC(_wrap_MDEntryType_PREVIOUS_CLOSING_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDEntryType_CORPORATE_ACTION_REFERENCE_PRICE", VALUEFUNC(_wrap_MDEntryType_CORPORATE_ACTION_REFERENCE_PRICE_get), 0);
   rb_define_singleton_method(mQuickfix, "MDEntryType_THRESHOLD_LIMIT_PRICE_BANDING", VALUEFUNC(_wrap_MDEntryType_THRESHOLD_LIMIT_PRICE_BANDING_get), 0);
   rb_define_singleton_method(mQuickfix, "MDEntryType_DAILY_FINANCING_VALUE", VALUEFUNC(_wrap_MDEntryType_DAILY_FINANCING_VALUE_get), 0);
   rb_define_singleton_method(mQuickfix, "MDEntryType_ACCRUED_FINANCING_VALUE", VALUEFUNC(_wrap_MDEntryType_ACCRUED_FINANCING_VALUE_get), 0);
@@ -126977,6 +129138,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "QuoteRejectReason_EXCEEDED_MAX_NOTIONAL_ORDER_AMT", VALUEFUNC(_wrap_QuoteRejectReason_EXCEEDED_MAX_NOTIONAL_ORDER_AMT_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteRejectReason_EXCEEDED_DV01_PV01_LIMIT", VALUEFUNC(_wrap_QuoteRejectReason_EXCEEDED_DV01_PV01_LIMIT_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteRejectReason_EXCEEDED_CS01_LIMIT", VALUEFUNC(_wrap_QuoteRejectReason_EXCEEDED_CS01_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRejectReason_UNAVAILABLE_PRICE_LIQUIDITY", VALUEFUNC(_wrap_QuoteRejectReason_UNAVAILABLE_PRICE_LIQUIDITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRejectReason_INVALID_MISSING_ENTITLEMENTS", VALUEFUNC(_wrap_QuoteRejectReason_INVALID_MISSING_ENTITLEMENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRejectReason_UNKNOWN_ACCOUNTS", VALUEFUNC(_wrap_QuoteRejectReason_UNKNOWN_ACCOUNTS_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteResponseLevel_NO_ACKNOWLEDGEMENT", VALUEFUNC(_wrap_QuoteResponseLevel_NO_ACKNOWLEDGEMENT_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteResponseLevel_ACKNOWLEDGE_ONLY_NEGATIVE_OR_ERRONEOUS_QUOTES", VALUEFUNC(_wrap_QuoteResponseLevel_ACKNOWLEDGE_ONLY_NEGATIVE_OR_ERRONEOUS_QUOTES_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteResponseLevel_ACKNOWLEDGE_EACH_QUOTE_MESSAGE", VALUEFUNC(_wrap_QuoteResponseLevel_ACKNOWLEDGE_EACH_QUOTE_MESSAGE_get), 0);
@@ -127026,8 +129190,12 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_FAST_MARKET", VALUEFUNC(_wrap_SecurityTradingStatus_FAST_MARKET_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_PRE_CROSS", VALUEFUNC(_wrap_SecurityTradingStatus_PRE_CROSS_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_CROSS", VALUEFUNC(_wrap_SecurityTradingStatus_CROSS_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_RESUMED", VALUEFUNC(_wrap_SecurityTradingStatus_RESUMED_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_POST_CLOSE", VALUEFUNC(_wrap_SecurityTradingStatus_POST_CLOSE_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_NO_CANCEL", VALUEFUNC(_wrap_SecurityTradingStatus_NO_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_OUTAGE", VALUEFUNC(_wrap_SecurityTradingStatus_OUTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_PARTIAL_OUTAGE", VALUEFUNC(_wrap_SecurityTradingStatus_PARTIAL_OUTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityTradingStatus_DELAYED", VALUEFUNC(_wrap_SecurityTradingStatus_DELAYED_get), 0);
   rb_define_singleton_method(mQuickfix, "HaltReasonChar_NEWS_DISSEMINATION", VALUEFUNC(_wrap_HaltReasonChar_NEWS_DISSEMINATION_get), 0);
   rb_define_singleton_method(mQuickfix, "HaltReasonChar_ORDER_INFLUX", VALUEFUNC(_wrap_HaltReasonChar_ORDER_INFLUX_get), 0);
   rb_define_singleton_method(mQuickfix, "HaltReasonChar_ORDER_IMBALANCE", VALUEFUNC(_wrap_HaltReasonChar_ORDER_IMBALANCE_get), 0);
@@ -127063,6 +129231,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TradSesStatus_PRE_CLOSE", VALUEFUNC(_wrap_TradSesStatus_PRE_CLOSE_get), 0);
   rb_define_singleton_method(mQuickfix, "TradSesStatus_REQUEST_REJECTED", VALUEFUNC(_wrap_TradSesStatus_REQUEST_REJECTED_get), 0);
   rb_define_singleton_method(mQuickfix, "TradSesStatus_UNKNOWN", VALUEFUNC(_wrap_TradSesStatus_UNKNOWN_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradSesStatus_OUTAGE", VALUEFUNC(_wrap_TradSesStatus_OUTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradSesStatus_PARTIAL_OUTAGE", VALUEFUNC(_wrap_TradSesStatus_PARTIAL_OUTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradSesStatus_DELAYED", VALUEFUNC(_wrap_TradSesStatus_DELAYED_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteEntryRejectReason_UNKNOWN_SYMBOL", VALUEFUNC(_wrap_QuoteEntryRejectReason_UNKNOWN_SYMBOL_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteEntryRejectReason_EXCHANGE", VALUEFUNC(_wrap_QuoteEntryRejectReason_EXCHANGE_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteEntryRejectReason_QUOTE_EXCEEDS_LIMIT", VALUEFUNC(_wrap_QuoteEntryRejectReason_QUOTE_EXCEEDS_LIMIT_get), 0);
@@ -127139,10 +129310,10 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "ProgRptReqs_REAL_TIME_EXECUTION_REPORTS", VALUEFUNC(_wrap_ProgRptReqs_REAL_TIME_EXECUTION_REPORTS_get), 0);
   rb_define_singleton_method(mQuickfix, "IncTaxInd_NET", VALUEFUNC(_wrap_IncTaxInd_NET_get), 0);
   rb_define_singleton_method(mQuickfix, "IncTaxInd_GROSS", VALUEFUNC(_wrap_IncTaxInd_GROSS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeType_AGENCY", VALUEFUNC(_wrap_TradeType_AGENCY_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeType_VWAP_GUARANTEE", VALUEFUNC(_wrap_TradeType_VWAP_GUARANTEE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeType_GUARANTEED_CLOSE", VALUEFUNC(_wrap_TradeType_GUARANTEED_CLOSE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeType_RISK_TRADE", VALUEFUNC(_wrap_TradeType_RISK_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "BidTradeType_AGENCY", VALUEFUNC(_wrap_BidTradeType_AGENCY_get), 0);
+  rb_define_singleton_method(mQuickfix, "BidTradeType_VWAP_GUARANTEE", VALUEFUNC(_wrap_BidTradeType_VWAP_GUARANTEE_get), 0);
+  rb_define_singleton_method(mQuickfix, "BidTradeType_GUARANTEED_CLOSE", VALUEFUNC(_wrap_BidTradeType_GUARANTEED_CLOSE_get), 0);
+  rb_define_singleton_method(mQuickfix, "BidTradeType_RISK_TRADE", VALUEFUNC(_wrap_BidTradeType_RISK_TRADE_get), 0);
   rb_define_singleton_method(mQuickfix, "BasisPxType_CLOSING_PRICE_AT_MORNING_SESSION", VALUEFUNC(_wrap_BasisPxType_CLOSING_PRICE_AT_MORNING_SESSION_get), 0);
   rb_define_singleton_method(mQuickfix, "BasisPxType_CLOSING_PRICE", VALUEFUNC(_wrap_BasisPxType_CLOSING_PRICE_get), 0);
   rb_define_singleton_method(mQuickfix, "BasisPxType_CURRENT_PRICE", VALUEFUNC(_wrap_BasisPxType_CURRENT_PRICE_get), 0);
@@ -127294,7 +129465,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_AONIA", VALUEFUNC(_wrap_BenchmarkCurveName_AONIA_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_AONIAR", VALUEFUNC(_wrap_BenchmarkCurveName_AONIAR_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_BKBM", VALUEFUNC(_wrap_BenchmarkCurveName_BKBM_get), 0);
-  rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_CD19_D", VALUEFUNC(_wrap_BenchmarkCurveName_CD19_D_get), 0);
+  rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_CD91_D", VALUEFUNC(_wrap_BenchmarkCurveName_CD91_D_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_CORRA", VALUEFUNC(_wrap_BenchmarkCurveName_CORRA_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_DIRRTN", VALUEFUNC(_wrap_BenchmarkCurveName_DIRRTN_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_EIBOR", VALUEFUNC(_wrap_BenchmarkCurveName_EIBOR_get), 0);
@@ -127313,6 +129484,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_TIIE", VALUEFUNC(_wrap_BenchmarkCurveName_TIIE_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_THBFIX", VALUEFUNC(_wrap_BenchmarkCurveName_THBFIX_get), 0);
   rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_TONAR", VALUEFUNC(_wrap_BenchmarkCurveName_TONAR_get), 0);
+  rb_define_singleton_method(mQuickfix, "BenchmarkCurveName_OBFR", VALUEFUNC(_wrap_BenchmarkCurveName_OBFR_get), 0);
   rb_define_singleton_method(mQuickfix, "StipulationType_ABSOLUTE_PREPAYMENT_SPEED", VALUEFUNC(_wrap_StipulationType_ABSOLUTE_PREPAYMENT_SPEED_get), 0);
   rb_define_singleton_method(mQuickfix, "StipulationType_WEIGHTED_AVERAGE_LOAN_AGE", VALUEFUNC(_wrap_StipulationType_WEIGHTED_AVERAGE_LOAN_AGE_get), 0);
   rb_define_singleton_method(mQuickfix, "StipulationType_WEIGHTED_AVERAGE_MATURITY", VALUEFUNC(_wrap_StipulationType_WEIGHTED_AVERAGE_MATURITY_get), 0);
@@ -127482,6 +129654,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "PartyIDSource_FDID", VALUEFUNC(_wrap_PartyIDSource_FDID_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyIDSource_SPSAID", VALUEFUNC(_wrap_PartyIDSource_SPSAID_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyIDSource_MASTER_SPSAID", VALUEFUNC(_wrap_PartyIDSource_MASTER_SPSAID_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyIDSource_KOREA_SHORT_SELLING_REGISTRATION_NUMBER", VALUEFUNC(_wrap_PartyIDSource_KOREA_SHORT_SELLING_REGISTRATION_NUMBER_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyRole_CORRESPONDANT_CLEARING_FIRM", VALUEFUNC(_wrap_PartyRole_CORRESPONDANT_CLEARING_FIRM_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyRole_CLIENT_ID", VALUEFUNC(_wrap_PartyRole_CLIENT_ID_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyRole_UNDERLYING_CONTRA_FIRM", VALUEFUNC(_wrap_PartyRole_UNDERLYING_CONTRA_FIRM_get), 0);
@@ -127607,6 +129780,11 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "PartyRole_ISSUER", VALUEFUNC(_wrap_PartyRole_ISSUER_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyRole_CONTRA_CUSTOMER_ACCOUNT", VALUEFUNC(_wrap_PartyRole_CONTRA_CUSTOMER_ACCOUNT_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyRole_CONTRA_INVESTMENT_DECISION_MAKER", VALUEFUNC(_wrap_PartyRole_CONTRA_INVESTMENT_DECISION_MAKER_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRole_AUTHORIZING_PERSON", VALUEFUNC(_wrap_PartyRole_AUTHORIZING_PERSON_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRole_PRIMARY_PLACE_OF_LISTING", VALUEFUNC(_wrap_PartyRole_PRIMARY_PLACE_OF_LISTING_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRole_SECONDARY_PLACE_OF_LISTING", VALUEFUNC(_wrap_PartyRole_SECONDARY_PLACE_OF_LISTING_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRole_ALGORITHM", VALUEFUNC(_wrap_PartyRole_ALGORITHM_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRole_UNDERWRITER", VALUEFUNC(_wrap_PartyRole_UNDERWRITER_get), 0);
   rb_define_singleton_method(mQuickfix, "Product_LOAN", VALUEFUNC(_wrap_Product_LOAN_get), 0);
   rb_define_singleton_method(mQuickfix, "Product_OTHER", VALUEFUNC(_wrap_Product_OTHER_get), 0);
   rb_define_singleton_method(mQuickfix, "Product_MUNICIPAL", VALUEFUNC(_wrap_Product_MUNICIPAL_get), 0);
@@ -128007,6 +130185,8 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TradingSessionSubID_PRIVATE_AUCTION", VALUEFUNC(_wrap_TradingSessionSubID_PRIVATE_AUCTION_get), 0);
   rb_define_singleton_method(mQuickfix, "TradingSessionSubID_PUBLIC_AUCTION", VALUEFUNC(_wrap_TradingSessionSubID_PUBLIC_AUCTION_get), 0);
   rb_define_singleton_method(mQuickfix, "TradingSessionSubID_GROUP_AUCTION", VALUEFUNC(_wrap_TradingSessionSubID_GROUP_AUCTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingSessionSubID_ORDER_INITIATED_AUCTION", VALUEFUNC(_wrap_TradingSessionSubID_ORDER_INITIATED_AUCTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingSessionSubID_OTHER", VALUEFUNC(_wrap_TradingSessionSubID_OTHER_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocType_BUYSIDE_READY_TO_BOOK", VALUEFUNC(_wrap_AllocType_BUYSIDE_READY_TO_BOOK_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocType_PRELIMINARY", VALUEFUNC(_wrap_AllocType_PRELIMINARY_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocType_SELLSIDE_CALCULATED_USING_PRELIMINARY", VALUEFUNC(_wrap_AllocType_SELLSIDE_CALCULATED_USING_PRELIMINARY_get), 0);
@@ -128069,6 +130249,10 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_EXCEEDED_MAX_NOTIONAL_ORDER_AMT", VALUEFUNC(_wrap_QuoteRequestRejectReason_EXCEEDED_MAX_NOTIONAL_ORDER_AMT_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_EXCEEDED_DV01_PV01_LIMIT", VALUEFUNC(_wrap_QuoteRequestRejectReason_EXCEEDED_DV01_PV01_LIMIT_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_EXCEEDED_CS01_LIMIT", VALUEFUNC(_wrap_QuoteRequestRejectReason_EXCEEDED_CS01_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_UNAVAILABLE_PRICE_LIQUIDITY", VALUEFUNC(_wrap_QuoteRequestRejectReason_UNAVAILABLE_PRICE_LIQUIDITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_UNMET_REGULATORY_REQUIREMENT", VALUEFUNC(_wrap_QuoteRequestRejectReason_UNMET_REGULATORY_REQUIREMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_UNKNOWN_ACCOUNTS", VALUEFUNC(_wrap_QuoteRequestRejectReason_UNKNOWN_ACCOUNTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteRequestRejectReason_INVALID_MISSING_ENTITLEMENTS", VALUEFUNC(_wrap_QuoteRequestRejectReason_INVALID_MISSING_ENTITLEMENTS_get), 0);
   rb_define_singleton_method(mQuickfix, "SettlType_REGULAR", VALUEFUNC(_wrap_SettlType_REGULAR_get), 0);
   rb_define_singleton_method(mQuickfix, "SettlType_CASH", VALUEFUNC(_wrap_SettlType_CASH_get), 0);
   rb_define_singleton_method(mQuickfix, "SettlType_NEXT_DAY", VALUEFUNC(_wrap_SettlType_NEXT_DAY_get), 0);
@@ -128087,10 +130271,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "OpenCloseSettlFlag_EXPECTED_ENTRY", VALUEFUNC(_wrap_OpenCloseSettlFlag_EXPECTED_ENTRY_get), 0);
   rb_define_singleton_method(mQuickfix, "OpenCloseSettlFlag_ENTRY_FROM_PREVIOUS_BUSINESS_DAY", VALUEFUNC(_wrap_OpenCloseSettlFlag_ENTRY_FROM_PREVIOUS_BUSINESS_DAY_get), 0);
   rb_define_singleton_method(mQuickfix, "OpenCloseSettlFlag_THEORETICAL_PRICE_VALUE", VALUEFUNC(_wrap_OpenCloseSettlFlag_THEORETICAL_PRICE_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "BidTradeType_RISK_TRADE", VALUEFUNC(_wrap_BidTradeType_RISK_TRADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "BidTradeType_VWAP_GUARANTEE", VALUEFUNC(_wrap_BidTradeType_VWAP_GUARANTEE_get), 0);
-  rb_define_singleton_method(mQuickfix, "BidTradeType_AGENCY", VALUEFUNC(_wrap_BidTradeType_AGENCY_get), 0);
-  rb_define_singleton_method(mQuickfix, "BidTradeType_GUARANTEED_CLOSE", VALUEFUNC(_wrap_BidTradeType_GUARANTEED_CLOSE_get), 0);
   rb_define_singleton_method(mQuickfix, "AcctIDSource_BIC", VALUEFUNC(_wrap_AcctIDSource_BIC_get), 0);
   rb_define_singleton_method(mQuickfix, "AcctIDSource_SID_CODE", VALUEFUNC(_wrap_AcctIDSource_SID_CODE_get), 0);
   rb_define_singleton_method(mQuickfix, "AcctIDSource_TFM", VALUEFUNC(_wrap_AcctIDSource_TFM_get), 0);
@@ -128346,7 +130526,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_ORDER_ROUTING_TIME", VALUEFUNC(_wrap_TrdRegTimestampType_ORDER_ROUTING_TIME_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_TRADE_CANCELLATION_TIME", VALUEFUNC(_wrap_TrdRegTimestampType_TRADE_CANCELLATION_TIME_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_TRADE_MODIFICATION_TIME", VALUEFUNC(_wrap_TrdRegTimestampType_TRADE_MODIFICATION_TIME_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_REFERENCE_TIME_FOR_NBBO", VALUEFUNC(_wrap_TrdRegTimestampType_REFERENCE_TIME_FOR_NBBO_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_REFERENCE_TIME_FOR_BBO", VALUEFUNC(_wrap_TrdRegTimestampType_REFERENCE_TIME_FOR_BBO_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_AFFIRMED", VALUEFUNC(_wrap_TrdRegTimestampType_AFFIRMED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegTimestampType_UPDATE_TIME", VALUEFUNC(_wrap_TrdRegTimestampType_UPDATE_TIME_get), 0);
   rb_define_singleton_method(mQuickfix, "ConfirmType_STATUS", VALUEFUNC(_wrap_ConfirmType_STATUS_get), 0);
   rb_define_singleton_method(mQuickfix, "ConfirmType_CONFIRMATION", VALUEFUNC(_wrap_ConfirmType_CONFIRMATION_get), 0);
   rb_define_singleton_method(mQuickfix, "ConfirmType_CONFIRMATION_REQUEST_REJECTED", VALUEFUNC(_wrap_ConfirmType_CONFIRMATION_REQUEST_REJECTED_get), 0);
@@ -128501,6 +130683,10 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "PartySubIDType_SUB_SECTOR_CLASSIFICATION", VALUEFUNC(_wrap_PartySubIDType_SUB_SECTOR_CLASSIFICATION_get), 0);
   rb_define_singleton_method(mQuickfix, "PartySubIDType_PARTY_SIDE", VALUEFUNC(_wrap_PartySubIDType_PARTY_SIDE_get), 0);
   rb_define_singleton_method(mQuickfix, "PartySubIDType_LEGAL_REGISTRATION_COUNTRY", VALUEFUNC(_wrap_PartySubIDType_LEGAL_REGISTRATION_COUNTRY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartySubIDType_ALGORITHM_VERSION", VALUEFUNC(_wrap_PartySubIDType_ALGORITHM_VERSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartySubIDType_CERTIFICATE_REGISTRATION_STATUS", VALUEFUNC(_wrap_PartySubIDType_CERTIFICATE_REGISTRATION_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartySubIDType_APPROVAL_STATUS", VALUEFUNC(_wrap_PartySubIDType_APPROVAL_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartySubIDType_CUSTOMER_TYPE_INDICATOR_CODE", VALUEFUNC(_wrap_PartySubIDType_CUSTOMER_TYPE_INDICATOR_CODE_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocIntermedReqType_PENDING_ACCEPT", VALUEFUNC(_wrap_AllocIntermedReqType_PENDING_ACCEPT_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocIntermedReqType_PENDING_RELEASE", VALUEFUNC(_wrap_AllocIntermedReqType_PENDING_RELEASE_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocIntermedReqType_PENDING_REVERSAL", VALUEFUNC(_wrap_AllocIntermedReqType_PENDING_REVERSAL_get), 0);
@@ -128596,6 +130782,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TrdType_BENCHMARK", VALUEFUNC(_wrap_TrdType_BENCHMARK_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdType_PACKAGE_TRADE", VALUEFUNC(_wrap_TrdType_PACKAGE_TRADE_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdType_ROLL_TRADE", VALUEFUNC(_wrap_TrdType_ROLL_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdType_CLOSING_PRICE_TRADE", VALUEFUNC(_wrap_TrdType_CLOSING_PRICE_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdType_INTER_FUND_TRANSFER_TRADE", VALUEFUNC(_wrap_TrdType_INTER_FUND_TRANSFER_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdType_NET_ASSET_VALUE_CALCULATED_TRADE", VALUEFUNC(_wrap_TrdType_NET_ASSET_VALUE_CALCULATED_TRADE_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdSubType_CMTA", VALUEFUNC(_wrap_TrdSubType_CMTA_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdSubType_INTERNAL_TRANSFER_OR_ADJUSTMENT", VALUEFUNC(_wrap_TrdSubType_INTERNAL_TRANSFER_OR_ADJUSTMENT_get), 0);
   rb_define_singleton_method(mQuickfix, "TrdSubType_EXTERNAL_TRANSFER_OR_TRANSFER_OF_ACCOUNT", VALUEFUNC(_wrap_TrdSubType_EXTERNAL_TRANSFER_OR_TRANSFER_OF_ACCOUNT_get), 0);
@@ -128754,6 +130943,8 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "EventType_FIRST_EXERCISE_DATE", VALUEFUNC(_wrap_EventType_FIRST_EXERCISE_DATE_get), 0);
   rb_define_singleton_method(mQuickfix, "EventType_REDEMPTION_DATE", VALUEFUNC(_wrap_EventType_REDEMPTION_DATE_get), 0);
   rb_define_singleton_method(mQuickfix, "EventType_TRD_CNTNTN_EFCTV_DT", VALUEFUNC(_wrap_EventType_TRD_CNTNTN_EFCTV_DT_get), 0);
+  rb_define_singleton_method(mQuickfix, "EventType_FRONT_MONTH", VALUEFUNC(_wrap_EventType_FRONT_MONTH_get), 0);
+  rb_define_singleton_method(mQuickfix, "EventType_LEAD_MONTH", VALUEFUNC(_wrap_EventType_LEAD_MONTH_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrAttribType_FLAT", VALUEFUNC(_wrap_InstrAttribType_FLAT_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrAttribType_ZERO_COUPON", VALUEFUNC(_wrap_InstrAttribType_ZERO_COUPON_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrAttribType_INTEREST_BEARING", VALUEFUNC(_wrap_InstrAttribType_INTEREST_BEARING_get), 0);
@@ -128796,6 +130987,8 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "InstrAttribType_ADMITTED_TO_TRADING_ON_TRADING_VENUE", VALUEFUNC(_wrap_InstrAttribType_ADMITTED_TO_TRADING_ON_TRADING_VENUE_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrAttribType_AVERAGE_DAILY_NOTIONAL_AMOUNT", VALUEFUNC(_wrap_InstrAttribType_AVERAGE_DAILY_NOTIONAL_AMOUNT_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrAttribType_AVERAGE_DAILY_NUMBER_TRADES", VALUEFUNC(_wrap_InstrAttribType_AVERAGE_DAILY_NUMBER_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "InstrAttribType_PRIMARY_ISSUANCE", VALUEFUNC(_wrap_InstrAttribType_PRIMARY_ISSUANCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "InstrAttribType_SECONDARY_ISSUANCE", VALUEFUNC(_wrap_InstrAttribType_SECONDARY_ISSUANCE_get), 0);
   rb_define_singleton_method(mQuickfix, "CPProgram_PROGRAM3A3", VALUEFUNC(_wrap_CPProgram_PROGRAM3A3_get), 0);
   rb_define_singleton_method(mQuickfix, "CPProgram_PROGRAM42", VALUEFUNC(_wrap_CPProgram_PROGRAM42_get), 0);
   rb_define_singleton_method(mQuickfix, "CPProgram_OTHER", VALUEFUNC(_wrap_CPProgram_OTHER_get), 0);
@@ -128963,6 +131156,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "UnderlyingSettlementType_T_PLUS1", VALUEFUNC(_wrap_UnderlyingSettlementType_T_PLUS1_get), 0);
   rb_define_singleton_method(mQuickfix, "UnderlyingSettlementType_T_PLUS3", VALUEFUNC(_wrap_UnderlyingSettlementType_T_PLUS3_get), 0);
   rb_define_singleton_method(mQuickfix, "UnderlyingSettlementType_T_PLUS4", VALUEFUNC(_wrap_UnderlyingSettlementType_T_PLUS4_get), 0);
+  rb_define_singleton_method(mQuickfix, "UnderlyingSettlementType_S_MINUS0", VALUEFUNC(_wrap_UnderlyingSettlementType_S_MINUS0_get), 0);
+  rb_define_singleton_method(mQuickfix, "UnderlyingSettlementType_S_MINUS1", VALUEFUNC(_wrap_UnderlyingSettlementType_S_MINUS1_get), 0);
+  rb_define_singleton_method(mQuickfix, "UnderlyingSettlementType_S_MINUS2", VALUEFUNC(_wrap_UnderlyingSettlementType_S_MINUS2_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityUpdateAction_ADD", VALUEFUNC(_wrap_SecurityUpdateAction_ADD_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityUpdateAction_DELETE", VALUEFUNC(_wrap_SecurityUpdateAction_DELETE_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityUpdateAction_MODIFY", VALUEFUNC(_wrap_SecurityUpdateAction_MODIFY_get), 0);
@@ -128993,6 +131189,8 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TimeUnit_MONTH", VALUEFUNC(_wrap_TimeUnit_MONTH_get), 0);
   rb_define_singleton_method(mQuickfix, "TimeUnit_YEAR", VALUEFUNC(_wrap_TimeUnit_YEAR_get), 0);
   rb_define_singleton_method(mQuickfix, "TimeUnit_QUARTER", VALUEFUNC(_wrap_TimeUnit_QUARTER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TimeUnit_END_OF_MONTH", VALUEFUNC(_wrap_TimeUnit_END_OF_MONTH_get), 0);
+  rb_define_singleton_method(mQuickfix, "TimeUnit_FLEXIBLE", VALUEFUNC(_wrap_TimeUnit_FLEXIBLE_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocMethod_AUTOMATIC", VALUEFUNC(_wrap_AllocMethod_AUTOMATIC_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocMethod_GUARANTOR", VALUEFUNC(_wrap_AllocMethod_GUARANTOR_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocMethod_MANUAL", VALUEFUNC(_wrap_AllocMethod_MANUAL_get), 0);
@@ -129011,6 +131209,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "MDOriginType_QUOTE_NEGOTIATION", VALUEFUNC(_wrap_MDOriginType_QUOTE_NEGOTIATION_get), 0);
   rb_define_singleton_method(mQuickfix, "MDOriginType_VOICE_NEGOTIATION", VALUEFUNC(_wrap_MDOriginType_VOICE_NEGOTIATION_get), 0);
   rb_define_singleton_method(mQuickfix, "MDOriginType_HYBRID_MARKET", VALUEFUNC(_wrap_MDOriginType_HYBRID_MARKET_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDOriginType_OTHER_MARKET", VALUEFUNC(_wrap_MDOriginType_OTHER_MARKET_get), 0);
   rb_define_singleton_method(mQuickfix, "CustOrderHandlingInst_ADD_ON_ORDER", VALUEFUNC(_wrap_CustOrderHandlingInst_ADD_ON_ORDER_get), 0);
   rb_define_singleton_method(mQuickfix, "CustOrderHandlingInst_ALL_OR_NONE", VALUEFUNC(_wrap_CustOrderHandlingInst_ALL_OR_NONE_get), 0);
   rb_define_singleton_method(mQuickfix, "CustOrderHandlingInst_CASH_NOT_HELD", VALUEFUNC(_wrap_CustOrderHandlingInst_CASH_NOT_HELD_get), 0);
@@ -129152,6 +131351,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "DealingCapacity_AGENT", VALUEFUNC(_wrap_DealingCapacity_AGENT_get), 0);
   rb_define_singleton_method(mQuickfix, "DealingCapacity_PRINCIPAL", VALUEFUNC(_wrap_DealingCapacity_PRINCIPAL_get), 0);
   rb_define_singleton_method(mQuickfix, "DealingCapacity_RISKLESS_PRINCIPAL", VALUEFUNC(_wrap_DealingCapacity_RISKLESS_PRINCIPAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "DealingCapacity_CROSS_AS_PRINCIPAL", VALUEFUNC(_wrap_DealingCapacity_CROSS_AS_PRINCIPAL_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrmtAssignmentMethod_RANDOM", VALUEFUNC(_wrap_InstrmtAssignmentMethod_RANDOM_get), 0);
   rb_define_singleton_method(mQuickfix, "InstrmtAssignmentMethod_PRO_RATA", VALUEFUNC(_wrap_InstrmtAssignmentMethod_PRO_RATA_get), 0);
   rb_define_singleton_method(mQuickfix, "AggressorIndicator_YES", VALUEFUNC(_wrap_AggressorIndicator_YES_get), 0);
@@ -129366,6 +131566,8 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "SecurityTradingEvent_CHANGE_OF_BOOK_TYPE", VALUEFUNC(_wrap_SecurityTradingEvent_CHANGE_OF_BOOK_TYPE_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityTradingEvent_CHANGE_OF_MARKET_DEPTH", VALUEFUNC(_wrap_SecurityTradingEvent_CHANGE_OF_MARKET_DEPTH_get), 0);
   rb_define_singleton_method(mQuickfix, "SecurityTradingEvent_CORPORATE_ACTION", VALUEFUNC(_wrap_SecurityTradingEvent_CORPORATE_ACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityTradingEvent_RESTATEMENT_OF_SECURITY_TRADING_STATUS", VALUEFUNC(_wrap_SecurityTradingEvent_RESTATEMENT_OF_SECURITY_TRADING_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityTradingEvent_OUTAGE_RESOLVED", VALUEFUNC(_wrap_SecurityTradingEvent_OUTAGE_RESOLVED_get), 0);
   rb_define_singleton_method(mQuickfix, "StatsType_EXCHANGE_LAST", VALUEFUNC(_wrap_StatsType_EXCHANGE_LAST_get), 0);
   rb_define_singleton_method(mQuickfix, "StatsType_HIGH", VALUEFUNC(_wrap_StatsType_HIGH_get), 0);
   rb_define_singleton_method(mQuickfix, "StatsType_AVERAGE_PRICE", VALUEFUNC(_wrap_StatsType_AVERAGE_PRICE_get), 0);
@@ -129419,6 +131621,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TradSesEvent_CHANGE_OF_TRADING_SESSION", VALUEFUNC(_wrap_TradSesEvent_CHANGE_OF_TRADING_SESSION_get), 0);
   rb_define_singleton_method(mQuickfix, "TradSesEvent_CHANGE_OF_TRADING_SUBSESSION", VALUEFUNC(_wrap_TradSesEvent_CHANGE_OF_TRADING_SUBSESSION_get), 0);
   rb_define_singleton_method(mQuickfix, "TradSesEvent_CHANGE_OF_TRADING_STATUS", VALUEFUNC(_wrap_TradSesEvent_CHANGE_OF_TRADING_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradSesEvent_CHANGE_OF_SESSION_TIME", VALUEFUNC(_wrap_TradSesEvent_CHANGE_OF_SESSION_TIME_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradSesEvent_RESTATEMENT_OF_TRADING_SESSION_STATUS", VALUEFUNC(_wrap_TradSesEvent_RESTATEMENT_OF_TRADING_SESSION_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradSesEvent_OUTAGE_RESOLVED", VALUEFUNC(_wrap_TradSesEvent_OUTAGE_RESOLVED_get), 0);
   rb_define_singleton_method(mQuickfix, "MassActionType_SUSPEND_ORDERS", VALUEFUNC(_wrap_MassActionType_SUSPEND_ORDERS_get), 0);
   rb_define_singleton_method(mQuickfix, "MassActionType_RELEASE_ORDERS_FROM_SUSPENSION", VALUEFUNC(_wrap_MassActionType_RELEASE_ORDERS_FROM_SUSPENSION_get), 0);
   rb_define_singleton_method(mQuickfix, "MassActionType_CANCEL_ORDERS", VALUEFUNC(_wrap_MassActionType_CANCEL_ORDERS_get), 0);
@@ -129499,6 +131704,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "HaltReasonInt_ADDITIONAL_INFORMATION", VALUEFUNC(_wrap_HaltReasonInt_ADDITIONAL_INFORMATION_get), 0);
   rb_define_singleton_method(mQuickfix, "HaltReasonInt_NEWS_PENDING", VALUEFUNC(_wrap_HaltReasonInt_NEWS_PENDING_get), 0);
   rb_define_singleton_method(mQuickfix, "HaltReasonInt_EQUIPMENT_CHANGEOVER", VALUEFUNC(_wrap_HaltReasonInt_EQUIPMENT_CHANGEOVER_get), 0);
+  rb_define_singleton_method(mQuickfix, "HaltReasonInt_OUTAGE", VALUEFUNC(_wrap_HaltReasonInt_OUTAGE_get), 0);
   rb_define_singleton_method(mQuickfix, "ValuationMethod_PREMIUM_STYLE", VALUEFUNC(_wrap_ValuationMethod_PREMIUM_STYLE_get), 0);
   rb_define_singleton_method(mQuickfix, "ValuationMethod_FUTURES_STYLE_MARK_TO_MARKET", VALUEFUNC(_wrap_ValuationMethod_FUTURES_STYLE_MARK_TO_MARKET_get), 0);
   rb_define_singleton_method(mQuickfix, "ValuationMethod_FUTURES_STYLE_WITH_AN_ATTACHED_CASH_ADJUSTMENT", VALUEFUNC(_wrap_ValuationMethod_FUTURES_STYLE_WITH_AN_ATTACHED_CASH_ADJUSTMENT_get), 0);
@@ -129655,6 +131861,117 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "StreamAsgnRejReason_OTHER", VALUEFUNC(_wrap_StreamAsgnRejReason_OTHER_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamAsgnAckType_ASSIGNMENT_ACCEPTED", VALUEFUNC(_wrap_StreamAsgnAckType_ASSIGNMENT_ACCEPTED_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamAsgnAckType_ASSIGNMENT_REJECTED", VALUEFUNC(_wrap_StreamAsgnAckType_ASSIGNMENT_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_VALID_REQUEST", VALUEFUNC(_wrap_RequestResult_VALID_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_INVALID_OR_UNSUPPORTED_REQUEST", VALUEFUNC(_wrap_RequestResult_INVALID_OR_UNSUPPORTED_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_NO_DATA_FOUND", VALUEFUNC(_wrap_RequestResult_NO_DATA_FOUND_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_NOT_AUTHORIZED", VALUEFUNC(_wrap_RequestResult_NOT_AUTHORIZED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_DATA_TEMPORARILY_UNAVAILABLE", VALUEFUNC(_wrap_RequestResult_DATA_TEMPORARILY_UNAVAILABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED", VALUEFUNC(_wrap_RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RequestResult_OTHER", VALUEFUNC(_wrap_RequestResult_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_IS_ALSO", VALUEFUNC(_wrap_PartyRelationship_IS_ALSO_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_CLEARS_FOR", VALUEFUNC(_wrap_PartyRelationship_CLEARS_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_CLEARS_THROUGH", VALUEFUNC(_wrap_PartyRelationship_CLEARS_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_TRADES_FOR", VALUEFUNC(_wrap_PartyRelationship_TRADES_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_TRADES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_TRADES_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_SPONSORS", VALUEFUNC(_wrap_PartyRelationship_SPONSORS_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_SPONSORED_THROUGH", VALUEFUNC(_wrap_PartyRelationship_SPONSORED_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_GUARANTEE_FOR", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_GUARANTEE_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_IS_GUARANTEED_BY", VALUEFUNC(_wrap_PartyRelationship_IS_GUARANTEED_BY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_MEMBER_OF", VALUEFUNC(_wrap_PartyRelationship_MEMBER_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_HAS_MEMBERS", VALUEFUNC(_wrap_PartyRelationship_HAS_MEMBERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_MARKETPLACE_FOR", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_MARKETPLACE_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_PARTICIPANT_OF_MARKETPLACE", VALUEFUNC(_wrap_PartyRelationship_PARTICIPANT_OF_MARKETPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_CARRIES_POSITIONS_FOR", VALUEFUNC(_wrap_PartyRelationship_CARRIES_POSITIONS_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_POSTS_TRADES_TO", VALUEFUNC(_wrap_PartyRelationship_POSTS_TRADES_TO_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_ENTERS_TRADES_FOR", VALUEFUNC(_wrap_PartyRelationship_ENTERS_TRADES_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_ENTERS_TRADES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_ENTERS_TRADES_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_QUOTES_TO", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_QUOTES_TO_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_REQUESTS_QUOTES_FROM", VALUEFUNC(_wrap_PartyRelationship_REQUESTS_QUOTES_FROM_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_INVESTS_FOR", VALUEFUNC(_wrap_PartyRelationship_INVESTS_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_INVESTS_THROUGH", VALUEFUNC(_wrap_PartyRelationship_INVESTS_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_BROKERS_TRADES_FOR", VALUEFUNC(_wrap_PartyRelationship_BROKERS_TRADES_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_BROKERS_TRADES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_BROKERS_TRADES_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_TRADING_SERVICES_FOR", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_TRADING_SERVICES_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_USES_TRADING_SERVICES_OF", VALUEFUNC(_wrap_PartyRelationship_USES_TRADING_SERVICES_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_APPROVES_OF", VALUEFUNC(_wrap_PartyRelationship_APPROVES_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_APPROVED_BY", VALUEFUNC(_wrap_PartyRelationship_APPROVED_BY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_PARENT_FIRM_FOR", VALUEFUNC(_wrap_PartyRelationship_PARENT_FIRM_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_SUBSIDIARY_OF", VALUEFUNC(_wrap_PartyRelationship_SUBSIDIARY_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_REGULATORY_OWNER_OF", VALUEFUNC(_wrap_PartyRelationship_REGULATORY_OWNER_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_OWNED_BY_REGULATORY", VALUEFUNC(_wrap_PartyRelationship_OWNED_BY_REGULATORY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_CONTROLS", VALUEFUNC(_wrap_PartyRelationship_CONTROLS_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_IS_CONTROLLED_BY", VALUEFUNC(_wrap_PartyRelationship_IS_CONTROLLED_BY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_LEGAL_OWNER_OF", VALUEFUNC(_wrap_PartyRelationship_LEGAL_OWNER_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_OWNED_BY_LEGAL", VALUEFUNC(_wrap_PartyRelationship_OWNED_BY_LEGAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_BENEFICIAL_OWNER_OF", VALUEFUNC(_wrap_PartyRelationship_BENEFICIAL_OWNER_OF_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_OWNED_BY_BENEFICIAL", VALUEFUNC(_wrap_PartyRelationship_OWNED_BY_BENEFICIAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_SETTLES_FOR", VALUEFUNC(_wrap_PartyRelationship_SETTLES_FOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRelationship_SETTLES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_SETTLES_THROUGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdAckStatus_ACCEPTED", VALUEFUNC(_wrap_TrdAckStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdAckStatus_REJECTED", VALUEFUNC(_wrap_TrdAckStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdAckStatus_RECEIVED", VALUEFUNC(_wrap_TrdAckStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_CREDIT_LIMIT", VALUEFUNC(_wrap_RiskLimitType_CREDIT_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_GROSS_LIMIT", VALUEFUNC(_wrap_RiskLimitType_GROSS_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_NET_LIMIT", VALUEFUNC(_wrap_RiskLimitType_NET_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_EXPOSURE", VALUEFUNC(_wrap_RiskLimitType_EXPOSURE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_LONG_LIMIT", VALUEFUNC(_wrap_RiskLimitType_LONG_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_SHORT_LIMIT", VALUEFUNC(_wrap_RiskLimitType_SHORT_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_CASH_MARGIN", VALUEFUNC(_wrap_RiskLimitType_CASH_MARGIN_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_ADDITIONAL_MARGIN", VALUEFUNC(_wrap_RiskLimitType_ADDITIONAL_MARGIN_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_TOTAL_MARGIN", VALUEFUNC(_wrap_RiskLimitType_TOTAL_MARGIN_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_LIMIT_CONSUMED", VALUEFUNC(_wrap_RiskLimitType_LIMIT_CONSUMED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_CLIP_SIZE", VALUEFUNC(_wrap_RiskLimitType_CLIP_SIZE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_MAX_NOTIONAL_ORDER_SIZE", VALUEFUNC(_wrap_RiskLimitType_MAX_NOTIONAL_ORDER_SIZE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_DV01_PV01_LIMIT", VALUEFUNC(_wrap_RiskLimitType_DV01_PV01_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_CS01_LIMIT", VALUEFUNC(_wrap_RiskLimitType_CS01_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD", VALUEFUNC(_wrap_RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD", VALUEFUNC(_wrap_RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD", VALUEFUNC(_wrap_RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD", VALUEFUNC(_wrap_RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD_get), 0);
+  rb_define_singleton_method(mQuickfix, "InstrumentScopeOperator_INCLUDE", VALUEFUNC(_wrap_InstrumentScopeOperator_INCLUDE_get), 0);
+  rb_define_singleton_method(mQuickfix, "InstrumentScopeOperator_EXCLUDE", VALUEFUNC(_wrap_InstrumentScopeOperator_EXCLUDE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SwapSubClass_AMORTIZING", VALUEFUNC(_wrap_SwapSubClass_AMORTIZING_get), 0);
+  rb_define_singleton_method(mQuickfix, "SwapSubClass_COMPOUNDING", VALUEFUNC(_wrap_SwapSubClass_COMPOUNDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE", VALUEFUNC(_wrap_SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE", VALUEFUNC(_wrap_SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE", VALUEFUNC(_wrap_SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_FEE", VALUEFUNC(_wrap_SecurityClassificationReason_FEE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_CREDIT_CONTROLS", VALUEFUNC(_wrap_SecurityClassificationReason_CREDIT_CONTROLS_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_MARGIN", VALUEFUNC(_wrap_SecurityClassificationReason_MARGIN_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY", VALUEFUNC(_wrap_SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_MARKET_DATA", VALUEFUNC(_wrap_SecurityClassificationReason_MARKET_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_ACCOUNT_SELECTION", VALUEFUNC(_wrap_SecurityClassificationReason_ACCOUNT_SELECTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_DELIVERY_PROCESS", VALUEFUNC(_wrap_SecurityClassificationReason_DELIVERY_PROCESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_SECTOR", VALUEFUNC(_wrap_SecurityClassificationReason_SECTOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_OPTIONS_SETTLEMENT", VALUEFUNC(_wrap_PosAmtReason_OPTIONS_SETTLEMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_PENDING_EROSION_ADJUSTMENT", VALUEFUNC(_wrap_PosAmtReason_PENDING_EROSION_ADJUSTMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_FINAL_EROSION_ADJUSTMENT", VALUEFUNC(_wrap_PosAmtReason_FINAL_EROSION_ADJUSTMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_TEAR_UP_COUPON_AMOUNT", VALUEFUNC(_wrap_PosAmtReason_TEAR_UP_COUPON_AMOUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_PRICE_ALIGNMENT_INTEREST", VALUEFUNC(_wrap_PosAmtReason_PRICE_ALIGNMENT_INTEREST_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_DELIVERY_INVOICE_CHARGES", VALUEFUNC(_wrap_PosAmtReason_DELIVERY_INVOICE_CHARGES_get), 0);
+  rb_define_singleton_method(mQuickfix, "PosAmtReason_DELIVERY_STORAGE_CHARGES", VALUEFUNC(_wrap_PosAmtReason_DELIVERY_STORAGE_CHARGES_get), 0);
+  rb_define_singleton_method(mQuickfix, "SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE", VALUEFUNC(_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE", VALUEFUNC(_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS", VALUEFUNC(_wrap_SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED", VALUEFUNC(_wrap_SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION", VALUEFUNC(_wrap_SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP", VALUEFUNC(_wrap_SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE", VALUEFUNC(_wrap_SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED", VALUEFUNC(_wrap_ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED", VALUEFUNC(_wrap_ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleAction_QUEUE_INBOUND", VALUEFUNC(_wrap_ThrottleAction_QUEUE_INBOUND_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleAction_QUEUE_OUTBOUND", VALUEFUNC(_wrap_ThrottleAction_QUEUE_OUTBOUND_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleAction_REJECT", VALUEFUNC(_wrap_ThrottleAction_REJECT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleAction_DISCONNECT", VALUEFUNC(_wrap_ThrottleAction_DISCONNECT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleAction_WARNING", VALUEFUNC(_wrap_ThrottleAction_WARNING_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleType_INBOUND_RATE", VALUEFUNC(_wrap_ThrottleType_INBOUND_RATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ThrottleType_OUTSTANDING_REQUESTS", VALUEFUNC(_wrap_ThrottleType_OUTSTANDING_REQUESTS_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamAsgnType_ASSIGNMENT", VALUEFUNC(_wrap_StreamAsgnType_ASSIGNMENT_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamAsgnType_REJECTED", VALUEFUNC(_wrap_StreamAsgnType_REJECTED_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamAsgnType_TERMINATE", VALUEFUNC(_wrap_StreamAsgnType_TERMINATE_get), 0);
@@ -129734,72 +132051,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "MarketMakerActivity_BUY_PARTICIPATION", VALUEFUNC(_wrap_MarketMakerActivity_BUY_PARTICIPATION_get), 0);
   rb_define_singleton_method(mQuickfix, "MarketMakerActivity_SELL_PARTICIPATION", VALUEFUNC(_wrap_MarketMakerActivity_SELL_PARTICIPATION_get), 0);
   rb_define_singleton_method(mQuickfix, "MarketMakerActivity_BOTH_BUY_AND_SELL_PARTICIPATION", VALUEFUNC(_wrap_MarketMakerActivity_BOTH_BUY_AND_SELL_PARTICIPATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_VALID_REQUEST", VALUEFUNC(_wrap_RequestResult_VALID_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_INVALID_OR_UNSUPPORTED_REQUEST", VALUEFUNC(_wrap_RequestResult_INVALID_OR_UNSUPPORTED_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_NO_DATA_FOUND", VALUEFUNC(_wrap_RequestResult_NO_DATA_FOUND_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_NOT_AUTHORIZED", VALUEFUNC(_wrap_RequestResult_NOT_AUTHORIZED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_DATA_TEMPORARILY_UNAVAILABLE", VALUEFUNC(_wrap_RequestResult_DATA_TEMPORARILY_UNAVAILABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED", VALUEFUNC(_wrap_RequestResult_REQUEST_FOR_DATA_NOT_SUPPORTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RequestResult_OTHER", VALUEFUNC(_wrap_RequestResult_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_IS_ALSO", VALUEFUNC(_wrap_PartyRelationship_IS_ALSO_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_CLEARS_FOR", VALUEFUNC(_wrap_PartyRelationship_CLEARS_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_CLEARS_THROUGH", VALUEFUNC(_wrap_PartyRelationship_CLEARS_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_TRADES_FOR", VALUEFUNC(_wrap_PartyRelationship_TRADES_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_TRADES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_TRADES_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_SPONSORS", VALUEFUNC(_wrap_PartyRelationship_SPONSORS_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_SPONSORED_THROUGH", VALUEFUNC(_wrap_PartyRelationship_SPONSORED_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_GUARANTEE_FOR", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_GUARANTEE_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_IS_GUARANTEED_BY", VALUEFUNC(_wrap_PartyRelationship_IS_GUARANTEED_BY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_MEMBER_OF", VALUEFUNC(_wrap_PartyRelationship_MEMBER_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_HAS_MEMBERS", VALUEFUNC(_wrap_PartyRelationship_HAS_MEMBERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_MARKETPLACE_FOR", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_MARKETPLACE_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_PARTICIPANT_OF_MARKETPLACE", VALUEFUNC(_wrap_PartyRelationship_PARTICIPANT_OF_MARKETPLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_CARRIES_POSITIONS_FOR", VALUEFUNC(_wrap_PartyRelationship_CARRIES_POSITIONS_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_POSTS_TRADES_TO", VALUEFUNC(_wrap_PartyRelationship_POSTS_TRADES_TO_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_ENTERS_TRADES_FOR", VALUEFUNC(_wrap_PartyRelationship_ENTERS_TRADES_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_ENTERS_TRADES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_ENTERS_TRADES_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_QUOTES_TO", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_QUOTES_TO_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_REQUESTS_QUOTES_FROM", VALUEFUNC(_wrap_PartyRelationship_REQUESTS_QUOTES_FROM_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_INVESTS_FOR", VALUEFUNC(_wrap_PartyRelationship_INVESTS_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_INVESTS_THROUGH", VALUEFUNC(_wrap_PartyRelationship_INVESTS_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_BROKERS_TRADES_FOR", VALUEFUNC(_wrap_PartyRelationship_BROKERS_TRADES_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_BROKERS_TRADES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_BROKERS_TRADES_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_PROVIDES_TRADING_SERVICES_FOR", VALUEFUNC(_wrap_PartyRelationship_PROVIDES_TRADING_SERVICES_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_USES_TRADING_SERVICES_OF", VALUEFUNC(_wrap_PartyRelationship_USES_TRADING_SERVICES_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_APPROVES_OF", VALUEFUNC(_wrap_PartyRelationship_APPROVES_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_APPROVED_BY", VALUEFUNC(_wrap_PartyRelationship_APPROVED_BY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_PARENT_FIRM_FOR", VALUEFUNC(_wrap_PartyRelationship_PARENT_FIRM_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_SUBSIDIARY_OF", VALUEFUNC(_wrap_PartyRelationship_SUBSIDIARY_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_REGULATORY_OWNER_OF", VALUEFUNC(_wrap_PartyRelationship_REGULATORY_OWNER_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_OWNED_BY_REGULATORY", VALUEFUNC(_wrap_PartyRelationship_OWNED_BY_REGULATORY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_CONTROLS", VALUEFUNC(_wrap_PartyRelationship_CONTROLS_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_IS_CONTROLLED_BY", VALUEFUNC(_wrap_PartyRelationship_IS_CONTROLLED_BY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_LEGAL_OWNER_OF", VALUEFUNC(_wrap_PartyRelationship_LEGAL_OWNER_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_OWNED_BY_LEGAL", VALUEFUNC(_wrap_PartyRelationship_OWNED_BY_LEGAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_BENEFICIAL_OWNER_OF", VALUEFUNC(_wrap_PartyRelationship_BENEFICIAL_OWNER_OF_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_OWNED_BY_BENEFICIAL", VALUEFUNC(_wrap_PartyRelationship_OWNED_BY_BENEFICIAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_SETTLES_FOR", VALUEFUNC(_wrap_PartyRelationship_SETTLES_FOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRelationship_SETTLES_THROUGH", VALUEFUNC(_wrap_PartyRelationship_SETTLES_THROUGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_CREDIT_LIMIT", VALUEFUNC(_wrap_RiskLimitType_CREDIT_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_GROSS_LIMIT", VALUEFUNC(_wrap_RiskLimitType_GROSS_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_NET_LIMIT", VALUEFUNC(_wrap_RiskLimitType_NET_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_EXPOSURE", VALUEFUNC(_wrap_RiskLimitType_EXPOSURE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_LONG_LIMIT", VALUEFUNC(_wrap_RiskLimitType_LONG_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_SHORT_LIMIT", VALUEFUNC(_wrap_RiskLimitType_SHORT_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_CASH_MARGIN", VALUEFUNC(_wrap_RiskLimitType_CASH_MARGIN_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_ADDITIONAL_MARGIN", VALUEFUNC(_wrap_RiskLimitType_ADDITIONAL_MARGIN_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_TOTAL_MARGIN", VALUEFUNC(_wrap_RiskLimitType_TOTAL_MARGIN_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_LIMIT_CONSUMED", VALUEFUNC(_wrap_RiskLimitType_LIMIT_CONSUMED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_CLIP_SIZE", VALUEFUNC(_wrap_RiskLimitType_CLIP_SIZE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_MAX_NOTIONAL_ORDER_SIZE", VALUEFUNC(_wrap_RiskLimitType_MAX_NOTIONAL_ORDER_SIZE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_DV01_PV01_LIMIT", VALUEFUNC(_wrap_RiskLimitType_DV01_PV01_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_CS01_LIMIT", VALUEFUNC(_wrap_RiskLimitType_CS01_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD", VALUEFUNC(_wrap_RiskLimitType_VOLUME_LIMIT_PER_TIME_PERIOD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD", VALUEFUNC(_wrap_RiskLimitType_VOL_FILLED_PCT_ORD_VOL_TM_PERIOD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD", VALUEFUNC(_wrap_RiskLimitType_NOTL_FILLED_PCT_NOTL_TM_PERIOD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD", VALUEFUNC(_wrap_RiskLimitType_TRANSACTION_EXECUTION_LIMIT_PER_TIME_PERIOD_get), 0);
-  rb_define_singleton_method(mQuickfix, "InstrumentScopeOperator_INCLUDE", VALUEFUNC(_wrap_InstrumentScopeOperator_INCLUDE_get), 0);
-  rb_define_singleton_method(mQuickfix, "InstrumentScopeOperator_EXCLUDE", VALUEFUNC(_wrap_InstrumentScopeOperator_EXCLUDE_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyDetailStatus_ACTIVE", VALUEFUNC(_wrap_PartyDetailStatus_ACTIVE_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyDetailStatus_SUSPENDED", VALUEFUNC(_wrap_PartyDetailStatus_SUSPENDED_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyDetailStatus_HALTED", VALUEFUNC(_wrap_PartyDetailStatus_HALTED_get), 0);
@@ -129834,50 +132085,31 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "PartyDetailRoleQualifier_DESIGNATED_SPONSOR", VALUEFUNC(_wrap_PartyDetailRoleQualifier_DESIGNATED_SPONSOR_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyDetailRoleQualifier_SPECIALIST", VALUEFUNC(_wrap_PartyDetailRoleQualifier_SPECIALIST_get), 0);
   rb_define_singleton_method(mQuickfix, "PartyDetailRoleQualifier_EXEMPT_FROM_TRADE_REPORTING", VALUEFUNC(_wrap_PartyDetailRoleQualifier_EXEMPT_FROM_TRADE_REPORTING_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdAckStatus_ACCEPTED", VALUEFUNC(_wrap_TrdAckStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdAckStatus_REJECTED", VALUEFUNC(_wrap_TrdAckStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdAckStatus_RECEIVED", VALUEFUNC(_wrap_TrdAckStatus_RECEIVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_FEE", VALUEFUNC(_wrap_SecurityClassificationReason_FEE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_CREDIT_CONTROLS", VALUEFUNC(_wrap_SecurityClassificationReason_CREDIT_CONTROLS_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_MARGIN", VALUEFUNC(_wrap_SecurityClassificationReason_MARGIN_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY", VALUEFUNC(_wrap_SecurityClassificationReason_ENTITLEMENT_OR_ELIGIBILITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_MARKET_DATA", VALUEFUNC(_wrap_SecurityClassificationReason_MARKET_DATA_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_ACCOUNT_SELECTION", VALUEFUNC(_wrap_SecurityClassificationReason_ACCOUNT_SELECTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_DELIVERY_PROCESS", VALUEFUNC(_wrap_SecurityClassificationReason_DELIVERY_PROCESS_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityClassificationReason_SECTOR", VALUEFUNC(_wrap_SecurityClassificationReason_SECTOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_OPTIONS_SETTLEMENT", VALUEFUNC(_wrap_PosAmtReason_OPTIONS_SETTLEMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_PENDING_EROSION_ADJUSTMENT", VALUEFUNC(_wrap_PosAmtReason_PENDING_EROSION_ADJUSTMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_FINAL_EROSION_ADJUSTMENT", VALUEFUNC(_wrap_PosAmtReason_FINAL_EROSION_ADJUSTMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_TEAR_UP_COUPON_AMOUNT", VALUEFUNC(_wrap_PosAmtReason_TEAR_UP_COUPON_AMOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_PRICE_ALIGNMENT_INTEREST", VALUEFUNC(_wrap_PosAmtReason_PRICE_ALIGNMENT_INTEREST_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_DELIVERY_INVOICE_CHARGES", VALUEFUNC(_wrap_PosAmtReason_DELIVERY_INVOICE_CHARGES_get), 0);
-  rb_define_singleton_method(mQuickfix, "PosAmtReason_DELIVERY_STORAGE_CHARGES", VALUEFUNC(_wrap_PosAmtReason_DELIVERY_STORAGE_CHARGES_get), 0);
-  rb_define_singleton_method(mQuickfix, "SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE", VALUEFUNC(_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_EXECUTION_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE", VALUEFUNC(_wrap_SideClearingTradePriceType_TRADE_CLEARING_AT_ALTERNATE_CLEARING_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_INSTRUMENT_REQUESTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS", VALUEFUNC(_wrap_SecurityRejectReason_INSTRUMENT_ALREADY_EXISTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED", VALUEFUNC(_wrap_SecurityRejectReason_REQUEST_TYPE_NOT_SUPPORTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION", VALUEFUNC(_wrap_SecurityRejectReason_SYSTEM_UNAVAILABLE_FOR_INSTRUMENT_CREATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP", VALUEFUNC(_wrap_SecurityRejectReason_INELIGIBLE_INSTRUMENT_GROUP_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE", VALUEFUNC(_wrap_SecurityRejectReason_INSTRUMENT_ID_UNAVAILABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_OPTION_LEG_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FUTURE_LEG_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_OR_MISSING_DATA_ON_FX_LEG_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_LEG_PRICE_SPECIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED", VALUEFUNC(_wrap_SecurityRejectReason_INVALID_INSTRUMENT_STRUCTURE_SPECIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED", VALUEFUNC(_wrap_ThrottleStatus_THROTTLE_LIMIT_NOT_EXCEEDED_NOT_QUEUED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED", VALUEFUNC(_wrap_ThrottleStatus_QUEUED_DUE_TO_THROTTLE_LIMIT_EXCEEDED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleAction_QUEUE_INBOUND", VALUEFUNC(_wrap_ThrottleAction_QUEUE_INBOUND_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleAction_QUEUE_OUTBOUND", VALUEFUNC(_wrap_ThrottleAction_QUEUE_OUTBOUND_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleAction_REJECT", VALUEFUNC(_wrap_ThrottleAction_REJECT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleAction_DISCONNECT", VALUEFUNC(_wrap_ThrottleAction_DISCONNECT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleAction_WARNING", VALUEFUNC(_wrap_ThrottleAction_WARNING_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleType_INBOUND_RATE", VALUEFUNC(_wrap_ThrottleType_INBOUND_RATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ThrottleType_OUTSTANDING_REQUESTS", VALUEFUNC(_wrap_ThrottleType_OUTSTANDING_REQUESTS_get), 0);
   rb_define_singleton_method(mQuickfix, "ThrottleInst_REJECT_IF_THROTTLE_LIMIT_EXCEEDED", VALUEFUNC(_wrap_ThrottleInst_REJECT_IF_THROTTLE_LIMIT_EXCEEDED_get), 0);
   rb_define_singleton_method(mQuickfix, "ThrottleInst_QUEUE_IF_THROTTLE_LIMIT_EXCEEDED", VALUEFUNC(_wrap_ThrottleInst_QUEUE_IF_THROTTLE_LIMIT_EXCEEDED_get), 0);
   rb_define_singleton_method(mQuickfix, "ThrottleCountIndicator_OUTSTANDING_REQUESTS_UNCHANGED", VALUEFUNC(_wrap_ThrottleCountIndicator_OUTSTANDING_REQUESTS_UNCHANGED_get), 0);
   rb_define_singleton_method(mQuickfix, "ThrottleCountIndicator_OUTSTANDING_REQUESTS_DECREASED", VALUEFUNC(_wrap_ThrottleCountIndicator_OUTSTANDING_REQUESTS_DECREASED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_NO_RESTRICTIONS", VALUEFUNC(_wrap_ShortSaleRestriction_NO_RESTRICTIONS_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_SECURITY_NOT_SHORTABLE", VALUEFUNC(_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID", VALUEFUNC(_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW", VALUEFUNC(_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN", VALUEFUNC(_wrap_ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_INCOMING_SSE", VALUEFUNC(_wrap_ShortSaleExemptionReason_INCOMING_SSE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID", VALUEFUNC(_wrap_ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_DELAYED_DELIVERY", VALUEFUNC(_wrap_ShortSaleExemptionReason_DELAYED_DELIVERY_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_ODD_LOT", VALUEFUNC(_wrap_ShortSaleExemptionReason_ODD_LOT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_DOMESTIC_ARBITRAGE", VALUEFUNC(_wrap_ShortSaleExemptionReason_DOMESTIC_ARBITRAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE", VALUEFUNC(_wrap_ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION", VALUEFUNC(_wrap_ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_RISKLESS_PRINCIPAL", VALUEFUNC(_wrap_ShortSaleExemptionReason_RISKLESS_PRINCIPAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_VWAP", VALUEFUNC(_wrap_ShortSaleExemptionReason_VWAP_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocationRollupInstruction_ROLLUP", VALUEFUNC(_wrap_AllocationRollupInstruction_ROLLUP_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocationRollupInstruction_DO_NOT_ROLL_UP", VALUEFUNC(_wrap_AllocationRollupInstruction_DO_NOT_ROLL_UP_get), 0);
   rb_define_singleton_method(mQuickfix, "AllocReversalStatus_COMPLETED", VALUEFUNC(_wrap_AllocReversalStatus_COMPLETED_get), 0);
@@ -129896,20 +132128,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TradePriceNegotiationMethod_UPFRONT_PNTS_AMT", VALUEFUNC(_wrap_TradePriceNegotiationMethod_UPFRONT_PNTS_AMT_get), 0);
   rb_define_singleton_method(mQuickfix, "UpfrontPriceType_PERCENTAGE", VALUEFUNC(_wrap_UpfrontPriceType_PERCENTAGE_get), 0);
   rb_define_singleton_method(mQuickfix, "UpfrontPriceType_FIXED_AMOUNT", VALUEFUNC(_wrap_UpfrontPriceType_FIXED_AMOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_NO_RESTRICTIONS", VALUEFUNC(_wrap_ShortSaleRestriction_NO_RESTRICTIONS_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_SECURITY_NOT_SHORTABLE", VALUEFUNC(_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID", VALUEFUNC(_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_AT_OR_BELOW_BEST_BID_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW", VALUEFUNC(_wrap_ShortSaleRestriction_SECURITY_NOT_SHORTABLE_WITHOUT_PRE_BORROW_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN", VALUEFUNC(_wrap_ShortSaleExemptionReason_EXEMPTION_REASON_UNKNOWN_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_INCOMING_SSE", VALUEFUNC(_wrap_ShortSaleExemptionReason_INCOMING_SSE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID", VALUEFUNC(_wrap_ShortSaleExemptionReason_ABOVE_NATIONAL_BEST_BID_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_DELAYED_DELIVERY", VALUEFUNC(_wrap_ShortSaleExemptionReason_DELAYED_DELIVERY_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_ODD_LOT", VALUEFUNC(_wrap_ShortSaleExemptionReason_ODD_LOT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_DOMESTIC_ARBITRAGE", VALUEFUNC(_wrap_ShortSaleExemptionReason_DOMESTIC_ARBITRAGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE", VALUEFUNC(_wrap_ShortSaleExemptionReason_INTERNATIONAL_ARBITRAGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION", VALUEFUNC(_wrap_ShortSaleExemptionReason_UNDERWRITER_OR_SYNDICATE_DISTRIBUTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_RISKLESS_PRINCIPAL", VALUEFUNC(_wrap_ShortSaleExemptionReason_RISKLESS_PRINCIPAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "ShortSaleExemptionReason_VWAP", VALUEFUNC(_wrap_ShortSaleExemptionReason_VWAP_get), 0);
   rb_define_singleton_method(mQuickfix, "ApplLevelRecoveryIndicator_NO_APPL_RECOVERY_NEEDED", VALUEFUNC(_wrap_ApplLevelRecoveryIndicator_NO_APPL_RECOVERY_NEEDED_get), 0);
   rb_define_singleton_method(mQuickfix, "ApplLevelRecoveryIndicator_APPL_RECOVERY_NEEDED", VALUEFUNC(_wrap_ApplLevelRecoveryIndicator_APPL_RECOVERY_NEEDED_get), 0);
   rb_define_singleton_method(mQuickfix, "RiskLimitRequestType_DEFINITIONS", VALUEFUNC(_wrap_RiskLimitRequestType_DEFINITIONS_get), 0);
@@ -130074,13 +132292,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "EventTimeUnit_WEEK", VALUEFUNC(_wrap_EventTimeUnit_WEEK_get), 0);
   rb_define_singleton_method(mQuickfix, "EventTimeUnit_MONTH", VALUEFUNC(_wrap_EventTimeUnit_MONTH_get), 0);
   rb_define_singleton_method(mQuickfix, "EventTimeUnit_YEAR", VALUEFUNC(_wrap_EventTimeUnit_YEAR_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_WITHIN_FIRM_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_ANOTHER_BROKER_DEALER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_CUSTOMER_OR_WITH_FIRM_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_DIRECT_ACCESS_CUSTOMER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_FOREIGN_DEALER_EQUIVALENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE", VALUEFUNC(_wrap_OrderOrigination_ORDER_RECEIVED_FROM_EXECUTION_ONLY_SERVICE_get), 0);
   rb_define_singleton_method(mQuickfix, "ClearedIndicator_NOT_CLEARED", VALUEFUNC(_wrap_ClearedIndicator_NOT_CLEARED_get), 0);
   rb_define_singleton_method(mQuickfix, "ClearedIndicator_CLEARED", VALUEFUNC(_wrap_ClearedIndicator_CLEARED_get), 0);
   rb_define_singleton_method(mQuickfix, "ClearedIndicator_SUBMITTED", VALUEFUNC(_wrap_ClearedIndicator_SUBMITTED_get), 0);
@@ -130129,9 +132340,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TradeAllocGroupInstruction_DO_NOT_ADD", VALUEFUNC(_wrap_TradeAllocGroupInstruction_DO_NOT_ADD_get), 0);
   rb_define_singleton_method(mQuickfix, "OffsetInstruction_OFFSET", VALUEFUNC(_wrap_OffsetInstruction_OFFSET_get), 0);
   rb_define_singleton_method(mQuickfix, "OffsetInstruction_ONSET", VALUEFUNC(_wrap_OffsetInstruction_ONSET_get), 0);
-  rb_define_singleton_method(mQuickfix, "SideAvgPxIndicator_NO_AVG_PRICING", VALUEFUNC(_wrap_SideAvgPxIndicator_NO_AVG_PRICING_get), 0);
-  rb_define_singleton_method(mQuickfix, "SideAvgPxIndicator_TRADE_IS_PART_AVG_PRICE_GRP", VALUEFUNC(_wrap_SideAvgPxIndicator_TRADE_IS_PART_AVG_PRICE_GRP_get), 0);
-  rb_define_singleton_method(mQuickfix, "SideAvgPxIndicator_LAST_TRADE_IS_PART_AVG_PRICE_GRP", VALUEFUNC(_wrap_SideAvgPxIndicator_LAST_TRADE_IS_PART_AVG_PRICE_GRP_get), 0);
   rb_define_singleton_method(mQuickfix, "RelatedTradeIDSource_NON_FIX_SOURCE", VALUEFUNC(_wrap_RelatedTradeIDSource_NON_FIX_SOURCE_get), 0);
   rb_define_singleton_method(mQuickfix, "RelatedTradeIDSource_TRADE_ID", VALUEFUNC(_wrap_RelatedTradeIDSource_TRADE_ID_get), 0);
   rb_define_singleton_method(mQuickfix, "RelatedTradeIDSource_SECONDARY_TRADE_ID", VALUEFUNC(_wrap_RelatedTradeIDSource_SECONDARY_TRADE_ID_get), 0);
@@ -130142,7 +132350,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "RelatedPositionIDSource_POS_MAINT_RPT_ID", VALUEFUNC(_wrap_RelatedPositionIDSource_POS_MAINT_RPT_ID_get), 0);
   rb_define_singleton_method(mQuickfix, "RelatedPositionIDSource_TRANSFER_ID", VALUEFUNC(_wrap_RelatedPositionIDSource_TRANSFER_ID_get), 0);
   rb_define_singleton_method(mQuickfix, "RelatedPositionIDSource_POSITION_ENTITY_ID", VALUEFUNC(_wrap_RelatedPositionIDSource_POSITION_ENTITY_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED", VALUEFUNC(_wrap_QuoteAckStatus_RECEIVED_NOT_YET_PROCESSED_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteAckStatus_RECEIVED", VALUEFUNC(_wrap_QuoteAckStatus_RECEIVED_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteAckStatus_ACCEPTED", VALUEFUNC(_wrap_QuoteAckStatus_ACCEPTED_get), 0);
   rb_define_singleton_method(mQuickfix, "QuoteAckStatus_REJECTED", VALUEFUNC(_wrap_QuoteAckStatus_REJECTED_get), 0);
   rb_define_singleton_method(mQuickfix, "ValueCheckType_PRICE_CHECK", VALUEFUNC(_wrap_ValueCheckType_PRICE_CHECK_get), 0);
@@ -130187,7 +132395,7 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "EntitlementStatus_PENDING", VALUEFUNC(_wrap_EntitlementStatus_PENDING_get), 0);
   rb_define_singleton_method(mQuickfix, "EntitlementStatus_REQUESTED", VALUEFUNC(_wrap_EntitlementStatus_REQUESTED_get), 0);
   rb_define_singleton_method(mQuickfix, "EntitlementStatus_DEFERRED", VALUEFUNC(_wrap_EntitlementStatus_DEFERRED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeMatchAckStatus_RECEIVED_NOT_PROCESSED", VALUEFUNC(_wrap_TradeMatchAckStatus_RECEIVED_NOT_PROCESSED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeMatchAckStatus_RECEIVED", VALUEFUNC(_wrap_TradeMatchAckStatus_RECEIVED_get), 0);
   rb_define_singleton_method(mQuickfix, "TradeMatchAckStatus_ACCEPTED", VALUEFUNC(_wrap_TradeMatchAckStatus_ACCEPTED_get), 0);
   rb_define_singleton_method(mQuickfix, "TradeMatchAckStatus_REJECTED", VALUEFUNC(_wrap_TradeMatchAckStatus_REJECTED_get), 0);
   rb_define_singleton_method(mQuickfix, "TradeMatchRejectReason_SUCCESSFUL", VALUEFUNC(_wrap_TradeMatchRejectReason_SUCCESSFUL_get), 0);
@@ -130196,8 +132404,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "TradeMatchRejectReason_UNAUTHORIZED", VALUEFUNC(_wrap_TradeMatchRejectReason_UNAUTHORIZED_get), 0);
   rb_define_singleton_method(mQuickfix, "TradeMatchRejectReason_INVALID_TRADE_TYPE", VALUEFUNC(_wrap_TradeMatchRejectReason_INVALID_TRADE_TYPE_get), 0);
   rb_define_singleton_method(mQuickfix, "TradeMatchRejectReason_OTHER", VALUEFUNC(_wrap_TradeMatchRejectReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "PriceMovementType_AMOUNT", VALUEFUNC(_wrap_PriceMovementType_AMOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "PriceMovementType_PERCENTAGE", VALUEFUNC(_wrap_PriceMovementType_PERCENTAGE_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDEvent_INITIAL_BLOCK_TRADE", VALUEFUNC(_wrap_RegulatoryTradeIDEvent_INITIAL_BLOCK_TRADE_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDEvent_ALLOCATION", VALUEFUNC(_wrap_RegulatoryTradeIDEvent_ALLOCATION_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDEvent_CLEARING", VALUEFUNC(_wrap_RegulatoryTradeIDEvent_CLEARING_get), 0);
@@ -130212,6 +132418,9 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDType_RELATED", VALUEFUNC(_wrap_RegulatoryTradeIDType_RELATED_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDType_CLEARED_BLOCK_TRADE", VALUEFUNC(_wrap_RegulatoryTradeIDType_CLEARED_BLOCK_TRADE_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDType_TRADING_VENUE_TRANSACTION_IDENTIFIER", VALUEFUNC(_wrap_RegulatoryTradeIDType_TRADING_VENUE_TRANSACTION_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDType_REPORT_TRACKING_NUMBER", VALUEFUNC(_wrap_RegulatoryTradeIDType_REPORT_TRACKING_NUMBER_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceMovementType_AMOUNT", VALUEFUNC(_wrap_PriceMovementType_AMOUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceMovementType_PERCENTAGE", VALUEFUNC(_wrap_PriceMovementType_PERCENTAGE_get), 0);
   rb_define_singleton_method(mQuickfix, "ClearingIntention_DO_NOT_INTEND_TO_CLEAR", VALUEFUNC(_wrap_ClearingIntention_DO_NOT_INTEND_TO_CLEAR_get), 0);
   rb_define_singleton_method(mQuickfix, "ClearingIntention_INTEND_TO_CLEAR", VALUEFUNC(_wrap_ClearingIntention_INTEND_TO_CLEAR_get), 0);
   rb_define_singleton_method(mQuickfix, "ConfirmationMethod_NON_ELECTRONIC", VALUEFUNC(_wrap_ConfirmationMethod_NON_ELECTRONIC_get), 0);
@@ -130239,17 +132448,17 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "RegulatoryReportType_VERIFICATION", VALUEFUNC(_wrap_RegulatoryReportType_VERIFICATION_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryReportType_PST_TRD_EVNT", VALUEFUNC(_wrap_RegulatoryReportType_PST_TRD_EVNT_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryReportType_PST_TRD_EVNT_RT_REPORTABLE", VALUEFUNC(_wrap_RegulatoryReportType_PST_TRD_EVNT_RT_REPORTABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_LMTF", VALUEFUNC(_wrap_RegulatoryReportType_LMTF_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_DATF", VALUEFUNC(_wrap_RegulatoryReportType_DATF_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_VOLO", VALUEFUNC(_wrap_RegulatoryReportType_VOLO_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FWAF", VALUEFUNC(_wrap_RegulatoryReportType_FWAF_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_IDAF", VALUEFUNC(_wrap_RegulatoryReportType_IDAF_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_VOLW", VALUEFUNC(_wrap_RegulatoryReportType_VOLW_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULF", VALUEFUNC(_wrap_RegulatoryReportType_FULF_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULA", VALUEFUNC(_wrap_RegulatoryReportType_FULA_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULV", VALUEFUNC(_wrap_RegulatoryReportType_FULV_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULJ", VALUEFUNC(_wrap_RegulatoryReportType_FULJ_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_COAF", VALUEFUNC(_wrap_RegulatoryReportType_COAF_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_LIMITED_DETAILS_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_LIMITED_DETAILS_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_DAILY_AGGREGATED_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_DAILY_AGGREGATED_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_VOLUME_OMISSION_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_VOLUME_OMISSION_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FOUR_WEEKS_AGGREGATION_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_FOUR_WEEKS_AGGREGATION_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_INDEFINITE_AGGREGATION_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_INDEFINITE_AGGREGATION_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_VOLUME_OMISSION_TRADE_ENRICHMENT", VALUEFUNC(_wrap_RegulatoryReportType_VOLUME_OMISSION_TRADE_ENRICHMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULL_DETAILS_LIMITED_DETAILS_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_FULL_DETAILS_LIMITED_DETAILS_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULL_DETAILS_DAILY_AGGREGATED_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_FULL_DETAILS_DAILY_AGGREGATED_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULL_DETAILS_FOUR_WEEKS_AGGREGATION_TRADE", VALUEFUNC(_wrap_RegulatoryReportType_FULL_DETAILS_FOUR_WEEKS_AGGREGATION_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE_ENRICHMENT", VALUEFUNC(_wrap_RegulatoryReportType_FULL_DETAILS_VOLUME_OMISSION_TRADE_ENRICHMENT_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryReportType_ORDER", VALUEFUNC(_wrap_RegulatoryReportType_ORDER_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryReportType_CHILD_ORDER", VALUEFUNC(_wrap_RegulatoryReportType_CHILD_ORDER_get), 0);
   rb_define_singleton_method(mQuickfix, "RegulatoryReportType_ORDER_ROUTE", VALUEFUNC(_wrap_RegulatoryReportType_ORDER_ROUTE_get), 0);
@@ -130428,6 +132637,775 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "UnderlyingObligationType_CONVERTIBLE_BOND", VALUEFUNC(_wrap_UnderlyingObligationType_CONVERTIBLE_BOND_get), 0);
   rb_define_singleton_method(mQuickfix, "UnderlyingObligationType_MORTGAGE", VALUEFUNC(_wrap_UnderlyingObligationType_MORTGAGE_get), 0);
   rb_define_singleton_method(mQuickfix, "UnderlyingObligationType_LOAN", VALUEFUNC(_wrap_UnderlyingObligationType_LOAN_get), 0);
+  rb_define_singleton_method(mQuickfix, "AttachmentEncodingType_BASE64", VALUEFUNC(_wrap_AttachmentEncodingType_BASE64_get), 0);
+  rb_define_singleton_method(mQuickfix, "AttachmentEncodingType_RAW_BINARY", VALUEFUNC(_wrap_AttachmentEncodingType_RAW_BINARY_get), 0);
+  rb_define_singleton_method(mQuickfix, "NegotiationMethod_AUTO_SPOT", VALUEFUNC(_wrap_NegotiationMethod_AUTO_SPOT_get), 0);
+  rb_define_singleton_method(mQuickfix, "NegotiationMethod_NEGOTIATED_SPOT", VALUEFUNC(_wrap_NegotiationMethod_NEGOTIATED_SPOT_get), 0);
+  rb_define_singleton_method(mQuickfix, "NegotiationMethod_PHONE_SPOT", VALUEFUNC(_wrap_NegotiationMethod_PHONE_SPOT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_CLOSE", VALUEFUNC(_wrap_ComplexOptPayoutTime_CLOSE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_OPEN", VALUEFUNC(_wrap_ComplexOptPayoutTime_OPEN_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_OFFICIAL_SETTL", VALUEFUNC(_wrap_ComplexOptPayoutTime_OFFICIAL_SETTL_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_VALUATION_TIME", VALUEFUNC(_wrap_ComplexOptPayoutTime_VALUATION_TIME_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME", VALUEFUNC(_wrap_ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_DERIVATIVES_CLOSE", VALUEFUNC(_wrap_ComplexOptPayoutTime_DERIVATIVES_CLOSE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_AS_SPECIFIED", VALUEFUNC(_wrap_ComplexOptPayoutTime_AS_SPECIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2", VALUEFUNC(_wrap_ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1", VALUEFUNC(_wrap_ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES", VALUEFUNC(_wrap_ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES", VALUEFUNC(_wrap_ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES", VALUEFUNC(_wrap_ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyType_STRADDLE", VALUEFUNC(_wrap_StrategyType_STRADDLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyType_STRANGLE", VALUEFUNC(_wrap_StrategyType_STRANGLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyType_BUTTERFLY", VALUEFUNC(_wrap_StrategyType_BUTTERFLY_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyType_CONDOR", VALUEFUNC(_wrap_StrategyType_CONDOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyType_CALLABLE_INVERSIBLE_SNOWBALL", VALUEFUNC(_wrap_StrategyType_CALLABLE_INVERSIBLE_SNOWBALL_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyType_OTHER", VALUEFUNC(_wrap_StrategyType_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlDisruptionProvision_NEGOTIATION", VALUEFUNC(_wrap_SettlDisruptionProvision_NEGOTIATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlDisruptionProvision_CANCELLATION", VALUEFUNC(_wrap_SettlDisruptionProvision_CANCELLATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetGroup_FINANCIALS", VALUEFUNC(_wrap_AssetGroup_FINANCIALS_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetGroup_COMMODITIES", VALUEFUNC(_wrap_AssetGroup_COMMODITIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetGroup_ALTERNATIVE_INVESTMENTS", VALUEFUNC(_wrap_AssetGroup_ALTERNATIVE_INVESTMENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitReportStatus_ACCEPTED", VALUEFUNC(_wrap_RiskLimitReportStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitReportStatus_REJECTED", VALUEFUNC(_wrap_RiskLimitReportStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID", VALUEFUNC(_wrap_RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitReportRejectReason_UNK_PTY", VALUEFUNC(_wrap_RiskLimitReportRejectReason_UNK_PTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitReportRejectReason_OTHER", VALUEFUNC(_wrap_RiskLimitReportRejectReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckTransType_NEW", VALUEFUNC(_wrap_RiskLimitCheckTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckTransType_CANCEL", VALUEFUNC(_wrap_RiskLimitCheckTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckTransType_REPLACE", VALUEFUNC(_wrap_RiskLimitCheckTransType_REPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckType_SUBMIT", VALUEFUNC(_wrap_RiskLimitCheckType_SUBMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckType_LIMIT_CONSUMED", VALUEFUNC(_wrap_RiskLimitCheckType_LIMIT_CONSUMED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestType_ALL_OR_NONE", VALUEFUNC(_wrap_RiskLimitCheckRequestType_ALL_OR_NONE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestType_PARTIAL", VALUEFUNC(_wrap_RiskLimitCheckRequestType_PARTIAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_APPROVED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_APPROVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_PARTIALLY_APPROVED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_PARTIALLY_APPROVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_REJECTED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_APPROVAL_PENDING", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_APPROVAL_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_CANCELLED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_CANCELLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_SUCCESSFUL", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_SUCCESSFUL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_INVALID_PARTY", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_INVALID_PARTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_OTHER", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionType_SUSPEND", VALUEFUNC(_wrap_PartyActionType_SUSPEND_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionType_HALT_TRADING", VALUEFUNC(_wrap_PartyActionType_HALT_TRADING_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionType_REINSTATE", VALUEFUNC(_wrap_PartyActionType_REINSTATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionResponse_ACCEPTED", VALUEFUNC(_wrap_PartyActionResponse_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionResponse_COMPLETED", VALUEFUNC(_wrap_PartyActionResponse_COMPLETED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionResponse_REJECTED", VALUEFUNC(_wrap_PartyActionResponse_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_INVALID_PARTY", VALUEFUNC(_wrap_PartyActionRejectReason_INVALID_PARTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_UNK_REQ_PARTY", VALUEFUNC(_wrap_PartyActionRejectReason_UNK_REQ_PARTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_NOT_AUTHORIZED", VALUEFUNC(_wrap_PartyActionRejectReason_NOT_AUTHORIZED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_OTHER", VALUEFUNC(_wrap_PartyActionRejectReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID", VALUEFUNC(_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID", VALUEFUNC(_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RefRiskLimitCheckIDType_OUT_OF_BAND_ID", VALUEFUNC(_wrap_RefRiskLimitCheckIDType_OUT_OF_BAND_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_NONE", VALUEFUNC(_wrap_RiskLimitCheckModelType_NONE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_PLUS_ONE_MODEL", VALUEFUNC(_wrap_RiskLimitCheckModelType_PLUS_ONE_MODEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_PING_MODEL", VALUEFUNC(_wrap_RiskLimitCheckModelType_PING_MODEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_PUSH_MODEL", VALUEFUNC(_wrap_RiskLimitCheckModelType_PUSH_MODEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_CLAIM_REQUIRED", VALUEFUNC(_wrap_RiskLimitCheckStatus_CLAIM_REQUIRED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PENDING", VALUEFUNC(_wrap_RiskLimitCheckStatus_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK", VALUEFUNC(_wrap_RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryTransactionType_NONE", VALUEFUNC(_wrap_RegulatoryTransactionType_NONE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION", VALUEFUNC(_wrap_RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION", VALUEFUNC(_wrap_RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRiskLimitStatus_DISABLED", VALUEFUNC(_wrap_PartyRiskLimitStatus_DISABLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PartyRiskLimitStatus_ENABLED", VALUEFUNC(_wrap_PartyRiskLimitStatus_ENABLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "RemunerationIndicator_NO_REMUNERATION_PAID", VALUEFUNC(_wrap_RemunerationIndicator_NO_REMUNERATION_PAID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RemunerationIndicator_REMUNERATION_PAID", VALUEFUNC(_wrap_RemunerationIndicator_REMUNERATION_PAID_get), 0);
+  rb_define_singleton_method(mQuickfix, "TaxonomyType_ISIN_OR_ALT_INSTRMT_ID", VALUEFUNC(_wrap_TaxonomyType_ISIN_OR_ALT_INSTRMT_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "TaxonomyType_INTERIM_TAXONOMY", VALUEFUNC(_wrap_TaxonomyType_INTERIM_TAXONOMY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeContingency_DOES_NOT_APPLY", VALUEFUNC(_wrap_TradeContingency_DOES_NOT_APPLY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeContingency_CONTINGENT_TRADE", VALUEFUNC(_wrap_TradeContingency_CONTINGENT_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeContingency_NON_CONTINGENT_TRADE", VALUEFUNC(_wrap_TradeContingency_NON_CONTINGENT_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDScope_CLEARING_MEMBER", VALUEFUNC(_wrap_RegulatoryTradeIDScope_CLEARING_MEMBER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDScope_CLIENT", VALUEFUNC(_wrap_RegulatoryTradeIDScope_CLIENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_ORDER_ENTRY", VALUEFUNC(_wrap_EntitlementSubType_ORDER_ENTRY_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_H_IT_LIFT", VALUEFUNC(_wrap_EntitlementSubType_H_IT_LIFT_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_VIEW_INDICATIVE_PX", VALUEFUNC(_wrap_EntitlementSubType_VIEW_INDICATIVE_PX_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_VIEW_EXECUTABLE_PX", VALUEFUNC(_wrap_EntitlementSubType_VIEW_EXECUTABLE_PX_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_SINGLE_QUOTE", VALUEFUNC(_wrap_EntitlementSubType_SINGLE_QUOTE_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_STREAMING_QUOTES", VALUEFUNC(_wrap_EntitlementSubType_STREAMING_QUOTES_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_SINGLE_BROKER", VALUEFUNC(_wrap_EntitlementSubType_SINGLE_BROKER_get), 0);
+  rb_define_singleton_method(mQuickfix, "EntitlementSubType_MULTI_BROKERS", VALUEFUNC(_wrap_EntitlementSubType_MULTI_BROKERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteModelType_QUOTE_ENTRY", VALUEFUNC(_wrap_QuoteModelType_QUOTE_ENTRY_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteModelType_QUOTE_MODIFICATION", VALUEFUNC(_wrap_QuoteModelType_QUOTE_MODIFICATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecMethod_UNSPECIFIED", VALUEFUNC(_wrap_ExecMethod_UNSPECIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecMethod_MANUAL", VALUEFUNC(_wrap_ExecMethod_MANUAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecMethod_AUTOMATED", VALUEFUNC(_wrap_ExecMethod_AUTOMATED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecMethod_VOICE_BROKERED", VALUEFUNC(_wrap_ExecMethod_VOICE_BROKERED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestStatus_ACCEPTED", VALUEFUNC(_wrap_MassOrderRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS", VALUEFUNC(_wrap_MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestStatus_REJECTED", VALUEFUNC(_wrap_MassOrderRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_SUCCESSFUL", VALUEFUNC(_wrap_MassOrderRequestResult_SUCCESSFUL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED", VALUEFUNC(_wrap_MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_INVALID_MARKET", VALUEFUNC(_wrap_MassOrderRequestResult_INVALID_MARKET_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_INVALID_MARKET_SEGMENT", VALUEFUNC(_wrap_MassOrderRequestResult_INVALID_MARKET_SEGMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_OTHER", VALUEFUNC(_wrap_MassOrderRequestResult_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_NO_ACK", VALUEFUNC(_wrap_OrderResponseLevel_NO_ACK_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_MINIMUM_ACK", VALUEFUNC(_wrap_OrderResponseLevel_MINIMUM_ACK_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_ACK_EACH", VALUEFUNC(_wrap_OrderResponseLevel_ACK_EACH_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_SUMMARY_ACK", VALUEFUNC(_wrap_OrderResponseLevel_SUMMARY_ACK_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderEntryAction_ADD", VALUEFUNC(_wrap_OrderEntryAction_ADD_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderEntryAction_MODIFY", VALUEFUNC(_wrap_OrderEntryAction_MODIFY_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderEntryAction_DELETE", VALUEFUNC(_wrap_OrderEntryAction_DELETE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderEntryAction_SUSPEND", VALUEFUNC(_wrap_OrderEntryAction_SUSPEND_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderEntryAction_RELEASE", VALUEFUNC(_wrap_OrderEntryAction_RELEASE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_ADDED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_ADDED_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_REPLACED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_REPLACED_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_CXLD_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_CXLD_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_UNSOLICITED_ORD_CXL", VALUEFUNC(_wrap_ExecTypeReason_UNSOLICITED_ORD_CXL_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_CXL_PENDING", VALUEFUNC(_wrap_ExecTypeReason_ORD_CXL_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_PENDING_CXL_EXECUTED", VALUEFUNC(_wrap_ExecTypeReason_PENDING_CXL_EXECUTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_RESTING_ORD_TRIGGERED", VALUEFUNC(_wrap_ExecTypeReason_RESTING_ORD_TRIGGERED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_SUSPENDED_ORD_ACTIVATED", VALUEFUNC(_wrap_ExecTypeReason_SUSPENDED_ORD_ACTIVATED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ACTIVE_ORD_SUSPENDED", VALUEFUNC(_wrap_ExecTypeReason_ACTIVE_ORD_SUSPENDED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_EXPIRED", VALUEFUNC(_wrap_ExecTypeReason_ORD_EXPIRED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferTransType_NEW", VALUEFUNC(_wrap_TransferTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferTransType_REPLACE", VALUEFUNC(_wrap_TransferTransType_REPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferTransType_CANCEL", VALUEFUNC(_wrap_TransferTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferType_REQUEST_TRANSFER", VALUEFUNC(_wrap_TransferType_REQUEST_TRANSFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferType_ACCEPT_TRANSFER", VALUEFUNC(_wrap_TransferType_ACCEPT_TRANSFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferType_DECLINE_TRANSFER", VALUEFUNC(_wrap_TransferType_DECLINE_TRANSFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferScope_INTER_FIRM_TRANSFER", VALUEFUNC(_wrap_TransferScope_INTER_FIRM_TRANSFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferScope_INTRA_FIRM_TRANSFER", VALUEFUNC(_wrap_TransferScope_INTRA_FIRM_TRANSFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferScope_CMTA", VALUEFUNC(_wrap_TransferScope_CMTA_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_RECEIVED", VALUEFUNC(_wrap_TransferStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_REJECTED_BY_INTERMEDIARY", VALUEFUNC(_wrap_TransferStatus_REJECTED_BY_INTERMEDIARY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_ACCEPT_PENDING", VALUEFUNC(_wrap_TransferStatus_ACCEPT_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_ACCEPTED", VALUEFUNC(_wrap_TransferStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_DECLINED", VALUEFUNC(_wrap_TransferStatus_DECLINED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_CANCELLED", VALUEFUNC(_wrap_TransferStatus_CANCELLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_REJECTED", VALUEFUNC(_wrap_TransferStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_CANCEL_PENDING", VALUEFUNC(_wrap_TransferStatus_CANCEL_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_APPROVED", VALUEFUNC(_wrap_TransferStatus_APPROVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_DISAPPROVED", VALUEFUNC(_wrap_TransferStatus_DISAPPROVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_DECLINED_BY_INTERMEDIARY", VALUEFUNC(_wrap_TransferStatus_DECLINED_BY_INTERMEDIARY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferStatus_ACCEPTED_BY_INTERMEDIARY", VALUEFUNC(_wrap_TransferStatus_ACCEPTED_BY_INTERMEDIARY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_SUCCESS", VALUEFUNC(_wrap_TransferRejectReason_SUCCESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_INVALID_PARTY", VALUEFUNC(_wrap_TransferRejectReason_INVALID_PARTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_UNKNOWN_INSTRUMENT", VALUEFUNC(_wrap_TransferRejectReason_UNKNOWN_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER", VALUEFUNC(_wrap_TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_INSUFFICIENT_POSITION", VALUEFUNC(_wrap_TransferRejectReason_INSUFFICIENT_POSITION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_OTHER", VALUEFUNC(_wrap_TransferRejectReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_INVALID_PRICE", VALUEFUNC(_wrap_TransferRejectReason_INVALID_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_FUNDING_ISSUE", VALUEFUNC(_wrap_TransferRejectReason_FUNDING_ISSUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_POSITION_RISK_LIMIT_VIOLATION", VALUEFUNC(_wrap_TransferRejectReason_POSITION_RISK_LIMIT_VIOLATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_TRANSFER_PROHIBITED", VALUEFUNC(_wrap_TransferRejectReason_TRANSFER_PROHIBITED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_INVALID_QUANTITY", VALUEFUNC(_wrap_TransferRejectReason_INVALID_QUANTITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferRejectReason_INVALID_TRADE_DATE", VALUEFUNC(_wrap_TransferRejectReason_INVALID_TRADE_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferReportType_SUBMIT", VALUEFUNC(_wrap_TransferReportType_SUBMIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferReportType_ALLEGED", VALUEFUNC(_wrap_TransferReportType_ALLEGED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_UNKNOWN", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_UNKNOWN_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_LAST_TRADE_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_LAST_TRADE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_LAST_BID_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_LAST_BID_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_LAST_OFFER_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_LAST_OFFER_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_MID_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_MID_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PERIOD", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_AVERAGE_LAST_TRADE_PERIOD_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_UNDERLYING_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_UNDERLYING_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_CALCULATED_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_CALCULATED_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlPriceDeterminationMethod_MANUAL_PRICE", VALUEFUNC(_wrap_SettlPriceDeterminationMethod_MANUAL_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_COUNT", VALUEFUNC(_wrap_MDStatisticType_COUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_VOLUME", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_VOLUME", VALUEFUNC(_wrap_MDStatisticType_TOTAL_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_DISTRIBUTION", VALUEFUNC(_wrap_MDStatisticType_DISTRIBUTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_RATIO", VALUEFUNC(_wrap_MDStatisticType_RATIO_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_LIQUIDITY", VALUEFUNC(_wrap_MDStatisticType_LIQUIDITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_VWAP", VALUEFUNC(_wrap_MDStatisticType_VWAP_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_VOLATILITY", VALUEFUNC(_wrap_MDStatisticType_VOLATILITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_DURATION", VALUEFUNC(_wrap_MDStatisticType_DURATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_TICK", VALUEFUNC(_wrap_MDStatisticType_TICK_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_VALUE", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_VALUE", VALUEFUNC(_wrap_MDStatisticType_TOTAL_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_HIGH", VALUEFUNC(_wrap_MDStatisticType_HIGH_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_LOW", VALUEFUNC(_wrap_MDStatisticType_LOW_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_MIDPOINT", VALUEFUNC(_wrap_MDStatisticType_MIDPOINT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_FIRST", VALUEFUNC(_wrap_MDStatisticType_FIRST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_LAST", VALUEFUNC(_wrap_MDStatisticType_LAST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_FINAL", VALUEFUNC(_wrap_MDStatisticType_FINAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_EXCHANGE_BEST", VALUEFUNC(_wrap_MDStatisticType_EXCHANGE_BEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_EXCHANGE_BEST_WITH_VOLUME", VALUEFUNC(_wrap_MDStatisticType_EXCHANGE_BEST_WITH_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_CONSOLIDATED_BEST", VALUEFUNC(_wrap_MDStatisticType_CONSOLIDATED_BEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME", VALUEFUNC(_wrap_MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_TWAP", VALUEFUNC(_wrap_MDStatisticType_TWAP_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_DURATION", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_DURATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_PRICE", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_FEES", VALUEFUNC(_wrap_MDStatisticType_TOTAL_FEES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_BENEFITS", VALUEFUNC(_wrap_MDStatisticType_TOTAL_BENEFITS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_MEDIAN_VALUE", VALUEFUNC(_wrap_MDStatisticType_MEDIAN_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_LIQUIDITY", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_LIQUIDITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticType_MEDIAN_DURATION", VALUEFUNC(_wrap_MDStatisticType_MEDIAN_DURATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_BID_PRICES", VALUEFUNC(_wrap_MDStatisticScope_BID_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OFFER_PRICES", VALUEFUNC(_wrap_MDStatisticScope_OFFER_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_BID_DEPTH", VALUEFUNC(_wrap_MDStatisticScope_BID_DEPTH_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OFFER_DEPTH", VALUEFUNC(_wrap_MDStatisticScope_OFFER_DEPTH_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_ORDERS", VALUEFUNC(_wrap_MDStatisticScope_ORDERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_QUOTES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_ORDERS_AND_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_ORDERS_AND_QUOTES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADES", VALUEFUNC(_wrap_MDStatisticScope_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADE_PRICES", VALUEFUNC(_wrap_MDStatisticScope_TRADE_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_AUCTION_PRICES", VALUEFUNC(_wrap_MDStatisticScope_AUCTION_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OPENING_PRICES", VALUEFUNC(_wrap_MDStatisticScope_OPENING_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_CLOSING_PRICES", VALUEFUNC(_wrap_MDStatisticScope_CLOSING_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_SETTLEMENT_PRICES", VALUEFUNC(_wrap_MDStatisticScope_SETTLEMENT_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_UNDERLYING_PRICES", VALUEFUNC(_wrap_MDStatisticScope_UNDERLYING_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OPEN_INTEREST", VALUEFUNC(_wrap_MDStatisticScope_OPEN_INTEREST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_INDEX_VALUES", VALUEFUNC(_wrap_MDStatisticScope_INDEX_VALUES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_MARGIN_RATES", VALUEFUNC(_wrap_MDStatisticScope_MARGIN_RATES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OUTAGES", VALUEFUNC(_wrap_MDStatisticScope_OUTAGES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_SCHEDULED_AUCTIONS", VALUEFUNC(_wrap_MDStatisticScope_SCHEDULED_AUCTIONS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_REFERENCE_PRICES", VALUEFUNC(_wrap_MDStatisticScope_REFERENCE_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADE_VALUE", VALUEFUNC(_wrap_MDStatisticScope_TRADE_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_MARKET_DATA_FEE_ITEMS", VALUEFUNC(_wrap_MDStatisticScope_MARKET_DATA_FEE_ITEMS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_REBATES", VALUEFUNC(_wrap_MDStatisticScope_REBATES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_DISCOUNTS", VALUEFUNC(_wrap_MDStatisticScope_DISCOUNTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_PAYMENTS", VALUEFUNC(_wrap_MDStatisticScope_PAYMENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TAXES", VALUEFUNC(_wrap_MDStatisticScope_TAXES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_LEVIES", VALUEFUNC(_wrap_MDStatisticScope_LEVIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_BENEFITS", VALUEFUNC(_wrap_MDStatisticScope_BENEFITS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_FEES", VALUEFUNC(_wrap_MDStatisticScope_FEES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_ORDERS_RF_QS", VALUEFUNC(_wrap_MDStatisticScope_ORDERS_RF_QS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_MARKET_MAKERS", VALUEFUNC(_wrap_MDStatisticScope_MARKET_MAKERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADING_INTERRUPTIONS", VALUEFUNC(_wrap_MDStatisticScope_TRADING_INTERRUPTIONS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADING_SUSPENSIONS", VALUEFUNC(_wrap_MDStatisticScope_TRADING_SUSPENSIONS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_NO_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_NO_QUOTES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_REQUEST_FOR_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_REQUEST_FOR_QUOTES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADE_VOLUME", VALUEFUNC(_wrap_MDStatisticScope_TRADE_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_VISIBLE", VALUEFUNC(_wrap_MDStatisticSubScope_VISIBLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_HIDDEN", VALUEFUNC(_wrap_MDStatisticSubScope_HIDDEN_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_INDICATIVE", VALUEFUNC(_wrap_MDStatisticSubScope_INDICATIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_TRADEABLE", VALUEFUNC(_wrap_MDStatisticSubScope_TRADEABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_PASSIVE", VALUEFUNC(_wrap_MDStatisticSubScope_PASSIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MARKET_CONSENSUS", VALUEFUNC(_wrap_MDStatisticSubScope_MARKET_CONSENSUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_POWER", VALUEFUNC(_wrap_MDStatisticSubScope_POWER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_HARDWARE_ERROR", VALUEFUNC(_wrap_MDStatisticSubScope_HARDWARE_ERROR_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_SOFTWARE_ERROR", VALUEFUNC(_wrap_MDStatisticSubScope_SOFTWARE_ERROR_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NETWORK_ERROR", VALUEFUNC(_wrap_MDStatisticSubScope_NETWORK_ERROR_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_FAILED", VALUEFUNC(_wrap_MDStatisticSubScope_FAILED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_EXECUTED", VALUEFUNC(_wrap_MDStatisticSubScope_EXECUTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_ENTERED", VALUEFUNC(_wrap_MDStatisticSubScope_ENTERED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MODIFIED", VALUEFUNC(_wrap_MDStatisticSubScope_MODIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_CANCELLED", VALUEFUNC(_wrap_MDStatisticSubScope_CANCELLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MARKET_DATA_ACCESS", VALUEFUNC(_wrap_MDStatisticSubScope_MARKET_DATA_ACCESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_TERMINAL_ACCESS", VALUEFUNC(_wrap_MDStatisticSubScope_TERMINAL_ACCESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_VOLUME", VALUEFUNC(_wrap_MDStatisticSubScope_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_CLEARED", VALUEFUNC(_wrap_MDStatisticSubScope_CLEARED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_SETTLED", VALUEFUNC(_wrap_MDStatisticSubScope_SETTLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_OTHER", VALUEFUNC(_wrap_MDStatisticSubScope_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MONETARY", VALUEFUNC(_wrap_MDStatisticSubScope_MONETARY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NON_MONETARY", VALUEFUNC(_wrap_MDStatisticSubScope_NON_MONETARY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_GROSS", VALUEFUNC(_wrap_MDStatisticSubScope_GROSS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_LARGE_IN_SCALE", VALUEFUNC(_wrap_MDStatisticSubScope_LARGE_IN_SCALE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE", VALUEFUNC(_wrap_MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_CORPORATE_ACTION", VALUEFUNC(_wrap_MDStatisticSubScope_CORPORATE_ACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_VENUE_DECISION", VALUEFUNC(_wrap_MDStatisticSubScope_VENUE_DECISION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MINIMUM_TIME_PERIOD", VALUEFUNC(_wrap_MDStatisticSubScope_MINIMUM_TIME_PERIOD_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_OPEN", VALUEFUNC(_wrap_MDStatisticSubScope_OPEN_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NOT_EXECUTED", VALUEFUNC(_wrap_MDStatisticSubScope_NOT_EXECUTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_AGGRESSIVE", VALUEFUNC(_wrap_MDStatisticSubScope_AGGRESSIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_DIRECTED", VALUEFUNC(_wrap_MDStatisticSubScope_DIRECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_ENTRY_RATE", VALUEFUNC(_wrap_MDStatisticScopeType_ENTRY_RATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_MODIFICATION_RATE", VALUEFUNC(_wrap_MDStatisticScopeType_MODIFICATION_RATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_CANCEL_RATE", VALUEFUNC(_wrap_MDStatisticScopeType_CANCEL_RATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_DOWNWARD_MOVE", VALUEFUNC(_wrap_MDStatisticScopeType_DOWNWARD_MOVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_UPWARD_MOVE", VALUEFUNC(_wrap_MDStatisticScopeType_UPWARD_MOVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_SLIDING_WINDOW", VALUEFUNC(_wrap_MDStatisticIntervalType_SLIDING_WINDOW_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_SLIDING_WINDOW_PEAK", VALUEFUNC(_wrap_MDStatisticIntervalType_SLIDING_WINDOW_PEAK_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_FIXED_DATE_RANGE", VALUEFUNC(_wrap_MDStatisticIntervalType_FIXED_DATE_RANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_FIXED_TIME_RANGE", VALUEFUNC(_wrap_MDStatisticIntervalType_FIXED_TIME_RANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_CURRENT_TIME_UNIT", VALUEFUNC(_wrap_MDStatisticIntervalType_CURRENT_TIME_UNIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_PREVIOUS_TIME_UNIT", VALUEFUNC(_wrap_MDStatisticIntervalType_PREVIOUS_TIME_UNIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_MAXIMUM_RANGE", VALUEFUNC(_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT", VALUEFUNC(_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_BUYERS_TO_SELLERS", VALUEFUNC(_wrap_MDStatisticRatioType_BUYERS_TO_SELLERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_UPTICKS_TO_DOWNTICKS", VALUEFUNC(_wrap_MDStatisticRatioType_UPTICKS_TO_DOWNTICKS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER", VALUEFUNC(_wrap_MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED", VALUEFUNC(_wrap_MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_ORDERS_TO_TRADES", VALUEFUNC(_wrap_MDStatisticRatioType_ORDERS_TO_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_QUOTES_TO_TRADES", VALUEFUNC(_wrap_MDStatisticRatioType_QUOTES_TO_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES", VALUEFUNC(_wrap_MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE", VALUEFUNC(_wrap_MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE", VALUEFUNC(_wrap_MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE", VALUEFUNC(_wrap_MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME", VALUEFUNC(_wrap_MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS", VALUEFUNC(_wrap_MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_SUCCESSFUL", VALUEFUNC(_wrap_MDStatisticRequestResult_SUCCESSFUL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_PARTIES", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_PARTIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE", VALUEFUNC(_wrap_MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED", VALUEFUNC(_wrap_MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED", VALUEFUNC(_wrap_MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST", VALUEFUNC(_wrap_MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_OTHER", VALUEFUNC(_wrap_MDStatisticRequestResult_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticStatus_ACTIVE", VALUEFUNC(_wrap_MDStatisticStatus_ACTIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticStatus_INACTIVE", VALUEFUNC(_wrap_MDStatisticStatus_INACTIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticValueType_ABSOLUTE", VALUEFUNC(_wrap_MDStatisticValueType_ABSOLUTE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDStatisticValueType_PERCENTAGE", VALUEFUNC(_wrap_MDStatisticValueType_PERCENTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_TRADE", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_INSTRUMENT", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_COUNTERPARTY", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_COUNTERPARTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_POSITION", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_POSITION_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNACCEPTABLE_COLLATERAL", VALUEFUNC(_wrap_CollRptRejectReason_UNACCEPTABLE_COLLATERAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_OTHER", VALUEFUNC(_wrap_CollRptRejectReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptStatus_ACCEPTED", VALUEFUNC(_wrap_CollRptStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptStatus_RECEIVED", VALUEFUNC(_wrap_CollRptStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollRptStatus_REJECTED", VALUEFUNC(_wrap_CollRptStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "CrossedIndicator_NO_CROSS", VALUEFUNC(_wrap_CrossedIndicator_NO_CROSS_get), 0);
+  rb_define_singleton_method(mQuickfix, "CrossedIndicator_CROSS_REJECTED", VALUEFUNC(_wrap_CrossedIndicator_CROSS_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "CrossedIndicator_CROSS_ACCEPTED", VALUEFUNC(_wrap_CrossedIndicator_CROSS_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NOT_REPORTED", VALUEFUNC(_wrap_TradeReportingIndicator_NOT_REPORTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_ON_BOOK", VALUEFUNC(_wrap_TradeReportingIndicator_ON_BOOK_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_SI_SELLER", VALUEFUNC(_wrap_TradeReportingIndicator_SI_SELLER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_SI_BUYER", VALUEFUNC(_wrap_TradeReportingIndicator_SI_BUYER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NON_SI_SELLER", VALUEFUNC(_wrap_TradeReportingIndicator_NON_SI_SELLER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_SUB_DELEGATION_BY_FIRM", VALUEFUNC(_wrap_TradeReportingIndicator_SUB_DELEGATION_BY_FIRM_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_REPORTABLE", VALUEFUNC(_wrap_TradeReportingIndicator_REPORTABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NON_SI_BUYER", VALUEFUNC(_wrap_TradeReportingIndicator_NON_SI_BUYER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_OFF_BOOK", VALUEFUNC(_wrap_TradeReportingIndicator_OFF_BOOK_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NOT_REPORTABLE", VALUEFUNC(_wrap_TradeReportingIndicator_NOT_REPORTABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_ASW_SPREAD", VALUEFUNC(_wrap_RelativeValueType_ASW_SPREAD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_OIS", VALUEFUNC(_wrap_RelativeValueType_OIS_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_Z_SPREAD", VALUEFUNC(_wrap_RelativeValueType_Z_SPREAD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_DISCOUNT_MARGIN", VALUEFUNC(_wrap_RelativeValueType_DISCOUNT_MARGIN_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_I_SPREAD", VALUEFUNC(_wrap_RelativeValueType_I_SPREAD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_OAS", VALUEFUNC(_wrap_RelativeValueType_OAS_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_G_SPREAD", VALUEFUNC(_wrap_RelativeValueType_G_SPREAD_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_CDS_BASIS", VALUEFUNC(_wrap_RelativeValueType_CDS_BASIS_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_CDS_INTERPOLATED_BASIS", VALUEFUNC(_wrap_RelativeValueType_CDS_INTERPOLATED_BASIS_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_DV01", VALUEFUNC(_wrap_RelativeValueType_DV01_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_PV01", VALUEFUNC(_wrap_RelativeValueType_PV01_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueType_CS01", VALUEFUNC(_wrap_RelativeValueType_CS01_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueSide_BID", VALUEFUNC(_wrap_RelativeValueSide_BID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueSide_MID", VALUEFUNC(_wrap_RelativeValueSide_MID_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelativeValueSide_OFFER", VALUEFUNC(_wrap_RelativeValueSide_OFFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_INSTRUMENT_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_START_INSTRUMENT_REF_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_INSTRUMENT_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_END_INSTRUMENT_REF_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_OFF_MARKET_TRADES", VALUEFUNC(_wrap_MDReportEvent_START_OFF_MARKET_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_OFF_MARKET_TRADES", VALUEFUNC(_wrap_MDReportEvent_END_OFF_MARKET_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_ORDER_BOOK_TRADES", VALUEFUNC(_wrap_MDReportEvent_START_ORDER_BOOK_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_ORDER_BOOK_TRADES", VALUEFUNC(_wrap_MDReportEvent_END_ORDER_BOOK_TRADES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_OPEN_INTEREST", VALUEFUNC(_wrap_MDReportEvent_START_OPEN_INTEREST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_OPEN_INTEREST", VALUEFUNC(_wrap_MDReportEvent_END_OPEN_INTEREST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_SETTLEMENT_PRICES", VALUEFUNC(_wrap_MDReportEvent_START_SETTLEMENT_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_SETTLEMENT_PRICES", VALUEFUNC(_wrap_MDReportEvent_END_SETTLEMENT_PRICES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_STATS_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_START_STATS_REF_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_STATS_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_END_STATS_REF_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_STATISTICS", VALUEFUNC(_wrap_MDReportEvent_START_STATISTICS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_STATISTICS", VALUEFUNC(_wrap_MDReportEvent_END_STATISTICS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentStatus_ACTIVE", VALUEFUNC(_wrap_MarketSegmentStatus_ACTIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentStatus_INACTIVE", VALUEFUNC(_wrap_MarketSegmentStatus_INACTIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentStatus_PUBLISHED", VALUEFUNC(_wrap_MarketSegmentStatus_PUBLISHED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentType_POOL", VALUEFUNC(_wrap_MarketSegmentType_POOL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentType_RETAIL", VALUEFUNC(_wrap_MarketSegmentType_RETAIL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentType_WHOLESALE", VALUEFUNC(_wrap_MarketSegmentType_WHOLESALE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentSubType_INTER_PRODUCT_SPREAD", VALUEFUNC(_wrap_MarketSegmentSubType_INTER_PRODUCT_SPREAD_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER", VALUEFUNC(_wrap_MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentRelationship_RETAIL_SEGMENT", VALUEFUNC(_wrap_MarketSegmentRelationship_RETAIL_SEGMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketSegmentRelationship_WHOLESALE_SEGMENT", VALUEFUNC(_wrap_MarketSegmentRelationship_WHOLESALE_SEGMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteSideIndicator_NO", VALUEFUNC(_wrap_QuoteSideIndicator_NO_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteSideIndicator_YES", VALUEFUNC(_wrap_QuoteSideIndicator_YES_get), 0);
+  rb_define_singleton_method(mQuickfix, "CustomerPriority_NO_PRIORITY", VALUEFUNC(_wrap_CustomerPriority_NO_PRIORITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "CustomerPriority_UNCONDITIONAL_PRIORITY", VALUEFUNC(_wrap_CustomerPriority_UNCONDITIONAL_PRIORITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_SHARES", VALUEFUNC(_wrap_SettlSubMethod_SHARES_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_DERIVATIVES", VALUEFUNC(_wrap_SettlSubMethod_DERIVATIVES_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_PAYMENT_VS_PAYMENT", VALUEFUNC(_wrap_SettlSubMethod_PAYMENT_VS_PAYMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_NOTIONAL", VALUEFUNC(_wrap_SettlSubMethod_NOTIONAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_CASCADE", VALUEFUNC(_wrap_SettlSubMethod_CASCADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_REPURCHASE", VALUEFUNC(_wrap_SettlSubMethod_REPURCHASE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlSubMethod_OTHER", VALUEFUNC(_wrap_SettlSubMethod_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "CalculationMethod_AUTOMATIC", VALUEFUNC(_wrap_CalculationMethod_AUTOMATIC_get), 0);
+  rb_define_singleton_method(mQuickfix, "CalculationMethod_MANUAL", VALUEFUNC(_wrap_CalculationMethod_MANUAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_AGGREGATED_ORDER", VALUEFUNC(_wrap_OrderAttributeType_AGGREGATED_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_PENDING_ALLOCATION", VALUEFUNC(_wrap_OrderAttributeType_PENDING_ALLOCATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER", VALUEFUNC(_wrap_OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_RISK_REDUCTION_ORDER", VALUEFUNC(_wrap_OrderAttributeType_RISK_REDUCTION_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_ALGORITHMIC_ORDER", VALUEFUNC(_wrap_OrderAttributeType_ALGORITHMIC_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER", VALUEFUNC(_wrap_OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA", VALUEFUNC(_wrap_OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT", VALUEFUNC(_wrap_OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_LARGE_IN_SCALE", VALUEFUNC(_wrap_OrderAttributeType_LARGE_IN_SCALE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_HIDDEN", VALUEFUNC(_wrap_OrderAttributeType_HIDDEN_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_SUBJECT_TO_EUSTO", VALUEFUNC(_wrap_OrderAttributeType_SUBJECT_TO_EUSTO_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_SUBJECT_TO_UKSTO", VALUEFUNC(_wrap_OrderAttributeType_SUBJECT_TO_UKSTO_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_REPRESENTATIVE_ORDER", VALUEFUNC(_wrap_OrderAttributeType_REPRESENTATIVE_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_LINKAGE_TYPE", VALUEFUNC(_wrap_OrderAttributeType_LINKAGE_TYPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderAttributeType_EXEMPT_FROM_STO", VALUEFUNC(_wrap_OrderAttributeType_EXEMPT_FROM_STO_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventPVFinalPriceElectionFallback_CLOSE", VALUEFUNC(_wrap_ComplexEventPVFinalPriceElectionFallback_CLOSE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION", VALUEFUNC(_wrap_ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrikeIndexQuote_BID", VALUEFUNC(_wrap_StrikeIndexQuote_BID_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrikeIndexQuote_MID", VALUEFUNC(_wrap_StrikeIndexQuote_MID_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrikeIndexQuote_OFFER", VALUEFUNC(_wrap_StrikeIndexQuote_OFFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT", VALUEFUNC(_wrap_ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE", VALUEFUNC(_wrap_ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "UnderlyingNotionalAdjustments_EXECUTION", VALUEFUNC(_wrap_UnderlyingNotionalAdjustments_EXECUTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING", VALUEFUNC(_wrap_UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING_get), 0);
+  rb_define_singleton_method(mQuickfix, "UnderlyingNotionalAdjustments_STANDARD", VALUEFUNC(_wrap_UnderlyingNotionalAdjustments_STANDARD_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralAmountType_MARKET_VALUATION", VALUEFUNC(_wrap_CollateralAmountType_MARKET_VALUATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralAmountType_PORTFOLIO_VALUE", VALUEFUNC(_wrap_CollateralAmountType_PORTFOLIO_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralAmountType_VALUE_CONFIRMED", VALUEFUNC(_wrap_CollateralAmountType_VALUE_CONFIRMED_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralAmountType_COLLATERAL_CREDIT_VALUE", VALUEFUNC(_wrap_CollateralAmountType_COLLATERAL_CREDIT_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE", VALUEFUNC(_wrap_CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralAmountType_ESTIMATED_MARKET_VALUATION", VALUEFUNC(_wrap_CollateralAmountType_ESTIMATED_MARKET_VALUATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_UNSPECIFIED", VALUEFUNC(_wrap_CommissionAmountType_UNSPECIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_ACCEPTANCE", VALUEFUNC(_wrap_CommissionAmountType_ACCEPTANCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_BROKER", VALUEFUNC(_wrap_CommissionAmountType_BROKER_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_CLEARING_BROKER", VALUEFUNC(_wrap_CommissionAmountType_CLEARING_BROKER_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_RETAIL", VALUEFUNC(_wrap_CommissionAmountType_RETAIL_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_SALES_COMMISSION", VALUEFUNC(_wrap_CommissionAmountType_SALES_COMMISSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_LOCAL_COMMISSION", VALUEFUNC(_wrap_CommissionAmountType_LOCAL_COMMISSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountType_RESEARCH_PAYMENT", VALUEFUNC(_wrap_CommissionAmountType_RESEARCH_PAYMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE", VALUEFUNC(_wrap_AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgorithmicTradeIndicator_ALGORITHMIC_TRADE", VALUEFUNC(_wrap_AlgorithmicTradeIndicator_ALGORITHMIC_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER", VALUEFUNC(_wrap_TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_POST_TRADE_DEFERRAL", VALUEFUNC(_wrap_TrdRegPublicationType_POST_TRADE_DEFERRAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_EXEMPT_FROM_PUBLICATION", VALUEFUNC(_wrap_TrdRegPublicationType_EXEMPT_FROM_PUBLICATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS", VALUEFUNC(_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS", VALUEFUNC(_wrap_TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC", VALUEFUNC(_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE", VALUEFUNC(_wrap_TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION", VALUEFUNC(_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION", VALUEFUNC(_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER", VALUEFUNC(_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY", VALUEFUNC(_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER", VALUEFUNC(_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS", VALUEFUNC(_wrap_TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PX_DUE_TO_PRE_TRADE_WAIVER", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PX_DUE_TO_PRE_TRADE_WAIVER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_LIQUID_INSTRUMENT", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_LIQUID_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_ILLIQUID_INSTRUMENT", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_MEDIUM_ILLIQUID_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_LIQUID_INSTRUMENT", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_LIQUID_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_ILLIQUID_INSTRUMENT", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_ILLIQUID_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_LIQUID_INSTRUMENT", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_LIQUID_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_ILLIQUID_INSTRUMENT", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_VERY_LARGE_ILLIQUID_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_ASSET_CLASS", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_ASSET_CLASS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_NONE", VALUEFUNC(_wrap_MassActionReason_NONE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_TRADING_RISK_CONTROL", VALUEFUNC(_wrap_MassActionReason_TRADING_RISK_CONTROL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_CLEARING_RISK_CONTROL", VALUEFUNC(_wrap_MassActionReason_CLEARING_RISK_CONTROL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_MARKET_MAKER_PROTECTION", VALUEFUNC(_wrap_MassActionReason_MARKET_MAKER_PROTECTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_STOP_TRADING", VALUEFUNC(_wrap_MassActionReason_STOP_TRADING_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_EMERGENCY_ACTION", VALUEFUNC(_wrap_MassActionReason_EMERGENCY_ACTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_SESSION_LOSS_LOGOUT", VALUEFUNC(_wrap_MassActionReason_SESSION_LOSS_LOGOUT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_DUPLICATE_LOGIN", VALUEFUNC(_wrap_MassActionReason_DUPLICATE_LOGIN_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_PRODUCT_NOT_TRADED", VALUEFUNC(_wrap_MassActionReason_PRODUCT_NOT_TRADED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_INSTRUMENT_NOT_TRADED", VALUEFUNC(_wrap_MassActionReason_INSTRUMENT_NOT_TRADED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_COMPLE_INSTRUMENT_DELETED", VALUEFUNC(_wrap_MassActionReason_COMPLE_INSTRUMENT_DELETED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_CIRCUIT_BREAKER_ACTIVATED", VALUEFUNC(_wrap_MassActionReason_CIRCUIT_BREAKER_ACTIVATED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MassActionReason_OTHER", VALUEFUNC(_wrap_MassActionReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "NotAffectedReason_ORDER_SUSPENDED", VALUEFUNC(_wrap_NotAffectedReason_ORDER_SUSPENDED_get), 0);
+  rb_define_singleton_method(mQuickfix, "NotAffectedReason_INSTRUMENT_SUSPENDED", VALUEFUNC(_wrap_NotAffectedReason_INSTRUMENT_SUSPENDED_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_NO_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_NO_CHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_ENTERING_PARTY_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_ENTERING_PARTY_CHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_STANDARD_ITM", VALUEFUNC(_wrap_InTheMoneyCondition_STANDARD_ITM_get), 0);
+  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_ATMITM", VALUEFUNC(_wrap_InTheMoneyCondition_ATMITM_get), 0);
+  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_ATM_CALL_ITM", VALUEFUNC(_wrap_InTheMoneyCondition_ATM_CALL_ITM_get), 0);
+  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_ATM_PUT_ITM", VALUEFUNC(_wrap_InTheMoneyCondition_ATM_PUT_ITM_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExDestinationType_NO_RESTRICTION", VALUEFUNC(_wrap_ExDestinationType_NO_RESTRICTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE", VALUEFUNC(_wrap_ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExDestinationType_TRADED_ONLY_ON_SI", VALUEFUNC(_wrap_ExDestinationType_TRADED_ONLY_ON_SI_get), 0);
+  rb_define_singleton_method(mQuickfix, "ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI", VALUEFUNC(_wrap_ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketCondition_NORMAL", VALUEFUNC(_wrap_MarketCondition_NORMAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketCondition_STRESSED", VALUEFUNC(_wrap_MarketCondition_STRESSED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarketCondition_EXCEPTIONAL", VALUEFUNC(_wrap_MarketCondition_EXCEPTIONAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_ISSUER_STATUS", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_ISSUER_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_BID_OR_ASK_REQUEST", VALUEFUNC(_wrap_QuoteAttributeType_BID_OR_ASK_REQUEST_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_ACCRUED_INTEREST_IS_FACTORED", VALUEFUNC(_wrap_PriceQualifier_ACCRUED_INTEREST_IS_FACTORED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_TAX_IS_FACTORED", VALUEFUNC(_wrap_PriceQualifier_TAX_IS_FACTORED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_BOND_AMORTIZATION_IS_FACTORED", VALUEFUNC(_wrap_PriceQualifier_BOND_AMORTIZATION_IS_FACTORED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_ORIGINAL_PRICE", VALUEFUNC(_wrap_PriceQualifier_ORIGINAL_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_CURRENT_DAY_SETTLEMENT_PRICE", VALUEFUNC(_wrap_PriceQualifier_CURRENT_DAY_SETTLEMENT_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_PREVIOUS_DAY_SETTLEMENT_PRICE", VALUEFUNC(_wrap_PriceQualifier_PREVIOUS_DAY_SETTLEMENT_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PriceQualifier_ZERO_PRICE", VALUEFUNC(_wrap_PriceQualifier_ZERO_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDValueTier_RANGE1", VALUEFUNC(_wrap_MDValueTier_RANGE1_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDValueTier_RANGE2", VALUEFUNC(_wrap_MDValueTier_RANGE2_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDValueTier_RANGE3", VALUEFUNC(_wrap_MDValueTier_RANGE3_get), 0);
+  rb_define_singleton_method(mQuickfix, "MiscFeeQualifier_CONTRIBUTES", VALUEFUNC(_wrap_MiscFeeQualifier_CONTRIBUTES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MiscFeeQualifier_DOES_NOT_CONTRIBUTE", VALUEFUNC(_wrap_MiscFeeQualifier_DOES_NOT_CONTRIBUTE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT", VALUEFUNC(_wrap_CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT", VALUEFUNC(_wrap_CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT", VALUEFUNC(_wrap_CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_ARGUS_MC_CLOSKEY", VALUEFUNC(_wrap_CommodityFinalPriceType_ARGUS_MC_CLOSKEY_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_BALTIC", VALUEFUNC(_wrap_CommodityFinalPriceType_BALTIC_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_EXCHANGE", VALUEFUNC(_wrap_CommodityFinalPriceType_EXCHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_GLOBAL_COAL", VALUEFUNC(_wrap_CommodityFinalPriceType_GLOBAL_COAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_IHS_MC_CLOSKEY", VALUEFUNC(_wrap_CommodityFinalPriceType_IHS_MC_CLOSKEY_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_PLATTS", VALUEFUNC(_wrap_CommodityFinalPriceType_PLATTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_OTHER", VALUEFUNC(_wrap_CommodityFinalPriceType_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_TERMINATION_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_TERMINATION_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_DIVIDEND", VALUEFUNC(_wrap_ReturnTrigger_DIVIDEND_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_VARIANCE", VALUEFUNC(_wrap_ReturnTrigger_VARIANCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_VOLATILITY", VALUEFUNC(_wrap_ReturnTrigger_VOLATILITY_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_TOTAL_RETURN", VALUEFUNC(_wrap_ReturnTrigger_TOTAL_RETURN_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_CONTRACT_FOR_DIFFERENCE", VALUEFUNC(_wrap_ReturnTrigger_CONTRACT_FOR_DIFFERENCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_CREDIT_DEFAULT", VALUEFUNC(_wrap_ReturnTrigger_CREDIT_DEFAULT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_SPREAD_BET", VALUEFUNC(_wrap_ReturnTrigger_SPREAD_BET_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_PRICE", VALUEFUNC(_wrap_ReturnTrigger_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT", VALUEFUNC(_wrap_ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReturnTrigger_OTHER", VALUEFUNC(_wrap_ReturnTrigger_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_ADDED", VALUEFUNC(_wrap_AllocGroupStatus_ADDED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_CANCELED", VALUEFUNC(_wrap_AllocGroupStatus_CANCELED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_REPLACED", VALUEFUNC(_wrap_AllocGroupStatus_REPLACED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_CHANGED", VALUEFUNC(_wrap_AllocGroupStatus_CHANGED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_PENDING", VALUEFUNC(_wrap_AllocGroupStatus_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocRequestStatus_ACCEPTED", VALUEFUNC(_wrap_AllocRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocRequestStatus_REJECTED", VALUEFUNC(_wrap_AllocRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_NO_MATCHING_CONFIRMATION", VALUEFUNC(_wrap_MatchExceptionType_NO_MATCHING_CONFIRMATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_NO_MATCHING_ALLOCATION", VALUEFUNC(_wrap_MatchExceptionType_NO_MATCHING_ALLOCATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING", VALUEFUNC(_wrap_MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING", VALUEFUNC(_wrap_MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE", VALUEFUNC(_wrap_MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_MATCH_WITHIN_TOLERANCE", VALUEFUNC(_wrap_MatchExceptionType_MATCH_WITHIN_TOLERANCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionType_OTHER", VALUEFUNC(_wrap_MatchExceptionType_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_ACCRUED_INTEREST", VALUEFUNC(_wrap_MatchExceptionElementType_ACCRUED_INTEREST_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_DEAL_PRICE", VALUEFUNC(_wrap_MatchExceptionElementType_DEAL_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_TRADE_DATE", VALUEFUNC(_wrap_MatchExceptionElementType_TRADE_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SETTLEMENT_DATE", VALUEFUNC(_wrap_MatchExceptionElementType_SETTLEMENT_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SIDE_INDICATOR", VALUEFUNC(_wrap_MatchExceptionElementType_SIDE_INDICATOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_TRADED_CURRENCY", VALUEFUNC(_wrap_MatchExceptionElementType_TRADED_CURRENCY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_ACCOUNT_ID", VALUEFUNC(_wrap_MatchExceptionElementType_ACCOUNT_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_EXECUTING_BROKER_ID", VALUEFUNC(_wrap_MatchExceptionElementType_EXECUTING_BROKER_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT", VALUEFUNC(_wrap_MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_INVESTMENT_MANAGER_ID", VALUEFUNC(_wrap_MatchExceptionElementType_INVESTMENT_MANAGER_ID_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_NET_AMOUNT", VALUEFUNC(_wrap_MatchExceptionElementType_NET_AMOUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_PLACE_OF_SETTLEMENT", VALUEFUNC(_wrap_MatchExceptionElementType_PLACE_OF_SETTLEMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_COMMISSIONS", VALUEFUNC(_wrap_MatchExceptionElementType_COMMISSIONS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SECURITY_IDENTIFIER", VALUEFUNC(_wrap_MatchExceptionElementType_SECURITY_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_QUALITY_ALLOCATED", VALUEFUNC(_wrap_MatchExceptionElementType_QUALITY_ALLOCATED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_PRINCIPAL", VALUEFUNC(_wrap_MatchExceptionElementType_PRINCIPAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_FEES", VALUEFUNC(_wrap_MatchExceptionElementType_FEES_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_TAX", VALUEFUNC(_wrap_MatchExceptionElementType_TAX_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionToleranceValueType_FIXED_AMOUNT", VALUEFUNC(_wrap_MatchExceptionToleranceValueType_FIXED_AMOUNT_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchExceptionToleranceValueType_PERCENTAGE", VALUEFUNC(_wrap_MatchExceptionToleranceValueType_PERCENTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchingDataPointIndicator_MANDATORY", VALUEFUNC(_wrap_MatchingDataPointIndicator_MANDATORY_get), 0);
+  rb_define_singleton_method(mQuickfix, "MatchingDataPointIndicator_OPTIONAL", VALUEFUNC(_wrap_MatchingDataPointIndicator_OPTIONAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationTransType_NEW", VALUEFUNC(_wrap_TradeAggregationTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationTransType_CANCEL", VALUEFUNC(_wrap_TradeAggregationTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationTransType_REPLACE", VALUEFUNC(_wrap_TradeAggregationTransType_REPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationRequestStatus_ACCEPTED", VALUEFUNC(_wrap_TradeAggregationRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationRequestStatus_REJECTED", VALUEFUNC(_wrap_TradeAggregationRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationRejectReason_UNKNOWN_ORDERS", VALUEFUNC(_wrap_TradeAggregationRejectReason_UNKNOWN_ORDERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS", VALUEFUNC(_wrap_TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeAggregationRejectReason_OTHER", VALUEFUNC(_wrap_TradeAggregationRejectReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OffshoreIndicator_REGULAR", VALUEFUNC(_wrap_OffshoreIndicator_REGULAR_get), 0);
+  rb_define_singleton_method(mQuickfix, "OffshoreIndicator_OFFSHORE", VALUEFUNC(_wrap_OffshoreIndicator_OFFSHORE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OffshoreIndicator_ONSHORE", VALUEFUNC(_wrap_OffshoreIndicator_ONSHORE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportTransType_NEW", VALUEFUNC(_wrap_PayReportTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportTransType_REPLACE", VALUEFUNC(_wrap_PayReportTransType_REPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportTransType_STATUS", VALUEFUNC(_wrap_PayReportTransType_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportStatus_RECEIVED", VALUEFUNC(_wrap_PayReportStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportStatus_ACCEPTED", VALUEFUNC(_wrap_PayReportStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportStatus_REJECTED", VALUEFUNC(_wrap_PayReportStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayReportStatus_DISPUTED", VALUEFUNC(_wrap_PayReportStatus_DISPUTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayRequestTransType_NEW", VALUEFUNC(_wrap_PayRequestTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayRequestTransType_CANCEL", VALUEFUNC(_wrap_PayRequestTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayRequestStatus_RECEIVED", VALUEFUNC(_wrap_PayRequestStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayRequestStatus_ACCEPTED", VALUEFUNC(_wrap_PayRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayRequestStatus_REJECTED", VALUEFUNC(_wrap_PayRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PayRequestStatus_DISPUTED", VALUEFUNC(_wrap_PayRequestStatus_DISPUTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentDebitOrCredit_DEBIT_PAY", VALUEFUNC(_wrap_PostTradePaymentDebitOrCredit_DEBIT_PAY_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentDebitOrCredit_CREDIT_RECEIVE", VALUEFUNC(_wrap_PostTradePaymentDebitOrCredit_CREDIT_RECEIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_NEW", VALUEFUNC(_wrap_PostTradePaymentStatus_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_INITIATED", VALUEFUNC(_wrap_PostTradePaymentStatus_INITIATED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_PENDING", VALUEFUNC(_wrap_PostTradePaymentStatus_PENDING_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_CONFIRMED", VALUEFUNC(_wrap_PostTradePaymentStatus_CONFIRMED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_REJECTED", VALUEFUNC(_wrap_PostTradePaymentStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "DuplicateClOrdIDIndicator_NO", VALUEFUNC(_wrap_DuplicateClOrdIDIndicator_NO_get), 0);
+  rb_define_singleton_method(mQuickfix, "DuplicateClOrdIDIndicator_YES", VALUEFUNC(_wrap_DuplicateClOrdIDIndicator_YES_get), 0);
+  rb_define_singleton_method(mQuickfix, "EventInitiatorType_CUSTOMER_OR_CLIENT", VALUEFUNC(_wrap_EventInitiatorType_CUSTOMER_OR_CLIENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE", VALUEFUNC(_wrap_EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "EventInitiatorType_FIRM_OR_BROKER", VALUEFUNC(_wrap_EventInitiatorType_FIRM_OR_BROKER_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOEntryType_BID", VALUEFUNC(_wrap_NBBOEntryType_BID_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOEntryType_OFFER", VALUEFUNC(_wrap_NBBOEntryType_OFFER_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOEntryType_MID_PRICE", VALUEFUNC(_wrap_NBBOEntryType_MID_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOSource_NOT_APPLICABLE", VALUEFUNC(_wrap_NBBOSource_NOT_APPLICABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOSource_DIRECT", VALUEFUNC(_wrap_NBBOSource_DIRECT_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOSource_SIP", VALUEFUNC(_wrap_NBBOSource_SIP_get), 0);
+  rb_define_singleton_method(mQuickfix, "NBBOSource_HYBRID", VALUEFUNC(_wrap_NBBOSource_HYBRID_get), 0);
+  rb_define_singleton_method(mQuickfix, "SingleQuoteIndicator_NO", VALUEFUNC(_wrap_SingleQuoteIndicator_NO_get), 0);
+  rb_define_singleton_method(mQuickfix, "SingleQuoteIndicator_YES", VALUEFUNC(_wrap_SingleQuoteIndicator_YES_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegTimestampManualIndicator_NO", VALUEFUNC(_wrap_TrdRegTimestampManualIndicator_NO_get), 0);
+  rb_define_singleton_method(mQuickfix, "TrdRegTimestampManualIndicator_YES", VALUEFUNC(_wrap_TrdRegTimestampManualIndicator_YES_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_MONEY_MARKET_FUND", VALUEFUNC(_wrap_CollateralReinvestmentType_MONEY_MARKET_FUND_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_OTHER_COMINGLED_POOL", VALUEFUNC(_wrap_CollateralReinvestmentType_OTHER_COMINGLED_POOL_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_REPO_MARKET", VALUEFUNC(_wrap_CollateralReinvestmentType_REPO_MARKET_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES", VALUEFUNC(_wrap_CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES_get), 0);
+  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_OTHER_INVESTMENTS", VALUEFUNC(_wrap_CollateralReinvestmentType_OTHER_INVESTMENTS_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_REPO", VALUEFUNC(_wrap_FundingSource_REPO_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_CASH", VALUEFUNC(_wrap_FundingSource_CASH_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_FREE_CEDITS", VALUEFUNC(_wrap_FundingSource_FREE_CEDITS_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_CUSTOMER_SHORT_SALES", VALUEFUNC(_wrap_FundingSource_CUSTOMER_SHORT_SALES_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_BROKER_SHORT_SALES", VALUEFUNC(_wrap_FundingSource_BROKER_SHORT_SALES_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_UNSECURED_BORROWING", VALUEFUNC(_wrap_FundingSource_UNSECURED_BORROWING_get), 0);
+  rb_define_singleton_method(mQuickfix, "FundingSource_OTHER", VALUEFUNC(_wrap_FundingSource_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarginDirection_POSTED", VALUEFUNC(_wrap_MarginDirection_POSTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MarginDirection_RECEIVED", VALUEFUNC(_wrap_MarginDirection_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransactionAttributeType_EXCLUSIVE_ARRANGEMENT", VALUEFUNC(_wrap_TransactionAttributeType_EXCLUSIVE_ARRANGEMENT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransactionAttributeType_COLLATERAL_REUSE", VALUEFUNC(_wrap_TransactionAttributeType_COLLATERAL_REUSE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransactionAttributeType_COLLATERAL_ARRANGEMENT_TYPE", VALUEFUNC(_wrap_TransactionAttributeType_COLLATERAL_ARRANGEMENT_TYPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RoutingArrangementIndicator_NO_ROUTING_ARRANGEMENT_IN_PLACE", VALUEFUNC(_wrap_RoutingArrangementIndicator_NO_ROUTING_ARRANGEMENT_IN_PLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RoutingArrangementIndicator_ROUTING_ARRANGEMENT_IN_PLACE", VALUEFUNC(_wrap_RoutingArrangementIndicator_ROUTING_ARRANGEMENT_IN_PLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_NON_FIX_SOURCE", VALUEFUNC(_wrap_RelatedOrderIDSource_NON_FIX_SOURCE_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderRelationship_NOT_SPECIFIED", VALUEFUNC(_wrap_OrderRelationship_NOT_SPECIFIED_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderRelationship_ORDER_AGGREGATION", VALUEFUNC(_wrap_OrderRelationship_ORDER_AGGREGATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderRelationship_ORDER_SPLIT", VALUEFUNC(_wrap_OrderRelationship_ORDER_SPLIT_get), 0);
+  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_CUSIP", VALUEFUNC(_wrap_CurrencyCodeSource_CUSIP_get), 0);
+  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_SEDOL", VALUEFUNC(_wrap_CurrencyCodeSource_SEDOL_get), 0);
+  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_ISIN_NUMBER", VALUEFUNC(_wrap_CurrencyCodeSource_ISIN_NUMBER_get), 0);
+  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_ISO_CURRENCY_CODE", VALUEFUNC(_wrap_CurrencyCodeSource_ISO_CURRENCY_CODE_get), 0);
+  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER", VALUEFUNC(_wrap_CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER", VALUEFUNC(_wrap_CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE", VALUEFUNC(_wrap_MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE", VALUEFUNC(_wrap_MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE", VALUEFUNC(_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SelfMatchPreventionInstruction_CANCEL_PASSIVE", VALUEFUNC(_wrap_SelfMatchPreventionInstruction_CANCEL_PASSIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE", VALUEFUNC(_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlStatusRequestStatus_RECEIVED", VALUEFUNC(_wrap_SettlStatusRequestStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlStatusRequestStatus_ACCEPTED", VALUEFUNC(_wrap_SettlStatusRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlStatusRequestStatus_REJECTED", VALUEFUNC(_wrap_SettlStatusRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlStatusReportStatus_RECEIVED", VALUEFUNC(_wrap_SettlStatusReportStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlStatusReportStatus_ACCEPTED", VALUEFUNC(_wrap_SettlStatusReportStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "SettlStatusReportStatus_REJECTED", VALUEFUNC(_wrap_SettlStatusReportStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupSubQtyType_TRADE_TYPE", VALUEFUNC(_wrap_AllocGroupSubQtyType_TRADE_TYPE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupSubQtyType_TRADE_PUBLICATION_INDICATOR", VALUEFUNC(_wrap_AllocGroupSubQtyType_TRADE_PUBLICATION_INDICATOR_get), 0);
+  rb_define_singleton_method(mQuickfix, "AllocGroupSubQtyType_ORDER_HANDLING_INSTRUCTION", VALUEFUNC(_wrap_AllocGroupSubQtyType_ORDER_HANDLING_INSTRUCTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "MetricsCalculationPriceSource_REALTIME", VALUEFUNC(_wrap_MetricsCalculationPriceSource_REALTIME_get), 0);
+  rb_define_singleton_method(mQuickfix, "MetricsCalculationPriceSource_END_OF_DAY", VALUEFUNC(_wrap_MetricsCalculationPriceSource_END_OF_DAY_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_BLACK_SCHOLES", VALUEFUNC(_wrap_AssetValuationModel_BLACK_SCHOLES_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_WHALEY", VALUEFUNC(_wrap_AssetValuationModel_WHALEY_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_BACHELIER", VALUEFUNC(_wrap_AssetValuationModel_BACHELIER_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_KIRK", VALUEFUNC(_wrap_AssetValuationModel_KIRK_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_CURRAN", VALUEFUNC(_wrap_AssetValuationModel_CURRAN_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_BLACK76", VALUEFUNC(_wrap_AssetValuationModel_BLACK76_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_BINOMIAL", VALUEFUNC(_wrap_AssetValuationModel_BINOMIAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "AssetValuationModel_OTHER_MODEL", VALUEFUNC(_wrap_AssetValuationModel_OTHER_MODEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestTransType_NEW", VALUEFUNC(_wrap_AlgoCertificateRequestTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestTransType_CANCEL", VALUEFUNC(_wrap_AlgoCertificateRequestTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestTransType_REPLACE", VALUEFUNC(_wrap_AlgoCertificateRequestTransType_REPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestStatus_RECEIVED", VALUEFUNC(_wrap_AlgoCertificateRequestStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestStatus_ACCEPTED", VALUEFUNC(_wrap_AlgoCertificateRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestStatus_REJECTED", VALUEFUNC(_wrap_AlgoCertificateRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportTransType_NEW", VALUEFUNC(_wrap_AlgoCertificateReportTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportTransType_CANCEL", VALUEFUNC(_wrap_AlgoCertificateReportTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportTransType_REPLACE", VALUEFUNC(_wrap_AlgoCertificateReportTransType_REPLACE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportStatus_RECEIVED", VALUEFUNC(_wrap_AlgoCertificateReportStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportStatus_ACCEPTED", VALUEFUNC(_wrap_AlgoCertificateReportStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportStatus_REJECTED", VALUEFUNC(_wrap_AlgoCertificateReportStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateStatus_DRAFT", VALUEFUNC(_wrap_AlgoCertificateStatus_DRAFT_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateStatus_APPROVED", VALUEFUNC(_wrap_AlgoCertificateStatus_APPROVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateStatus_SUBMITTED", VALUEFUNC(_wrap_AlgoCertificateStatus_SUBMITTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateStatus_REGISTERED", VALUEFUNC(_wrap_AlgoCertificateStatus_REGISTERED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateStatus_CANCELLED", VALUEFUNC(_wrap_AlgoCertificateStatus_CANCELLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestThresholdType_UNDER", VALUEFUNC(_wrap_TestThresholdType_UNDER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestThresholdType_OVER", VALUEFUNC(_wrap_TestThresholdType_OVER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteRequestTransType_NEW", VALUEFUNC(_wrap_TestSuiteRequestTransType_NEW_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteRequestTransType_CANCEL", VALUEFUNC(_wrap_TestSuiteRequestTransType_CANCEL_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteRequestStatus_RECEIVED", VALUEFUNC(_wrap_TestSuiteRequestStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteRequestStatus_ACCEPTED", VALUEFUNC(_wrap_TestSuiteRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteRequestStatus_REJECTED", VALUEFUNC(_wrap_TestSuiteRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestActionType_START", VALUEFUNC(_wrap_TestActionType_START_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestActionType_STOP", VALUEFUNC(_wrap_TestActionType_STOP_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestActionType_STATE", VALUEFUNC(_wrap_TestActionType_STATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestActionRequestStatus_RECEIVED", VALUEFUNC(_wrap_TestActionRequestStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestActionRequestStatus_ACCEPTED", VALUEFUNC(_wrap_TestActionRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestActionRequestStatus_REJECTED", VALUEFUNC(_wrap_TestActionRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteActivityState_SCHEDULED", VALUEFUNC(_wrap_TestSuiteActivityState_SCHEDULED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteActivityState_RUNNING", VALUEFUNC(_wrap_TestSuiteActivityState_RUNNING_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteActivityState_COMPLETED", VALUEFUNC(_wrap_TestSuiteActivityState_COMPLETED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteActivityState_CANCELLED", VALUEFUNC(_wrap_TestSuiteActivityState_CANCELLED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteStatus_UNDEFINED", VALUEFUNC(_wrap_TestSuiteStatus_UNDEFINED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteStatus_PASS", VALUEFUNC(_wrap_TestSuiteStatus_PASS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteStatus_FAIL", VALUEFUNC(_wrap_TestSuiteStatus_FAIL_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestSuiteStatus_WARNING", VALUEFUNC(_wrap_TestSuiteStatus_WARNING_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_BLOOMBERG", VALUEFUNC(_wrap_FXBenchmark_BLOOMBERG_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_CENTRAL_BANK", VALUEFUNC(_wrap_FXBenchmark_CENTRAL_BANK_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_WMR", VALUEFUNC(_wrap_FXBenchmark_WMR_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_MITSUBISHI_UFJ", VALUEFUNC(_wrap_FXBenchmark_MITSUBISHI_UFJ_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_LONDON_BULLION_MARKET_ASSOCIATION", VALUEFUNC(_wrap_FXBenchmark_LONDON_BULLION_MARKET_ASSOCIATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_LONDON_METAL_EXCHANGE", VALUEFUNC(_wrap_FXBenchmark_LONDON_METAL_EXCHANGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "FXBenchmark_OTHER", VALUEFUNC(_wrap_FXBenchmark_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestType_CERTIFICATE_INFORMATION", VALUEFUNC(_wrap_AlgoCertificateRequestType_CERTIFICATE_INFORMATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestType_GENERATE_CERTIFICATE", VALUEFUNC(_wrap_AlgoCertificateRequestType_GENERATE_CERTIFICATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestType_CHANGE_CERTIFICATE_STATUS", VALUEFUNC(_wrap_AlgoCertificateRequestType_CHANGE_CERTIFICATE_STATUS_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateRequestType_FORWARD_CERTIFICATE", VALUEFUNC(_wrap_AlgoCertificateRequestType_FORWARD_CERTIFICATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportType_CERTIFICATE_INFORMATION", VALUEFUNC(_wrap_AlgoCertificateReportType_CERTIFICATE_INFORMATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportType_CERTIFICATE_STATE_CHANGED", VALUEFUNC(_wrap_AlgoCertificateReportType_CERTIFICATE_STATE_CHANGED_get), 0);
+  rb_define_singleton_method(mQuickfix, "AlgoCertificateReportType_CERTIFICATE_REVOKED", VALUEFUNC(_wrap_AlgoCertificateReportType_CERTIFICATE_REVOKED_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_MARKET_DATA_GATEWAY_IP_ADDRESS", VALUEFUNC(_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_IP_ADDRESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_MARKET_DATA_GATEWAY_PORT_NUMBER", VALUEFUNC(_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_PORT_NUMBER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_MARKET_DATA_GATEWAY_DATA_FORMAT", VALUEFUNC(_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_DATA_FORMAT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_MARKET_DATA_GATEWAY_FORMAT_VERSION", VALUEFUNC(_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_FORMAT_VERSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_MARKET_DATA_GATEWAY_ROUTING_IP_ADDRESS", VALUEFUNC(_wrap_TestGatewayDetailType_MARKET_DATA_GATEWAY_ROUTING_IP_ADDRESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_ORDER_ENTRY_GATEWAY_IP_ADDRESS", VALUEFUNC(_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_IP_ADDRESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_ORDER_ENTRY_GATEWAY_PORT_NUMBER", VALUEFUNC(_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_PORT_NUMBER_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_ORDER_ENTRY_GATEWAY_DATA_FORMAT", VALUEFUNC(_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_DATA_FORMAT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_ORDER_ENTRY_GATEWAY_FORMAT_VERSION", VALUEFUNC(_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_FORMAT_VERSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TestGatewayDetailType_ORDER_ENTRY_GATEWAY_ROUTING_IP_ADDRESS", VALUEFUNC(_wrap_TestGatewayDetailType_ORDER_ENTRY_GATEWAY_ROUTING_IP_ADDRESS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDQualityIndicator_NO_QUALITY_ISSUE", VALUEFUNC(_wrap_MDQualityIndicator_NO_QUALITY_ISSUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDQualityIndicator_QUALITY_ISSUE", VALUEFUNC(_wrap_MDQualityIndicator_QUALITY_ISSUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDEntryStatus_ACCEPTED", VALUEFUNC(_wrap_MDEntryStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDEntryStatus_ACCEPTED_WITH_ERRORS", VALUEFUNC(_wrap_MDEntryStatus_ACCEPTED_WITH_ERRORS_get), 0);
+  rb_define_singleton_method(mQuickfix, "MDEntryStatus_REJECTED", VALUEFUNC(_wrap_MDEntryStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReportStatus_RECEIVED", VALUEFUNC(_wrap_ReportStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReportStatus_ACCEPTED", VALUEFUNC(_wrap_ReportStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReportStatus_REJECTED", VALUEFUNC(_wrap_ReportStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ReportStatus_ACCEPTED_WITH_ERRORS", VALUEFUNC(_wrap_ReportStatus_ACCEPTED_WITH_ERRORS_get), 0);
   rb_define_singleton_method(mQuickfix, "CashSettlQuoteMethod_BID", VALUEFUNC(_wrap_CashSettlQuoteMethod_BID_get), 0);
   rb_define_singleton_method(mQuickfix, "CashSettlQuoteMethod_MID", VALUEFUNC(_wrap_CashSettlQuoteMethod_MID_get), 0);
   rb_define_singleton_method(mQuickfix, "CashSettlQuoteMethod_OFFER", VALUEFUNC(_wrap_CashSettlQuoteMethod_OFFER_get), 0);
@@ -130673,11 +133651,17 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "DateRollConvention_FRI", VALUEFUNC(_wrap_DateRollConvention_FRI_get), 0);
   rb_define_singleton_method(mQuickfix, "DateRollConvention_SAT", VALUEFUNC(_wrap_DateRollConvention_SAT_get), 0);
   rb_define_singleton_method(mQuickfix, "DateRollConvention_SUN", VALUEFUNC(_wrap_DateRollConvention_SUN_get), 0);
-  rb_define_singleton_method(mQuickfix, "AttachmentEncodingType_BASE64", VALUEFUNC(_wrap_AttachmentEncodingType_BASE64_get), 0);
-  rb_define_singleton_method(mQuickfix, "AttachmentEncodingType_RAW_BINARY", VALUEFUNC(_wrap_AttachmentEncodingType_RAW_BINARY_get), 0);
-  rb_define_singleton_method(mQuickfix, "NegotiationMethod_AUTO_SPOT", VALUEFUNC(_wrap_NegotiationMethod_AUTO_SPOT_get), 0);
-  rb_define_singleton_method(mQuickfix, "NegotiationMethod_NEGOTIATED_SPOT", VALUEFUNC(_wrap_NegotiationMethod_NEGOTIATED_SPOT_get), 0);
-  rb_define_singleton_method(mQuickfix, "NegotiationMethod_PHONE_SPOT", VALUEFUNC(_wrap_NegotiationMethod_PHONE_SPOT_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_INITIAL", VALUEFUNC(_wrap_PaymentSubType_INITIAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_INTERMEDIATE", VALUEFUNC(_wrap_PaymentSubType_INTERMEDIATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_FINAL", VALUEFUNC(_wrap_PaymentSubType_FINAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_PREPAID", VALUEFUNC(_wrap_PaymentSubType_PREPAID_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_POSTPAID", VALUEFUNC(_wrap_PaymentSubType_POSTPAID_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_VARIABLE", VALUEFUNC(_wrap_PaymentSubType_VARIABLE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_FIXED", VALUEFUNC(_wrap_PaymentSubType_FIXED_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_SWAP", VALUEFUNC(_wrap_PaymentSubType_SWAP_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_CONDITIONAL", VALUEFUNC(_wrap_PaymentSubType_CONDITIONAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_FIXED_RATE", VALUEFUNC(_wrap_PaymentSubType_FIXED_RATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "PaymentSubType_FLOATING_RATE", VALUEFUNC(_wrap_PaymentSubType_FLOATING_RATE_get), 0);
   rb_define_singleton_method(mQuickfix, "ComplexEventPeriodType_ASIAN_OUT", VALUEFUNC(_wrap_ComplexEventPeriodType_ASIAN_OUT_get), 0);
   rb_define_singleton_method(mQuickfix, "ComplexEventPeriodType_ASIAN_IN", VALUEFUNC(_wrap_ComplexEventPeriodType_ASIAN_IN_get), 0);
   rb_define_singleton_method(mQuickfix, "ComplexEventPeriodType_BARRIER_CAP", VALUEFUNC(_wrap_ComplexEventPeriodType_BARRIER_CAP_get), 0);
@@ -130690,18 +133674,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "ComplexEventDateOffsetDayType_CURRENCY_BUSINESS", VALUEFUNC(_wrap_ComplexEventDateOffsetDayType_CURRENCY_BUSINESS_get), 0);
   rb_define_singleton_method(mQuickfix, "ComplexEventDateOffsetDayType_EXCHANGE_BUSINESS", VALUEFUNC(_wrap_ComplexEventDateOffsetDayType_EXCHANGE_BUSINESS_get), 0);
   rb_define_singleton_method(mQuickfix, "ComplexEventDateOffsetDayType_SCHEDULED_TRADING_DAY", VALUEFUNC(_wrap_ComplexEventDateOffsetDayType_SCHEDULED_TRADING_DAY_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_CLOSE", VALUEFUNC(_wrap_ComplexOptPayoutTime_CLOSE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_OPEN", VALUEFUNC(_wrap_ComplexOptPayoutTime_OPEN_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_OFFICIAL_SETTL", VALUEFUNC(_wrap_ComplexOptPayoutTime_OFFICIAL_SETTL_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_VALUATION_TIME", VALUEFUNC(_wrap_ComplexOptPayoutTime_VALUATION_TIME_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME", VALUEFUNC(_wrap_ComplexOptPayoutTime_EXCAHGNE_SETTL_TIME_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_DERIVATIVES_CLOSE", VALUEFUNC(_wrap_ComplexOptPayoutTime_DERIVATIVES_CLOSE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexOptPayoutTime_AS_SPECIFIED", VALUEFUNC(_wrap_ComplexOptPayoutTime_AS_SPECIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2", VALUEFUNC(_wrap_ComplexEventQuoteBasis_CURRENCY1_PER_CURRENCY2_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1", VALUEFUNC(_wrap_ComplexEventQuoteBasis_CURRENCY2_PER_CURRENCY1_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES", VALUEFUNC(_wrap_ComplexEventCreditEventNotifyingParty_SELLER_NOTIFIES_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES", VALUEFUNC(_wrap_ComplexEventCreditEventNotifyingParty_BUYER_NOTIFIES_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES", VALUEFUNC(_wrap_ComplexEventCreditEventNotifyingParty_SELLER_OR_BUYER_NOTIFIES_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryScheduleType_NOTIONAL", VALUEFUNC(_wrap_DeliveryScheduleType_NOTIONAL_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryScheduleType_DELIVERY", VALUEFUNC(_wrap_DeliveryScheduleType_DELIVERY_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryScheduleType_PHYSICAL_SETTL_PERIODS", VALUEFUNC(_wrap_DeliveryScheduleType_PHYSICAL_SETTL_PERIODS_get), 0);
@@ -130741,19 +133713,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "DeliveryStreamToleranceOptionSide_SELLER", VALUEFUNC(_wrap_DeliveryStreamToleranceOptionSide_SELLER_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryStreamElectingPartySide_BUYER", VALUEFUNC(_wrap_DeliveryStreamElectingPartySide_BUYER_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryStreamElectingPartySide_SELLER", VALUEFUNC(_wrap_DeliveryStreamElectingPartySide_SELLER_get), 0);
-  rb_define_singleton_method(mQuickfix, "SwapSubClass_AMORTIZING", VALUEFUNC(_wrap_SwapSubClass_AMORTIZING_get), 0);
-  rb_define_singleton_method(mQuickfix, "SwapSubClass_COMPOUNDING", VALUEFUNC(_wrap_SwapSubClass_COMPOUNDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE", VALUEFUNC(_wrap_SwapSubClass_CONSTANT_NOTIONAL_SCHEDULE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE", VALUEFUNC(_wrap_SwapSubClass_ACCRETING_NOTIONAL_SCHEDULE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE", VALUEFUNC(_wrap_SwapSubClass_CUSTOM_NOTIONAL_SCHEDULE_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrategyType_STRADDLE", VALUEFUNC(_wrap_StrategyType_STRADDLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrategyType_STRANGLE", VALUEFUNC(_wrap_StrategyType_STRANGLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrategyType_BUTTERFLY", VALUEFUNC(_wrap_StrategyType_BUTTERFLY_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrategyType_CONDOR", VALUEFUNC(_wrap_StrategyType_CONDOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrategyType_CALLABLE_INVERSIBLE_SNOWBALL", VALUEFUNC(_wrap_StrategyType_CALLABLE_INVERSIBLE_SNOWBALL_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrategyType_OTHER", VALUEFUNC(_wrap_StrategyType_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlDisruptionProvision_NEGOTIATION", VALUEFUNC(_wrap_SettlDisruptionProvision_NEGOTIATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlDisruptionProvision_CANCELLATION", VALUEFUNC(_wrap_SettlDisruptionProvision_CANCELLATION_get), 0);
   rb_define_singleton_method(mQuickfix, "MarketDisruptionProvision_NOT_APPLICABLE", VALUEFUNC(_wrap_MarketDisruptionProvision_NOT_APPLICABLE_get), 0);
   rb_define_singleton_method(mQuickfix, "MarketDisruptionProvision_APPLICABLE", VALUEFUNC(_wrap_MarketDisruptionProvision_APPLICABLE_get), 0);
   rb_define_singleton_method(mQuickfix, "MarketDisruptionProvision_AS_IN_MASTER_AGREEMENT", VALUEFUNC(_wrap_MarketDisruptionProvision_AS_IN_MASTER_AGREEMENT_get), 0);
@@ -130820,385 +133779,10 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "StreamNotionalCommodityFrequency_PER_CALENDAR_DAY", VALUEFUNC(_wrap_StreamNotionalCommodityFrequency_PER_CALENDAR_DAY_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamNotionalCommodityFrequency_PER_HOUR", VALUEFUNC(_wrap_StreamNotionalCommodityFrequency_PER_HOUR_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamNotionalCommodityFrequency_PER_MONTH", VALUEFUNC(_wrap_StreamNotionalCommodityFrequency_PER_MONTH_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitReportStatus_ACCEPTED", VALUEFUNC(_wrap_RiskLimitReportStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitReportStatus_REJECTED", VALUEFUNC(_wrap_RiskLimitReportStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID", VALUEFUNC(_wrap_RiskLimitReportRejectReason_UNK_RISK_LMT_RPRT_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitReportRejectReason_UNK_PTY", VALUEFUNC(_wrap_RiskLimitReportRejectReason_UNK_PTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitReportRejectReason_OTHER", VALUEFUNC(_wrap_RiskLimitReportRejectReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckTransType_NEW", VALUEFUNC(_wrap_RiskLimitCheckTransType_NEW_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckTransType_CANCEL", VALUEFUNC(_wrap_RiskLimitCheckTransType_CANCEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckTransType_REPLACE", VALUEFUNC(_wrap_RiskLimitCheckTransType_REPLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckType_SUBMIT", VALUEFUNC(_wrap_RiskLimitCheckType_SUBMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckType_LIMIT_CONSUMED", VALUEFUNC(_wrap_RiskLimitCheckType_LIMIT_CONSUMED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestType_ALL_OR_NONE", VALUEFUNC(_wrap_RiskLimitCheckRequestType_ALL_OR_NONE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestType_PARTIAL", VALUEFUNC(_wrap_RiskLimitCheckRequestType_PARTIAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_APPROVED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_APPROVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_PARTIALLY_APPROVED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_PARTIALLY_APPROVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_REJECTED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_APPROVAL_PENDING", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_APPROVAL_PENDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestStatus_CANCELLED", VALUEFUNC(_wrap_RiskLimitCheckRequestStatus_CANCELLED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_SUCCESSFUL", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_SUCCESSFUL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_INVALID_PARTY", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_INVALID_PARTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CREDIT_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_CLIP_SIZE_LIMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_REQ_EXCEEDS_MAX_NOTIONAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckRequestResult_OTHER", VALUEFUNC(_wrap_RiskLimitCheckRequestResult_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionType_SUSPEND", VALUEFUNC(_wrap_PartyActionType_SUSPEND_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionType_HALT_TRADING", VALUEFUNC(_wrap_PartyActionType_HALT_TRADING_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionType_REINSTATE", VALUEFUNC(_wrap_PartyActionType_REINSTATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionResponse_ACCEPTED", VALUEFUNC(_wrap_PartyActionResponse_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionResponse_COMPLETED", VALUEFUNC(_wrap_PartyActionResponse_COMPLETED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionResponse_REJECTED", VALUEFUNC(_wrap_PartyActionResponse_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_INVALID_PARTY", VALUEFUNC(_wrap_PartyActionRejectReason_INVALID_PARTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_UNK_REQ_PARTY", VALUEFUNC(_wrap_PartyActionRejectReason_UNK_REQ_PARTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_NOT_AUTHORIZED", VALUEFUNC(_wrap_PartyActionRejectReason_NOT_AUTHORIZED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyActionRejectReason_OTHER", VALUEFUNC(_wrap_PartyActionRejectReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID", VALUEFUNC(_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_REQUEST_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID", VALUEFUNC(_wrap_RefRiskLimitCheckIDType_RISK_LIMIT_CHECK_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RefRiskLimitCheckIDType_OUT_OF_BAND_ID", VALUEFUNC(_wrap_RefRiskLimitCheckIDType_OUT_OF_BAND_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_NONE", VALUEFUNC(_wrap_RiskLimitCheckModelType_NONE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_PLUS_ONE_MODEL", VALUEFUNC(_wrap_RiskLimitCheckModelType_PLUS_ONE_MODEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_PING_MODEL", VALUEFUNC(_wrap_RiskLimitCheckModelType_PING_MODEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckModelType_PUSH_MODEL", VALUEFUNC(_wrap_RiskLimitCheckModelType_PUSH_MODEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_CLAIM_REQUIRED", VALUEFUNC(_wrap_RiskLimitCheckStatus_CLAIM_REQUIRED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_SUCCEEDED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_LIMIT_CHECK_FAILED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_ACCEPT_RULE_INVOKED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED", VALUEFUNC(_wrap_RiskLimitCheckStatus_PRE_DEFINED_AUTO_REJECT_RULE_INVOKED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CLEARING_FIRM_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_BY_CLEARING_FIRM_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PENDING", VALUEFUNC(_wrap_RiskLimitCheckStatus_PENDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_BY_CREDIT_HUB_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_BY_CREDIT_HUB_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK", VALUEFUNC(_wrap_RiskLimitCheckStatus_PENDING_CREDIT_HUB_CHECK_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE", VALUEFUNC(_wrap_RiskLimitCheckStatus_ACCEPTED_BY_EXEC_VENUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE", VALUEFUNC(_wrap_RiskLimitCheckStatus_REJECTED_BY_EXEC_VENUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryTransactionType_NONE", VALUEFUNC(_wrap_RegulatoryTransactionType_NONE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION", VALUEFUNC(_wrap_RegulatoryTransactionType_SEF_REQUIRED_TRANSACTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION", VALUEFUNC(_wrap_RegulatoryTransactionType_SEF_PERMITTED_TRANSACTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "BatchProcessMode_UPDATE", VALUEFUNC(_wrap_BatchProcessMode_UPDATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "BatchProcessMode_SNAPSHOT", VALUEFUNC(_wrap_BatchProcessMode_SNAPSHOT_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryStreamDeliveryPointSource_PROPRIETARY", VALUEFUNC(_wrap_DeliveryStreamDeliveryPointSource_PROPRIETARY_get), 0);
   rb_define_singleton_method(mQuickfix, "DeliveryStreamDeliveryPointSource_EIC", VALUEFUNC(_wrap_DeliveryStreamDeliveryPointSource_EIC_get), 0);
-  rb_define_singleton_method(mQuickfix, "TaxonomyType_ISIN_OR_ALT_INSTRMT_ID", VALUEFUNC(_wrap_TaxonomyType_ISIN_OR_ALT_INSTRMT_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "TaxonomyType_INTERIM_TAXONOMY", VALUEFUNC(_wrap_TaxonomyType_INTERIM_TAXONOMY_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDScope_CLEARING_MEMBER", VALUEFUNC(_wrap_RegulatoryTradeIDScope_CLEARING_MEMBER_get), 0);
-  rb_define_singleton_method(mQuickfix, "RegulatoryTradeIDScope_CLIENT", VALUEFUNC(_wrap_RegulatoryTradeIDScope_CLIENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_ORDER_ENTRY", VALUEFUNC(_wrap_EntitlementSubType_ORDER_ENTRY_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_H_IT_LIFT", VALUEFUNC(_wrap_EntitlementSubType_H_IT_LIFT_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_VIEW_INDICATIVE_PX", VALUEFUNC(_wrap_EntitlementSubType_VIEW_INDICATIVE_PX_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_VIEW_EXECUTABLE_PX", VALUEFUNC(_wrap_EntitlementSubType_VIEW_EXECUTABLE_PX_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_SINGLE_QUOTE", VALUEFUNC(_wrap_EntitlementSubType_SINGLE_QUOTE_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_STREAMING_QUOTES", VALUEFUNC(_wrap_EntitlementSubType_STREAMING_QUOTES_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_SINGLE_BROKER", VALUEFUNC(_wrap_EntitlementSubType_SINGLE_BROKER_get), 0);
-  rb_define_singleton_method(mQuickfix, "EntitlementSubType_MULTI_BROKERS", VALUEFUNC(_wrap_EntitlementSubType_MULTI_BROKERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteModelType_QUOTE_ENTRY", VALUEFUNC(_wrap_QuoteModelType_QUOTE_ENTRY_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteModelType_QUOTE_MODIFICATION", VALUEFUNC(_wrap_QuoteModelType_QUOTE_MODIFICATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecMethod_UNSPECIFIED", VALUEFUNC(_wrap_ExecMethod_UNSPECIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecMethod_MANUAL", VALUEFUNC(_wrap_ExecMethod_MANUAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecMethod_AUTOMATED", VALUEFUNC(_wrap_ExecMethod_AUTOMATED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecMethod_VOICE_BROKERED", VALUEFUNC(_wrap_ExecMethod_VOICE_BROKERED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeContingency_DOES_NOT_APPLY", VALUEFUNC(_wrap_TradeContingency_DOES_NOT_APPLY_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeContingency_CONTINGENT_TRADE", VALUEFUNC(_wrap_TradeContingency_CONTINGENT_TRADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeContingency_NON_CONTINGENT_TRADE", VALUEFUNC(_wrap_TradeContingency_NON_CONTINGENT_TRADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_INITIAL", VALUEFUNC(_wrap_PaymentSubType_INITIAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_INTERMEDIATE", VALUEFUNC(_wrap_PaymentSubType_INTERMEDIATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_FINAL", VALUEFUNC(_wrap_PaymentSubType_FINAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_PREPAID", VALUEFUNC(_wrap_PaymentSubType_PREPAID_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_POSTPAID", VALUEFUNC(_wrap_PaymentSubType_POSTPAID_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_VARIABLE", VALUEFUNC(_wrap_PaymentSubType_VARIABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_FIXED", VALUEFUNC(_wrap_PaymentSubType_FIXED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_SWAP", VALUEFUNC(_wrap_PaymentSubType_SWAP_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_CONDITIONAL", VALUEFUNC(_wrap_PaymentSubType_CONDITIONAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_FIXED_RATE", VALUEFUNC(_wrap_PaymentSubType_FIXED_RATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PaymentSubType_FLOATING_RATE", VALUEFUNC(_wrap_PaymentSubType_FLOATING_RATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestStatus_ACCEPTED", VALUEFUNC(_wrap_MassOrderRequestStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS", VALUEFUNC(_wrap_MassOrderRequestStatus_ACCEPTED_WITH_ADDITIONAL_EVENTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestStatus_REJECTED", VALUEFUNC(_wrap_MassOrderRequestStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_SUCCESSFUL", VALUEFUNC(_wrap_MassOrderRequestResult_SUCCESSFUL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED", VALUEFUNC(_wrap_MassOrderRequestResult_RESPONSE_LEVEL_NOT_SUPPORTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_INVALID_MARKET", VALUEFUNC(_wrap_MassOrderRequestResult_INVALID_MARKET_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_INVALID_MARKET_SEGMENT", VALUEFUNC(_wrap_MassOrderRequestResult_INVALID_MARKET_SEGMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassOrderRequestResult_OTHER", VALUEFUNC(_wrap_MassOrderRequestResult_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_NO_ACK", VALUEFUNC(_wrap_OrderResponseLevel_NO_ACK_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_MINIMUM_ACK", VALUEFUNC(_wrap_OrderResponseLevel_MINIMUM_ACK_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_ACK_EACH", VALUEFUNC(_wrap_OrderResponseLevel_ACK_EACH_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderResponseLevel_SUMMARY_ACK", VALUEFUNC(_wrap_OrderResponseLevel_SUMMARY_ACK_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderEntryAction_ADD", VALUEFUNC(_wrap_OrderEntryAction_ADD_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderEntryAction_MODIFY", VALUEFUNC(_wrap_OrderEntryAction_MODIFY_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderEntryAction_DELETE", VALUEFUNC(_wrap_OrderEntryAction_DELETE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderEntryAction_SUSPEND", VALUEFUNC(_wrap_OrderEntryAction_SUSPEND_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderEntryAction_RELEASE", VALUEFUNC(_wrap_OrderEntryAction_RELEASE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_ADDED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_ADDED_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_REPLACED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_REPLACED_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_CXLD_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_CXLD_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_UNSOLICITED_ORD_CXL", VALUEFUNC(_wrap_ExecTypeReason_UNSOLICITED_ORD_CXL_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_NON_RESTING_ORD_ADDED_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_ORD_REPLACED_WITH_NON_RESTING_ORD_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_TRIGGER_ORD_REPLACED_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_SUSPENDED_ORD_REPLACED_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST", VALUEFUNC(_wrap_ExecTypeReason_SUSPENDED_ORD_CXLD_ON_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_CXL_PENDING", VALUEFUNC(_wrap_ExecTypeReason_ORD_CXL_PENDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_PENDING_CXL_EXECUTED", VALUEFUNC(_wrap_ExecTypeReason_PENDING_CXL_EXECUTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_RESTING_ORD_TRIGGERED", VALUEFUNC(_wrap_ExecTypeReason_RESTING_ORD_TRIGGERED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_SUSPENDED_ORD_ACTIVATED", VALUEFUNC(_wrap_ExecTypeReason_SUSPENDED_ORD_ACTIVATED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ACTIVE_ORD_SUSPENDED", VALUEFUNC(_wrap_ExecTypeReason_ACTIVE_ORD_SUSPENDED_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExecTypeReason_ORD_EXPIRED", VALUEFUNC(_wrap_ExecTypeReason_ORD_EXPIRED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferTransType_NEW", VALUEFUNC(_wrap_TransferTransType_NEW_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferTransType_REPLACE", VALUEFUNC(_wrap_TransferTransType_REPLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferTransType_CANCEL", VALUEFUNC(_wrap_TransferTransType_CANCEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferType_REQUEST_TRANSFER", VALUEFUNC(_wrap_TransferType_REQUEST_TRANSFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferType_ACCEPT_TRANSFER", VALUEFUNC(_wrap_TransferType_ACCEPT_TRANSFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferType_DECLINE_TRANSFER", VALUEFUNC(_wrap_TransferType_DECLINE_TRANSFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferScope_INTER_FIRM_TRANSFER", VALUEFUNC(_wrap_TransferScope_INTER_FIRM_TRANSFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferScope_INTRA_FIRM_TRANSFER", VALUEFUNC(_wrap_TransferScope_INTRA_FIRM_TRANSFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferScope_CMTA", VALUEFUNC(_wrap_TransferScope_CMTA_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferStatus_RECEIVED", VALUEFUNC(_wrap_TransferStatus_RECEIVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferStatus_REJECTED_BY_INTERMEDIARY", VALUEFUNC(_wrap_TransferStatus_REJECTED_BY_INTERMEDIARY_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferStatus_ACCEPT_PENDING", VALUEFUNC(_wrap_TransferStatus_ACCEPT_PENDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferStatus_ACCEPTED", VALUEFUNC(_wrap_TransferStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferStatus_DECLINED", VALUEFUNC(_wrap_TransferStatus_DECLINED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferStatus_CANCELLED", VALUEFUNC(_wrap_TransferStatus_CANCELLED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferRejectReason_SUCCESS", VALUEFUNC(_wrap_TransferRejectReason_SUCCESS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferRejectReason_INVALID_PARTY", VALUEFUNC(_wrap_TransferRejectReason_INVALID_PARTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferRejectReason_UNKNOWN_INSTRUMENT", VALUEFUNC(_wrap_TransferRejectReason_UNKNOWN_INSTRUMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER", VALUEFUNC(_wrap_TransferRejectReason_UNAUTHORIZED_TO_SUBMIT_XFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferRejectReason_UNKNOWN_POSITION", VALUEFUNC(_wrap_TransferRejectReason_UNKNOWN_POSITION_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferRejectReason_OTHER", VALUEFUNC(_wrap_TransferRejectReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferReportType_SUBMIT", VALUEFUNC(_wrap_TransferReportType_SUBMIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransferReportType_ALLEGED", VALUEFUNC(_wrap_TransferReportType_ALLEGED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_COUNT", VALUEFUNC(_wrap_MDStatisticType_COUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_VOLUME", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_VOLUME", VALUEFUNC(_wrap_MDStatisticType_TOTAL_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_DISTRIBUTION", VALUEFUNC(_wrap_MDStatisticType_DISTRIBUTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_RATIO", VALUEFUNC(_wrap_MDStatisticType_RATIO_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_LIQUIDITY", VALUEFUNC(_wrap_MDStatisticType_LIQUIDITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_VWAP", VALUEFUNC(_wrap_MDStatisticType_VWAP_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_VOLATILITY", VALUEFUNC(_wrap_MDStatisticType_VOLATILITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_DURATION", VALUEFUNC(_wrap_MDStatisticType_DURATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_TICK", VALUEFUNC(_wrap_MDStatisticType_TICK_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_VALUE", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_VALUE", VALUEFUNC(_wrap_MDStatisticType_TOTAL_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_HIGH", VALUEFUNC(_wrap_MDStatisticType_HIGH_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_LOW", VALUEFUNC(_wrap_MDStatisticType_LOW_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_MIDPOINT", VALUEFUNC(_wrap_MDStatisticType_MIDPOINT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_FIRST", VALUEFUNC(_wrap_MDStatisticType_FIRST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_LAST", VALUEFUNC(_wrap_MDStatisticType_LAST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_FINAL", VALUEFUNC(_wrap_MDStatisticType_FINAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_EXCHANGE_BEST", VALUEFUNC(_wrap_MDStatisticType_EXCHANGE_BEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_EXCHANGE_BEST_WITH_VOLUME", VALUEFUNC(_wrap_MDStatisticType_EXCHANGE_BEST_WITH_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_CONSOLIDATED_BEST", VALUEFUNC(_wrap_MDStatisticType_CONSOLIDATED_BEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME", VALUEFUNC(_wrap_MDStatisticType_CONSOLIDATED_BEST_WITH_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_TWAP", VALUEFUNC(_wrap_MDStatisticType_TWAP_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_DURATION", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_DURATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_PRICE", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_FEES", VALUEFUNC(_wrap_MDStatisticType_TOTAL_FEES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_TOTAL_BENEFITS", VALUEFUNC(_wrap_MDStatisticType_TOTAL_BENEFITS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_MEDIAN_VALUE", VALUEFUNC(_wrap_MDStatisticType_MEDIAN_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_AVERAGE_LIQUIDITY", VALUEFUNC(_wrap_MDStatisticType_AVERAGE_LIQUIDITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticType_MEDIAN_DURATION", VALUEFUNC(_wrap_MDStatisticType_MEDIAN_DURATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_BID_PRICES", VALUEFUNC(_wrap_MDStatisticScope_BID_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OFFER_PRICES", VALUEFUNC(_wrap_MDStatisticScope_OFFER_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_BID_DEPTH", VALUEFUNC(_wrap_MDStatisticScope_BID_DEPTH_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OFFER_DEPTH", VALUEFUNC(_wrap_MDStatisticScope_OFFER_DEPTH_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_ORDERS", VALUEFUNC(_wrap_MDStatisticScope_ORDERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_QUOTES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_ORDERS_AND_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_ORDERS_AND_QUOTES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADES", VALUEFUNC(_wrap_MDStatisticScope_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADE_PRICES", VALUEFUNC(_wrap_MDStatisticScope_TRADE_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_AUCTION_PRICES", VALUEFUNC(_wrap_MDStatisticScope_AUCTION_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OPENING_PRICES", VALUEFUNC(_wrap_MDStatisticScope_OPENING_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_CLOSING_PRICES", VALUEFUNC(_wrap_MDStatisticScope_CLOSING_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_SETTLEMENT_PRICES", VALUEFUNC(_wrap_MDStatisticScope_SETTLEMENT_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_UNDERLYING_PRICES", VALUEFUNC(_wrap_MDStatisticScope_UNDERLYING_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OPEN_INTEREST", VALUEFUNC(_wrap_MDStatisticScope_OPEN_INTEREST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_INDEX_VALUES", VALUEFUNC(_wrap_MDStatisticScope_INDEX_VALUES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_MARGIN_RATES", VALUEFUNC(_wrap_MDStatisticScope_MARGIN_RATES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_OUTAGES", VALUEFUNC(_wrap_MDStatisticScope_OUTAGES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_SCHEDULED_AUCTIONS", VALUEFUNC(_wrap_MDStatisticScope_SCHEDULED_AUCTIONS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_REFERENCE_PRICES", VALUEFUNC(_wrap_MDStatisticScope_REFERENCE_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADE_VALUE", VALUEFUNC(_wrap_MDStatisticScope_TRADE_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_MARKET_DATA_FEE_ITEMS", VALUEFUNC(_wrap_MDStatisticScope_MARKET_DATA_FEE_ITEMS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_REBATES", VALUEFUNC(_wrap_MDStatisticScope_REBATES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_DISCOUNTS", VALUEFUNC(_wrap_MDStatisticScope_DISCOUNTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_PAYMENTS", VALUEFUNC(_wrap_MDStatisticScope_PAYMENTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TAXES", VALUEFUNC(_wrap_MDStatisticScope_TAXES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_LEVIES", VALUEFUNC(_wrap_MDStatisticScope_LEVIES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_BENEFITS", VALUEFUNC(_wrap_MDStatisticScope_BENEFITS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_FEES", VALUEFUNC(_wrap_MDStatisticScope_FEES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_ORDERS_RF_QS", VALUEFUNC(_wrap_MDStatisticScope_ORDERS_RF_QS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_MARKET_MAKERS", VALUEFUNC(_wrap_MDStatisticScope_MARKET_MAKERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADING_INTERRUPTIONS", VALUEFUNC(_wrap_MDStatisticScope_TRADING_INTERRUPTIONS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADING_SUSPENSIONS", VALUEFUNC(_wrap_MDStatisticScope_TRADING_SUSPENSIONS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_NO_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_NO_QUOTES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_REQUEST_FOR_QUOTES", VALUEFUNC(_wrap_MDStatisticScope_REQUEST_FOR_QUOTES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScope_TRADE_VOLUME", VALUEFUNC(_wrap_MDStatisticScope_TRADE_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_VISIBLE", VALUEFUNC(_wrap_MDStatisticSubScope_VISIBLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_HIDDEN", VALUEFUNC(_wrap_MDStatisticSubScope_HIDDEN_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_INDICATIVE", VALUEFUNC(_wrap_MDStatisticSubScope_INDICATIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_TRADEABLE", VALUEFUNC(_wrap_MDStatisticSubScope_TRADEABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_PASSIVE", VALUEFUNC(_wrap_MDStatisticSubScope_PASSIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MARKET_CONSENSUS", VALUEFUNC(_wrap_MDStatisticSubScope_MARKET_CONSENSUS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_POWER", VALUEFUNC(_wrap_MDStatisticSubScope_POWER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_HARDWARE_ERROR", VALUEFUNC(_wrap_MDStatisticSubScope_HARDWARE_ERROR_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_SOFTWARE_ERROR", VALUEFUNC(_wrap_MDStatisticSubScope_SOFTWARE_ERROR_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NETWORK_ERROR", VALUEFUNC(_wrap_MDStatisticSubScope_NETWORK_ERROR_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_FAILED", VALUEFUNC(_wrap_MDStatisticSubScope_FAILED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_EXECUTED", VALUEFUNC(_wrap_MDStatisticSubScope_EXECUTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_ENTERED", VALUEFUNC(_wrap_MDStatisticSubScope_ENTERED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MODIFIED", VALUEFUNC(_wrap_MDStatisticSubScope_MODIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_CANCELLED", VALUEFUNC(_wrap_MDStatisticSubScope_CANCELLED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MARKET_DATA_ACCESS", VALUEFUNC(_wrap_MDStatisticSubScope_MARKET_DATA_ACCESS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_TERMINAL_ACCESS", VALUEFUNC(_wrap_MDStatisticSubScope_TERMINAL_ACCESS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_VOLUME", VALUEFUNC(_wrap_MDStatisticSubScope_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_CLEARED", VALUEFUNC(_wrap_MDStatisticSubScope_CLEARED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_SETTLED", VALUEFUNC(_wrap_MDStatisticSubScope_SETTLED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_OTHER", VALUEFUNC(_wrap_MDStatisticSubScope_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MONETARY", VALUEFUNC(_wrap_MDStatisticSubScope_MONETARY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NON_MONETARY", VALUEFUNC(_wrap_MDStatisticSubScope_NON_MONETARY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_GROSS", VALUEFUNC(_wrap_MDStatisticSubScope_GROSS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_LARGE_IN_SCALE", VALUEFUNC(_wrap_MDStatisticSubScope_LARGE_IN_SCALE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE", VALUEFUNC(_wrap_MDStatisticSubScope_NEITHER_HIDDEN_NOR_LARGE_IN_SCALE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_CORPORATE_ACTION", VALUEFUNC(_wrap_MDStatisticSubScope_CORPORATE_ACTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_VENUE_DECISION", VALUEFUNC(_wrap_MDStatisticSubScope_VENUE_DECISION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_MINIMUM_TIME_PERIOD", VALUEFUNC(_wrap_MDStatisticSubScope_MINIMUM_TIME_PERIOD_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_OPEN", VALUEFUNC(_wrap_MDStatisticSubScope_OPEN_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_NOT_EXECUTED", VALUEFUNC(_wrap_MDStatisticSubScope_NOT_EXECUTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_AGGRESSIVE", VALUEFUNC(_wrap_MDStatisticSubScope_AGGRESSIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticSubScope_DIRECTED", VALUEFUNC(_wrap_MDStatisticSubScope_DIRECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_ENTRY_RATE", VALUEFUNC(_wrap_MDStatisticScopeType_ENTRY_RATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_MODIFICATION_RATE", VALUEFUNC(_wrap_MDStatisticScopeType_MODIFICATION_RATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_CANCEL_RATE", VALUEFUNC(_wrap_MDStatisticScopeType_CANCEL_RATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_DOWNWARD_MOVE", VALUEFUNC(_wrap_MDStatisticScopeType_DOWNWARD_MOVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticScopeType_UPWARD_MOVE", VALUEFUNC(_wrap_MDStatisticScopeType_UPWARD_MOVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_SLIDING_WINDOW", VALUEFUNC(_wrap_MDStatisticIntervalType_SLIDING_WINDOW_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_SLIDING_WINDOW_PEAK", VALUEFUNC(_wrap_MDStatisticIntervalType_SLIDING_WINDOW_PEAK_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_FIXED_DATE_RANGE", VALUEFUNC(_wrap_MDStatisticIntervalType_FIXED_DATE_RANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_FIXED_TIME_RANGE", VALUEFUNC(_wrap_MDStatisticIntervalType_FIXED_TIME_RANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_CURRENT_TIME_UNIT", VALUEFUNC(_wrap_MDStatisticIntervalType_CURRENT_TIME_UNIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_PREVIOUS_TIME_UNIT", VALUEFUNC(_wrap_MDStatisticIntervalType_PREVIOUS_TIME_UNIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_MAXIMUM_RANGE", VALUEFUNC(_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT", VALUEFUNC(_wrap_MDStatisticIntervalType_MAXIMUM_RANGE_UP_TO_PREVIOUS_TIME_UNIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_BUYERS_TO_SELLERS", VALUEFUNC(_wrap_MDStatisticRatioType_BUYERS_TO_SELLERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_UPTICKS_TO_DOWNTICKS", VALUEFUNC(_wrap_MDStatisticRatioType_UPTICKS_TO_DOWNTICKS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER", VALUEFUNC(_wrap_MDStatisticRatioType_MARKET_MAKER_TO_NON_MARKET_MAKER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED", VALUEFUNC(_wrap_MDStatisticRatioType_AUTOMATED_TO_NON_AUTOMATED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_ORDERS_TO_TRADES", VALUEFUNC(_wrap_MDStatisticRatioType_ORDERS_TO_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_QUOTES_TO_TRADES", VALUEFUNC(_wrap_MDStatisticRatioType_QUOTES_TO_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES", VALUEFUNC(_wrap_MDStatisticRatioType_ORDERS_AND_QUOTES_TO_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE", VALUEFUNC(_wrap_MDStatisticRatioType_FAILED_TO_TOTAL_TRADED_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE", VALUEFUNC(_wrap_MDStatisticRatioType_BENEFITS_TO_TOTAL_TRADED_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE", VALUEFUNC(_wrap_MDStatisticRatioType_FEES_TO_TOTAL_TRADED_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME", VALUEFUNC(_wrap_MDStatisticRatioType_TRADE_VOLUME_TO_TOTAL_TRADED_VOLUME_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS", VALUEFUNC(_wrap_MDStatisticRatioType_ORDERS_TO_TOTAL_NUMBER_ORDERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_SUCCESSFUL", VALUEFUNC(_wrap_MDStatisticRequestResult_SUCCESSFUL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_MARKET_SEGMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_SECURITY_LIST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_INSTRUMENTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_PARTIES", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_PARTIES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE", VALUEFUNC(_wrap_MDStatisticRequestResult_TRADE_DATE_OUT_OF_SUPPORTED_RANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TYPE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_OR_SUB_SCOPE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_SCOPE_TYPE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED", VALUEFUNC(_wrap_MDStatisticRequestResult_MARKET_DEPTH_NOT_SUPPORTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED", VALUEFUNC(_wrap_MDStatisticRequestResult_FREQUENCY_NOT_SUPPORTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_INTERVAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_DATE_RANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_STATISTIC_TIME_RANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE", VALUEFUNC(_wrap_MDStatisticRequestResult_UNSUPPORTED_RATIO_TYPE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADE_INPUT_SOURCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION", VALUEFUNC(_wrap_MDStatisticRequestResult_INVALID_OR_UNKNOWN_TRADING_SESSION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST", VALUEFUNC(_wrap_MDStatisticRequestResult_UNAUTHORIZED_FOR_STATISTIC_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticRequestResult_OTHER", VALUEFUNC(_wrap_MDStatisticRequestResult_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticStatus_ACTIVE", VALUEFUNC(_wrap_MDStatisticStatus_ACTIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticStatus_INACTIVE", VALUEFUNC(_wrap_MDStatisticStatus_INACTIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticValueType_ABSOLUTE", VALUEFUNC(_wrap_MDStatisticValueType_ABSOLUTE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDStatisticValueType_PERCENTAGE", VALUEFUNC(_wrap_MDStatisticValueType_PERCENTAGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "AssetGroup_FINANCIALS", VALUEFUNC(_wrap_AssetGroup_FINANCIALS_get), 0);
-  rb_define_singleton_method(mQuickfix, "AssetGroup_COMMODITIES", VALUEFUNC(_wrap_AssetGroup_COMMODITIES_get), 0);
-  rb_define_singleton_method(mQuickfix, "AssetGroup_ALTERNATIVE_INVESTMENTS", VALUEFUNC(_wrap_AssetGroup_ALTERNATIVE_INVESTMENTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_TRADE", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_TRADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_INSTRUMENT", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_INSTRUMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_COUNTERPARTY", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_COUNTERPARTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNKNOWN_POSITION", VALUEFUNC(_wrap_CollRptRejectReason_UNKNOWN_POSITION_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_UNACCEPTABLE_COLLATERAL", VALUEFUNC(_wrap_CollRptRejectReason_UNACCEPTABLE_COLLATERAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptRejectReason_OTHER", VALUEFUNC(_wrap_CollRptRejectReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptStatus_ACCEPTED", VALUEFUNC(_wrap_CollRptStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptStatus_RECEIVED", VALUEFUNC(_wrap_CollRptStatus_RECEIVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollRptStatus_REJECTED", VALUEFUNC(_wrap_CollRptStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_ASW_SPREAD", VALUEFUNC(_wrap_RelativeValueType_ASW_SPREAD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_OIS", VALUEFUNC(_wrap_RelativeValueType_OIS_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_Z_SPREAD", VALUEFUNC(_wrap_RelativeValueType_Z_SPREAD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_DISCOUNT_MARGIN", VALUEFUNC(_wrap_RelativeValueType_DISCOUNT_MARGIN_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_I_SPREAD", VALUEFUNC(_wrap_RelativeValueType_I_SPREAD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_OAS", VALUEFUNC(_wrap_RelativeValueType_OAS_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_G_SPREAD", VALUEFUNC(_wrap_RelativeValueType_G_SPREAD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_CDS_BASIS", VALUEFUNC(_wrap_RelativeValueType_CDS_BASIS_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_CDS_INTERPOLATED_BASIS", VALUEFUNC(_wrap_RelativeValueType_CDS_INTERPOLATED_BASIS_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_DV01", VALUEFUNC(_wrap_RelativeValueType_DV01_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_PV01", VALUEFUNC(_wrap_RelativeValueType_PV01_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueType_CS01", VALUEFUNC(_wrap_RelativeValueType_CS01_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueSide_BID", VALUEFUNC(_wrap_RelativeValueSide_BID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueSide_MID", VALUEFUNC(_wrap_RelativeValueSide_MID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelativeValueSide_OFFER", VALUEFUNC(_wrap_RelativeValueSide_OFFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_INSTRUMENT_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_START_INSTRUMENT_REF_DATA_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_INSTRUMENT_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_END_INSTRUMENT_REF_DATA_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_OFF_MARKET_TRADES", VALUEFUNC(_wrap_MDReportEvent_START_OFF_MARKET_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_OFF_MARKET_TRADES", VALUEFUNC(_wrap_MDReportEvent_END_OFF_MARKET_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_ORDER_BOOK_TRADES", VALUEFUNC(_wrap_MDReportEvent_START_ORDER_BOOK_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_ORDER_BOOK_TRADES", VALUEFUNC(_wrap_MDReportEvent_END_ORDER_BOOK_TRADES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_OPEN_INTEREST", VALUEFUNC(_wrap_MDReportEvent_START_OPEN_INTEREST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_OPEN_INTEREST", VALUEFUNC(_wrap_MDReportEvent_END_OPEN_INTEREST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_SETTLEMENT_PRICES", VALUEFUNC(_wrap_MDReportEvent_START_SETTLEMENT_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_SETTLEMENT_PRICES", VALUEFUNC(_wrap_MDReportEvent_END_SETTLEMENT_PRICES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_STATS_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_START_STATS_REF_DATA_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_STATS_REF_DATA", VALUEFUNC(_wrap_MDReportEvent_END_STATS_REF_DATA_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_START_STATISTICS", VALUEFUNC(_wrap_MDReportEvent_START_STATISTICS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDReportEvent_END_STATISTICS", VALUEFUNC(_wrap_MDReportEvent_END_STATISTICS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentStatus_ACTIVE", VALUEFUNC(_wrap_MarketSegmentStatus_ACTIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentStatus_INACTIVE", VALUEFUNC(_wrap_MarketSegmentStatus_INACTIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentStatus_PUBLISHED", VALUEFUNC(_wrap_MarketSegmentStatus_PUBLISHED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentType_POOL", VALUEFUNC(_wrap_MarketSegmentType_POOL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentType_RETAIL", VALUEFUNC(_wrap_MarketSegmentType_RETAIL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentType_WHOLESALE", VALUEFUNC(_wrap_MarketSegmentType_WHOLESALE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentSubType_INTER_PRODUCT_SPREAD", VALUEFUNC(_wrap_MarketSegmentSubType_INTER_PRODUCT_SPREAD_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER", VALUEFUNC(_wrap_MarketSegmentRelationship_MARKET_SEGMENT_POOL_MEMBER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentRelationship_RETAIL_SEGMENT", VALUEFUNC(_wrap_MarketSegmentRelationship_RETAIL_SEGMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketSegmentRelationship_WHOLESALE_SEGMENT", VALUEFUNC(_wrap_MarketSegmentRelationship_WHOLESALE_SEGMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteSideIndicator_NO", VALUEFUNC(_wrap_QuoteSideIndicator_NO_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteSideIndicator_YES", VALUEFUNC(_wrap_QuoteSideIndicator_YES_get), 0);
-  rb_define_singleton_method(mQuickfix, "CustomerPriority_NO_PRIORITY", VALUEFUNC(_wrap_CustomerPriority_NO_PRIORITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "CustomerPriority_UNCONDITIONAL_PRIORITY", VALUEFUNC(_wrap_CustomerPriority_UNCONDITIONAL_PRIORITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_SHARES", VALUEFUNC(_wrap_SettlSubMethod_SHARES_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_DERIVATIVES", VALUEFUNC(_wrap_SettlSubMethod_DERIVATIVES_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_PAYMENT_VS_PAYMENT", VALUEFUNC(_wrap_SettlSubMethod_PAYMENT_VS_PAYMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_NOTIONAL", VALUEFUNC(_wrap_SettlSubMethod_NOTIONAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_CASCADE", VALUEFUNC(_wrap_SettlSubMethod_CASCADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_REPURCHASE", VALUEFUNC(_wrap_SettlSubMethod_REPURCHASE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SettlSubMethod_OTHER", VALUEFUNC(_wrap_SettlSubMethod_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "CalculationMethod_AUTOMATIC", VALUEFUNC(_wrap_CalculationMethod_AUTOMATIC_get), 0);
-  rb_define_singleton_method(mQuickfix, "CalculationMethod_MANUAL", VALUEFUNC(_wrap_CalculationMethod_MANUAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralAmountType_MARKET_VALUATION", VALUEFUNC(_wrap_CollateralAmountType_MARKET_VALUATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralAmountType_PORTFOLIO_VALUE", VALUEFUNC(_wrap_CollateralAmountType_PORTFOLIO_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralAmountType_VALUE_CONFIRMED", VALUEFUNC(_wrap_CollateralAmountType_VALUE_CONFIRMED_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralAmountType_COLLATERAL_CREDIT_VALUE", VALUEFUNC(_wrap_CollateralAmountType_COLLATERAL_CREDIT_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE", VALUEFUNC(_wrap_CollateralAmountType_ADDITIONAL_COLLATERAL_VALUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralAmountType_ESTIMATED_MARKET_VALUATION", VALUEFUNC(_wrap_CollateralAmountType_ESTIMATED_MARKET_VALUATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_UNSPECIFIED", VALUEFUNC(_wrap_CommissionAmountType_UNSPECIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_ACCEPTANCE", VALUEFUNC(_wrap_CommissionAmountType_ACCEPTANCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_BROKER", VALUEFUNC(_wrap_CommissionAmountType_BROKER_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_CLEARING_BROKER", VALUEFUNC(_wrap_CommissionAmountType_CLEARING_BROKER_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_RETAIL", VALUEFUNC(_wrap_CommissionAmountType_RETAIL_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_SALES_COMMISSION", VALUEFUNC(_wrap_CommissionAmountType_SALES_COMMISSION_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_LOCAL_COMMISSION", VALUEFUNC(_wrap_CommissionAmountType_LOCAL_COMMISSION_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountType_RESEARCH_PAYMENT", VALUEFUNC(_wrap_CommissionAmountType_RESEARCH_PAYMENT_get), 0);
   rb_define_singleton_method(mQuickfix, "CashSettlPriceDefault_CLOSE", VALUEFUNC(_wrap_CashSettlPriceDefault_CLOSE_get), 0);
   rb_define_singleton_method(mQuickfix, "CashSettlPriceDefault_HEDGE", VALUEFUNC(_wrap_CashSettlPriceDefault_HEDGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventPVFinalPriceElectionFallback_CLOSE", VALUEFUNC(_wrap_ComplexEventPVFinalPriceElectionFallback_CLOSE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION", VALUEFUNC(_wrap_ComplexEventPVFinalPriceElectionFallback_HEDGE_ELECTION_get), 0);
   rb_define_singleton_method(mQuickfix, "DividendEntitlementEvent_EX_DATE", VALUEFUNC(_wrap_DividendEntitlementEvent_EX_DATE_get), 0);
   rb_define_singleton_method(mQuickfix, "DividendEntitlementEvent_RECORD_DATE", VALUEFUNC(_wrap_DividendEntitlementEvent_RECORD_DATE_get), 0);
   rb_define_singleton_method(mQuickfix, "DividendAmountType_RECORD_AMOUNT", VALUEFUNC(_wrap_DividendAmountType_RECORD_AMOUNT_get), 0);
@@ -131209,11 +133793,6 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "NonCashDividendTreatment_CASH_EQUIVALENT", VALUEFUNC(_wrap_NonCashDividendTreatment_CASH_EQUIVALENT_get), 0);
   rb_define_singleton_method(mQuickfix, "DividendComposition_EQUITY_AMOUNT_RECEIVER", VALUEFUNC(_wrap_DividendComposition_EQUITY_AMOUNT_RECEIVER_get), 0);
   rb_define_singleton_method(mQuickfix, "DividendComposition_CALCULATION_AGENT", VALUEFUNC(_wrap_DividendComposition_CALCULATION_AGENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrikeIndexQuote_BID", VALUEFUNC(_wrap_StrikeIndexQuote_BID_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrikeIndexQuote_MID", VALUEFUNC(_wrap_StrikeIndexQuote_MID_get), 0);
-  rb_define_singleton_method(mQuickfix, "StrikeIndexQuote_OFFER", VALUEFUNC(_wrap_StrikeIndexQuote_OFFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT", VALUEFUNC(_wrap_ExtraordinaryEventAdjustmentMethod_CALCULATION_AGENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE", VALUEFUNC(_wrap_ExtraordinaryEventAdjustmentMethod_OPTIONS_EXCHANGE_get), 0);
   rb_define_singleton_method(mQuickfix, "PaymentStreamInterpolationPeriod_INITIAL", VALUEFUNC(_wrap_PaymentStreamInterpolationPeriod_INITIAL_get), 0);
   rb_define_singleton_method(mQuickfix, "PaymentStreamInterpolationPeriod_INITIAL_AND_FINAL", VALUEFUNC(_wrap_PaymentStreamInterpolationPeriod_INITIAL_AND_FINAL_get), 0);
   rb_define_singleton_method(mQuickfix, "PaymentStreamInterpolationPeriod_FINAL", VALUEFUNC(_wrap_PaymentStreamInterpolationPeriod_FINAL_get), 0);
@@ -131253,259 +133832,50 @@ SWIGEXPORT void Init_quickfix(void) {
   rb_define_singleton_method(mQuickfix, "StreamNotionalAdjustments_EXECUTION", VALUEFUNC(_wrap_StreamNotionalAdjustments_EXECUTION_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamNotionalAdjustments_PORTFOLIO_REBALANCING", VALUEFUNC(_wrap_StreamNotionalAdjustments_PORTFOLIO_REBALANCING_get), 0);
   rb_define_singleton_method(mQuickfix, "StreamNotionalAdjustments_STANDARD", VALUEFUNC(_wrap_StreamNotionalAdjustments_STANDARD_get), 0);
-  rb_define_singleton_method(mQuickfix, "UnderlyingNotionalAdjustments_EXECUTION", VALUEFUNC(_wrap_UnderlyingNotionalAdjustments_EXECUTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING", VALUEFUNC(_wrap_UnderlyingNotionalAdjustments_PORTFOLIO_REBALANCING_get), 0);
-  rb_define_singleton_method(mQuickfix, "UnderlyingNotionalAdjustments_STANDARD", VALUEFUNC(_wrap_UnderlyingNotionalAdjustments_STANDARD_get), 0);
-  rb_define_singleton_method(mQuickfix, "RemunerationIndicator_NO_REMUNERATION_PAID", VALUEFUNC(_wrap_RemunerationIndicator_NO_REMUNERATION_PAID_get), 0);
-  rb_define_singleton_method(mQuickfix, "RemunerationIndicator_REMUNERATION_PAID", VALUEFUNC(_wrap_RemunerationIndicator_REMUNERATION_PAID_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRiskLimitStatus_DISABLED", VALUEFUNC(_wrap_PartyRiskLimitStatus_DISABLED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PartyRiskLimitStatus_ENABLED", VALUEFUNC(_wrap_PartyRiskLimitStatus_ENABLED_get), 0);
-  rb_define_singleton_method(mQuickfix, "AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE", VALUEFUNC(_wrap_AlgorithmicTradeIndicator_NON_ALGORITHMIC_TRADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "AlgorithmicTradeIndicator_ALGORITHMIC_TRADE", VALUEFUNC(_wrap_AlgorithmicTradeIndicator_ALGORITHMIC_TRADE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER", VALUEFUNC(_wrap_TrdRegPublicationType_PRE_TRADE_TRANSPARENCY_WAIVER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_POST_TRADE_DEFERRAL", VALUEFUNC(_wrap_TrdRegPublicationType_POST_TRADE_DEFERRAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_EXEMPT_FROM_PUBLICATION", VALUEFUNC(_wrap_TrdRegPublicationType_EXEMPT_FROM_PUBLICATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS", VALUEFUNC(_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS", VALUEFUNC(_wrap_TrdRegPublicationType_PRICE_LEVEL_PUBLICATION_TO_SUBSCRIBERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC", VALUEFUNC(_wrap_TrdRegPublicationType_ORDER_LEVEL_PUBLICATION_TO_THE_PUBLIC_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE", VALUEFUNC(_wrap_TrdRegPublicationType_PUBLICATION_INTERNAL_TO_EXECUTION_VENUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_AVERAGE_SPREAD_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_REF_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_BOOK_ORDER_DUE_TO_OTHER_CONDITIONS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_REF_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ILLIQUID_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_ORDER_SIZE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_LARGE_IN_SCALE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_ILLIQUID_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC", VALUEFUNC(_wrap_TrdRegPublicationReason_DEFERRAL_DUE_TO_SIZE_SPECIFIC_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_DUE_TO_LARGE_IN_SCALE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN", VALUEFUNC(_wrap_TrdRegPublicationReason_NO_PUBLIC_PRICE_SIZE_DUE_TO_ORDER_HIDDEN_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION", VALUEFUNC(_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_SECURITIES_FINANCING_TRANSACTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION", VALUEFUNC(_wrap_TrdRegPublicationReason_EXEMPTED_DUE_TO_ESCB_POLICY_TRANSACTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER", VALUEFUNC(_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_REPORT_BY_PAPER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY", VALUEFUNC(_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_TRADE_EXECUTED_WITH_NON_REPORTING_PARTY_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER", VALUEFUNC(_wrap_TrdRegPublicationReason_EXCEPTION_DUE_TO_INTRA_FIRM_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS", VALUEFUNC(_wrap_TrdRegPublicationReason_REPORTED_OUTSIDE_REPORTING_HOURS_get), 0);
-  rb_define_singleton_method(mQuickfix, "CrossedIndicator_NO_CROSS", VALUEFUNC(_wrap_CrossedIndicator_NO_CROSS_get), 0);
-  rb_define_singleton_method(mQuickfix, "CrossedIndicator_CROSS_REJECTED", VALUEFUNC(_wrap_CrossedIndicator_CROSS_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "CrossedIndicator_CROSS_ACCEPTED", VALUEFUNC(_wrap_CrossedIndicator_CROSS_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_AGGREGATED_ORDER", VALUEFUNC(_wrap_OrderAttributeType_AGGREGATED_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_PENDING_ALLOCATION", VALUEFUNC(_wrap_OrderAttributeType_PENDING_ALLOCATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER", VALUEFUNC(_wrap_OrderAttributeType_LIQUIDITY_PROVISION_ACTIVITY_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_RISK_REDUCTION_ORDER", VALUEFUNC(_wrap_OrderAttributeType_RISK_REDUCTION_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_ALGORITHMIC_ORDER", VALUEFUNC(_wrap_OrderAttributeType_ALGORITHMIC_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER", VALUEFUNC(_wrap_OrderAttributeType_SYSTEMATIC_INTERNALISER_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA", VALUEFUNC(_wrap_OrderAttributeType_ALL_EXECUTIONS_SUBMITTED_TO_APA_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT", VALUEFUNC(_wrap_OrderAttributeType_ORDER_EXECUTION_INSTRUCTED_BY_CLIENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_LARGE_IN_SCALE", VALUEFUNC(_wrap_OrderAttributeType_LARGE_IN_SCALE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_HIDDEN", VALUEFUNC(_wrap_OrderAttributeType_HIDDEN_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_SUBJECT_TO_EUSTO", VALUEFUNC(_wrap_OrderAttributeType_SUBJECT_TO_EUSTO_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_SUBJECT_TO_UKSTO", VALUEFUNC(_wrap_OrderAttributeType_SUBJECT_TO_UKSTO_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_REPRESENTATIVE_ORDER", VALUEFUNC(_wrap_OrderAttributeType_REPRESENTATIVE_ORDER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_LINKAGE_TYPE", VALUEFUNC(_wrap_OrderAttributeType_LINKAGE_TYPE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderAttributeType_EXEMPT_FROM_STO", VALUEFUNC(_wrap_OrderAttributeType_EXEMPT_FROM_STO_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NOT_REPORTED", VALUEFUNC(_wrap_TradeReportingIndicator_NOT_REPORTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_ON_BOOK", VALUEFUNC(_wrap_TradeReportingIndicator_ON_BOOK_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_SI_SELLER", VALUEFUNC(_wrap_TradeReportingIndicator_SI_SELLER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_SI_BUYER", VALUEFUNC(_wrap_TradeReportingIndicator_SI_BUYER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NON_SI_SELLER", VALUEFUNC(_wrap_TradeReportingIndicator_NON_SI_SELLER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_SUB_DELEGATION_BY_FIRM", VALUEFUNC(_wrap_TradeReportingIndicator_SUB_DELEGATION_BY_FIRM_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_REPORTABLE", VALUEFUNC(_wrap_TradeReportingIndicator_REPORTABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NON_SI_BUYER", VALUEFUNC(_wrap_TradeReportingIndicator_NON_SI_BUYER_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_OFF_BOOK", VALUEFUNC(_wrap_TradeReportingIndicator_OFF_BOOK_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeReportingIndicator_NOT_REPORTABLE", VALUEFUNC(_wrap_TradeReportingIndicator_NOT_REPORTABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_NONE", VALUEFUNC(_wrap_MassActionReason_NONE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_TRADING_RISK_CONTROL", VALUEFUNC(_wrap_MassActionReason_TRADING_RISK_CONTROL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_CLEARING_RISK_CONTROL", VALUEFUNC(_wrap_MassActionReason_CLEARING_RISK_CONTROL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_MARKET_MAKER_PROTECTION", VALUEFUNC(_wrap_MassActionReason_MARKET_MAKER_PROTECTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_STOP_TRADING", VALUEFUNC(_wrap_MassActionReason_STOP_TRADING_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_EMERGENCY_ACTION", VALUEFUNC(_wrap_MassActionReason_EMERGENCY_ACTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_SESSION_LOSS_LOGOUT", VALUEFUNC(_wrap_MassActionReason_SESSION_LOSS_LOGOUT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_DUPLICATE_LOGIN", VALUEFUNC(_wrap_MassActionReason_DUPLICATE_LOGIN_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_PRODUCT_NOT_TRADED", VALUEFUNC(_wrap_MassActionReason_PRODUCT_NOT_TRADED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_INSTRUMENT_NOT_TRADED", VALUEFUNC(_wrap_MassActionReason_INSTRUMENT_NOT_TRADED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_COMPLE_INSTRUMENT_DELETED", VALUEFUNC(_wrap_MassActionReason_COMPLE_INSTRUMENT_DELETED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_CIRCUIT_BREAKER_ACTIVATED", VALUEFUNC(_wrap_MassActionReason_CIRCUIT_BREAKER_ACTIVATED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MassActionReason_OTHER", VALUEFUNC(_wrap_MassActionReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "NotAffectedReason_ORDER_SUSPENDED", VALUEFUNC(_wrap_NotAffectedReason_ORDER_SUSPENDED_get), 0);
-  rb_define_singleton_method(mQuickfix, "NotAffectedReason_INSTRUMENT_SUSPENDED", VALUEFUNC(_wrap_NotAffectedReason_INSTRUMENT_SUSPENDED_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_NO_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_NO_CHANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_EXECUTING_PARTY_CHANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_ENTERING_PARTY_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_ENTERING_PARTY_CHANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE", VALUEFUNC(_wrap_OrderOwnershipIndicator_SPECIFIED_PARTY_CHANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_STANDARD_ITM", VALUEFUNC(_wrap_InTheMoneyCondition_STANDARD_ITM_get), 0);
-  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_ATMITM", VALUEFUNC(_wrap_InTheMoneyCondition_ATMITM_get), 0);
-  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_ATM_CALL_ITM", VALUEFUNC(_wrap_InTheMoneyCondition_ATM_CALL_ITM_get), 0);
-  rb_define_singleton_method(mQuickfix, "InTheMoneyCondition_ATM_PUT_ITM", VALUEFUNC(_wrap_InTheMoneyCondition_ATM_PUT_ITM_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExDestinationType_NO_RESTRICTION", VALUEFUNC(_wrap_ExDestinationType_NO_RESTRICTION_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE", VALUEFUNC(_wrap_ExDestinationType_TRADED_ONLY_ON_TRADING_VENUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExDestinationType_TRADED_ONLY_ON_SI", VALUEFUNC(_wrap_ExDestinationType_TRADED_ONLY_ON_SI_get), 0);
-  rb_define_singleton_method(mQuickfix, "ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI", VALUEFUNC(_wrap_ExDestinationType_TRADED_ON_TRADING_VENUE_OR_SI_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketCondition_NORMAL", VALUEFUNC(_wrap_MarketCondition_NORMAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketCondition_STRESSED", VALUEFUNC(_wrap_MarketCondition_STRESSED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarketCondition_EXCEPTIONAL", VALUEFUNC(_wrap_MarketCondition_EXCEPTIONAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_ABOVE_STANDARD_MARKET_SIZE_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_ABOVE_SPECIFIC_INSTRUMENT_SIZE_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_APPLICABLE_FOR_LIQUIDTY_PROVISION_ACTIVITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_QUOTE_ISSUER_STATUS", VALUEFUNC(_wrap_QuoteAttributeType_QUOTE_ISSUER_STATUS_get), 0);
-  rb_define_singleton_method(mQuickfix, "QuoteAttributeType_BID_OR_ASK_REQUEST", VALUEFUNC(_wrap_QuoteAttributeType_BID_OR_ASK_REQUEST_get), 0);
-  rb_define_singleton_method(mQuickfix, "PriceQualifier_ACCRUED_INTEREST_IS_FACTORED", VALUEFUNC(_wrap_PriceQualifier_ACCRUED_INTEREST_IS_FACTORED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PriceQualifier_TAX_IS_FACTORED", VALUEFUNC(_wrap_PriceQualifier_TAX_IS_FACTORED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PriceQualifier_BOND_AMORTIZATION_IS_FACTORED", VALUEFUNC(_wrap_PriceQualifier_BOND_AMORTIZATION_IS_FACTORED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDValueTier_RANGE1", VALUEFUNC(_wrap_MDValueTier_RANGE1_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDValueTier_RANGE2", VALUEFUNC(_wrap_MDValueTier_RANGE2_get), 0);
-  rb_define_singleton_method(mQuickfix, "MDValueTier_RANGE3", VALUEFUNC(_wrap_MDValueTier_RANGE3_get), 0);
-  rb_define_singleton_method(mQuickfix, "MiscFeeQualifier_CONTRIBUTES", VALUEFUNC(_wrap_MiscFeeQualifier_CONTRIBUTES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MiscFeeQualifier_DOES_NOT_CONTRIBUTE", VALUEFUNC(_wrap_MiscFeeQualifier_DOES_NOT_CONTRIBUTE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT", VALUEFUNC(_wrap_CommissionAmountSubType_RESEARCH_PAYMENT_ACCOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT", VALUEFUNC(_wrap_CommissionAmountSubType_COMMISSION_SHARING_AGREEMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT", VALUEFUNC(_wrap_CommissionAmountSubType_OTHER_TYPE_RESEARCH_PAYMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_ARGUS_MC_CLOSKEY", VALUEFUNC(_wrap_CommodityFinalPriceType_ARGUS_MC_CLOSKEY_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_BALTIC", VALUEFUNC(_wrap_CommodityFinalPriceType_BALTIC_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_EXCHANGE", VALUEFUNC(_wrap_CommodityFinalPriceType_EXCHANGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_GLOBAL_COAL", VALUEFUNC(_wrap_CommodityFinalPriceType_GLOBAL_COAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_IHS_MC_CLOSKEY", VALUEFUNC(_wrap_CommodityFinalPriceType_IHS_MC_CLOSKEY_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_PLATTS", VALUEFUNC(_wrap_CommodityFinalPriceType_PLATTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "CommodityFinalPriceType_OTHER", VALUEFUNC(_wrap_CommodityFinalPriceType_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_REQUEST_DATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_APPROVAL_DATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_ADMIT_TO_TRADE_OR_FIRST_TRADE_DATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReferenceDataDateType_TERMINATION_DATE", VALUEFUNC(_wrap_ReferenceDataDateType_TERMINATION_DATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_DIVIDEND", VALUEFUNC(_wrap_ReturnTrigger_DIVIDEND_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_VARIANCE", VALUEFUNC(_wrap_ReturnTrigger_VARIANCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_VOLATILITY", VALUEFUNC(_wrap_ReturnTrigger_VOLATILITY_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_TOTAL_RETURN", VALUEFUNC(_wrap_ReturnTrigger_TOTAL_RETURN_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_CONTRACT_FOR_DIFFERENCE", VALUEFUNC(_wrap_ReturnTrigger_CONTRACT_FOR_DIFFERENCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_CREDIT_DEFAULT", VALUEFUNC(_wrap_ReturnTrigger_CREDIT_DEFAULT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_SPREAD_BET", VALUEFUNC(_wrap_ReturnTrigger_SPREAD_BET_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_PRICE", VALUEFUNC(_wrap_ReturnTrigger_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT", VALUEFUNC(_wrap_ReturnTrigger_FORWARD_PRICE_UNDERLYING_INSTRUMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "ReturnTrigger_OTHER", VALUEFUNC(_wrap_ReturnTrigger_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_TIME_WEIGHTED_AVERAGE_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_VOLUME_WEIGHTED_AVERAGE_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_PERCENT_OF_VOLUME_AVERAGE_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE", VALUEFUNC(_wrap_AveragePriceType_LIMIT_ORDER_AVERAGE_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_ADDED", VALUEFUNC(_wrap_AllocGroupStatus_ADDED_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_CANCELED", VALUEFUNC(_wrap_AllocGroupStatus_CANCELED_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_REPLACED", VALUEFUNC(_wrap_AllocGroupStatus_REPLACED_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_CHANGED", VALUEFUNC(_wrap_AllocGroupStatus_CHANGED_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocGroupStatus_PENDING", VALUEFUNC(_wrap_AllocGroupStatus_PENDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocRequestStatus_ACCEPTED", VALUEFUNC(_wrap_AllocRequestStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "AllocRequestStatus_REJECTED", VALUEFUNC(_wrap_AllocRequestStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_NO_MATCHING_CONFIRMATION", VALUEFUNC(_wrap_MatchExceptionType_NO_MATCHING_CONFIRMATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_NO_MATCHING_ALLOCATION", VALUEFUNC(_wrap_MatchExceptionType_NO_MATCHING_ALLOCATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING", VALUEFUNC(_wrap_MatchExceptionType_ALLOCATION_DATA_ELEMENT_MISSING_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING", VALUEFUNC(_wrap_MatchExceptionType_CONFIRMATION_DATA_ELEMENT_MISSING_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE", VALUEFUNC(_wrap_MatchExceptionType_DATA_DIFFERENCE_NOT_WITHIN_TOLERANCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_MATCH_WITHIN_TOLERANCE", VALUEFUNC(_wrap_MatchExceptionType_MATCH_WITHIN_TOLERANCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionType_OTHER", VALUEFUNC(_wrap_MatchExceptionType_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_ACCRUED_INTEREST", VALUEFUNC(_wrap_MatchExceptionElementType_ACCRUED_INTEREST_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_DEAL_PRICE", VALUEFUNC(_wrap_MatchExceptionElementType_DEAL_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_TRADE_DATE", VALUEFUNC(_wrap_MatchExceptionElementType_TRADE_DATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SETTLEMENT_DATE", VALUEFUNC(_wrap_MatchExceptionElementType_SETTLEMENT_DATE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SIDE_INDICATOR", VALUEFUNC(_wrap_MatchExceptionElementType_SIDE_INDICATOR_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_TRADED_CURRENCY", VALUEFUNC(_wrap_MatchExceptionElementType_TRADED_CURRENCY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_ACCOUNT_ID", VALUEFUNC(_wrap_MatchExceptionElementType_ACCOUNT_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_EXECUTING_BROKER_ID", VALUEFUNC(_wrap_MatchExceptionElementType_EXECUTING_BROKER_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT", VALUEFUNC(_wrap_MatchExceptionElementType_SETTLEMENT_CURRENCY_AND_AMOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_INVESTMENT_MANAGER_ID", VALUEFUNC(_wrap_MatchExceptionElementType_INVESTMENT_MANAGER_ID_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_NET_AMOUNT", VALUEFUNC(_wrap_MatchExceptionElementType_NET_AMOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_PLACE_OF_SETTLEMENT", VALUEFUNC(_wrap_MatchExceptionElementType_PLACE_OF_SETTLEMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_COMMISSIONS", VALUEFUNC(_wrap_MatchExceptionElementType_COMMISSIONS_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_SECURITY_IDENTIFIER", VALUEFUNC(_wrap_MatchExceptionElementType_SECURITY_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_QUALITY_ALLOCATED", VALUEFUNC(_wrap_MatchExceptionElementType_QUALITY_ALLOCATED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_PRINCIPAL", VALUEFUNC(_wrap_MatchExceptionElementType_PRINCIPAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_FEES", VALUEFUNC(_wrap_MatchExceptionElementType_FEES_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionElementType_TAX", VALUEFUNC(_wrap_MatchExceptionElementType_TAX_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionToleranceValueType_FIXED_AMOUNT", VALUEFUNC(_wrap_MatchExceptionToleranceValueType_FIXED_AMOUNT_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchExceptionToleranceValueType_PERCENTAGE", VALUEFUNC(_wrap_MatchExceptionToleranceValueType_PERCENTAGE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchingDataPointIndicator_MANDATORY", VALUEFUNC(_wrap_MatchingDataPointIndicator_MANDATORY_get), 0);
-  rb_define_singleton_method(mQuickfix, "MatchingDataPointIndicator_OPTIONAL", VALUEFUNC(_wrap_MatchingDataPointIndicator_OPTIONAL_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationTransType_NEW", VALUEFUNC(_wrap_TradeAggregationTransType_NEW_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationTransType_CANCEL", VALUEFUNC(_wrap_TradeAggregationTransType_CANCEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationTransType_REPLACE", VALUEFUNC(_wrap_TradeAggregationTransType_REPLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationRequestStatus_ACCEPTED", VALUEFUNC(_wrap_TradeAggregationRequestStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationRequestStatus_REJECTED", VALUEFUNC(_wrap_TradeAggregationRequestStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationRejectReason_UNKNOWN_ORDERS", VALUEFUNC(_wrap_TradeAggregationRejectReason_UNKNOWN_ORDERS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS", VALUEFUNC(_wrap_TradeAggregationRejectReason_UNKNOWN_EXECUTION_FILLS_get), 0);
-  rb_define_singleton_method(mQuickfix, "TradeAggregationRejectReason_OTHER", VALUEFUNC(_wrap_TradeAggregationRejectReason_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OffshoreIndicator_REGULAR", VALUEFUNC(_wrap_OffshoreIndicator_REGULAR_get), 0);
-  rb_define_singleton_method(mQuickfix, "OffshoreIndicator_OFFSHORE", VALUEFUNC(_wrap_OffshoreIndicator_OFFSHORE_get), 0);
-  rb_define_singleton_method(mQuickfix, "OffshoreIndicator_ONSHORE", VALUEFUNC(_wrap_OffshoreIndicator_ONSHORE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportTransType_NEW", VALUEFUNC(_wrap_PayReportTransType_NEW_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportTransType_REPLACE", VALUEFUNC(_wrap_PayReportTransType_REPLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportTransType_STATUS", VALUEFUNC(_wrap_PayReportTransType_STATUS_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportStatus_RECEIVED", VALUEFUNC(_wrap_PayReportStatus_RECEIVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportStatus_ACCEPTED", VALUEFUNC(_wrap_PayReportStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportStatus_REJECTED", VALUEFUNC(_wrap_PayReportStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayReportStatus_DISPUTED", VALUEFUNC(_wrap_PayReportStatus_DISPUTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayRequestTransType_NEW", VALUEFUNC(_wrap_PayRequestTransType_NEW_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayRequestTransType_CANCEL", VALUEFUNC(_wrap_PayRequestTransType_CANCEL_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayRequestStatus_RECEIVED", VALUEFUNC(_wrap_PayRequestStatus_RECEIVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayRequestStatus_ACCEPTED", VALUEFUNC(_wrap_PayRequestStatus_ACCEPTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayRequestStatus_REJECTED", VALUEFUNC(_wrap_PayRequestStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PayRequestStatus_DISPUTED", VALUEFUNC(_wrap_PayRequestStatus_DISPUTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentDebitOrCredit_DEBIT_PAY", VALUEFUNC(_wrap_PostTradePaymentDebitOrCredit_DEBIT_PAY_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentDebitOrCredit_CREDIT_RECEIVE", VALUEFUNC(_wrap_PostTradePaymentDebitOrCredit_CREDIT_RECEIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_NEW", VALUEFUNC(_wrap_PostTradePaymentStatus_NEW_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_INITIATED", VALUEFUNC(_wrap_PostTradePaymentStatus_INITIATED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_PENDING", VALUEFUNC(_wrap_PostTradePaymentStatus_PENDING_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_CONFIRMED", VALUEFUNC(_wrap_PostTradePaymentStatus_CONFIRMED_get), 0);
-  rb_define_singleton_method(mQuickfix, "PostTradePaymentStatus_REJECTED", VALUEFUNC(_wrap_PostTradePaymentStatus_REJECTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "DuplicateClOrdIDIndicator_NO", VALUEFUNC(_wrap_DuplicateClOrdIDIndicator_NO_get), 0);
-  rb_define_singleton_method(mQuickfix, "DuplicateClOrdIDIndicator_YES", VALUEFUNC(_wrap_DuplicateClOrdIDIndicator_YES_get), 0);
-  rb_define_singleton_method(mQuickfix, "EventInitiatorType_CUSTOMER_OR_CLIENT", VALUEFUNC(_wrap_EventInitiatorType_CUSTOMER_OR_CLIENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE", VALUEFUNC(_wrap_EventInitiatorType_EXCHANGE_OR_EXECUTION_VENUE_get), 0);
-  rb_define_singleton_method(mQuickfix, "EventInitiatorType_FIRM_OR_BROKER", VALUEFUNC(_wrap_EventInitiatorType_FIRM_OR_BROKER_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOEntryType_BID", VALUEFUNC(_wrap_NBBOEntryType_BID_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOEntryType_OFFER", VALUEFUNC(_wrap_NBBOEntryType_OFFER_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOEntryType_MID_PRICE", VALUEFUNC(_wrap_NBBOEntryType_MID_PRICE_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOSource_NOT_APPLICABLE", VALUEFUNC(_wrap_NBBOSource_NOT_APPLICABLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOSource_DIRECT", VALUEFUNC(_wrap_NBBOSource_DIRECT_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOSource_SIP", VALUEFUNC(_wrap_NBBOSource_SIP_get), 0);
-  rb_define_singleton_method(mQuickfix, "NBBOSource_HYBRID", VALUEFUNC(_wrap_NBBOSource_HYBRID_get), 0);
-  rb_define_singleton_method(mQuickfix, "SingleQuoteIndicator_NO", VALUEFUNC(_wrap_SingleQuoteIndicator_NO_get), 0);
-  rb_define_singleton_method(mQuickfix, "SingleQuoteIndicator_YES", VALUEFUNC(_wrap_SingleQuoteIndicator_YES_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegTimestampManualIndicator_NO", VALUEFUNC(_wrap_TrdRegTimestampManualIndicator_NO_get), 0);
-  rb_define_singleton_method(mQuickfix, "TrdRegTimestampManualIndicator_YES", VALUEFUNC(_wrap_TrdRegTimestampManualIndicator_YES_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_MONEY_MARKET_FUND", VALUEFUNC(_wrap_CollateralReinvestmentType_MONEY_MARKET_FUND_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_OTHER_COMINGLED_POOL", VALUEFUNC(_wrap_CollateralReinvestmentType_OTHER_COMINGLED_POOL_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_REPO_MARKET", VALUEFUNC(_wrap_CollateralReinvestmentType_REPO_MARKET_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES", VALUEFUNC(_wrap_CollateralReinvestmentType_DIRECT_PURCHASE_OF_SECURITIES_get), 0);
-  rb_define_singleton_method(mQuickfix, "CollateralReinvestmentType_OTHER_INVESTMENTS", VALUEFUNC(_wrap_CollateralReinvestmentType_OTHER_INVESTMENTS_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_REPO", VALUEFUNC(_wrap_FundingSource_REPO_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_CASH", VALUEFUNC(_wrap_FundingSource_CASH_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_FREE_CEDITS", VALUEFUNC(_wrap_FundingSource_FREE_CEDITS_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_CUSTOMER_SHORT_SALES", VALUEFUNC(_wrap_FundingSource_CUSTOMER_SHORT_SALES_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_BROKER_SHORT_SALES", VALUEFUNC(_wrap_FundingSource_BROKER_SHORT_SALES_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_UNSECURED_BORROWING", VALUEFUNC(_wrap_FundingSource_UNSECURED_BORROWING_get), 0);
-  rb_define_singleton_method(mQuickfix, "FundingSource_OTHER", VALUEFUNC(_wrap_FundingSource_OTHER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarginDirection_POSTED", VALUEFUNC(_wrap_MarginDirection_POSTED_get), 0);
-  rb_define_singleton_method(mQuickfix, "MarginDirection_RECEIVED", VALUEFUNC(_wrap_MarginDirection_RECEIVED_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransactionAttributeType_EXCLUSIVE_ARRANGEMENT", VALUEFUNC(_wrap_TransactionAttributeType_EXCLUSIVE_ARRANGEMENT_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransactionAttributeType_COLLATERAL_REUSE", VALUEFUNC(_wrap_TransactionAttributeType_COLLATERAL_REUSE_get), 0);
-  rb_define_singleton_method(mQuickfix, "TransactionAttributeType_COLLATERAL_ARRANGMENT_TYPE", VALUEFUNC(_wrap_TransactionAttributeType_COLLATERAL_ARRANGMENT_TYPE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RoutingArrangmentIndicator_NO_ROUTING_ARRANGMENT_IN_PLACE", VALUEFUNC(_wrap_RoutingArrangmentIndicator_NO_ROUTING_ARRANGMENT_IN_PLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RoutingArrangmentIndicator_ROUTING_ARRANGEMENT_IN_PLACE", VALUEFUNC(_wrap_RoutingArrangmentIndicator_ROUTING_ARRANGEMENT_IN_PLACE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_NON_FIX_SOURCE", VALUEFUNC(_wrap_RelatedOrderIDSource_NON_FIX_SOURCE_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_SYSTEM_ORDER_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_CLIENT_ORDER_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_SECONDARY_ORDER_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER", VALUEFUNC(_wrap_RelatedOrderIDSource_SECONDARY_CLIENT_ORDER_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderRelationship_NOT_SPECIFIED", VALUEFUNC(_wrap_OrderRelationship_NOT_SPECIFIED_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderRelationship_ORDER_AGGREGATION", VALUEFUNC(_wrap_OrderRelationship_ORDER_AGGREGATION_get), 0);
-  rb_define_singleton_method(mQuickfix, "OrderRelationship_ORDER_SPLIT", VALUEFUNC(_wrap_OrderRelationship_ORDER_SPLIT_get), 0);
-  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_CUSIP", VALUEFUNC(_wrap_CurrencyCodeSource_CUSIP_get), 0);
-  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_SEDOL", VALUEFUNC(_wrap_CurrencyCodeSource_SEDOL_get), 0);
-  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_ISIN_NUMBER", VALUEFUNC(_wrap_CurrencyCodeSource_ISIN_NUMBER_get), 0);
-  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_ISO_CURRENCY_CODE", VALUEFUNC(_wrap_CurrencyCodeSource_ISO_CURRENCY_CODE_get), 0);
-  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER", VALUEFUNC(_wrap_CurrencyCodeSource_FINANCIAL_INSTRUMENT_GLOBAL_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER", VALUEFUNC(_wrap_CurrencyCodeSource_DIGITAL_TOKEN_IDENTIFIER_get), 0);
-  rb_define_singleton_method(mQuickfix, "MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE", VALUEFUNC(_wrap_MultiJurisdictionReportingIndicator_NOT_MULTI_JRSDCTN_ELIGIBLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE", VALUEFUNC(_wrap_MultiJurisdictionReportingIndicator_MULTI_JRSDCTN_ELIGIBLE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE", VALUEFUNC(_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SelfMatchPreventionInstruction_CANCEL_PASSIVE", VALUEFUNC(_wrap_SelfMatchPreventionInstruction_CANCEL_PASSIVE_get), 0);
-  rb_define_singleton_method(mQuickfix, "SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE", VALUEFUNC(_wrap_SelfMatchPreventionInstruction_CANCEL_AGGRESSIVE_PASSIVE_get), 0);
+  rb_define_singleton_method(mQuickfix, "BatchProcessMode_UPDATE", VALUEFUNC(_wrap_BatchProcessMode_UPDATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "BatchProcessMode_SNAPSHOT", VALUEFUNC(_wrap_BatchProcessMode_SNAPSHOT_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_UNKNOWN", VALUEFUNC(_wrap_TradingServiceType_UNKNOWN_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_TRADING", VALUEFUNC(_wrap_TradingServiceType_TRADING_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_MARKET_DATA", VALUEFUNC(_wrap_TradingServiceType_MARKET_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_REFERENCE_DATA", VALUEFUNC(_wrap_TradingServiceType_REFERENCE_DATA_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_POST_TRADE", VALUEFUNC(_wrap_TradingServiceType_POST_TRADE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_GUI", VALUEFUNC(_wrap_TradingServiceType_GUI_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_TRADE_REPORTING", VALUEFUNC(_wrap_TradingServiceType_TRADE_REPORTING_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_REPORT_DISTRIBUTION", VALUEFUNC(_wrap_TradingServiceType_REPORT_DISTRIBUTION_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradingServiceType_OTHER", VALUEFUNC(_wrap_TradingServiceType_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_UNKNOWN", VALUEFUNC(_wrap_OutageReason_UNKNOWN_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_POWER_OUTAGE", VALUEFUNC(_wrap_OutageReason_POWER_OUTAGE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_HARDWARE_ERROR", VALUEFUNC(_wrap_OutageReason_HARDWARE_ERROR_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_SOFTWARE_ERROR", VALUEFUNC(_wrap_OutageReason_SOFTWARE_ERROR_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_NETWORK_ERROR", VALUEFUNC(_wrap_OutageReason_NETWORK_ERROR_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_THIRD_PARTY_ISSUE", VALUEFUNC(_wrap_OutageReason_THIRD_PARTY_ISSUE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OutageReason_OTHER", VALUEFUNC(_wrap_OutageReason_OTHER_get), 0);
+  rb_define_singleton_method(mQuickfix, "HaltActionType_ORDER_QUOTE_CANCELLATION", VALUEFUNC(_wrap_HaltActionType_ORDER_QUOTE_CANCELLATION_get), 0);
+  rb_define_singleton_method(mQuickfix, "HaltActionType_ORDER_QUOTE_SUSPENSION", VALUEFUNC(_wrap_HaltActionType_ORDER_QUOTE_SUSPENSION_get), 0);
+  rb_define_singleton_method(mQuickfix, "HaltActionType_EXECUTION_HALTED", VALUEFUNC(_wrap_HaltActionType_EXECUTION_HALTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderSubStatus_PENDING_APPROVAL", VALUEFUNC(_wrap_OrderSubStatus_PENDING_APPROVAL_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderSubStatus_APPROVED", VALUEFUNC(_wrap_OrderSubStatus_APPROVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderSubStatus_PRELIMINARY_PRICE", VALUEFUNC(_wrap_OrderSubStatus_PRELIMINARY_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderSubStatus_CALCULATED_PRELIMINARY_PRICE", VALUEFUNC(_wrap_OrderSubStatus_CALCULATED_PRELIMINARY_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderSubStatus_CALCULATED_FINAL_PRICE", VALUEFUNC(_wrap_OrderSubStatus_CALCULATED_FINAL_PRICE_get), 0);
+  rb_define_singleton_method(mQuickfix, "OrderSubStatus_CALCULATED_FINAL_PRICEORRECTED_NAV", VALUEFUNC(_wrap_OrderSubStatus_CALCULATED_FINAL_PRICEORRECTED_NAV_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferSubScope_ENTIRE_PORTFOLIO", VALUEFUNC(_wrap_TransferSubScope_ENTIRE_PORTFOLIO_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferSubScope_PARTIAL_PORTFOLIO", VALUEFUNC(_wrap_TransferSubScope_PARTIAL_PORTFOLIO_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeDateQualifier_ORIGINAL_TRADE_DATE", VALUEFUNC(_wrap_TradeDateQualifier_ORIGINAL_TRADE_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeDateQualifier_TRANSFER_DATE", VALUEFUNC(_wrap_TradeDateQualifier_TRANSFER_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeDateQualifier_TRANSFER_DATE_MINUS_ONE", VALUEFUNC(_wrap_TradeDateQualifier_TRANSFER_DATE_MINUS_ONE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TradeDateQualifier_OTHER_DATE", VALUEFUNC(_wrap_TradeDateQualifier_OTHER_DATE_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferAttributeType_CHANGE_IN_BENEFICIAL_OWNERSHIP", VALUEFUNC(_wrap_TransferAttributeType_CHANGE_IN_BENEFICIAL_OWNERSHIP_get), 0);
+  rb_define_singleton_method(mQuickfix, "TransferAttributeType_CHANGE_IN_OPEN_INTEREST", VALUEFUNC(_wrap_TransferAttributeType_CHANGE_IN_OPEN_INTEREST_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetType_STRATEGY_PARAMETERS", VALUEFUNC(_wrap_ParameterSetType_STRATEGY_PARAMETERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetType_TEST_SUITE_PARAMETERS", VALUEFUNC(_wrap_ParameterSetType_TEST_SUITE_PARAMETERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetType_TEST_SCENARIO_PARAMETERS", VALUEFUNC(_wrap_ParameterSetType_TEST_SCENARIO_PARAMETERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetType_TEST_STEP_PARAMETERS", VALUEFUNC(_wrap_ParameterSetType_TEST_STEP_PARAMETERS_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetRequestStatus_RECEIVED", VALUEFUNC(_wrap_ParameterSetRequestStatus_RECEIVED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetRequestStatus_ACCEPTED", VALUEFUNC(_wrap_ParameterSetRequestStatus_ACCEPTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "ParameterSetRequestStatus_REJECTED", VALUEFUNC(_wrap_ParameterSetRequestStatus_REJECTED_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyIndicator_OPTIONAL_STRATEGY_DATA_PARAMETER", VALUEFUNC(_wrap_StrategyIndicator_OPTIONAL_STRATEGY_DATA_PARAMETER_get), 0);
+  rb_define_singleton_method(mQuickfix, "StrategyIndicator_REQUIRED_STRATEGY_DATA_PARAMETER", VALUEFUNC(_wrap_StrategyIndicator_REQUIRED_STRATEGY_DATA_PARAMETER_get), 0);
   
   SwigClassSessionID.klass = rb_define_class_under(mQuickfix, "SessionID", rb_cObject);
   SWIG_TypeClientData(SWIGTYPE_p_FIX__SessionID, (void *) &SwigClassSessionID);

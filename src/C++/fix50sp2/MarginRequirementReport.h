@@ -105,6 +105,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::MaturityMonthYear);
     FIELD_SET(*this, FIX::MaturityDate);
     FIELD_SET(*this, FIX::MaturityTime);
+    FIELD_SET(*this, FIX::MaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::MaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::SettleOnOpenFlag);
     FIELD_SET(*this, FIX::InstrmtAssignmentMethod);
     FIELD_SET(*this, FIX::SecurityStatus);
@@ -1854,10 +1856,11 @@ namespace FIX50SP2
     class NoMarginAmt: public FIX::Group
     {
     public:
-    NoMarginAmt() : FIX::Group(1643,1645,FIX::message_order(1645,1644,1646,2088,2089,1714,1715,2851,0)) {}
+    NoMarginAmt() : FIX::Group(1643,1645,FIX::message_order(1645,1644,1646,3169,2088,2089,1714,1715,2851,0)) {}
       FIELD_SET(*this, FIX::MarginAmt);
       FIELD_SET(*this, FIX::MarginAmtType);
       FIELD_SET(*this, FIX::MarginAmtCcy);
+      FIELD_SET(*this, FIX::MarginAmtCurrencyCodeSource);
       FIELD_SET(*this, FIX::MarginAmtFXRate);
       FIELD_SET(*this, FIX::MarginAmtFXRateCalc);
       FIELD_SET(*this, FIX::MarginAmountMarketSegmentID);

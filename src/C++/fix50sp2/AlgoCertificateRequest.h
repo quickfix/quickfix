@@ -1,0 +1,229 @@
+#ifndef FIX50SP2_ALGOCERTIFICATEREQUEST_H
+#define FIX50SP2_ALGOCERTIFICATEREQUEST_H
+
+#include "Message.h"
+
+namespace FIX50SP2
+{
+
+  class AlgoCertificateRequest : public Message
+  {
+  public:
+    AlgoCertificateRequest() : Message(MsgType()) {}
+    AlgoCertificateRequest(const FIX::Message& m) : Message(m) {}
+    AlgoCertificateRequest(const Message& m) : Message(m) {}
+    AlgoCertificateRequest(const AlgoCertificateRequest&) = default;
+    AlgoCertificateRequest(AlgoCertificateRequest&&) = default;
+    AlgoCertificateRequest& operator=(const AlgoCertificateRequest&) = default;
+    AlgoCertificateRequest& operator=(AlgoCertificateRequest&&) = default;
+    static FIX::MsgType MsgType() { return FIX::MsgType("EH"); }
+
+    AlgoCertificateRequest(
+      const FIX::AlgoCertificateRequestID& aAlgoCertificateRequestID,
+      const FIX::AlgoCertificateRequestTransType& aAlgoCertificateRequestTransType,
+      const FIX::AlgoCertificateRequestType& aAlgoCertificateRequestType,
+      const FIX::TransactTime& aTransactTime )
+    : Message(MsgType())
+    {
+      set(aAlgoCertificateRequestID);
+      set(aAlgoCertificateRequestTransType);
+      set(aAlgoCertificateRequestType);
+      set(aTransactTime);
+    }
+
+    FIELD_SET(*this, FIX::AlgoCertificateRequestID);
+    FIELD_SET(*this, FIX::AlgoCertificateRequestTransType);
+    FIELD_SET(*this, FIX::AlgoCertificateRequestType);
+    FIELD_SET(*this, FIX::AlgoCertificateRequestRefID);
+    FIELD_SET(*this, FIX::AlgoCertificateID);
+    FIELD_SET(*this, FIX::AlgoCertificateDesc);
+    FIELD_SET(*this, FIX::AlgoCertificateStatus);
+    FIELD_SET(*this, FIX::NoPartyIDs);
+    class NoPartyIDs: public FIX::Group
+    {
+    public:
+    NoPartyIDs() : FIX::Group(453,448,FIX::message_order(448,447,452,2376,802,0)) {}
+      FIELD_SET(*this, FIX::PartyID);
+      FIELD_SET(*this, FIX::PartyIDSource);
+      FIELD_SET(*this, FIX::PartyRole);
+      FIELD_SET(*this, FIX::PartyRoleQualifier);
+      FIELD_SET(*this, FIX::NoPartySubIDs);
+      class NoPartySubIDs: public FIX::Group
+      {
+      public:
+      NoPartySubIDs() : FIX::Group(802,523,FIX::message_order(523,803,0)) {}
+        FIELD_SET(*this, FIX::PartySubID);
+        FIELD_SET(*this, FIX::PartySubIDType);
+      };
+    };
+    FIELD_SET(*this, FIX::NoTargetPartyIDs);
+    class NoTargetPartyIDs: public FIX::Group
+    {
+    public:
+    NoTargetPartyIDs() : FIX::Group(1461,1462,FIX::message_order(1462,1463,1464,1818,2433,0)) {}
+      FIELD_SET(*this, FIX::TargetPartyID);
+      FIELD_SET(*this, FIX::TargetPartyIDSource);
+      FIELD_SET(*this, FIX::TargetPartyRole);
+      FIELD_SET(*this, FIX::TargetPartyRoleQualifier);
+      FIELD_SET(*this, FIX::NoTargetPartySubIDs);
+      class NoTargetPartySubIDs: public FIX::Group
+      {
+      public:
+      NoTargetPartySubIDs() : FIX::Group(2433,2434,FIX::message_order(2434,2435,0)) {}
+        FIELD_SET(*this, FIX::TargetPartySubID);
+        FIELD_SET(*this, FIX::TargetPartySubIDType);
+      };
+    };
+    FIELD_SET(*this, FIX::TestScenarioGroupID);
+    FIELD_SET(*this, FIX::NoTestScenarios);
+    class NoTestScenarios: public FIX::Group
+    {
+    public:
+    NoTestScenarios() : FIX::Group(3028,3029,FIX::message_order(3029,3030,3031,3032,3130,539,1656,1024,3033,3034,3035,3036,3049,3052,3082,0)) {}
+      FIELD_SET(*this, FIX::TestScenarioID);
+      FIELD_SET(*this, FIX::TestScenarioStatus);
+      FIELD_SET(*this, FIX::TestScenarioStartTime);
+      FIELD_SET(*this, FIX::TestScenarioEndTime);
+      FIELD_SET(*this, FIX::NoTestScenarioParameters);
+      class NoTestScenarioParameters: public FIX::Group
+      {
+      public:
+      NoTestScenarioParameters() : FIX::Group(3130,3131,FIX::message_order(3131,3132,3133,0)) {}
+        FIELD_SET(*this, FIX::TestScenarioParameterName);
+        FIELD_SET(*this, FIX::TestScenarioParameterType);
+        FIELD_SET(*this, FIX::TestScenarioParameterValue);
+      };
+      FIELD_SET(*this, FIX::NoNestedPartyIDs);
+      class NoNestedPartyIDs: public FIX::Group
+      {
+      public:
+      NoNestedPartyIDs() : FIX::Group(539,524,FIX::message_order(524,525,538,2384,804,0)) {}
+        FIELD_SET(*this, FIX::NestedPartyID);
+        FIELD_SET(*this, FIX::NestedPartyIDSource);
+        FIELD_SET(*this, FIX::NestedPartyRole);
+        FIELD_SET(*this, FIX::NestedPartyRoleQualifier);
+        FIELD_SET(*this, FIX::NoNestedPartySubIDs);
+        class NoNestedPartySubIDs: public FIX::Group
+        {
+        public:
+        NoNestedPartySubIDs() : FIX::Group(804,545,FIX::message_order(545,805,0)) {}
+          FIELD_SET(*this, FIX::NestedPartySubID);
+          FIELD_SET(*this, FIX::NestedPartySubIDType);
+        };
+      };
+      FIELD_SET(*this, FIX::NoInstrumentScopes);
+      class NoInstrumentScopes: public FIX::Group
+      {
+      public:
+      NoInstrumentScopes() : FIX::Group(1656,1535,FIX::message_order(1535,1536,1537,1538,1539,1543,1544,1545,1546,2895,1547,1548,1549,1550,1551,1552,1553,1554,1555,1616,1556,1620,1621,1557,0)) {}
+        FIELD_SET(*this, FIX::InstrumentScopeOperator);
+        FIELD_SET(*this, FIX::InstrumentScopeSymbol);
+        FIELD_SET(*this, FIX::InstrumentScopeSymbolSfx);
+        FIELD_SET(*this, FIX::InstrumentScopeSecurityID);
+        FIELD_SET(*this, FIX::InstrumentScopeSecurityIDSource);
+        FIELD_SET(*this, FIX::NoInstrumentScopeSecurityAltID);
+        class NoInstrumentScopeSecurityAltID: public FIX::Group
+        {
+        public:
+        NoInstrumentScopeSecurityAltID() : FIX::Group(1540,1541,FIX::message_order(1541,1542,0)) {}
+          FIELD_SET(*this, FIX::InstrumentScopeSecurityAltID);
+          FIELD_SET(*this, FIX::InstrumentScopeSecurityAltIDSource);
+        };
+        FIELD_SET(*this, FIX::InstrumentScopeProduct);
+        FIELD_SET(*this, FIX::InstrumentScopeProductComplex);
+        FIELD_SET(*this, FIX::InstrumentScopeSecurityGroup);
+        FIELD_SET(*this, FIX::InstrumentScopeCFICode);
+        FIELD_SET(*this, FIX::InstrumentScopeUPICode);
+        FIELD_SET(*this, FIX::InstrumentScopeSecurityType);
+        FIELD_SET(*this, FIX::InstrumentScopeSecuritySubType);
+        FIELD_SET(*this, FIX::InstrumentScopeMaturityMonthYear);
+        FIELD_SET(*this, FIX::InstrumentScopeMaturityTime);
+        FIELD_SET(*this, FIX::InstrumentScopeRestructuringType);
+        FIELD_SET(*this, FIX::InstrumentScopeSeniority);
+        FIELD_SET(*this, FIX::InstrumentScopePutOrCall);
+        FIELD_SET(*this, FIX::InstrumentScopeFlexibleIndicator);
+        FIELD_SET(*this, FIX::InstrumentScopeCouponRate);
+        FIELD_SET(*this, FIX::InstrumentScopeSecurityExchange);
+        FIELD_SET(*this, FIX::InstrumentScopeSecurityDesc);
+        FIELD_SET(*this, FIX::InstrumentScopeEncodedSecurityDescLen);
+        FIELD_SET(*this, FIX::InstrumentScopeEncodedSecurityDesc);
+        FIELD_SET(*this, FIX::InstrumentScopeSettlType);
+      };
+      FIELD_SET(*this, FIX::MDOriginType);
+      FIELD_SET(*this, FIX::MDOriginDesc);
+      FIELD_SET(*this, FIX::MDOriginTime);
+      FIELD_SET(*this, FIX::TestStepGroupID);
+      FIELD_SET(*this, FIX::NoTestSteps);
+      class NoTestSteps: public FIX::Group
+      {
+      public:
+      NoTestSteps() : FIX::Group(3036,3037,FIX::message_order(3037,3038,3039,3040,3041,3042,3043,3044,3045,0)) {}
+        FIELD_SET(*this, FIX::TestStepID);
+        FIELD_SET(*this, FIX::TestStepDesc);
+        FIELD_SET(*this, FIX::TestStepStartTime);
+        FIELD_SET(*this, FIX::TestStepStartOffsetPeriod);
+        FIELD_SET(*this, FIX::TestStepStartOffsetUnit);
+        FIELD_SET(*this, FIX::TestStepEndTime);
+        FIELD_SET(*this, FIX::TestStepEndOffsetPeriod);
+        FIELD_SET(*this, FIX::TestStepEndOffsetUnit);
+        FIELD_SET(*this, FIX::NoTestStepParameters);
+        class NoTestStepParameters: public FIX::Group
+        {
+        public:
+        NoTestStepParameters() : FIX::Group(3045,3046,FIX::message_order(3046,3047,3048,0)) {}
+          FIELD_SET(*this, FIX::TestStepParameterName);
+          FIELD_SET(*this, FIX::TestStepParameterType);
+          FIELD_SET(*this, FIX::TestStepParameterValue);
+        };
+      };
+      FIELD_SET(*this, FIX::NoTestSystemModules);
+      class NoTestSystemModules: public FIX::Group
+      {
+      public:
+      NoTestSystemModules() : FIX::Group(3049,3050,FIX::message_order(3050,3051,3081,0)) {}
+        FIELD_SET(*this, FIX::TestSystemModuleName);
+        FIELD_SET(*this, FIX::TestSystemModuleVersion);
+        FIELD_SET(*this, FIX::TestSystemModuleLastUpdateTime);
+      };
+      FIELD_SET(*this, FIX::NoTestMeasures);
+      class NoTestMeasures: public FIX::Group
+      {
+      public:
+      NoTestMeasures() : FIX::Group(3052,3053,FIX::message_order(3053,3054,3055,3056,3057,3058,3059,3060,3061,0)) {}
+        FIELD_SET(*this, FIX::TestMeasureName);
+        FIELD_SET(*this, FIX::TestMeasureDesc);
+        FIELD_SET(*this, FIX::TestMeasureType);
+        FIELD_SET(*this, FIX::TestMeasurePrecision);
+        FIELD_SET(*this, FIX::TestMeasureResult);
+        FIELD_SET(*this, FIX::TestThresholdType);
+        FIELD_SET(*this, FIX::TestWarningLevelValue);
+        FIELD_SET(*this, FIX::TestFailLevelValue);
+        FIELD_SET(*this, FIX::TestPeakLevelValue);
+      };
+      FIELD_SET(*this, FIX::NoTestOrders);
+      class NoTestOrders: public FIX::Group
+      {
+      public:
+      NoTestOrders() : FIX::Group(3082,3083,FIX::message_order(3083,3084,3085,3086,3087,3088,3089,3090,3091,0)) {}
+        FIELD_SET(*this, FIX::TestOrderID);
+        FIELD_SET(*this, FIX::TestOrderSymbol);
+        FIELD_SET(*this, FIX::TestOrderSecurityID);
+        FIELD_SET(*this, FIX::TestOrderSecurityIDSource);
+        FIELD_SET(*this, FIX::TestOrderPrice);
+        FIELD_SET(*this, FIX::TestOrderPriceType);
+        FIELD_SET(*this, FIX::TestOrderQty);
+        FIELD_SET(*this, FIX::TestOrderOffsetPeriod);
+        FIELD_SET(*this, FIX::TestOrderOffsetUnit);
+      };
+    };
+    FIELD_SET(*this, FIX::EffectiveTime);
+    FIELD_SET(*this, FIX::ApprovalTime);
+    FIELD_SET(*this, FIX::TransactTime);
+    FIELD_SET(*this, FIX::Text);
+    FIELD_SET(*this, FIX::EncodedTextLen);
+    FIELD_SET(*this, FIX::EncodedText);
+  };
+
+}
+
+#endif

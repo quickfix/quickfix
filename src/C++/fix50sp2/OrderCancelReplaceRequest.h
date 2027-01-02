@@ -207,6 +207,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::MaturityMonthYear);
     FIELD_SET(*this, FIX::MaturityDate);
     FIELD_SET(*this, FIX::MaturityTime);
+    FIELD_SET(*this, FIX::MaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::MaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::SettleOnOpenFlag);
     FIELD_SET(*this, FIX::InstrmtAssignmentMethod);
     FIELD_SET(*this, FIX::SecurityStatus);
@@ -1952,6 +1954,38 @@ namespace FIX50SP2
     };
     FIELD_SET(*this, FIX::ExtraordinaryEventAdjustmentMethod);
     FIELD_SET(*this, FIX::ExchangeLookAlike);
+    FIELD_SET(*this, FIX::DeliveryForm);
+    FIELD_SET(*this, FIX::PctAtRisk);
+    FIELD_SET(*this, FIX::NoInstrAttrib);
+    class NoInstrAttrib: public FIX::Group
+    {
+    public:
+    NoInstrAttrib() : FIX::Group(870,871,FIX::message_order(871,872,0)) {}
+      FIELD_SET(*this, FIX::InstrAttribType);
+      FIELD_SET(*this, FIX::InstrAttribValue);
+    };
+    FIELD_SET(*this, FIX::CommodityFinalPriceType);
+    FIELD_SET(*this, FIX::NoIndexRollMonths);
+    class NoIndexRollMonths: public FIX::Group
+    {
+    public:
+    NoIndexRollMonths() : FIX::Group(2734,2733,FIX::message_order(2733,0)) {}
+      FIELD_SET(*this, FIX::IndexRollMonth);
+    };
+    FIELD_SET(*this, FIX::NextIndexRollDate);
+    FIELD_SET(*this, FIX::FloatingRateIndexID);
+    FIELD_SET(*this, FIX::FloatingRateIndexIDSource);
+    FIELD_SET(*this, FIX::FloatingRateIndexCurveUnit);
+    FIELD_SET(*this, FIX::FloatingRateIndexCurvePeriod);
+    FIELD_SET(*this, FIX::FloatingRateIndexCurveSpread);
+    FIELD_SET(*this, FIX::NoReferenceDataDates);
+    class NoReferenceDataDates: public FIX::Group
+    {
+    public:
+    NoReferenceDataDates() : FIX::Group(2746,2747,FIX::message_order(2747,2748,0)) {}
+      FIELD_SET(*this, FIX::ReferenceDataDate);
+      FIELD_SET(*this, FIX::ReferenceDataDateType);
+    };
     FIELD_SET(*this, FIX::AgreementDesc);
     FIELD_SET(*this, FIX::AgreementID);
     FIELD_SET(*this, FIX::AgreementVersion);
@@ -1999,11 +2033,13 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::EndDate);
     FIELD_SET(*this, FIX::DeliveryType);
     FIELD_SET(*this, FIX::MarginRatio);
+    FIELD_SET(*this, FIX::MarginPrice);
+    FIELD_SET(*this, FIX::DividendPayoutRatio);
     FIELD_SET(*this, FIX::NoUnderlyings);
     class NoUnderlyings: public FIX::Group
     {
     public:
-    NoUnderlyings() : FIX::Group(711,311,FIX::message_order(311,312,309,305,2874,462,463,2894,310,763,313,542,1213,1837,241,1453,1454,2614,2615,2921,2616,2617,2619,1455,1456,1459,1460,242,243,244,245,246,256,595,592,593,594,247,316,941,2917,317,436,1437,2363,1441,998,1423,1718,2918,1424,1425,1719,2919,1000,1419,1526,2920,435,308,306,362,363,2742,2720,2721,2722,2723,2724,307,364,365,877,878,972,318,2916,879,975,973,974,810,882,883,884,885,886,2885,2886,1044,1045,1046,1038,1039,315,2683,2687,1988,1989,1990,1991,1992,1993,2881,1994,1995,1996,1997,2620,2621,1998,1999,2000,2003,2004,2005,2006,2284,2285,2286,2287,2288,2007,2008,2009,2010,2011,2012,2491,2013,2014,2015,2744,2016,2289,2017,2018,2019,2020,2021,2022,2290,2622,2291,2623,2292,2023,2024,2025,2026,2027,2028,2029,2757,2030,2031,2293,2294,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,41314,41315,2295,2296,2297,2756,2298,2299,2624,2625,2626,2627,2628,2629,2630,2631,0)) {}
+    NoUnderlyings() : FIX::Group(711,311,FIX::message_order(311,312,309,305,2874,462,463,2894,310,763,313,542,1213,2984,2985,1837,241,1453,1454,2614,2615,2921,2616,2617,2619,1455,1456,1459,1460,242,243,244,245,246,256,595,592,593,594,247,316,941,2917,317,436,1437,2363,1441,998,1423,1718,2918,1424,1425,1719,2919,1000,1419,1526,2920,435,308,306,362,363,2742,2720,2721,2722,2723,2724,307,364,365,877,878,972,318,2916,879,975,3167,973,974,810,882,883,884,885,886,2885,2886,1044,1045,1046,1038,1039,315,2683,2687,1988,1989,1990,1991,1992,1993,2881,1994,1995,1996,1997,2620,2621,1998,1999,2000,2003,2004,2005,2006,2284,2285,2286,2287,2288,2007,2008,2009,2010,2011,2012,2491,2013,2014,2015,2744,2016,2289,2017,2018,2019,2020,2021,2022,2290,2622,2291,2623,2292,2023,2024,2025,2026,2027,2028,2029,2757,2030,2031,2293,2294,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,41314,41315,2295,2296,2297,2756,2298,2299,2624,2625,2626,2627,2628,2629,2630,2631,0)) {}
       FIELD_SET(*this, FIX::UnderlyingSymbol);
       FIELD_SET(*this, FIX::UnderlyingSymbolSfx);
       FIELD_SET(*this, FIX::UnderlyingSecurityID);
@@ -2029,6 +2065,8 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::UnderlyingMaturityMonthYear);
       FIELD_SET(*this, FIX::UnderlyingMaturityDate);
       FIELD_SET(*this, FIX::UnderlyingMaturityTime);
+      FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyUnit);
+      FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyPeriod);
       FIELD_SET(*this, FIX::UnderlyingContractPriceRefMonth);
       FIELD_SET(*this, FIX::UnderlyingCouponPaymentDate);
       FIELD_SET(*this, FIX::UnderlyingRestructuringType);
@@ -2095,6 +2133,7 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::UnderlyingCurrencyCodeSource);
       FIELD_SET(*this, FIX::UnderlyingQty);
       FIELD_SET(*this, FIX::UnderlyingSettlementType);
+      FIELD_SET(*this, FIX::UnderlyingSettlDate);
       FIELD_SET(*this, FIX::UnderlyingCashAmount);
       FIELD_SET(*this, FIX::UnderlyingCashType);
       FIELD_SET(*this, FIX::UnderlyingPx);
@@ -3984,12 +4023,17 @@ namespace FIX50SP2
     class NoRateSources: public FIX::Group
     {
     public:
-    NoRateSources() : FIX::Group(1445,1446,FIX::message_order(1446,1447,1448,2412,2796,0)) {}
+    NoRateSources() : FIX::Group(1445,1446,FIX::message_order(1446,1447,1448,2412,2796,3072,3073,3074,3075,3076,0)) {}
       FIELD_SET(*this, FIX::RateSource);
       FIELD_SET(*this, FIX::RateSourceType);
       FIELD_SET(*this, FIX::ReferencePage);
-      FIELD_SET(*this, FIX::RateSourceReferemcePageHeading);
+      FIELD_SET(*this, FIX::RateSourceReferencePageHeading);
       FIELD_SET(*this, FIX::FXBenchmarkRateFix);
+      FIELD_SET(*this, FIX::RateSourceSymbol);
+      FIELD_SET(*this, FIX::FXBenchmark);
+      FIELD_SET(*this, FIX::FXBenchmarkDate);
+      FIELD_SET(*this, FIX::FXBenchmarkTime);
+      FIELD_SET(*this, FIX::FXBenchmarkBusinessCenter);
     };
     FIELD_SET(*this, FIX::OffshoreIndicator);
     FIELD_SET(*this, FIX::BookingType);
@@ -4017,8 +4061,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::ContraOrderOrigination);
     FIELD_SET(*this, FIX::OriginatingDeptID);
     FIELD_SET(*this, FIX::ReceivingDeptID);
-    FIELD_SET(*this, FIX::RoutingArrangmentIndicator);
-    FIELD_SET(*this, FIX::ContraRoutingArrangmentIndicator);
+    FIELD_SET(*this, FIX::RoutingArrangementIndicator);
+    FIELD_SET(*this, FIX::ContraRoutingArrangementIndicator);
     FIELD_SET(*this, FIX::OwnerType);
     FIELD_SET(*this, FIX::OrderOwnershipIndicator);
     FIELD_SET(*this, FIX::NoTrdRegTimestamps);

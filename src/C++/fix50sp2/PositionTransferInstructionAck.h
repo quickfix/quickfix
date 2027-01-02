@@ -32,6 +32,9 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::TransferStatus);
     FIELD_SET(*this, FIX::TransferRejectReason);
     FIELD_SET(*this, FIX::TransferScope);
+    FIELD_SET(*this, FIX::TransferSubScope);
+    FIELD_SET(*this, FIX::FirmTransferID);
+    FIELD_SET(*this, FIX::FirmTransferLinkID);
     FIELD_SET(*this, FIX::NoPartyIDs);
     class NoPartyIDs: public FIX::Group
     {

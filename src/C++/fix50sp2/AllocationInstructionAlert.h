@@ -139,6 +139,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::MaturityMonthYear);
     FIELD_SET(*this, FIX::MaturityDate);
     FIELD_SET(*this, FIX::MaturityTime);
+    FIELD_SET(*this, FIX::MaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::MaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::SettleOnOpenFlag);
     FIELD_SET(*this, FIX::InstrmtAssignmentMethod);
     FIELD_SET(*this, FIX::SecurityStatus);
@@ -1963,11 +1965,12 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::EndDate);
     FIELD_SET(*this, FIX::DeliveryType);
     FIELD_SET(*this, FIX::MarginRatio);
+    FIELD_SET(*this, FIX::MarginPrice);
     FIELD_SET(*this, FIX::NoUnderlyings);
     class NoUnderlyings: public FIX::Group
     {
     public:
-    NoUnderlyings() : FIX::Group(711,311,FIX::message_order(311,312,309,305,2874,462,463,2894,310,763,313,542,1213,1837,241,1453,1454,2614,2615,2921,2616,2617,2619,1455,1456,1459,1460,242,243,244,245,246,256,595,592,593,594,247,316,941,2917,317,436,1437,2363,1441,998,1423,1718,2918,1424,1425,1719,2919,1000,1419,1526,2920,435,308,306,362,363,2742,2720,2721,2722,2723,2724,307,364,365,877,878,972,318,2916,879,975,973,974,810,882,883,884,885,886,2885,2886,1044,1045,1046,1038,1039,315,2683,2687,1988,1989,1990,1991,1992,1993,2881,1994,1995,1996,1997,2620,2621,1998,1999,2000,2003,2004,2005,2006,2284,2285,2286,2287,2288,2007,2008,2009,2010,2011,2012,2491,2013,2014,2015,2744,2016,2289,2017,2018,2019,2020,2021,2022,2290,2622,2291,2623,2292,2023,2024,2025,2026,2027,2028,2029,2757,2030,2031,2293,2294,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,41314,41315,2295,2296,2297,2756,2298,2299,2624,2625,2626,2627,2628,2629,2630,2631,0)) {}
+    NoUnderlyings() : FIX::Group(711,311,FIX::message_order(311,312,309,305,2874,462,463,2894,310,763,313,542,1213,2984,2985,1837,241,1453,1454,2614,2615,2921,2616,2617,2619,1455,1456,1459,1460,242,243,244,245,246,256,595,592,593,594,247,316,941,2917,317,436,1437,2363,1441,998,1423,1718,2918,1424,1425,1719,2919,1000,1419,1526,2920,435,308,306,362,363,2742,2720,2721,2722,2723,2724,307,364,365,877,878,972,318,2916,879,975,3167,973,974,810,882,883,884,885,886,2885,2886,1044,1045,1046,1038,1039,315,2683,2687,1988,1989,1990,1991,1992,1993,2881,1994,1995,1996,1997,2620,2621,1998,1999,2000,2003,2004,2005,2006,2284,2285,2286,2287,2288,2007,2008,2009,2010,2011,2012,2491,2013,2014,2015,2744,2016,2289,2017,2018,2019,2020,2021,2022,2290,2622,2291,2623,2292,2023,2024,2025,2026,2027,2028,2029,2757,2030,2031,2293,2294,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,41314,41315,2295,2296,2297,2756,2298,2299,2624,2625,2626,2627,2628,2629,2630,2631,0)) {}
       FIELD_SET(*this, FIX::UnderlyingSymbol);
       FIELD_SET(*this, FIX::UnderlyingSymbolSfx);
       FIELD_SET(*this, FIX::UnderlyingSecurityID);
@@ -1993,6 +1996,8 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::UnderlyingMaturityMonthYear);
       FIELD_SET(*this, FIX::UnderlyingMaturityDate);
       FIELD_SET(*this, FIX::UnderlyingMaturityTime);
+      FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyUnit);
+      FIELD_SET(*this, FIX::UnderlyingMaturityFrequencyPeriod);
       FIELD_SET(*this, FIX::UnderlyingContractPriceRefMonth);
       FIELD_SET(*this, FIX::UnderlyingCouponPaymentDate);
       FIELD_SET(*this, FIX::UnderlyingRestructuringType);
@@ -2059,6 +2064,7 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::UnderlyingCurrencyCodeSource);
       FIELD_SET(*this, FIX::UnderlyingQty);
       FIELD_SET(*this, FIX::UnderlyingSettlementType);
+      FIELD_SET(*this, FIX::UnderlyingSettlDate);
       FIELD_SET(*this, FIX::UnderlyingCashAmount);
       FIELD_SET(*this, FIX::UnderlyingCashType);
       FIELD_SET(*this, FIX::UnderlyingPx);
@@ -3803,7 +3809,7 @@ namespace FIX50SP2
     class NoLegs: public FIX::Group
     {
     public:
-    NoLegs() : FIX::Group(555,600,FIX::message_order(600,601,602,603,1788,607,1594,608,2893,609,764,610,611,1212,2146,2147,2148,248,2149,2150,2151,2152,2153,2154,2155,2348,2067,2068,2069,2739,2070,2156,2157,2158,2159,2160,2161,2162,2163,2164,2165,2880,2166,2167,2168,2169,2170,2171,2172,2173,2174,2175,2176,2177,2178,2179,2180,249,250,251,252,253,257,599,596,597,598,254,612,942,2908,2181,2182,2183,2184,2604,2185,2605,2186,2187,2188,2189,613,614,1436,2354,1440,2190,2191,999,1224,1720,2909,1421,1422,1721,2910,2192,1001,1420,2193,2194,2755,2195,2196,2197,2198,1528,2911,2199,2200,2201,2202,2203,615,616,2205,2206,617,618,619,2740,2717,2718,2719,620,621,622,2207,2208,623,624,556,2898,740,739,955,956,1358,2682,2686,1017,566,2209,2211,2212,2213,2754,2214,2215,2606,2607,2497,2498,2499,2496,2495,2953,2511,2510,2512,2509,2500,2502,2501,2503,2507,2505,2494,2493,2514,2513,2506,2504,2508,0)) {}
+    NoLegs() : FIX::Group(555,600,FIX::message_order(600,601,602,603,1788,607,1594,608,2893,609,764,610,611,1212,2986,2987,2146,2147,2148,248,2149,2150,2151,2152,2153,2154,2155,2348,2067,2068,2069,2739,2070,2156,2157,2158,2159,2160,2161,2162,2163,2164,2165,2880,2166,2167,2168,2169,2170,2171,2172,2173,2174,2175,2176,2177,2178,2179,2180,249,250,251,252,253,257,599,596,597,598,254,612,942,2908,2181,2182,2183,2184,2604,2185,2605,2186,2187,2188,2189,613,614,1436,2354,1440,2190,2191,999,1224,1720,2909,1421,1422,1721,2910,2192,1001,1420,2193,2194,2755,2195,2196,2197,2198,1528,2911,2199,2200,2201,2202,2203,615,616,2205,2206,617,618,619,2740,2717,2718,2719,620,621,622,2207,2208,623,624,556,2898,740,739,955,956,1358,2682,2686,1017,566,2209,2211,2212,2213,2754,2214,2215,2606,2607,2497,2498,2499,2496,2495,2953,2511,2510,2512,2509,2500,2502,2501,2503,2507,2505,2494,2493,2514,2513,2506,2504,2508,3116,0)) {}
       FIELD_SET(*this, FIX::LegSymbol);
       FIELD_SET(*this, FIX::LegSymbolSfx);
       FIELD_SET(*this, FIX::LegSecurityID);
@@ -3827,6 +3833,8 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::LegMaturityMonthYear);
       FIELD_SET(*this, FIX::LegMaturityDate);
       FIELD_SET(*this, FIX::LegMaturityTime);
+      FIELD_SET(*this, FIX::LegMaturityFrequencyUnit);
+      FIELD_SET(*this, FIX::LegMaturityFrequencyPeriod);
       FIELD_SET(*this, FIX::LegSettleOnOpenFlag);
       FIELD_SET(*this, FIX::LegInstrmtAssignmentMethod);
       FIELD_SET(*this, FIX::LegSecurityStatus);
@@ -5617,11 +5625,44 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::LegEndDate);
       FIELD_SET(*this, FIX::LegDeliveryType);
       FIELD_SET(*this, FIX::LegMarginRatio);
+      FIELD_SET(*this, FIX::NoLegRateSources);
+      class NoLegRateSources: public FIX::Group
+      {
+      public:
+      NoLegRateSources() : FIX::Group(3116,3117,FIX::message_order(3117,3118,3119,3120,3121,3122,3123,3124,3125,0)) {}
+        FIELD_SET(*this, FIX::LegRateSource);
+        FIELD_SET(*this, FIX::LegRateSourceType);
+        FIELD_SET(*this, FIX::LegReferencePage);
+        FIELD_SET(*this, FIX::LegRateSourceReferencePageHeading);
+        FIELD_SET(*this, FIX::LegRateSourceSymbol);
+        FIELD_SET(*this, FIX::LegFXBenchmark);
+        FIELD_SET(*this, FIX::LegFXBenchmarkDate);
+        FIELD_SET(*this, FIX::LegFXBenchmarkTime);
+        FIELD_SET(*this, FIX::LegFXBenchmarkBusinessCenter);
+      };
     };
     FIELD_SET(*this, FIX::Quantity);
     FIELD_SET(*this, FIX::QtyType);
     FIELD_SET(*this, FIX::AllocGroupQuantity);
     FIELD_SET(*this, FIX::AllocGroupRemainingQuantity);
+    FIELD_SET(*this, FIX::NoAllocGroupSubQtys);
+    class NoAllocGroupSubQtys: public FIX::Group
+    {
+    public:
+    NoAllocGroupSubQtys() : FIX::Group(2975,2976,FIX::message_order(2976,2977,2978,2974,2979,0)) {}
+      FIELD_SET(*this, FIX::AllocGroupSubQty);
+      FIELD_SET(*this, FIX::AllocGroupSubQtyOffset);
+      FIELD_SET(*this, FIX::AllocGroupRemainingSubQty);
+      FIELD_SET(*this, FIX::AllocGroupSubQtyID);
+      FIELD_SET(*this, FIX::NoAllocGroupSubQtyAttributes);
+      class NoAllocGroupSubQtyAttributes: public FIX::Group
+      {
+      public:
+      NoAllocGroupSubQtyAttributes() : FIX::Group(2979,2980,FIX::message_order(2980,2981,0)) {}
+        FIELD_SET(*this, FIX::AllocGroupSubQtyType);
+        FIELD_SET(*this, FIX::AllocGroupSubQtyValue);
+      };
+    };
     FIELD_SET(*this, FIX::GroupAmount);
     FIELD_SET(*this, FIX::GroupRemainingAmount);
     FIELD_SET(*this, FIX::LastMkt);
@@ -5732,7 +5773,7 @@ namespace FIX50SP2
     class NoAllocs: public FIX::Group
     {
     public:
-    NoAllocs() : FIX::Group(78,79,FIX::message_order(79,661,573,366,80,2515,1752,1753,1754,1755,467,1729,1593,2727,1908,81,989,1002,1735,993,1047,992,539,208,209,161,360,361,1732,1733,1734,12,13,479,2922,1233,1238,497,2653,153,154,119,2300,737,120,736,2927,155,156,742,741,136,576,635,780,172,169,170,171,2392,2393,2483,2761,2770,2769,1844,0)) {}
+    NoAllocs() : FIX::Group(78,79,FIX::message_order(79,661,573,366,80,2515,1752,1753,1754,1755,467,3099,1729,1593,2727,1908,3008,81,989,1002,1735,993,1047,992,539,208,209,161,360,361,1732,1733,1734,12,13,479,2922,1233,1238,497,2653,153,154,119,2300,737,120,736,2927,155,156,742,741,136,576,635,780,172,169,170,171,2392,2393,2483,2761,2770,2769,1844,0)) {}
       FIELD_SET(*this, FIX::AllocAccount);
       FIELD_SET(*this, FIX::AllocAcctIDSource);
       FIELD_SET(*this, FIX::MatchStatus);
@@ -5744,6 +5785,14 @@ namespace FIX50SP2
       FIELD_SET(*this, FIX::VersusPurchasePrice);
       FIELD_SET(*this, FIX::CurrentCostBasis);
       FIELD_SET(*this, FIX::IndividualAllocID);
+      FIELD_SET(*this, FIX::NoIndividualAllocSubQtyAttributes);
+      class NoIndividualAllocSubQtyAttributes: public FIX::Group
+      {
+      public:
+      NoIndividualAllocSubQtyAttributes() : FIX::Group(3099,3100,FIX::message_order(3100,3101,0)) {}
+        FIELD_SET(*this, FIX::IndividualAllocSubQtyType);
+        FIELD_SET(*this, FIX::IndividualAllocSubQtyValue);
+      };
       FIELD_SET(*this, FIX::FirmMnemonic);
       FIELD_SET(*this, FIX::ParentAllocID);
       FIELD_SET(*this, FIX::AllocLegRefID);
@@ -5758,6 +5807,15 @@ namespace FIX50SP2
         FIELD_SET(*this, FIX::AllocRegulatoryTradeIDType);
         FIELD_SET(*this, FIX::AllocRegulatoryLegRefID);
         FIELD_SET(*this, FIX::AllocRegulatoryTradeIDScope);
+      };
+      FIELD_SET(*this, FIX::NoAllocTrdRegTimestamps);
+      class NoAllocTrdRegTimestamps: public FIX::Group
+      {
+      public:
+      NoAllocTrdRegTimestamps() : FIX::Group(3008,3009,FIX::message_order(3009,3010,3011,0)) {}
+        FIELD_SET(*this, FIX::AllocTrdRegTimestamp);
+        FIELD_SET(*this, FIX::AllocTrdRegTimestampType);
+        FIELD_SET(*this, FIX::AllocTrdRegTimestampSrc);
       };
       FIELD_SET(*this, FIX::ProcessCode);
       FIELD_SET(*this, FIX::SecondaryIndividualAllocID);
@@ -5920,6 +5978,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::ClearingBusinessDate);
     FIELD_SET(*this, FIX::TrdType);
     FIELD_SET(*this, FIX::TrdSubType);
+    FIELD_SET(*this, FIX::SecondaryTrdType);
+    FIELD_SET(*this, FIX::TertiaryTrdType);
     FIELD_SET(*this, FIX::CustOrderCapacity);
     FIELD_SET(*this, FIX::TradeInputSource);
     FIELD_SET(*this, FIX::MultiLegReportingType);

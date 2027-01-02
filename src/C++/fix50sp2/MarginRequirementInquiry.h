@@ -81,6 +81,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::MaturityMonthYear);
     FIELD_SET(*this, FIX::MaturityDate);
     FIELD_SET(*this, FIX::MaturityTime);
+    FIELD_SET(*this, FIX::MaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::MaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::SettleOnOpenFlag);
     FIELD_SET(*this, FIX::InstrmtAssignmentMethod);
     FIELD_SET(*this, FIX::SecurityStatus);

@@ -31,17 +31,31 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::ApplSeqNum);
     FIELD_SET(*this, FIX::ApplLastSeqNum);
     FIELD_SET(*this, FIX::ApplResendFlag);
+    FIELD_SET(*this, FIX::TradingSessionStatusReportID);
     FIELD_SET(*this, FIX::TradSesReqID);
     FIELD_SET(*this, FIX::MarketID);
     FIELD_SET(*this, FIX::MarketSegmentID);
+    FIELD_SET(*this, FIX::VenueType);
     FIELD_SET(*this, FIX::TradeDate);
     FIELD_SET(*this, FIX::TradingSessionID);
     FIELD_SET(*this, FIX::TradingSessionSubID);
     FIELD_SET(*this, FIX::TradSesMethod);
     FIELD_SET(*this, FIX::TradSesMode);
+    FIELD_SET(*this, FIX::TradingSessionEnvironment);
+    FIELD_SET(*this, FIX::NoTradingServices);
+    class NoTradingServices: public FIX::Group
+    {
+    public:
+    NoTradingServices() : FIX::Group(3134,3135,FIX::message_order(3135,3136,0)) {}
+      FIELD_SET(*this, FIX::TradingServiceType);
+      FIELD_SET(*this, FIX::TradingServiceDesc);
+    };
     FIELD_SET(*this, FIX::UnsolicitedIndicator);
     FIELD_SET(*this, FIX::TradSesStatus);
     FIELD_SET(*this, FIX::TradSesEvent);
+    FIELD_SET(*this, FIX::HaltReasonInt);
+    FIELD_SET(*this, FIX::HaltActionType);
+    FIELD_SET(*this, FIX::OutageReason);
     FIELD_SET(*this, FIX::FastMarketIndicator);
     FIELD_SET(*this, FIX::TradSesStatusRejReason);
     FIELD_SET(*this, FIX::TradSesStartTime);
@@ -52,9 +66,46 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::TradSesControl);
     FIELD_SET(*this, FIX::TotalVolumeTraded);
     FIELD_SET(*this, FIX::TransactTime);
+    FIELD_SET(*this, FIX::EffectiveTime);
     FIELD_SET(*this, FIX::Text);
     FIELD_SET(*this, FIX::EncodedTextLen);
     FIELD_SET(*this, FIX::EncodedText);
+    FIELD_SET(*this, FIX::NoPartyIDs);
+    class NoPartyIDs: public FIX::Group
+    {
+    public:
+    NoPartyIDs() : FIX::Group(453,448,FIX::message_order(448,447,452,2376,802,0)) {}
+      FIELD_SET(*this, FIX::PartyID);
+      FIELD_SET(*this, FIX::PartyIDSource);
+      FIELD_SET(*this, FIX::PartyRole);
+      FIELD_SET(*this, FIX::PartyRoleQualifier);
+      FIELD_SET(*this, FIX::NoPartySubIDs);
+      class NoPartySubIDs: public FIX::Group
+      {
+      public:
+      NoPartySubIDs() : FIX::Group(802,523,FIX::message_order(523,803,0)) {}
+        FIELD_SET(*this, FIX::PartySubID);
+        FIELD_SET(*this, FIX::PartySubIDType);
+      };
+    };
+    FIELD_SET(*this, FIX::NoTargetPartyIDs);
+    class NoTargetPartyIDs: public FIX::Group
+    {
+    public:
+    NoTargetPartyIDs() : FIX::Group(1461,1462,FIX::message_order(1462,1463,1464,1818,2433,0)) {}
+      FIELD_SET(*this, FIX::TargetPartyID);
+      FIELD_SET(*this, FIX::TargetPartyIDSource);
+      FIELD_SET(*this, FIX::TargetPartyRole);
+      FIELD_SET(*this, FIX::TargetPartyRoleQualifier);
+      FIELD_SET(*this, FIX::NoTargetPartySubIDs);
+      class NoTargetPartySubIDs: public FIX::Group
+      {
+      public:
+      NoTargetPartySubIDs() : FIX::Group(2433,2434,FIX::message_order(2434,2435,0)) {}
+        FIELD_SET(*this, FIX::TargetPartySubID);
+        FIELD_SET(*this, FIX::TargetPartySubIDType);
+      };
+    };
     FIELD_SET(*this, FIX::Symbol);
     FIELD_SET(*this, FIX::SymbolSfx);
     FIELD_SET(*this, FIX::SecurityID);
@@ -78,6 +129,8 @@ namespace FIX50SP2
     FIELD_SET(*this, FIX::MaturityMonthYear);
     FIELD_SET(*this, FIX::MaturityDate);
     FIELD_SET(*this, FIX::MaturityTime);
+    FIELD_SET(*this, FIX::MaturityFrequencyUnit);
+    FIELD_SET(*this, FIX::MaturityFrequencyPeriod);
     FIELD_SET(*this, FIX::SettleOnOpenFlag);
     FIELD_SET(*this, FIX::InstrmtAssignmentMethod);
     FIELD_SET(*this, FIX::SecurityStatus);

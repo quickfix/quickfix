@@ -2807,7 +2807,7 @@ class NumBidders(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 417, data)
 
-class TradeType(quickfix.CharField):
+class BidTradeType(quickfix.CharField):
 	def __init__(self, data = None):
 		if data == None:
 			quickfix.CharField.__init__(self, 418)
@@ -4843,13 +4843,6 @@ class TotNoRelatedSym(quickfix.IntField):
 			quickfix.IntField.__init__(self, 393)
 		else:
 			quickfix.IntField.__init__(self, 393, data)
-
-class BidTradeType(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 418)
-		else:
-			quickfix.CharField.__init__(self, 418, data)
 
 class CardIssNum(quickfix.StringField):
 	def __init__(self, data = None):
@@ -10157,6 +10150,27 @@ class ValuationMethod(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 1197, data)
 
+class DerivativeOptPayoutAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1225)
+		else:
+			quickfix.DoubleField.__init__(self, 1225, data)
+
+class CommRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1233)
+		else:
+			quickfix.DoubleField.__init__(self, 1233, data)
+
+class CommUnitOfMeasure(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1238)
+		else:
+			quickfix.StringField.__init__(self, 1238, data)
+
 class DerivativeValuationMethod(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -10703,13 +10717,6 @@ class StreamAsgnAckType(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 1503, data)
 
-class StreamAsgnType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1617)
-		else:
-			quickfix.IntField.__init__(self, 1617, data)
-
 class RelSymTransactTime(quickfix.UtcTimeStampField):
 	def __init__(self, data = None):
 		if data == None:
@@ -10717,257 +10724,26 @@ class RelSymTransactTime(quickfix.UtcTimeStampField):
 		else:
 			quickfix.UtcTimeStampField.__init__(self, 1504, data)
 
-class FillYieldType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1622)
-		else:
-			quickfix.StringField.__init__(self, 1622, data)
-
-class FillYield(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1623)
-		else:
-			quickfix.DoubleField.__init__(self, 1623, data)
-
-class NoMatchInst(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1624)
-		else:
-			quickfix.IntField.__init__(self, 1624, data)
-
-class MatchInst(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1625)
-		else:
-			quickfix.IntField.__init__(self, 1625, data)
-
-class MatchAttribTagID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1626)
-		else:
-			quickfix.StringField.__init__(self, 1626, data)
-
-class MatchAttribValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1627)
-		else:
-			quickfix.StringField.__init__(self, 1627, data)
-
-class MatchInstMarketID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1673)
-		else:
-			quickfix.StringField.__init__(self, 1673, data)
-
-class TriggerScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1628)
-		else:
-			quickfix.IntField.__init__(self, 1628, data)
-
-class ExposureDuration(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1629)
-		else:
-			quickfix.IntField.__init__(self, 1629, data)
-
-class NoLimitAmts(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1630)
-		else:
-			quickfix.IntField.__init__(self, 1630, data)
-
-class LimitAmtType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1631)
-		else:
-			quickfix.IntField.__init__(self, 1631, data)
-
-class LastLimitAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1632)
-		else:
-			quickfix.DoubleField.__init__(self, 1632, data)
-
-class LimitAmtRemaining(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1633)
-		else:
-			quickfix.DoubleField.__init__(self, 1633, data)
-
-class LimitAmtCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1634)
-		else:
-			quickfix.StringField.__init__(self, 1634, data)
-
-class MarginReqmtInqID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1635)
-		else:
-			quickfix.StringField.__init__(self, 1635, data)
-
-class NoMarginReqmtInqQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1636)
-		else:
-			quickfix.IntField.__init__(self, 1636, data)
-
-class MarginReqmtInqQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1637)
-		else:
-			quickfix.IntField.__init__(self, 1637, data)
-
-class MarginReqmtRptType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1638)
-		else:
-			quickfix.IntField.__init__(self, 1638, data)
-
-class MarginClass(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1639)
-		else:
-			quickfix.StringField.__init__(self, 1639, data)
-
-class MarginReqmtInqStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1640)
-		else:
-			quickfix.IntField.__init__(self, 1640, data)
-
-class MarginReqmtInqResult(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1641)
-		else:
-			quickfix.IntField.__init__(self, 1641, data)
-
-class MarginReqmtRptID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1642)
-		else:
-			quickfix.StringField.__init__(self, 1642, data)
-
-class NoMarginAmt(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1643)
-		else:
-			quickfix.IntField.__init__(self, 1643, data)
-
-class MarginAmtType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1644)
-		else:
-			quickfix.IntField.__init__(self, 1644, data)
-
-class MarginAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1645)
-		else:
-			quickfix.DoubleField.__init__(self, 1645, data)
-
-class MarginAmtCcy(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1646)
-		else:
-			quickfix.StringField.__init__(self, 1646, data)
-
-class NoRelatedInstruments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1647)
-		else:
-			quickfix.IntField.__init__(self, 1647, data)
-
-class RelatedInstrumentType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1648)
-		else:
-			quickfix.IntField.__init__(self, 1648, data)
-
-class RelatedSymbol(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1649)
-		else:
-			quickfix.StringField.__init__(self, 1649, data)
-
-class RelatedSecurityID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1650)
-		else:
-			quickfix.StringField.__init__(self, 1650, data)
-
-class RelatedSecurityIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1651)
-		else:
-			quickfix.StringField.__init__(self, 1651, data)
-
-class RelatedSecurityType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1652)
-		else:
-			quickfix.StringField.__init__(self, 1652, data)
-
-class RelatedMaturityMonthYear(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1653)
-		else:
-			quickfix.StringField.__init__(self, 1653, data)
-
-class CoveredQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1654)
-		else:
-			quickfix.DoubleField.__init__(self, 1654, data)
-
-class MarketMakerActivity(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1655)
-		else:
-			quickfix.IntField.__init__(self, 1655, data)
-
 class PartyDetailsListRequestID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
 			quickfix.StringField.__init__(self, 1505)
 		else:
 			quickfix.StringField.__init__(self, 1505, data)
+
+class SideTradeID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1506)
+		else:
+			quickfix.StringField.__init__(self, 1506, data)
+
+class SideOrigTradeID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1507)
+		else:
+			quickfix.StringField.__init__(self, 1507, data)
 
 class NoRequestedPartyRoles(quickfix.IntField):
 	def __init__(self, data = None):
@@ -11003,6 +10779,13 @@ class TotNoParties(quickfix.IntField):
 			quickfix.IntField.__init__(self, 1512)
 		else:
 			quickfix.IntField.__init__(self, 1512, data)
+
+class DocumentationText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1513)
+		else:
+			quickfix.StringField.__init__(self, 1513, data)
 
 class NoPartyRelationships(quickfix.IntField):
 	def __init__(self, data = None):
@@ -11059,6 +10842,55 @@ class PartyDetailAltSubIDType(quickfix.IntField):
 			quickfix.IntField.__init__(self, 1521)
 		else:
 			quickfix.IntField.__init__(self, 1521, data)
+
+class DifferentialPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1522)
+		else:
+			quickfix.DoubleField.__init__(self, 1522, data)
+
+class TrdAckStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1523)
+		else:
+			quickfix.IntField.__init__(self, 1523, data)
+
+class PriceQuoteCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1524)
+		else:
+			quickfix.StringField.__init__(self, 1524, data)
+
+class EncodedDocumentationTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1525)
+		else:
+			quickfix.IntField.__init__(self, 1525, data)
+
+class UnderlyingPriceQuoteCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1526)
+		else:
+			quickfix.StringField.__init__(self, 1526, data)
+
+class EncodedDocumentationText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1527)
+		else:
+			quickfix.StringField.__init__(self, 1527, data)
+
+class LegPriceQuoteCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1528)
+		else:
+			quickfix.StringField.__init__(self, 1528, data)
 
 class NoRiskLimitTypes(quickfix.IntField):
 	def __init__(self, data = None):
@@ -11382,306 +11214,12 @@ class RelatedPartyDetailAltSubIDType(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 1574, data)
 
-class InstrumentScopeSecurityExchange(quickfix.StringField):
+class SwapSubClass(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 1616)
+			quickfix.StringField.__init__(self, 1575)
 		else:
-			quickfix.StringField.__init__(self, 1616, data)
-
-class InstrumentScopeEncodedSecurityDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1620)
-		else:
-			quickfix.IntField.__init__(self, 1620, data)
-
-class InstrumentScopeEncodedSecurityDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1621)
-		else:
-			quickfix.StringField.__init__(self, 1621, data)
-
-class NoInstrumentScopes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1656)
-		else:
-			quickfix.IntField.__init__(self, 1656, data)
-
-class NoRequestingPartyIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1657)
-		else:
-			quickfix.IntField.__init__(self, 1657, data)
-
-class RequestingPartyID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1658)
-		else:
-			quickfix.StringField.__init__(self, 1658, data)
-
-class RequestingPartyIDSource(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 1659)
-		else:
-			quickfix.CharField.__init__(self, 1659, data)
-
-class RequestingPartyRole(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1660)
-		else:
-			quickfix.IntField.__init__(self, 1660, data)
-
-class NoRequestingPartySubIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1661)
-		else:
-			quickfix.IntField.__init__(self, 1661, data)
-
-class RequestingPartySubID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1662)
-		else:
-			quickfix.StringField.__init__(self, 1662, data)
-
-class RequestingPartySubIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1663)
-		else:
-			quickfix.IntField.__init__(self, 1663, data)
-
-class EncodedRejectTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1664)
-		else:
-			quickfix.IntField.__init__(self, 1664, data)
-
-class EncodedRejectText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1665)
-		else:
-			quickfix.StringField.__init__(self, 1665, data)
-
-class RiskLimitRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1666)
-		else:
-			quickfix.StringField.__init__(self, 1666, data)
-
-class RiskLimitReportID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1667)
-		else:
-			quickfix.StringField.__init__(self, 1667, data)
-
-class NoRequestedRiskLimitType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1668)
-		else:
-			quickfix.IntField.__init__(self, 1668, data)
-
-class NoRiskLimits(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1669)
-		else:
-			quickfix.IntField.__init__(self, 1669, data)
-
-class RiskLimitID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1670)
-		else:
-			quickfix.StringField.__init__(self, 1670, data)
-
-class NoPartyDetails(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1671)
-		else:
-			quickfix.IntField.__init__(self, 1671, data)
-
-class PartyDetailStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1672)
-		else:
-			quickfix.IntField.__init__(self, 1672, data)
-
-class PartyDetailRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1674)
-		else:
-			quickfix.IntField.__init__(self, 1674, data)
-
-class RelatedPartyDetailRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1675)
-		else:
-			quickfix.IntField.__init__(self, 1675, data)
-
-class NoPartyUpdates(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1676)
-		else:
-			quickfix.IntField.__init__(self, 1676, data)
-
-class NoPartyRiskLimits(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1677)
-		else:
-			quickfix.IntField.__init__(self, 1677, data)
-
-class PartyDetailID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1691)
-		else:
-			quickfix.StringField.__init__(self, 1691, data)
-
-class PartyDetailIDSource(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 1692)
-		else:
-			quickfix.CharField.__init__(self, 1692, data)
-
-class PartyDetailRole(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1693)
-		else:
-			quickfix.IntField.__init__(self, 1693, data)
-
-class NoPartyDetailSubIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1694)
-		else:
-			quickfix.IntField.__init__(self, 1694, data)
-
-class PartyDetailSubID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1695)
-		else:
-			quickfix.StringField.__init__(self, 1695, data)
-
-class PartyDetailSubIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1696)
-		else:
-			quickfix.IntField.__init__(self, 1696, data)
-
-class SecurityMassTradingStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1679)
-		else:
-			quickfix.IntField.__init__(self, 1679, data)
-
-class SecurityMassTradingEvent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1680)
-		else:
-			quickfix.IntField.__init__(self, 1680, data)
-
-class MassHaltReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1681)
-		else:
-			quickfix.IntField.__init__(self, 1681, data)
-
-class MDSecurityTradingStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1682)
-		else:
-			quickfix.IntField.__init__(self, 1682, data)
-
-class MDSubFeedType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1683)
-		else:
-			quickfix.StringField.__init__(self, 1683, data)
-
-class MDHaltReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1684)
-		else:
-			quickfix.IntField.__init__(self, 1684, data)
-
-class SideTradeID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1506)
-		else:
-			quickfix.StringField.__init__(self, 1506, data)
-
-class SideOrigTradeID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1507)
-		else:
-			quickfix.StringField.__init__(self, 1507, data)
-
-class DifferentialPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1522)
-		else:
-			quickfix.DoubleField.__init__(self, 1522, data)
-
-class TrdAckStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1523)
-		else:
-			quickfix.IntField.__init__(self, 1523, data)
-
-class PriceQuoteCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1524)
-		else:
-			quickfix.StringField.__init__(self, 1524, data)
-
-class UnderlyingPriceQuoteCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1526)
-		else:
-			quickfix.StringField.__init__(self, 1526, data)
-
-class LegPriceQuoteCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1528)
-		else:
-			quickfix.StringField.__init__(self, 1528, data)
+			quickfix.StringField.__init__(self, 1575, data)
 
 class DerivativePriceQuoteCurrency(quickfix.StringField):
 	def __init__(self, data = None):
@@ -11689,6 +11227,41 @@ class DerivativePriceQuoteCurrency(quickfix.StringField):
 			quickfix.StringField.__init__(self, 1576)
 		else:
 			quickfix.StringField.__init__(self, 1576, data)
+
+class SettlRateIndex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1577)
+		else:
+			quickfix.StringField.__init__(self, 1577, data)
+
+class EncodedEventTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1578)
+		else:
+			quickfix.IntField.__init__(self, 1578, data)
+
+class EncodedEventText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1579)
+		else:
+			quickfix.StringField.__init__(self, 1579, data)
+
+class SettlRateIndexLocation(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1580)
+		else:
+			quickfix.StringField.__init__(self, 1580, data)
+
+class OptionExpirationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1581)
+		else:
+			quickfix.StringField.__init__(self, 1581, data)
 
 class NoSecurityClassifications(quickfix.IntField):
 	def __init__(self, data = None):
@@ -11928,6 +11501,20 @@ class ThrottleTimeUnit(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 1615, data)
 
+class InstrumentScopeSecurityExchange(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1616)
+		else:
+			quickfix.StringField.__init__(self, 1616, data)
+
+class StreamAsgnType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1617)
+		else:
+			quickfix.IntField.__init__(self, 1617, data)
+
 class NoThrottleMsgType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -11942,6 +11529,461 @@ class ThrottleMsgType(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 1619, data)
 
+class InstrumentScopeEncodedSecurityDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1620)
+		else:
+			quickfix.IntField.__init__(self, 1620, data)
+
+class InstrumentScopeEncodedSecurityDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1621)
+		else:
+			quickfix.StringField.__init__(self, 1621, data)
+
+class FillYieldType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1622)
+		else:
+			quickfix.StringField.__init__(self, 1622, data)
+
+class FillYield(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1623)
+		else:
+			quickfix.DoubleField.__init__(self, 1623, data)
+
+class NoMatchInst(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1624)
+		else:
+			quickfix.IntField.__init__(self, 1624, data)
+
+class MatchInst(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1625)
+		else:
+			quickfix.IntField.__init__(self, 1625, data)
+
+class MatchAttribTagID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1626)
+		else:
+			quickfix.StringField.__init__(self, 1626, data)
+
+class MatchAttribValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1627)
+		else:
+			quickfix.StringField.__init__(self, 1627, data)
+
+class TriggerScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1628)
+		else:
+			quickfix.IntField.__init__(self, 1628, data)
+
+class ExposureDuration(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1629)
+		else:
+			quickfix.IntField.__init__(self, 1629, data)
+
+class NoLimitAmts(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1630)
+		else:
+			quickfix.IntField.__init__(self, 1630, data)
+
+class LimitAmtType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1631)
+		else:
+			quickfix.IntField.__init__(self, 1631, data)
+
+class LastLimitAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1632)
+		else:
+			quickfix.DoubleField.__init__(self, 1632, data)
+
+class LimitAmtRemaining(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1633)
+		else:
+			quickfix.DoubleField.__init__(self, 1633, data)
+
+class LimitAmtCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1634)
+		else:
+			quickfix.StringField.__init__(self, 1634, data)
+
+class MarginReqmtInqID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1635)
+		else:
+			quickfix.StringField.__init__(self, 1635, data)
+
+class NoMarginReqmtInqQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1636)
+		else:
+			quickfix.IntField.__init__(self, 1636, data)
+
+class MarginReqmtInqQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1637)
+		else:
+			quickfix.IntField.__init__(self, 1637, data)
+
+class MarginReqmtRptType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1638)
+		else:
+			quickfix.IntField.__init__(self, 1638, data)
+
+class MarginClass(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1639)
+		else:
+			quickfix.StringField.__init__(self, 1639, data)
+
+class MarginReqmtInqStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1640)
+		else:
+			quickfix.IntField.__init__(self, 1640, data)
+
+class MarginReqmtInqResult(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1641)
+		else:
+			quickfix.IntField.__init__(self, 1641, data)
+
+class MarginReqmtRptID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1642)
+		else:
+			quickfix.StringField.__init__(self, 1642, data)
+
+class NoMarginAmt(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1643)
+		else:
+			quickfix.IntField.__init__(self, 1643, data)
+
+class MarginAmtType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1644)
+		else:
+			quickfix.IntField.__init__(self, 1644, data)
+
+class MarginAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1645)
+		else:
+			quickfix.DoubleField.__init__(self, 1645, data)
+
+class MarginAmtCcy(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1646)
+		else:
+			quickfix.StringField.__init__(self, 1646, data)
+
+class NoRelatedInstruments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1647)
+		else:
+			quickfix.IntField.__init__(self, 1647, data)
+
+class RelatedInstrumentType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1648)
+		else:
+			quickfix.IntField.__init__(self, 1648, data)
+
+class RelatedSymbol(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1649)
+		else:
+			quickfix.StringField.__init__(self, 1649, data)
+
+class RelatedSecurityID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1650)
+		else:
+			quickfix.StringField.__init__(self, 1650, data)
+
+class RelatedSecurityIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1651)
+		else:
+			quickfix.StringField.__init__(self, 1651, data)
+
+class RelatedSecurityType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1652)
+		else:
+			quickfix.StringField.__init__(self, 1652, data)
+
+class RelatedMaturityMonthYear(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1653)
+		else:
+			quickfix.StringField.__init__(self, 1653, data)
+
+class CoveredQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1654)
+		else:
+			quickfix.DoubleField.__init__(self, 1654, data)
+
+class MarketMakerActivity(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1655)
+		else:
+			quickfix.IntField.__init__(self, 1655, data)
+
+class NoInstrumentScopes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1656)
+		else:
+			quickfix.IntField.__init__(self, 1656, data)
+
+class NoRequestingPartyIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1657)
+		else:
+			quickfix.IntField.__init__(self, 1657, data)
+
+class RequestingPartyID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1658)
+		else:
+			quickfix.StringField.__init__(self, 1658, data)
+
+class RequestingPartyIDSource(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 1659)
+		else:
+			quickfix.CharField.__init__(self, 1659, data)
+
+class RequestingPartyRole(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1660)
+		else:
+			quickfix.IntField.__init__(self, 1660, data)
+
+class NoRequestingPartySubIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1661)
+		else:
+			quickfix.IntField.__init__(self, 1661, data)
+
+class RequestingPartySubID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1662)
+		else:
+			quickfix.StringField.__init__(self, 1662, data)
+
+class RequestingPartySubIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1663)
+		else:
+			quickfix.IntField.__init__(self, 1663, data)
+
+class EncodedRejectTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1664)
+		else:
+			quickfix.IntField.__init__(self, 1664, data)
+
+class EncodedRejectText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1665)
+		else:
+			quickfix.StringField.__init__(self, 1665, data)
+
+class RiskLimitRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1666)
+		else:
+			quickfix.StringField.__init__(self, 1666, data)
+
+class RiskLimitReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1667)
+		else:
+			quickfix.StringField.__init__(self, 1667, data)
+
+class NoRequestedRiskLimitType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1668)
+		else:
+			quickfix.IntField.__init__(self, 1668, data)
+
+class NoRiskLimits(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1669)
+		else:
+			quickfix.IntField.__init__(self, 1669, data)
+
+class RiskLimitID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1670)
+		else:
+			quickfix.StringField.__init__(self, 1670, data)
+
+class NoPartyDetails(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1671)
+		else:
+			quickfix.IntField.__init__(self, 1671, data)
+
+class PartyDetailStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1672)
+		else:
+			quickfix.IntField.__init__(self, 1672, data)
+
+class MatchInstMarketID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1673)
+		else:
+			quickfix.StringField.__init__(self, 1673, data)
+
+class PartyDetailRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1674)
+		else:
+			quickfix.IntField.__init__(self, 1674, data)
+
+class RelatedPartyDetailRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1675)
+		else:
+			quickfix.IntField.__init__(self, 1675, data)
+
+class NoPartyUpdates(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1676)
+		else:
+			quickfix.IntField.__init__(self, 1676, data)
+
+class NoPartyRiskLimits(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1677)
+		else:
+			quickfix.IntField.__init__(self, 1677, data)
+
+class EncodedOptionExpirationDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1678)
+		else:
+			quickfix.IntField.__init__(self, 1678, data)
+
+class SecurityMassTradingStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1679)
+		else:
+			quickfix.IntField.__init__(self, 1679, data)
+
+class SecurityMassTradingEvent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1680)
+		else:
+			quickfix.IntField.__init__(self, 1680, data)
+
+class MassHaltReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1681)
+		else:
+			quickfix.IntField.__init__(self, 1681, data)
+
+class MDSecurityTradingStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1682)
+		else:
+			quickfix.IntField.__init__(self, 1682, data)
+
+class MDSubFeedType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1683)
+		else:
+			quickfix.StringField.__init__(self, 1683, data)
+
+class MDHaltReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1684)
+		else:
+			quickfix.IntField.__init__(self, 1684, data)
+
 class ThrottleInst(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -11955,6 +11997,90 @@ class ThrottleCountIndicator(quickfix.IntField):
 			quickfix.IntField.__init__(self, 1686)
 		else:
 			quickfix.IntField.__init__(self, 1686, data)
+
+class ShortSaleRestriction(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1687)
+		else:
+			quickfix.IntField.__init__(self, 1687, data)
+
+class ShortSaleExemptionReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1688)
+		else:
+			quickfix.IntField.__init__(self, 1688, data)
+
+class LegShortSaleExemptionReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1689)
+		else:
+			quickfix.IntField.__init__(self, 1689, data)
+
+class SideShortSaleExemptionReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1690)
+		else:
+			quickfix.IntField.__init__(self, 1690, data)
+
+class PartyDetailID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1691)
+		else:
+			quickfix.StringField.__init__(self, 1691, data)
+
+class PartyDetailIDSource(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 1692)
+		else:
+			quickfix.CharField.__init__(self, 1692, data)
+
+class PartyDetailRole(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1693)
+		else:
+			quickfix.IntField.__init__(self, 1693, data)
+
+class NoPartyDetailSubIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1694)
+		else:
+			quickfix.IntField.__init__(self, 1694, data)
+
+class PartyDetailSubID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1695)
+		else:
+			quickfix.StringField.__init__(self, 1695, data)
+
+class PartyDetailSubIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1696)
+		else:
+			quickfix.IntField.__init__(self, 1696, data)
+
+class EncodedOptionExpirationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1697)
+		else:
+			quickfix.StringField.__init__(self, 1697, data)
+
+class StrikeUnitOfMeasure(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1698)
+		else:
+			quickfix.StringField.__init__(self, 1698, data)
 
 class AccountSummaryReportID(quickfix.StringField):
 	def __init__(self, data = None):
@@ -12019,20 +12145,6 @@ class NoPayCollects(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 1707, data)
 
-class PayAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1710)
-		else:
-			quickfix.DoubleField.__init__(self, 1710, data)
-
-class CollectAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1711)
-		else:
-			quickfix.DoubleField.__init__(self, 1711, data)
-
 class PayCollectType(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -12046,6 +12158,20 @@ class PayCollectCurrency(quickfix.StringField):
 			quickfix.StringField.__init__(self, 1709)
 		else:
 			quickfix.StringField.__init__(self, 1709, data)
+
+class PayAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1710)
+		else:
+			quickfix.DoubleField.__init__(self, 1710, data)
+
+class CollectAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 1711)
+		else:
+			quickfix.DoubleField.__init__(self, 1711, data)
 
 class PayCollectMarketSegmentID(quickfix.StringField):
 	def __init__(self, data = None):
@@ -12074,6 +12200,90 @@ class MarginAmountMarketID(quickfix.StringField):
 			quickfix.StringField.__init__(self, 1715)
 		else:
 			quickfix.StringField.__init__(self, 1715, data)
+
+class UnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1716)
+		else:
+			quickfix.StringField.__init__(self, 1716, data)
+
+class PriceUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1717)
+		else:
+			quickfix.StringField.__init__(self, 1717, data)
+
+class UnderlyingUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1718)
+		else:
+			quickfix.StringField.__init__(self, 1718, data)
+
+class UnderlyingPriceUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1719)
+		else:
+			quickfix.StringField.__init__(self, 1719, data)
+
+class LegUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1720)
+		else:
+			quickfix.StringField.__init__(self, 1720, data)
+
+class LegPriceUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1721)
+		else:
+			quickfix.StringField.__init__(self, 1721, data)
+
+class DerivativeUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1722)
+		else:
+			quickfix.StringField.__init__(self, 1722, data)
+
+class DerivativePriceUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1723)
+		else:
+			quickfix.StringField.__init__(self, 1723, data)
+
+class OrderOrigination(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1724)
+		else:
+			quickfix.IntField.__init__(self, 1724, data)
+
+class OriginatingDeptID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1725)
+		else:
+			quickfix.StringField.__init__(self, 1725, data)
+
+class ReceivingDeptID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1726)
+		else:
+			quickfix.StringField.__init__(self, 1726, data)
+
+class InformationBarrierID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1727)
+		else:
+			quickfix.StringField.__init__(self, 1727, data)
 
 class FirmGroupID(quickfix.StringField):
 	def __init__(self, data = None):
@@ -12186,90 +12396,6 @@ class LastUpfrontPrice(quickfix.DoubleField):
 			quickfix.DoubleField.__init__(self, 1743)
 		else:
 			quickfix.DoubleField.__init__(self, 1743, data)
-
-class ShortSaleRestriction(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1687)
-		else:
-			quickfix.IntField.__init__(self, 1687, data)
-
-class ShortSaleExemptionReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1688)
-		else:
-			quickfix.IntField.__init__(self, 1688, data)
-
-class LegShortSaleExemptionReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1689)
-		else:
-			quickfix.IntField.__init__(self, 1689, data)
-
-class SideShortSaleExemptionReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1690)
-		else:
-			quickfix.IntField.__init__(self, 1690, data)
-
-class UnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1716)
-		else:
-			quickfix.StringField.__init__(self, 1716, data)
-
-class PriceUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1717)
-		else:
-			quickfix.StringField.__init__(self, 1717, data)
-
-class UnderlyingUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1718)
-		else:
-			quickfix.StringField.__init__(self, 1718, data)
-
-class UnderlyingPriceUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1719)
-		else:
-			quickfix.StringField.__init__(self, 1719, data)
-
-class LegUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1720)
-		else:
-			quickfix.StringField.__init__(self, 1720, data)
-
-class LegPriceUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1721)
-		else:
-			quickfix.StringField.__init__(self, 1721, data)
-
-class DerivativeUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1722)
-		else:
-			quickfix.StringField.__init__(self, 1722, data)
-
-class DerivativePriceUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1723)
-		else:
-			quickfix.StringField.__init__(self, 1723, data)
 
 class ApplLevelRecoveryIndicator(quickfix.IntField):
 	def __init__(self, data = None):
@@ -12845,13 +12971,6 @@ class NotAffSecondaryOrderID(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 1825, data)
 
-class NoCrossLegs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1829)
-		else:
-			quickfix.IntField.__init__(self, 1829, data)
-
 class EventTimePeriod(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -12873,33 +12992,12 @@ class LastQtyVariance(quickfix.DoubleField):
 		else:
 			quickfix.DoubleField.__init__(self, 1828, data)
 
-class OrderOrigination(quickfix.IntField):
+class NoCrossLegs(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 1724)
+			quickfix.IntField.__init__(self, 1829)
 		else:
-			quickfix.IntField.__init__(self, 1724, data)
-
-class OriginatingDeptID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1725)
-		else:
-			quickfix.StringField.__init__(self, 1725, data)
-
-class ReceivingDeptID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1726)
-		else:
-			quickfix.StringField.__init__(self, 1726, data)
-
-class InformationBarrierID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1727)
-		else:
-			quickfix.StringField.__init__(self, 1727, data)
+			quickfix.IntField.__init__(self, 1829, data)
 
 class SettlPriceIncrement(quickfix.DoubleField):
 	def __init__(self, data = None):
@@ -13153,6 +13251,13 @@ class QuoteAckStatus(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 1865, data)
 
+class StrikeIndex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1866)
+		else:
+			quickfix.StringField.__init__(self, 1866, data)
+
 class OfferID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -13405,6 +13510,76 @@ class HaircutIndicator(quickfix.BoolField):
 		else:
 			quickfix.BoolField.__init__(self, 1902, data)
 
+class RegulatoryTradeID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1903)
+		else:
+			quickfix.StringField.__init__(self, 1903, data)
+
+class RegulatoryTradeIDEvent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1904)
+		else:
+			quickfix.IntField.__init__(self, 1904, data)
+
+class RegulatoryTradeIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1905)
+		else:
+			quickfix.StringField.__init__(self, 1905, data)
+
+class RegulatoryTradeIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1906)
+		else:
+			quickfix.IntField.__init__(self, 1906, data)
+
+class NoRegulatoryTradeIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1907)
+		else:
+			quickfix.IntField.__init__(self, 1907, data)
+
+class NoAllocRegulatoryTradeIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1908)
+		else:
+			quickfix.IntField.__init__(self, 1908, data)
+
+class AllocRegulatoryTradeID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1909)
+		else:
+			quickfix.StringField.__init__(self, 1909, data)
+
+class AllocRegulatoryTradeIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 1910)
+		else:
+			quickfix.StringField.__init__(self, 1910, data)
+
+class AllocRegulatoryTradeIDEvent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1911)
+		else:
+			quickfix.IntField.__init__(self, 1911, data)
+
+class AllocRegulatoryTradeIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 1912)
+		else:
+			quickfix.IntField.__init__(self, 1912, data)
+
 class NumOfCompetitors(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -13481,90 +13656,6 @@ class PriceMovementType(quickfix.IntField):
 			quickfix.IntField.__init__(self, 1923)
 		else:
 			quickfix.IntField.__init__(self, 1923, data)
-
-class EncodedEventTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1578)
-		else:
-			quickfix.IntField.__init__(self, 1578, data)
-
-class EncodedEventText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1579)
-		else:
-			quickfix.StringField.__init__(self, 1579, data)
-
-class RegulatoryTradeID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1903)
-		else:
-			quickfix.StringField.__init__(self, 1903, data)
-
-class RegulatoryTradeIDEvent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1904)
-		else:
-			quickfix.IntField.__init__(self, 1904, data)
-
-class RegulatoryTradeIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1905)
-		else:
-			quickfix.StringField.__init__(self, 1905, data)
-
-class RegulatoryTradeIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1906)
-		else:
-			quickfix.IntField.__init__(self, 1906, data)
-
-class NoRegulatoryTradeIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1907)
-		else:
-			quickfix.IntField.__init__(self, 1907, data)
-
-class NoAllocRegulatoryTradeIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1908)
-		else:
-			quickfix.IntField.__init__(self, 1908, data)
-
-class AllocRegulatoryTradeID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1909)
-		else:
-			quickfix.StringField.__init__(self, 1909, data)
-
-class AllocRegulatoryTradeIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1910)
-		else:
-			quickfix.StringField.__init__(self, 1910, data)
-
-class AllocRegulatoryTradeIDEvent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1911)
-		else:
-			quickfix.IntField.__init__(self, 1911, data)
-
-class AllocRegulatoryTradeIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1912)
-		else:
-			quickfix.IntField.__init__(self, 1912, data)
 
 class ClearingIntention(quickfix.IntField):
 	def __init__(self, data = None):
@@ -14105,19 +14196,19 @@ class UnderlyingReferenceEntityType(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 2000, data)
 
-class UnderlyingProtectionTermXIDRef(quickfix.StringField):
+class StrikeIndexSpread(quickfix.DoubleField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 41314)
+			quickfix.DoubleField.__init__(self, 2001)
 		else:
-			quickfix.StringField.__init__(self, 41314, data)
+			quickfix.DoubleField.__init__(self, 2001, data)
 
-class UnderlyingSettlTermXIDRef(quickfix.StringField):
+class ValuationSource(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 41315)
+			quickfix.StringField.__init__(self, 2002)
 		else:
-			quickfix.StringField.__init__(self, 41315, data)
+			quickfix.StringField.__init__(self, 2002, data)
 
 class UnderlyingIndexSeries(quickfix.IntField):
 	def __init__(self, data = None):
@@ -14686,6 +14777,7132 @@ class UnderlyingSecondaryAssetType(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 2083, data)
 
+class PreviousClearingBusinessDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2084)
+		else:
+			quickfix.StringField.__init__(self, 2084, data)
+
+class ValuationDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2085)
+		else:
+			quickfix.StringField.__init__(self, 2085, data)
+
+class ValuationTime(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2086)
+		else:
+			quickfix.StringField.__init__(self, 2086, data)
+
+class ValuationBusinessCenter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2087)
+		else:
+			quickfix.StringField.__init__(self, 2087, data)
+
+class MarginAmtFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2088)
+		else:
+			quickfix.DoubleField.__init__(self, 2088, data)
+
+class MarginAmtFXRateCalc(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2089)
+		else:
+			quickfix.CharField.__init__(self, 2089, data)
+
+class CollateralFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2090)
+		else:
+			quickfix.DoubleField.__init__(self, 2090, data)
+
+class CollateralFXRateCalc(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2091)
+		else:
+			quickfix.CharField.__init__(self, 2091, data)
+
+class CollateralAmountMarketSegmentID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2092)
+		else:
+			quickfix.StringField.__init__(self, 2092, data)
+
+class CollateralAmountMarketID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2093)
+		else:
+			quickfix.StringField.__init__(self, 2093, data)
+
+class PayCollectFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2094)
+		else:
+			quickfix.DoubleField.__init__(self, 2094, data)
+
+class PayCollectFXRateCalc(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2095)
+		else:
+			quickfix.CharField.__init__(self, 2095, data)
+
+class PosAmtStreamDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2096)
+		else:
+			quickfix.StringField.__init__(self, 2096, data)
+
+class PositionFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2097)
+		else:
+			quickfix.DoubleField.__init__(self, 2097, data)
+
+class PositionFXRateCalc(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2098)
+		else:
+			quickfix.CharField.__init__(self, 2098, data)
+
+class PosAmtMarketSegmentID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2099)
+		else:
+			quickfix.StringField.__init__(self, 2099, data)
+
+class PosAmtMarketID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2100)
+		else:
+			quickfix.StringField.__init__(self, 2100, data)
+
+class TerminatedIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2101)
+		else:
+			quickfix.BoolField.__init__(self, 2101, data)
+
+class ShortMarkingExemptIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2102)
+		else:
+			quickfix.BoolField.__init__(self, 2102, data)
+
+class RelatedRegulatoryTradeIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2103)
+		else:
+			quickfix.StringField.__init__(self, 2103, data)
+
+class NoAttachments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2104)
+		else:
+			quickfix.IntField.__init__(self, 2104, data)
+
+class AttachmentName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2105)
+		else:
+			quickfix.StringField.__init__(self, 2105, data)
+
+class AttachmentMediaType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2106)
+		else:
+			quickfix.StringField.__init__(self, 2106, data)
+
+class AttachmentClassification(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2107)
+		else:
+			quickfix.StringField.__init__(self, 2107, data)
+
+class AttachmentExternalURL(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2108)
+		else:
+			quickfix.StringField.__init__(self, 2108, data)
+
+class AttachmentEncodingType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2109)
+		else:
+			quickfix.IntField.__init__(self, 2109, data)
+
+class UnencodedAttachmentLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2110)
+		else:
+			quickfix.IntField.__init__(self, 2110, data)
+
+class EncodedAttachmentLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2111)
+		else:
+			quickfix.IntField.__init__(self, 2111, data)
+
+class EncodedAttachment(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2112)
+		else:
+			quickfix.StringField.__init__(self, 2112, data)
+
+class NoAttachmentKeywords(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2113)
+		else:
+			quickfix.IntField.__init__(self, 2113, data)
+
+class AttachmentKeyword(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2114)
+		else:
+			quickfix.StringField.__init__(self, 2114, data)
+
+class NegotiationMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2115)
+		else:
+			quickfix.IntField.__init__(self, 2115, data)
+
+class NextAuctionTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2116)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2116, data)
+
+class ComplexOptPayoutPaySide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2117)
+		else:
+			quickfix.IntField.__init__(self, 2117, data)
+
+class ComplexOptPayoutReceiveSide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2118)
+		else:
+			quickfix.IntField.__init__(self, 2118, data)
+
+class ComplexOptPayoutUnderlier(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2119)
+		else:
+			quickfix.StringField.__init__(self, 2119, data)
+
+class ComplexOptPayoutPercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2120)
+		else:
+			quickfix.DoubleField.__init__(self, 2120, data)
+
+class ComplexOptPayoutTime(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2121)
+		else:
+			quickfix.IntField.__init__(self, 2121, data)
+
+class ComplexOptPayoutCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2122)
+		else:
+			quickfix.StringField.__init__(self, 2122, data)
+
+class ComplexEventPricePercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2123)
+		else:
+			quickfix.DoubleField.__init__(self, 2123, data)
+
+class ComplexEventCurrencyOne(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2124)
+		else:
+			quickfix.StringField.__init__(self, 2124, data)
+
+class ComplexEventCurrencyTwo(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2125)
+		else:
+			quickfix.StringField.__init__(self, 2125, data)
+
+class ComplexEventQuoteBasis(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2126)
+		else:
+			quickfix.IntField.__init__(self, 2126, data)
+
+class ComplexEventFixedFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2127)
+		else:
+			quickfix.DoubleField.__init__(self, 2127, data)
+
+class ComplexEventDeterminationMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2128)
+		else:
+			quickfix.StringField.__init__(self, 2128, data)
+
+class ComplexEventCalculationAgent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2129)
+		else:
+			quickfix.IntField.__init__(self, 2129, data)
+
+class ComplexEventStrikePrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2130)
+		else:
+			quickfix.DoubleField.__init__(self, 2130, data)
+
+class ComplexEventStrikeFactor(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2131)
+		else:
+			quickfix.DoubleField.__init__(self, 2131, data)
+
+class ComplexEventStrikeNumberOfOptions(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2132)
+		else:
+			quickfix.IntField.__init__(self, 2132, data)
+
+class ComplexEventCreditEventsXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2133)
+		else:
+			quickfix.StringField.__init__(self, 2133, data)
+
+class ComplexEventCreditEventNotifyingParty(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2134)
+		else:
+			quickfix.IntField.__init__(self, 2134, data)
+
+class ComplexEventCreditEventBusinessCenter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2135)
+		else:
+			quickfix.StringField.__init__(self, 2135, data)
+
+class ComplexEventCreditEventStandardSources(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2136)
+		else:
+			quickfix.BoolField.__init__(self, 2136, data)
+
+class ComplexEventCreditEventMinimumSources(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2137)
+		else:
+			quickfix.IntField.__init__(self, 2137, data)
+
+class ComplexEventXID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2138)
+		else:
+			quickfix.StringField.__init__(self, 2138, data)
+
+class ComplexEventXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2139)
+		else:
+			quickfix.StringField.__init__(self, 2139, data)
+
+class ValuationReferenceModel(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2140)
+		else:
+			quickfix.StringField.__init__(self, 2140, data)
+
+class StrategyType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2141)
+		else:
+			quickfix.StringField.__init__(self, 2141, data)
+
+class CommonPricingIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2142)
+		else:
+			quickfix.BoolField.__init__(self, 2142, data)
+
+class SettlDisruptionProvision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2143)
+		else:
+			quickfix.IntField.__init__(self, 2143, data)
+
+class InstrumentRoundingDirection(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2144)
+		else:
+			quickfix.CharField.__init__(self, 2144, data)
+
+class InstrumentRoundingPrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2145)
+		else:
+			quickfix.IntField.__init__(self, 2145, data)
+
+class LegSettleOnOpenFlag(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2146)
+		else:
+			quickfix.StringField.__init__(self, 2146, data)
+
+class LegInstrmtAssignmentMethod(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2147)
+		else:
+			quickfix.CharField.__init__(self, 2147, data)
+
+class LegSecurityStatus(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2148)
+		else:
+			quickfix.StringField.__init__(self, 2148, data)
+
+class LegRestructuringType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2149)
+		else:
+			quickfix.StringField.__init__(self, 2149, data)
+
+class LegSeniority(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2150)
+		else:
+			quickfix.StringField.__init__(self, 2150, data)
+
+class LegNotionalPercentageOutstanding(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2151)
+		else:
+			quickfix.DoubleField.__init__(self, 2151, data)
+
+class LegOriginalNotionalPercentageOutstanding(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2152)
+		else:
+			quickfix.DoubleField.__init__(self, 2152, data)
+
+class LegAttachmentPoint(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2153)
+		else:
+			quickfix.DoubleField.__init__(self, 2153, data)
+
+class LegDetachmentPoint(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2154)
+		else:
+			quickfix.DoubleField.__init__(self, 2154, data)
+
+class LegObligationType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2155)
+		else:
+			quickfix.StringField.__init__(self, 2155, data)
+
+class LegSwapSubClass(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2156)
+		else:
+			quickfix.StringField.__init__(self, 2156, data)
+
+class LegNthToDefault(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2157)
+		else:
+			quickfix.IntField.__init__(self, 2157, data)
+
+class LegMthToDefault(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2158)
+		else:
+			quickfix.IntField.__init__(self, 2158, data)
+
+class LegSettledEntityMatrixSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2159)
+		else:
+			quickfix.StringField.__init__(self, 2159, data)
+
+class LegSettledEntityMatrixPublicationDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2160)
+		else:
+			quickfix.StringField.__init__(self, 2160, data)
+
+class LegCouponType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2161)
+		else:
+			quickfix.IntField.__init__(self, 2161, data)
+
+class LegTotalIssuedAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2162)
+		else:
+			quickfix.DoubleField.__init__(self, 2162, data)
+
+class LegCouponFrequencyPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2163)
+		else:
+			quickfix.IntField.__init__(self, 2163, data)
+
+class LegCouponFrequencyUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2164)
+		else:
+			quickfix.StringField.__init__(self, 2164, data)
+
+class LegCouponDayCount(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2165)
+		else:
+			quickfix.IntField.__init__(self, 2165, data)
+
+class LegConvertibleBondEquityID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2166)
+		else:
+			quickfix.StringField.__init__(self, 2166, data)
+
+class LegConvertibleBondEquityIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2167)
+		else:
+			quickfix.StringField.__init__(self, 2167, data)
+
+class LegContractPriceRefMonth(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2168)
+		else:
+			quickfix.StringField.__init__(self, 2168, data)
+
+class LegLienSeniority(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2169)
+		else:
+			quickfix.IntField.__init__(self, 2169, data)
+
+class LegLoanFacility(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2170)
+		else:
+			quickfix.IntField.__init__(self, 2170, data)
+
+class LegReferenceEntityType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2171)
+		else:
+			quickfix.IntField.__init__(self, 2171, data)
+
+class LegIndexSeries(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2172)
+		else:
+			quickfix.IntField.__init__(self, 2172, data)
+
+class LegIndexAnnexVersion(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2173)
+		else:
+			quickfix.IntField.__init__(self, 2173, data)
+
+class LegIndexAnnexDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2174)
+		else:
+			quickfix.StringField.__init__(self, 2174, data)
+
+class LegIndexAnnexSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2175)
+		else:
+			quickfix.StringField.__init__(self, 2175, data)
+
+class LegSettlRateIndex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2176)
+		else:
+			quickfix.StringField.__init__(self, 2176, data)
+
+class LegSettlRateIndexLocation(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2177)
+		else:
+			quickfix.StringField.__init__(self, 2177, data)
+
+class LegOptionExpirationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2178)
+		else:
+			quickfix.StringField.__init__(self, 2178, data)
+
+class EncodedLegOptionExpirationDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2179)
+		else:
+			quickfix.IntField.__init__(self, 2179, data)
+
+class EncodedLegOptionExpirationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2180)
+		else:
+			quickfix.StringField.__init__(self, 2180, data)
+
+class LegStrikeMultiplier(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2181)
+		else:
+			quickfix.DoubleField.__init__(self, 2181, data)
+
+class LegStrikeValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2182)
+		else:
+			quickfix.DoubleField.__init__(self, 2182, data)
+
+class LegStrikeUnitOfMeasure(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2183)
+		else:
+			quickfix.StringField.__init__(self, 2183, data)
+
+class LegStrikeIndex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2184)
+		else:
+			quickfix.StringField.__init__(self, 2184, data)
+
+class LegStrikeIndexSpread(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2185)
+		else:
+			quickfix.DoubleField.__init__(self, 2185, data)
+
+class LegStrikePriceDeterminationMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2186)
+		else:
+			quickfix.IntField.__init__(self, 2186, data)
+
+class LegStrikePriceBoundaryMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2187)
+		else:
+			quickfix.IntField.__init__(self, 2187, data)
+
+class LegStrikePriceBoundaryPrecision(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2188)
+		else:
+			quickfix.DoubleField.__init__(self, 2188, data)
+
+class LegUnderlyingPriceDeterminationMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2189)
+		else:
+			quickfix.IntField.__init__(self, 2189, data)
+
+class LegMinPriceIncrement(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2190)
+		else:
+			quickfix.DoubleField.__init__(self, 2190, data)
+
+class LegMinPriceIncrementAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2191)
+		else:
+			quickfix.DoubleField.__init__(self, 2191, data)
+
+class LegSettlMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2192)
+		else:
+			quickfix.StringField.__init__(self, 2192, data)
+
+class LegOptPayoutType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2193)
+		else:
+			quickfix.IntField.__init__(self, 2193, data)
+
+class LegOptPayoutAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2194)
+		else:
+			quickfix.DoubleField.__init__(self, 2194, data)
+
+class LegPriceQuoteMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2195)
+		else:
+			quickfix.StringField.__init__(self, 2195, data)
+
+class LegValuationMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2196)
+		else:
+			quickfix.StringField.__init__(self, 2196, data)
+
+class LegValuationSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2197)
+		else:
+			quickfix.StringField.__init__(self, 2197, data)
+
+class LegValuationReferenceModel(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2198)
+		else:
+			quickfix.StringField.__init__(self, 2198, data)
+
+class LegListMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2199)
+		else:
+			quickfix.IntField.__init__(self, 2199, data)
+
+class LegCapPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2200)
+		else:
+			quickfix.DoubleField.__init__(self, 2200, data)
+
+class LegFloorPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2201)
+		else:
+			quickfix.DoubleField.__init__(self, 2201, data)
+
+class LegFlexibleIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2202)
+		else:
+			quickfix.BoolField.__init__(self, 2202, data)
+
+class LegFlexProductEligibilityIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2203)
+		else:
+			quickfix.BoolField.__init__(self, 2203, data)
+
+class LegComplexEventStartTime(quickfix.UtcTimeOnlyField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeOnlyField.__init__(self, 2204)
+		else:
+			quickfix.UtcTimeOnlyField.__init__(self, 2204, data)
+
+class LegPositionLimit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2205)
+		else:
+			quickfix.IntField.__init__(self, 2205, data)
+
+class LegNTPositionLimit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2206)
+		else:
+			quickfix.IntField.__init__(self, 2206, data)
+
+class LegCPProgram(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2207)
+		else:
+			quickfix.IntField.__init__(self, 2207, data)
+
+class LegCPRegType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2208)
+		else:
+			quickfix.StringField.__init__(self, 2208, data)
+
+class LegShortSaleRestriction(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2209)
+		else:
+			quickfix.IntField.__init__(self, 2209, data)
+
+class AssetGroup(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2210)
+		else:
+			quickfix.IntField.__init__(self, 2210, data)
+
+class LegStrategyType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2211)
+		else:
+			quickfix.StringField.__init__(self, 2211, data)
+
+class LegCommonPricingIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2212)
+		else:
+			quickfix.BoolField.__init__(self, 2212, data)
+
+class LegSettlDisruptionProvision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2213)
+		else:
+			quickfix.IntField.__init__(self, 2213, data)
+
+class LegInstrumentRoundingDirection(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2214)
+		else:
+			quickfix.CharField.__init__(self, 2214, data)
+
+class LegInstrumentRoundingPrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2215)
+		else:
+			quickfix.IntField.__init__(self, 2215, data)
+
+class MiscFeeRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2216)
+		else:
+			quickfix.DoubleField.__init__(self, 2216, data)
+
+class MiscFeeAmountDue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2217)
+		else:
+			quickfix.DoubleField.__init__(self, 2217, data)
+
+class NoLegComplexEvents(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2218)
+		else:
+			quickfix.IntField.__init__(self, 2218, data)
+
+class LegComplexEventType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2219)
+		else:
+			quickfix.IntField.__init__(self, 2219, data)
+
+class LegComplexOptPayoutPaySide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2220)
+		else:
+			quickfix.IntField.__init__(self, 2220, data)
+
+class LegComplexOptPayoutReceiveSide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2221)
+		else:
+			quickfix.IntField.__init__(self, 2221, data)
+
+class LegComplexOptPayoutUnderlier(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2222)
+		else:
+			quickfix.StringField.__init__(self, 2222, data)
+
+class LegComplexOptPayoutAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2223)
+		else:
+			quickfix.DoubleField.__init__(self, 2223, data)
+
+class LegComplexOptPayoutPercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2224)
+		else:
+			quickfix.DoubleField.__init__(self, 2224, data)
+
+class LegComplexOptPayoutTime(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2225)
+		else:
+			quickfix.IntField.__init__(self, 2225, data)
+
+class LegComplexOptPayoutCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2226)
+		else:
+			quickfix.StringField.__init__(self, 2226, data)
+
+class LegComplexEventPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2227)
+		else:
+			quickfix.DoubleField.__init__(self, 2227, data)
+
+class LegComplexEventPricePercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2228)
+		else:
+			quickfix.DoubleField.__init__(self, 2228, data)
+
+class LegComplexEventPriceBoundaryMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2229)
+		else:
+			quickfix.IntField.__init__(self, 2229, data)
+
+class LegComplexEventPriceBoundaryPrecision(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2230)
+		else:
+			quickfix.DoubleField.__init__(self, 2230, data)
+
+class LegComplexEventPriceTimeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2231)
+		else:
+			quickfix.IntField.__init__(self, 2231, data)
+
+class LegComplexEventCondition(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2232)
+		else:
+			quickfix.IntField.__init__(self, 2232, data)
+
+class LegComplexEventCurrencyOne(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2233)
+		else:
+			quickfix.StringField.__init__(self, 2233, data)
+
+class LegComplexEventCurrencyTwo(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2234)
+		else:
+			quickfix.StringField.__init__(self, 2234, data)
+
+class LegComplexEventQuoteBasis(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2235)
+		else:
+			quickfix.IntField.__init__(self, 2235, data)
+
+class LegComplexEventFixedFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2236)
+		else:
+			quickfix.DoubleField.__init__(self, 2236, data)
+
+class LegComplexEventDeterminationMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2237)
+		else:
+			quickfix.StringField.__init__(self, 2237, data)
+
+class LegComplexEventCalculationAgent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2238)
+		else:
+			quickfix.IntField.__init__(self, 2238, data)
+
+class LegComplexEventStrikePrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2239)
+		else:
+			quickfix.DoubleField.__init__(self, 2239, data)
+
+class LegComplexEventStrikeFactor(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2240)
+		else:
+			quickfix.DoubleField.__init__(self, 2240, data)
+
+class LegComplexEventStrikeNumberOfOptions(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2241)
+		else:
+			quickfix.IntField.__init__(self, 2241, data)
+
+class LegComplexEventCreditEventsXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2242)
+		else:
+			quickfix.StringField.__init__(self, 2242, data)
+
+class LegComplexEventCreditEventNotifyingParty(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2243)
+		else:
+			quickfix.IntField.__init__(self, 2243, data)
+
+class LegComplexEventCreditEventBusinessCenter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2244)
+		else:
+			quickfix.StringField.__init__(self, 2244, data)
+
+class LegComplexEventCreditEventStandardSources(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2245)
+		else:
+			quickfix.BoolField.__init__(self, 2245, data)
+
+class LegComplexEventCreditEventMinimumSources(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2246)
+		else:
+			quickfix.IntField.__init__(self, 2246, data)
+
+class LegComplexEventEndTime(quickfix.UtcTimeOnlyField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeOnlyField.__init__(self, 2247)
+		else:
+			quickfix.UtcTimeOnlyField.__init__(self, 2247, data)
+
+class LegComplexEventXID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2248)
+		else:
+			quickfix.StringField.__init__(self, 2248, data)
+
+class LegComplexEventXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2249)
+		else:
+			quickfix.StringField.__init__(self, 2249, data)
+
+class NoLegComplexEventDates(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2250)
+		else:
+			quickfix.IntField.__init__(self, 2250, data)
+
+class LegComplexEventStartDate(quickfix.UtcDateField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcDateField.__init__(self, 2251)
+		else:
+			quickfix.UtcDateField.__init__(self, 2251, data)
+
+class LegComplexEventEndDate(quickfix.UtcDateField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcDateField.__init__(self, 2252)
+		else:
+			quickfix.UtcDateField.__init__(self, 2252, data)
+
+class NoLegComplexEventTimes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2253)
+		else:
+			quickfix.IntField.__init__(self, 2253, data)
+
+class NoLegInstrumentParties(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2254)
+		else:
+			quickfix.IntField.__init__(self, 2254, data)
+
+class LegInstrumentPartyID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2255)
+		else:
+			quickfix.StringField.__init__(self, 2255, data)
+
+class LegInstrumentPartyIDSource(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2256)
+		else:
+			quickfix.CharField.__init__(self, 2256, data)
+
+class LegInstrumentPartyRole(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2257)
+		else:
+			quickfix.IntField.__init__(self, 2257, data)
+
+class NoLegInstrumentPartySubIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2258)
+		else:
+			quickfix.IntField.__init__(self, 2258, data)
+
+class LegInstrumentPartySubID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2259)
+		else:
+			quickfix.StringField.__init__(self, 2259, data)
+
+class LegInstrumentPartySubIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2260)
+		else:
+			quickfix.IntField.__init__(self, 2260, data)
+
+class UnderlyingComplexOptPayoutPaySide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2261)
+		else:
+			quickfix.IntField.__init__(self, 2261, data)
+
+class UnderlyingComplexOptPayoutReceiveSide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2262)
+		else:
+			quickfix.IntField.__init__(self, 2262, data)
+
+class UnderlyingComplexOptPayoutUnderlier(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2263)
+		else:
+			quickfix.StringField.__init__(self, 2263, data)
+
+class UnderlyingComplexOptPayoutPercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2264)
+		else:
+			quickfix.DoubleField.__init__(self, 2264, data)
+
+class UnderlyingComplexOptPayoutTime(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2265)
+		else:
+			quickfix.IntField.__init__(self, 2265, data)
+
+class UnderlyingComplexOptPayoutCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2266)
+		else:
+			quickfix.StringField.__init__(self, 2266, data)
+
+class UnderlyingComplexEventPricePercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2267)
+		else:
+			quickfix.DoubleField.__init__(self, 2267, data)
+
+class UnderlyingComplexEventCurrencyOne(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2268)
+		else:
+			quickfix.StringField.__init__(self, 2268, data)
+
+class UnderlyingComplexEventCurrencyTwo(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2269)
+		else:
+			quickfix.StringField.__init__(self, 2269, data)
+
+class UnderlyingComplexEventQuoteBasis(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2270)
+		else:
+			quickfix.IntField.__init__(self, 2270, data)
+
+class UnderlyingComplexEventFixedFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2271)
+		else:
+			quickfix.DoubleField.__init__(self, 2271, data)
+
+class UnderlyingComplexEventDeterminationMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2272)
+		else:
+			quickfix.StringField.__init__(self, 2272, data)
+
+class UnderlyingComplexEventCalculationAgent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2273)
+		else:
+			quickfix.IntField.__init__(self, 2273, data)
+
+class UnderlyingComplexEventStrikePrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2274)
+		else:
+			quickfix.DoubleField.__init__(self, 2274, data)
+
+class UnderlyingComplexEventStrikeFactor(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2275)
+		else:
+			quickfix.DoubleField.__init__(self, 2275, data)
+
+class UnderlyingComplexEventStrikeNumberOfOptions(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2276)
+		else:
+			quickfix.IntField.__init__(self, 2276, data)
+
+class UnderlyingComplexEventCreditEventsXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2277)
+		else:
+			quickfix.StringField.__init__(self, 2277, data)
+
+class UnderlyingComplexEventCreditEventNotifyingParty(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2278)
+		else:
+			quickfix.IntField.__init__(self, 2278, data)
+
+class UnderlyingComplexEventCreditEventBusinessCenter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2279)
+		else:
+			quickfix.StringField.__init__(self, 2279, data)
+
+class UnderlyingComplexEventCreditEventStandardSources(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2280)
+		else:
+			quickfix.BoolField.__init__(self, 2280, data)
+
+class UnderlyingComplexEventCreditEventMinimumSources(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2281)
+		else:
+			quickfix.IntField.__init__(self, 2281, data)
+
+class UnderlyingComplexEventXID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2282)
+		else:
+			quickfix.StringField.__init__(self, 2282, data)
+
+class UnderlyingComplexEventXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2283)
+		else:
+			quickfix.StringField.__init__(self, 2283, data)
+
+class UnderlyingSettlRateIndex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2284)
+		else:
+			quickfix.StringField.__init__(self, 2284, data)
+
+class UnderlyingSettlRateIndexLocation(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2285)
+		else:
+			quickfix.StringField.__init__(self, 2285, data)
+
+class UnderlyingOptionExpirationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2286)
+		else:
+			quickfix.StringField.__init__(self, 2286, data)
+
+class EncodedUnderlyingOptionExpirationDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2287)
+		else:
+			quickfix.IntField.__init__(self, 2287, data)
+
+class EncodedUnderlyingOptionExpirationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2288)
+		else:
+			quickfix.StringField.__init__(self, 2288, data)
+
+class UnderlyingSwapSubClass(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2289)
+		else:
+			quickfix.StringField.__init__(self, 2289, data)
+
+class UnderlyingStrikeUnitOfMeasure(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2290)
+		else:
+			quickfix.StringField.__init__(self, 2290, data)
+
+class UnderlyingStrikeIndex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2291)
+		else:
+			quickfix.StringField.__init__(self, 2291, data)
+
+class UnderlyingStrikeIndexSpread(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2292)
+		else:
+			quickfix.DoubleField.__init__(self, 2292, data)
+
+class UnderlyingValuationSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2293)
+		else:
+			quickfix.StringField.__init__(self, 2293, data)
+
+class UnderlyingValuationReferenceModel(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2294)
+		else:
+			quickfix.StringField.__init__(self, 2294, data)
+
+class UnderlyingStrategyType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2295)
+		else:
+			quickfix.StringField.__init__(self, 2295, data)
+
+class UnderlyingCommonPricingIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2296)
+		else:
+			quickfix.BoolField.__init__(self, 2296, data)
+
+class UnderlyingSettlDisruptionProvision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2297)
+		else:
+			quickfix.IntField.__init__(self, 2297, data)
+
+class UnderlyingInstrumentRoundingDirection(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2298)
+		else:
+			quickfix.CharField.__init__(self, 2298, data)
+
+class UnderlyingInstrumentRoundingPrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2299)
+		else:
+			quickfix.IntField.__init__(self, 2299, data)
+
+class AllocGrossTradeAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2300)
+		else:
+			quickfix.DoubleField.__init__(self, 2300, data)
+
+class LastQtyChanged(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2301)
+		else:
+			quickfix.DoubleField.__init__(self, 2301, data)
+
+class TradeVersion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2302)
+		else:
+			quickfix.StringField.__init__(self, 2302, data)
+
+class HistoricalReportIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2303)
+		else:
+			quickfix.BoolField.__init__(self, 2303, data)
+
+class NoAssetAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2304)
+		else:
+			quickfix.IntField.__init__(self, 2304, data)
+
+class AssetAttributeType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2305)
+		else:
+			quickfix.StringField.__init__(self, 2305, data)
+
+class AssetAttributeValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2306)
+		else:
+			quickfix.StringField.__init__(self, 2306, data)
+
+class AssetAttributeLimit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2307)
+		else:
+			quickfix.StringField.__init__(self, 2307, data)
+
+class NoLegAssetAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2308)
+		else:
+			quickfix.IntField.__init__(self, 2308, data)
+
+class LegAssetAttributeType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2309)
+		else:
+			quickfix.StringField.__init__(self, 2309, data)
+
+class LegAssetAttributeValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2310)
+		else:
+			quickfix.StringField.__init__(self, 2310, data)
+
+class LegAssetAttributeLimit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2311)
+		else:
+			quickfix.StringField.__init__(self, 2311, data)
+
+class NoUnderlyingAssetAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2312)
+		else:
+			quickfix.IntField.__init__(self, 2312, data)
+
+class UnderlyingAssetAttributeType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2313)
+		else:
+			quickfix.StringField.__init__(self, 2313, data)
+
+class UnderlyingAssetAttributeValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2314)
+		else:
+			quickfix.StringField.__init__(self, 2314, data)
+
+class UnderlyingAssetAttributeLimit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2315)
+		else:
+			quickfix.StringField.__init__(self, 2315, data)
+
+class RiskLimitReportStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2316)
+		else:
+			quickfix.IntField.__init__(self, 2316, data)
+
+class RiskLimitReportRejectReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2317)
+		else:
+			quickfix.IntField.__init__(self, 2317, data)
+
+class RiskLimitCheckRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2318)
+		else:
+			quickfix.StringField.__init__(self, 2318, data)
+
+class RiskLimitCheckID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2319)
+		else:
+			quickfix.StringField.__init__(self, 2319, data)
+
+class RiskLimitCheckTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2320)
+		else:
+			quickfix.IntField.__init__(self, 2320, data)
+
+class RiskLimitCheckType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2321)
+		else:
+			quickfix.IntField.__init__(self, 2321, data)
+
+class RiskLimitCheckRequestRefID(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2322)
+		else:
+			quickfix.IntField.__init__(self, 2322, data)
+
+class RiskLimitCheckRequestType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2323)
+		else:
+			quickfix.IntField.__init__(self, 2323, data)
+
+class RiskLimitCheckAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2324)
+		else:
+			quickfix.DoubleField.__init__(self, 2324, data)
+
+class RiskLimitCheckRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2325)
+		else:
+			quickfix.IntField.__init__(self, 2325, data)
+
+class RiskLimitCheckRequestResult(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2326)
+		else:
+			quickfix.IntField.__init__(self, 2326, data)
+
+class RiskLimitApprovedAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2327)
+		else:
+			quickfix.DoubleField.__init__(self, 2327, data)
+
+class PartyActionRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2328)
+		else:
+			quickfix.StringField.__init__(self, 2328, data)
+
+class PartyActionType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2329)
+		else:
+			quickfix.IntField.__init__(self, 2329, data)
+
+class ApplTestMessageIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2330)
+		else:
+			quickfix.BoolField.__init__(self, 2330, data)
+
+class PartyActionReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2331)
+		else:
+			quickfix.StringField.__init__(self, 2331, data)
+
+class PartyActionResponse(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2332)
+		else:
+			quickfix.IntField.__init__(self, 2332, data)
+
+class PartyActionRejectReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2333)
+		else:
+			quickfix.IntField.__init__(self, 2333, data)
+
+class RefRiskLimitCheckID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2334)
+		else:
+			quickfix.StringField.__init__(self, 2334, data)
+
+class RefRiskLimitCheckIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2335)
+		else:
+			quickfix.IntField.__init__(self, 2335, data)
+
+class RiskLimitVelocityPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2336)
+		else:
+			quickfix.IntField.__init__(self, 2336, data)
+
+class RiskLimitVelocityUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2337)
+		else:
+			quickfix.StringField.__init__(self, 2337, data)
+
+class RequestingPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2338)
+		else:
+			quickfix.IntField.__init__(self, 2338, data)
+
+class RiskLimitCheckModelType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2339)
+		else:
+			quickfix.IntField.__init__(self, 2339, data)
+
+class EventMonthYear(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2340)
+		else:
+			quickfix.StringField.__init__(self, 2340, data)
+
+class LegEventMonthYear(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2341)
+		else:
+			quickfix.StringField.__init__(self, 2341, data)
+
+class UnderlyingEventMonthYear(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2342)
+		else:
+			quickfix.StringField.__init__(self, 2342, data)
+
+class RiskLimitCheckStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2343)
+		else:
+			quickfix.IntField.__init__(self, 2343, data)
+
+class SideRiskLimitCheckStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2344)
+		else:
+			quickfix.IntField.__init__(self, 2344, data)
+
+class NoEntitlementTypes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2345)
+		else:
+			quickfix.IntField.__init__(self, 2345, data)
+
+class LegMidPx(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2346)
+		else:
+			quickfix.DoubleField.__init__(self, 2346, data)
+
+class RegulatoryTransactionType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2347)
+		else:
+			quickfix.IntField.__init__(self, 2347, data)
+
+class LegAssetGroup(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2348)
+		else:
+			quickfix.IntField.__init__(self, 2348, data)
+
+class PricePrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2349)
+		else:
+			quickfix.IntField.__init__(self, 2349, data)
+
+class CollateralPortfolioID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2350)
+		else:
+			quickfix.StringField.__init__(self, 2350, data)
+
+class EncodedComplianceTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2351)
+		else:
+			quickfix.IntField.__init__(self, 2351, data)
+
+class EncodedComplianceText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2352)
+		else:
+			quickfix.StringField.__init__(self, 2352, data)
+
+class TradingUnitPeriodMultiplier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2353)
+		else:
+			quickfix.IntField.__init__(self, 2353, data)
+
+class LegTradingUnitPeriodMultiplier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2354)
+		else:
+			quickfix.IntField.__init__(self, 2354, data)
+
+class PartyRiskLimitStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2355)
+		else:
+			quickfix.IntField.__init__(self, 2355, data)
+
+class RemunerationIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2356)
+		else:
+			quickfix.IntField.__init__(self, 2356, data)
+
+class LegTotalTradeQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2357)
+		else:
+			quickfix.DoubleField.__init__(self, 2357, data)
+
+class LegLastMultipliedQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2358)
+		else:
+			quickfix.DoubleField.__init__(self, 2358, data)
+
+class LegTotalGrossTradeAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2359)
+		else:
+			quickfix.DoubleField.__init__(self, 2359, data)
+
+class LegTotalTradeMultipliedQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2360)
+		else:
+			quickfix.DoubleField.__init__(self, 2360, data)
+
+class CompressionGroupID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2361)
+		else:
+			quickfix.StringField.__init__(self, 2361, data)
+
+class SelfMatchPreventionID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2362)
+		else:
+			quickfix.StringField.__init__(self, 2362, data)
+
+class UnderlyingTradingUnitPeriodMultiplier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2363)
+		else:
+			quickfix.IntField.__init__(self, 2363, data)
+
+class PosReportAction(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2364)
+		else:
+			quickfix.IntField.__init__(self, 2364, data)
+
+class SettlForwardPoints(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2365)
+		else:
+			quickfix.DoubleField.__init__(self, 2365, data)
+
+class SettlPriceFxRateCalc(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2366)
+		else:
+			quickfix.CharField.__init__(self, 2366, data)
+
+class TotalTradeQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2367)
+		else:
+			quickfix.DoubleField.__init__(self, 2367, data)
+
+class LastMultipliedQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2368)
+		else:
+			quickfix.DoubleField.__init__(self, 2368, data)
+
+class TotalGrossTradeAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2369)
+		else:
+			quickfix.DoubleField.__init__(self, 2369, data)
+
+class TotalTradeMultipliedQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2370)
+		else:
+			quickfix.DoubleField.__init__(self, 2370, data)
+
+class EncodedTradeContinuationText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2371)
+		else:
+			quickfix.StringField.__init__(self, 2371, data)
+
+class EncodedTradeContinuationTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2372)
+		else:
+			quickfix.IntField.__init__(self, 2372, data)
+
+class IntraFirmTradeIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2373)
+		else:
+			quickfix.BoolField.__init__(self, 2373, data)
+
+class TradeContinuationText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2374)
+		else:
+			quickfix.StringField.__init__(self, 2374, data)
+
+class TaxonomyType(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2375)
+		else:
+			quickfix.CharField.__init__(self, 2375, data)
+
+class PartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2376)
+		else:
+			quickfix.IntField.__init__(self, 2376, data)
+
+class DerivativeInstrumentPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2377)
+		else:
+			quickfix.IntField.__init__(self, 2377, data)
+
+class InstrumentPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2378)
+		else:
+			quickfix.IntField.__init__(self, 2378, data)
+
+class LegInstrumentPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2379)
+		else:
+			quickfix.IntField.__init__(self, 2379, data)
+
+class LegProvisionPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2380)
+		else:
+			quickfix.IntField.__init__(self, 2380, data)
+
+class Nested2PartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2381)
+		else:
+			quickfix.IntField.__init__(self, 2381, data)
+
+class Nested3PartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2382)
+		else:
+			quickfix.IntField.__init__(self, 2382, data)
+
+class Nested4PartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2383)
+		else:
+			quickfix.IntField.__init__(self, 2383, data)
+
+class NestedPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2384)
+		else:
+			quickfix.IntField.__init__(self, 2384, data)
+
+class ProvisionPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2385)
+		else:
+			quickfix.IntField.__init__(self, 2385, data)
+
+class RequestedPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2386)
+		else:
+			quickfix.IntField.__init__(self, 2386, data)
+
+class TradeContingency(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2387)
+		else:
+			quickfix.IntField.__init__(self, 2387, data)
+
+class RootPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2388)
+		else:
+			quickfix.IntField.__init__(self, 2388, data)
+
+class SettlPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2389)
+		else:
+			quickfix.IntField.__init__(self, 2389, data)
+
+class TradeConfirmationReferenceID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2390)
+		else:
+			quickfix.StringField.__init__(self, 2390, data)
+
+class UnderlyingInstrumentPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2391)
+		else:
+			quickfix.IntField.__init__(self, 2391, data)
+
+class AllocRefRiskLimitCheckID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2392)
+		else:
+			quickfix.StringField.__init__(self, 2392, data)
+
+class AllocRefRiskLimitCheckIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2393)
+		else:
+			quickfix.IntField.__init__(self, 2393, data)
+
+class LimitUtilizationAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2394)
+		else:
+			quickfix.DoubleField.__init__(self, 2394, data)
+
+class LimitAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2395)
+		else:
+			quickfix.DoubleField.__init__(self, 2395, data)
+
+class LimitRole(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2396)
+		else:
+			quickfix.IntField.__init__(self, 2396, data)
+
+class RegulatoryTradeIDScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2397)
+		else:
+			quickfix.IntField.__init__(self, 2397, data)
+
+class SideRegulatoryTradeIDScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2398)
+		else:
+			quickfix.IntField.__init__(self, 2398, data)
+
+class AllocRegulatoryTradeIDScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2399)
+		else:
+			quickfix.IntField.__init__(self, 2399, data)
+
+class EffectiveBusinessDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2400)
+		else:
+			quickfix.StringField.__init__(self, 2400, data)
+
+class ListManualOrderIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2401)
+		else:
+			quickfix.BoolField.__init__(self, 2401, data)
+
+class EntitlementSubType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2402)
+		else:
+			quickfix.IntField.__init__(self, 2402, data)
+
+class QuoteModelType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2403)
+		else:
+			quickfix.IntField.__init__(self, 2403, data)
+
+class ComplianceText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2404)
+		else:
+			quickfix.StringField.__init__(self, 2404, data)
+
+class ExecMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2405)
+		else:
+			quickfix.IntField.__init__(self, 2405, data)
+
+class AllocRegulatoryLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2406)
+		else:
+			quickfix.StringField.__init__(self, 2406, data)
+
+class ComplexEventSpotRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2407)
+		else:
+			quickfix.DoubleField.__init__(self, 2407, data)
+
+class ComplexEventForwardPoints(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2408)
+		else:
+			quickfix.DoubleField.__init__(self, 2408, data)
+
+class LegComplexEventSpotRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2409)
+		else:
+			quickfix.DoubleField.__init__(self, 2409, data)
+
+class LegComplexEventForwardPoints(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2410)
+		else:
+			quickfix.DoubleField.__init__(self, 2410, data)
+
+class RegulatoryLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2411)
+		else:
+			quickfix.StringField.__init__(self, 2411, data)
+
+class RateSourceReferencePageHeading(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2412)
+		else:
+			quickfix.StringField.__init__(self, 2412, data)
+
+class RelatedToSecurityID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2413)
+		else:
+			quickfix.StringField.__init__(self, 2413, data)
+
+class RelatedToSecurityIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2414)
+		else:
+			quickfix.StringField.__init__(self, 2414, data)
+
+class RelatedToStreamXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2415)
+		else:
+			quickfix.StringField.__init__(self, 2415, data)
+
+class SideRegulatoryLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2416)
+		else:
+			quickfix.StringField.__init__(self, 2416, data)
+
+class RelatedToDividendPeriodXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2417)
+		else:
+			quickfix.StringField.__init__(self, 2417, data)
+
+class FirmTradeEventID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2418)
+		else:
+			quickfix.StringField.__init__(self, 2418, data)
+
+class UnderlyingComplexEventSpotRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2419)
+		else:
+			quickfix.DoubleField.__init__(self, 2419, data)
+
+class UnderlyingComplexEventForwardPoints(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2420)
+		else:
+			quickfix.DoubleField.__init__(self, 2420, data)
+
+class FillRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2421)
+		else:
+			quickfix.StringField.__init__(self, 2421, data)
+
+class OrderRequestID(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2422)
+		else:
+			quickfix.IntField.__init__(self, 2422, data)
+
+class MassOrderRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2423)
+		else:
+			quickfix.StringField.__init__(self, 2423, data)
+
+class MassOrderReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2424)
+		else:
+			quickfix.StringField.__init__(self, 2424, data)
+
+class MassOrderRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2425)
+		else:
+			quickfix.IntField.__init__(self, 2425, data)
+
+class MassOrderRequestResult(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2426)
+		else:
+			quickfix.IntField.__init__(self, 2426, data)
+
+class OrderResponseLevel(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2427)
+		else:
+			quickfix.IntField.__init__(self, 2427, data)
+
+class NoOrderEntries(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2428)
+		else:
+			quickfix.IntField.__init__(self, 2428, data)
+
+class OrderEntryAction(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2429)
+		else:
+			quickfix.CharField.__init__(self, 2429, data)
+
+class OrderEntryID(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2430)
+		else:
+			quickfix.IntField.__init__(self, 2430, data)
+
+class ExecTypeReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2431)
+		else:
+			quickfix.IntField.__init__(self, 2431, data)
+
+class TotNoOrderEntries(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2432)
+		else:
+			quickfix.IntField.__init__(self, 2432, data)
+
+class NoTargetPartySubIDs(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2433)
+		else:
+			quickfix.IntField.__init__(self, 2433, data)
+
+class TargetPartySubID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2434)
+		else:
+			quickfix.StringField.__init__(self, 2434, data)
+
+class TargetPartySubIDType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2435)
+		else:
+			quickfix.IntField.__init__(self, 2435, data)
+
+class TransferInstructionID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2436)
+		else:
+			quickfix.StringField.__init__(self, 2436, data)
+
+class TransferID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2437)
+		else:
+			quickfix.StringField.__init__(self, 2437, data)
+
+class TransferReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2438)
+		else:
+			quickfix.StringField.__init__(self, 2438, data)
+
+class TransferTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2439)
+		else:
+			quickfix.IntField.__init__(self, 2439, data)
+
+class TransferType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2440)
+		else:
+			quickfix.IntField.__init__(self, 2440, data)
+
+class TransferScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2441)
+		else:
+			quickfix.IntField.__init__(self, 2441, data)
+
+class TransferStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2442)
+		else:
+			quickfix.IntField.__init__(self, 2442, data)
+
+class TransferRejectReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2443)
+		else:
+			quickfix.IntField.__init__(self, 2443, data)
+
+class TransferReportType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2444)
+		else:
+			quickfix.IntField.__init__(self, 2444, data)
+
+class AggressorTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2445)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2445, data)
+
+class AggressorSide(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2446)
+		else:
+			quickfix.CharField.__init__(self, 2446, data)
+
+class FastMarketIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2447)
+		else:
+			quickfix.BoolField.__init__(self, 2447, data)
+
+class LinkageHandlingIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2448)
+		else:
+			quickfix.BoolField.__init__(self, 2448, data)
+
+class NumberOfBuyOrders(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2449)
+		else:
+			quickfix.IntField.__init__(self, 2449, data)
+
+class NumberOfSellOrders(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2450)
+		else:
+			quickfix.IntField.__init__(self, 2450, data)
+
+class SettlPriceDeterminationMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2451)
+		else:
+			quickfix.IntField.__init__(self, 2451, data)
+
+class MDStatisticReqID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2452)
+		else:
+			quickfix.StringField.__init__(self, 2452, data)
+
+class MDStatisticRptID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2453)
+		else:
+			quickfix.StringField.__init__(self, 2453, data)
+
+class MDStatisticName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2454)
+		else:
+			quickfix.StringField.__init__(self, 2454, data)
+
+class MDStatisticDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2455)
+		else:
+			quickfix.StringField.__init__(self, 2455, data)
+
+class MDStatisticType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2456)
+		else:
+			quickfix.IntField.__init__(self, 2456, data)
+
+class MDStatisticScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2457)
+		else:
+			quickfix.IntField.__init__(self, 2457, data)
+
+class MDStatisticSubScope(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2458)
+		else:
+			quickfix.IntField.__init__(self, 2458, data)
+
+class MDStatisticScopeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2459)
+		else:
+			quickfix.IntField.__init__(self, 2459, data)
+
+class MDStatisticFrequencyPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2460)
+		else:
+			quickfix.IntField.__init__(self, 2460, data)
+
+class MDStatisticFrequencyUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2461)
+		else:
+			quickfix.IntField.__init__(self, 2461, data)
+
+class MDStatisticDelayPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2462)
+		else:
+			quickfix.IntField.__init__(self, 2462, data)
+
+class MDStatisticDelayUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2463)
+		else:
+			quickfix.IntField.__init__(self, 2463, data)
+
+class MDStatisticIntervalType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2464)
+		else:
+			quickfix.IntField.__init__(self, 2464, data)
+
+class MDStatisticIntervalTypeUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2465)
+		else:
+			quickfix.StringField.__init__(self, 2465, data)
+
+class MDStatisticIntervalPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2466)
+		else:
+			quickfix.IntField.__init__(self, 2466, data)
+
+class MDStatisticIntervalUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2467)
+		else:
+			quickfix.IntField.__init__(self, 2467, data)
+
+class MDStatisticStartDate(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2468)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2468, data)
+
+class MDStatisticEndDate(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2469)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2469, data)
+
+class MDStatisticStartTime(quickfix.UtcTimeOnlyField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeOnlyField.__init__(self, 2470)
+		else:
+			quickfix.UtcTimeOnlyField.__init__(self, 2470, data)
+
+class MDStatisticEndTime(quickfix.UtcTimeOnlyField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeOnlyField.__init__(self, 2471)
+		else:
+			quickfix.UtcTimeOnlyField.__init__(self, 2471, data)
+
+class MDStatisticRatioType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2472)
+		else:
+			quickfix.IntField.__init__(self, 2472, data)
+
+class MDStatisticRequestResult(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2473)
+		else:
+			quickfix.IntField.__init__(self, 2473, data)
+
+class NoMDStatistics(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2474)
+		else:
+			quickfix.IntField.__init__(self, 2474, data)
+
+class MDStatisticID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2475)
+		else:
+			quickfix.StringField.__init__(self, 2475, data)
+
+class MDStatisticTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2476)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2476, data)
+
+class MDStatisticStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2477)
+		else:
+			quickfix.IntField.__init__(self, 2477, data)
+
+class MDStatisticValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2478)
+		else:
+			quickfix.DoubleField.__init__(self, 2478, data)
+
+class MDStatisticValueType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2479)
+		else:
+			quickfix.IntField.__init__(self, 2479, data)
+
+class MDStatisticValueUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2480)
+		else:
+			quickfix.IntField.__init__(self, 2480, data)
+
+class EncodedMDStatisticDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2481)
+		else:
+			quickfix.IntField.__init__(self, 2481, data)
+
+class EncodedMDStatisticDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2482)
+		else:
+			quickfix.StringField.__init__(self, 2482, data)
+
+class AllocRiskLimitCheckStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2483)
+		else:
+			quickfix.IntField.__init__(self, 2483, data)
+
+class FirmTransactionID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2484)
+		else:
+			quickfix.StringField.__init__(self, 2484, data)
+
+class TransactionID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2485)
+		else:
+			quickfix.StringField.__init__(self, 2485, data)
+
+class WireReference(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2486)
+		else:
+			quickfix.StringField.__init__(self, 2486, data)
+
+class CollRptRejectReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2487)
+		else:
+			quickfix.IntField.__init__(self, 2487, data)
+
+class CollRptStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2488)
+		else:
+			quickfix.IntField.__init__(self, 2488, data)
+
+class PackageID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2489)
+		else:
+			quickfix.StringField.__init__(self, 2489, data)
+
+class TradeNumber(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2490)
+		else:
+			quickfix.IntField.__init__(self, 2490, data)
+
+class UnderlyingAssetGroup(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2491)
+		else:
+			quickfix.IntField.__init__(self, 2491, data)
+
+class LegDifferentialPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2492)
+		else:
+			quickfix.DoubleField.__init__(self, 2492, data)
+
+class EncodedLegDocumentationText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2493)
+		else:
+			quickfix.StringField.__init__(self, 2493, data)
+
+class EncodedLegDocumentationTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2494)
+		else:
+			quickfix.IntField.__init__(self, 2494, data)
+
+class LegAgreementCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2495)
+		else:
+			quickfix.StringField.__init__(self, 2495, data)
+
+class LegAgreementDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2496)
+		else:
+			quickfix.StringField.__init__(self, 2496, data)
+
+class LegAgreementDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2497)
+		else:
+			quickfix.StringField.__init__(self, 2497, data)
+
+class LegAgreementID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2498)
+		else:
+			quickfix.StringField.__init__(self, 2498, data)
+
+class LegAgreementVersion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2499)
+		else:
+			quickfix.StringField.__init__(self, 2499, data)
+
+class LegBrokerConfirmationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2500)
+		else:
+			quickfix.StringField.__init__(self, 2500, data)
+
+class LegCreditSupportAgreementDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2501)
+		else:
+			quickfix.StringField.__init__(self, 2501, data)
+
+class LegCreditSupportAgreementDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2502)
+		else:
+			quickfix.StringField.__init__(self, 2502, data)
+
+class LegCreditSupportAgreementID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2503)
+		else:
+			quickfix.StringField.__init__(self, 2503, data)
+
+class LegDeliveryType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2504)
+		else:
+			quickfix.IntField.__init__(self, 2504, data)
+
+class LegDocumentationText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2505)
+		else:
+			quickfix.StringField.__init__(self, 2505, data)
+
+class LegEndDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2506)
+		else:
+			quickfix.StringField.__init__(self, 2506, data)
+
+class LegGoverningLaw(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2507)
+		else:
+			quickfix.StringField.__init__(self, 2507, data)
+
+class LegMarginRatio(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2508)
+		else:
+			quickfix.DoubleField.__init__(self, 2508, data)
+
+class LegMasterConfirmationAnnexDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2509)
+		else:
+			quickfix.StringField.__init__(self, 2509, data)
+
+class LegMasterConfirmationDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2510)
+		else:
+			quickfix.StringField.__init__(self, 2510, data)
+
+class LegMasterConfirmationDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2511)
+		else:
+			quickfix.StringField.__init__(self, 2511, data)
+
+class LegMasterConfirmationAnnexDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2512)
+		else:
+			quickfix.StringField.__init__(self, 2512, data)
+
+class LegStartDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2513)
+		else:
+			quickfix.StringField.__init__(self, 2513, data)
+
+class LegTerminationType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2514)
+		else:
+			quickfix.IntField.__init__(self, 2514, data)
+
+class AllocCalculatedCcyQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2515)
+		else:
+			quickfix.DoubleField.__init__(self, 2515, data)
+
+class CollateralRequestInstruction(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2516)
+		else:
+			quickfix.StringField.__init__(self, 2516, data)
+
+class CollateralRequestLinkID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2517)
+		else:
+			quickfix.StringField.__init__(self, 2517, data)
+
+class CollateralRequestNumber(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2518)
+		else:
+			quickfix.IntField.__init__(self, 2518, data)
+
+class TotNumCollateralRequests(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2519)
+		else:
+			quickfix.IntField.__init__(self, 2519, data)
+
+class WarningText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2520)
+		else:
+			quickfix.StringField.__init__(self, 2520, data)
+
+class EncodedWarningText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2521)
+		else:
+			quickfix.StringField.__init__(self, 2521, data)
+
+class EncodedWarningTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2522)
+		else:
+			quickfix.IntField.__init__(self, 2522, data)
+
+class CrossedIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2523)
+		else:
+			quickfix.IntField.__init__(self, 2523, data)
+
+class TradeReportingIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2524)
+		else:
+			quickfix.IntField.__init__(self, 2524, data)
+
+class AffiliatedFirmsTradeIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2525)
+		else:
+			quickfix.BoolField.__init__(self, 2525, data)
+
+class InternationalSwapIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2526)
+		else:
+			quickfix.BoolField.__init__(self, 2526, data)
+
+class MultiAssetSwapIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2527)
+		else:
+			quickfix.BoolField.__init__(self, 2527, data)
+
+class ClearingSettlPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2528)
+		else:
+			quickfix.DoubleField.__init__(self, 2528, data)
+
+class NoRelativeValues(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2529)
+		else:
+			quickfix.IntField.__init__(self, 2529, data)
+
+class RelativeValueType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2530)
+		else:
+			quickfix.IntField.__init__(self, 2530, data)
+
+class RelativeValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2531)
+		else:
+			quickfix.DoubleField.__init__(self, 2531, data)
+
+class RelativeValueSide(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2532)
+		else:
+			quickfix.IntField.__init__(self, 2532, data)
+
+class BidSpread(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2533)
+		else:
+			quickfix.DoubleField.__init__(self, 2533, data)
+
+class OfferSpread(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2534)
+		else:
+			quickfix.DoubleField.__init__(self, 2534, data)
+
+class MDReportEvent(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2535)
+		else:
+			quickfix.IntField.__init__(self, 2535, data)
+
+class MDReportCount(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2536)
+		else:
+			quickfix.IntField.__init__(self, 2536, data)
+
+class TotNoMarketSegmentReports(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2537)
+		else:
+			quickfix.IntField.__init__(self, 2537, data)
+
+class TotNoInstrumentReports(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2538)
+		else:
+			quickfix.IntField.__init__(self, 2538, data)
+
+class TotNoPartyDetailReports(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2539)
+		else:
+			quickfix.IntField.__init__(self, 2539, data)
+
+class TotNoEntitlementReports(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2540)
+		else:
+			quickfix.IntField.__init__(self, 2540, data)
+
+class TotNoRiskLimitReports(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2541)
+		else:
+			quickfix.IntField.__init__(self, 2541, data)
+
+class MarketSegmentStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2542)
+		else:
+			quickfix.IntField.__init__(self, 2542, data)
+
+class MarketSegmentType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2543)
+		else:
+			quickfix.IntField.__init__(self, 2543, data)
+
+class MarketSegmentSubType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2544)
+		else:
+			quickfix.IntField.__init__(self, 2544, data)
+
+class NoRelatedMarketSegments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2545)
+		else:
+			quickfix.IntField.__init__(self, 2545, data)
+
+class RelatedMarketSegmentID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2546)
+		else:
+			quickfix.StringField.__init__(self, 2546, data)
+
+class MarketSegmentRelationship(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2547)
+		else:
+			quickfix.IntField.__init__(self, 2547, data)
+
+class NoAuctionTypeRules(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2548)
+		else:
+			quickfix.IntField.__init__(self, 2548, data)
+
+class AuctionTypeProductComplex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2549)
+		else:
+			quickfix.StringField.__init__(self, 2549, data)
+
+class NoPriceRangeRules(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2550)
+		else:
+			quickfix.IntField.__init__(self, 2550, data)
+
+class StartPriceRange(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2551)
+		else:
+			quickfix.DoubleField.__init__(self, 2551, data)
+
+class EndPriceRange(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2552)
+		else:
+			quickfix.DoubleField.__init__(self, 2552, data)
+
+class PriceRangeValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2553)
+		else:
+			quickfix.DoubleField.__init__(self, 2553, data)
+
+class PriceRangePercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2554)
+		else:
+			quickfix.DoubleField.__init__(self, 2554, data)
+
+class PriceRangeProductComplex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2555)
+		else:
+			quickfix.StringField.__init__(self, 2555, data)
+
+class PriceRangeRuleID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2556)
+		else:
+			quickfix.StringField.__init__(self, 2556, data)
+
+class FastMarketPercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2557)
+		else:
+			quickfix.DoubleField.__init__(self, 2557, data)
+
+class NoQuoteSizeRules(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2558)
+		else:
+			quickfix.IntField.__init__(self, 2558, data)
+
+class QuoteSideIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2559)
+		else:
+			quickfix.BoolField.__init__(self, 2559, data)
+
+class NoFlexProductEligibilities(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2560)
+		else:
+			quickfix.IntField.__init__(self, 2560, data)
+
+class FlexProductEligibilityComplex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2561)
+		else:
+			quickfix.StringField.__init__(self, 2561, data)
+
+class NumOfComplexInstruments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2562)
+		else:
+			quickfix.IntField.__init__(self, 2562, data)
+
+class MarketDepthTimeInterval(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2563)
+		else:
+			quickfix.IntField.__init__(self, 2563, data)
+
+class MarketDepthTimeIntervalUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2564)
+		else:
+			quickfix.IntField.__init__(self, 2564, data)
+
+class MDRecoveryTimeInterval(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2565)
+		else:
+			quickfix.IntField.__init__(self, 2565, data)
+
+class MDRecoveryTimeIntervalUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2566)
+		else:
+			quickfix.IntField.__init__(self, 2566, data)
+
+class PrimaryServiceLocationID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2567)
+		else:
+			quickfix.StringField.__init__(self, 2567, data)
+
+class SecondaryServiceLocationID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2568)
+		else:
+			quickfix.StringField.__init__(self, 2568, data)
+
+class MatchRuleProductComplex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2569)
+		else:
+			quickfix.StringField.__init__(self, 2569, data)
+
+class CustomerPriority(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2570)
+		else:
+			quickfix.IntField.__init__(self, 2570, data)
+
+class TickRuleProductComplex(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2571)
+		else:
+			quickfix.StringField.__init__(self, 2571, data)
+
+class PreviousAdjustedOpenInterest(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2572)
+		else:
+			quickfix.DoubleField.__init__(self, 2572, data)
+
+class PreviousUnadjustedOpenInterest(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2573)
+		else:
+			quickfix.DoubleField.__init__(self, 2573, data)
+
+class LowExercisePriceOptionIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2574)
+		else:
+			quickfix.BoolField.__init__(self, 2574, data)
+
+class BlockTradeEligibilityIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2575)
+		else:
+			quickfix.BoolField.__init__(self, 2575, data)
+
+class InstrumentPricePrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2576)
+		else:
+			quickfix.IntField.__init__(self, 2576, data)
+
+class StrikePricePrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2577)
+		else:
+			quickfix.IntField.__init__(self, 2577, data)
+
+class OrigStrikePrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2578)
+		else:
+			quickfix.DoubleField.__init__(self, 2578, data)
+
+class SettlSubMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2579)
+		else:
+			quickfix.IntField.__init__(self, 2579, data)
+
+class NoClearingPriceParameters(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2580)
+		else:
+			quickfix.IntField.__init__(self, 2580, data)
+
+class BusinessDayType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2581)
+		else:
+			quickfix.IntField.__init__(self, 2581, data)
+
+class ClearingPriceOffset(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2582)
+		else:
+			quickfix.DoubleField.__init__(self, 2582, data)
+
+class VegaMultiplier(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2583)
+		else:
+			quickfix.DoubleField.__init__(self, 2583, data)
+
+class AnnualTradingBusinessDays(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2584)
+		else:
+			quickfix.IntField.__init__(self, 2584, data)
+
+class TotalTradingBusinessDays(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2585)
+		else:
+			quickfix.IntField.__init__(self, 2585, data)
+
+class TradingBusinessDays(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2586)
+		else:
+			quickfix.IntField.__init__(self, 2586, data)
+
+class RealizedVariance(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2587)
+		else:
+			quickfix.DoubleField.__init__(self, 2587, data)
+
+class StandardVariance(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2588)
+		else:
+			quickfix.DoubleField.__init__(self, 2588, data)
+
+class RelatedClosePrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2589)
+		else:
+			quickfix.DoubleField.__init__(self, 2589, data)
+
+class OvernightInterestRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2590)
+		else:
+			quickfix.DoubleField.__init__(self, 2590, data)
+
+class AccumulatedReturnModifiedVariationMargin(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2591)
+		else:
+			quickfix.DoubleField.__init__(self, 2591, data)
+
+class CalculationMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2592)
+		else:
+			quickfix.IntField.__init__(self, 2592, data)
+
+class NoOrderAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2593)
+		else:
+			quickfix.IntField.__init__(self, 2593, data)
+
+class OrderAttributeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2594)
+		else:
+			quickfix.IntField.__init__(self, 2594, data)
+
+class OrderAttributeValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2595)
+		else:
+			quickfix.StringField.__init__(self, 2595, data)
+
+class DeltaCrossed(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2596)
+		else:
+			quickfix.BoolField.__init__(self, 2596, data)
+
+class ComplexEventFuturesPriceValuation(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2597)
+		else:
+			quickfix.BoolField.__init__(self, 2597, data)
+
+class ComplexEventOptionsPriceValuation(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2598)
+		else:
+			quickfix.BoolField.__init__(self, 2598, data)
+
+class ComplexEventPVFinalPriceElectionFallback(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2599)
+		else:
+			quickfix.IntField.__init__(self, 2599, data)
+
+class StrikeIndexCurvePoint(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2600)
+		else:
+			quickfix.StringField.__init__(self, 2600, data)
+
+class StrikeIndexQuote(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2601)
+		else:
+			quickfix.IntField.__init__(self, 2601, data)
+
+class ExtraordinaryEventAdjustmentMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2602)
+		else:
+			quickfix.IntField.__init__(self, 2602, data)
+
+class ExchangeLookAlike(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2603)
+		else:
+			quickfix.BoolField.__init__(self, 2603, data)
+
+class LegStrikeIndexCurvePoint(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2604)
+		else:
+			quickfix.StringField.__init__(self, 2604, data)
+
+class LegStrikeIndexQuote(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2605)
+		else:
+			quickfix.IntField.__init__(self, 2605, data)
+
+class LegExtraordinaryEventAdjustmentMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2606)
+		else:
+			quickfix.IntField.__init__(self, 2606, data)
+
+class LegExchangeLookAlike(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2607)
+		else:
+			quickfix.BoolField.__init__(self, 2607, data)
+
+class LegComplexEventFuturesPriceValuation(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2608)
+		else:
+			quickfix.BoolField.__init__(self, 2608, data)
+
+class LegComplexEventOptionsPriceValuation(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2609)
+		else:
+			quickfix.BoolField.__init__(self, 2609, data)
+
+class LegComplexEventPVFinalPriceElectionFallback(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2610)
+		else:
+			quickfix.IntField.__init__(self, 2610, data)
+
+class UnderlyingComplexEventFuturesPriceValuation(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2611)
+		else:
+			quickfix.BoolField.__init__(self, 2611, data)
+
+class UnderlyingComplexEventOptionsPriceValuation(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2612)
+		else:
+			quickfix.BoolField.__init__(self, 2612, data)
+
+class UnderlyingComplexEventPVFinalPriceElectionFallback(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2613)
+		else:
+			quickfix.IntField.__init__(self, 2613, data)
+
+class UnderlyingNotional(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2614)
+		else:
+			quickfix.DoubleField.__init__(self, 2614, data)
+
+class UnderlyingNotionalCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2615)
+		else:
+			quickfix.StringField.__init__(self, 2615, data)
+
+class UnderlyingNotionalDeterminationMethod(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2616)
+		else:
+			quickfix.StringField.__init__(self, 2616, data)
+
+class UnderlyingNotionalAdjustments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2617)
+		else:
+			quickfix.IntField.__init__(self, 2617, data)
+
+class PositionID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2618)
+		else:
+			quickfix.StringField.__init__(self, 2618, data)
+
+class UnderlyingNotionalXIDRef(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2619)
+		else:
+			quickfix.StringField.__init__(self, 2619, data)
+
+class UnderlyingFutureID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2620)
+		else:
+			quickfix.StringField.__init__(self, 2620, data)
+
+class UnderlyingFutureIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2621)
+		else:
+			quickfix.StringField.__init__(self, 2621, data)
+
+class UnderlyingStrikeIndexCurvePoint(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2622)
+		else:
+			quickfix.StringField.__init__(self, 2622, data)
+
+class UnderlyingStrikeIndexQuote(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2623)
+		else:
+			quickfix.IntField.__init__(self, 2623, data)
+
+class UnderlyingExtraordinaryEventAdjustmentMethod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2624)
+		else:
+			quickfix.IntField.__init__(self, 2624, data)
+
+class UnderlyingExchangeLookAlike(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2625)
+		else:
+			quickfix.BoolField.__init__(self, 2625, data)
+
+class UnderlyingAverageVolumeLimitationPercentage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2626)
+		else:
+			quickfix.DoubleField.__init__(self, 2626, data)
+
+class UnderlyingAverageVolumeLimitationPeriodDays(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2627)
+		else:
+			quickfix.IntField.__init__(self, 2627, data)
+
+class UnderlyingDepositoryReceiptIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2628)
+		else:
+			quickfix.BoolField.__init__(self, 2628, data)
+
+class UnderlyingOpenUnits(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2629)
+		else:
+			quickfix.DoubleField.__init__(self, 2629, data)
+
+class UnderlyingBasketDivisor(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2630)
+		else:
+			quickfix.DoubleField.__init__(self, 2630, data)
+
+class UnderlyingInstrumentXID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2631)
+		else:
+			quickfix.StringField.__init__(self, 2631, data)
+
+class CollateralAmountType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2632)
+		else:
+			quickfix.IntField.__init__(self, 2632, data)
+
+class NoMiscFeeSubTypes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2633)
+		else:
+			quickfix.IntField.__init__(self, 2633, data)
+
+class MiscFeeSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2634)
+		else:
+			quickfix.StringField.__init__(self, 2634, data)
+
+class MiscFeeSubTypeAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2635)
+		else:
+			quickfix.DoubleField.__init__(self, 2635, data)
+
+class MiscFeeSubTypeDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2636)
+		else:
+			quickfix.StringField.__init__(self, 2636, data)
+
+class EncodedMiscFeeSubTypeDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2637)
+		else:
+			quickfix.IntField.__init__(self, 2637, data)
+
+class EncodedMiscFeeSubTypeDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2638)
+		else:
+			quickfix.StringField.__init__(self, 2638, data)
+
+class NoCommissions(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2639)
+		else:
+			quickfix.IntField.__init__(self, 2639, data)
+
+class CommissionAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2640)
+		else:
+			quickfix.DoubleField.__init__(self, 2640, data)
+
+class CommissionAmountType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2641)
+		else:
+			quickfix.IntField.__init__(self, 2641, data)
+
+class CommissionBasis(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2642)
+		else:
+			quickfix.CharField.__init__(self, 2642, data)
+
+class CommissionCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2643)
+		else:
+			quickfix.StringField.__init__(self, 2643, data)
+
+class CommissionUnitOfMeasure(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2644)
+		else:
+			quickfix.StringField.__init__(self, 2644, data)
+
+class CommissionUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2645)
+		else:
+			quickfix.StringField.__init__(self, 2645, data)
+
+class CommissionRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2646)
+		else:
+			quickfix.DoubleField.__init__(self, 2646, data)
+
+class CommissionSharedIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2647)
+		else:
+			quickfix.BoolField.__init__(self, 2647, data)
+
+class CommissionAmountShared(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2648)
+		else:
+			quickfix.DoubleField.__init__(self, 2648, data)
+
+class CommissionLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2649)
+		else:
+			quickfix.StringField.__init__(self, 2649, data)
+
+class CommissionDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2650)
+		else:
+			quickfix.StringField.__init__(self, 2650, data)
+
+class EncodedCommissionDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2651)
+		else:
+			quickfix.IntField.__init__(self, 2651, data)
+
+class EncodedCommissionDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2652)
+		else:
+			quickfix.StringField.__init__(self, 2652, data)
+
+class NoAllocCommissions(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2653)
+		else:
+			quickfix.IntField.__init__(self, 2653, data)
+
+class AllocCommissionAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2654)
+		else:
+			quickfix.DoubleField.__init__(self, 2654, data)
+
+class AllocCommissionAmountType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2655)
+		else:
+			quickfix.IntField.__init__(self, 2655, data)
+
+class AllocCommissionBasis(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2656)
+		else:
+			quickfix.CharField.__init__(self, 2656, data)
+
+class AllocCommissionCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2657)
+		else:
+			quickfix.StringField.__init__(self, 2657, data)
+
+class AllocCommissionUnitOfMeasure(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2658)
+		else:
+			quickfix.StringField.__init__(self, 2658, data)
+
+class AllocCommissionUnitOfMeasureCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2659)
+		else:
+			quickfix.StringField.__init__(self, 2659, data)
+
+class AllocCommissionRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2660)
+		else:
+			quickfix.DoubleField.__init__(self, 2660, data)
+
+class AllocCommissionSharedIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2661)
+		else:
+			quickfix.BoolField.__init__(self, 2661, data)
+
+class AllocCommissionAmountShared(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2662)
+		else:
+			quickfix.DoubleField.__init__(self, 2662, data)
+
+class AllocCommissionLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2663)
+		else:
+			quickfix.StringField.__init__(self, 2663, data)
+
+class AllocCommissionDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2664)
+		else:
+			quickfix.StringField.__init__(self, 2664, data)
+
+class EncodedAllocCommissionDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2665)
+		else:
+			quickfix.IntField.__init__(self, 2665, data)
+
+class EncodedAllocCommissionDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2666)
+		else:
+			quickfix.StringField.__init__(self, 2666, data)
+
+class AlgorithmicTradeIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2667)
+		else:
+			quickfix.IntField.__init__(self, 2667, data)
+
+class NoTrdRegPublications(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2668)
+		else:
+			quickfix.IntField.__init__(self, 2668, data)
+
+class TrdRegPublicationType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2669)
+		else:
+			quickfix.IntField.__init__(self, 2669, data)
+
+class TrdRegPublicationReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2670)
+		else:
+			quickfix.IntField.__init__(self, 2670, data)
+
+class SideTradeReportingIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2671)
+		else:
+			quickfix.IntField.__init__(self, 2671, data)
+
+class CrossRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2672)
+		else:
+			quickfix.StringField.__init__(self, 2672, data)
+
+class FillMatchID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2673)
+		else:
+			quickfix.StringField.__init__(self, 2673, data)
+
+class FillMatchSubID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2674)
+		else:
+			quickfix.StringField.__init__(self, 2674, data)
+
+class MassActionReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2675)
+		else:
+			quickfix.IntField.__init__(self, 2675, data)
+
+class MaximumPriceDeviation(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2676)
+		else:
+			quickfix.DoubleField.__init__(self, 2676, data)
+
+class NotAffectedReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2677)
+		else:
+			quickfix.IntField.__init__(self, 2677, data)
+
+class TotalNotAffectedOrders(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2678)
+		else:
+			quickfix.IntField.__init__(self, 2678, data)
+
+class OrderOwnershipIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2679)
+		else:
+			quickfix.IntField.__init__(self, 2679, data)
+
+class LegAccount(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2680)
+		else:
+			quickfix.StringField.__init__(self, 2680, data)
+
+class InTheMoneyCondition(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2681)
+		else:
+			quickfix.IntField.__init__(self, 2681, data)
+
+class LegInTheMoneyCondition(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2682)
+		else:
+			quickfix.IntField.__init__(self, 2682, data)
+
+class UnderlyingInTheMoneyCondition(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2683)
+		else:
+			quickfix.IntField.__init__(self, 2683, data)
+
+class DerivativeInTheMoneyCondition(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2684)
+		else:
+			quickfix.IntField.__init__(self, 2684, data)
+
+class ContraryInstructionEligibilityIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2685)
+		else:
+			quickfix.BoolField.__init__(self, 2685, data)
+
+class LegContraryInstructionEligibilityIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2686)
+		else:
+			quickfix.BoolField.__init__(self, 2686, data)
+
+class UnderlyingContraryInstructionEligibilityIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2687)
+		else:
+			quickfix.BoolField.__init__(self, 2687, data)
+
+class DerivativeContraryInstructionEligibilityIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2688)
+		else:
+			quickfix.BoolField.__init__(self, 2688, data)
+
+class CollateralMarketPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2689)
+		else:
+			quickfix.DoubleField.__init__(self, 2689, data)
+
+class CollateralPercentOverage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2690)
+		else:
+			quickfix.DoubleField.__init__(self, 2690, data)
+
+class NoSideCollateralAmounts(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2691)
+		else:
+			quickfix.IntField.__init__(self, 2691, data)
+
+class SideCollateralAmountMarketID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2692)
+		else:
+			quickfix.StringField.__init__(self, 2692, data)
+
+class SideCollateralAmountMarketSegmentID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2693)
+		else:
+			quickfix.StringField.__init__(self, 2693, data)
+
+class SideCollateralAmountType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2694)
+		else:
+			quickfix.IntField.__init__(self, 2694, data)
+
+class SideCollateralCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2695)
+		else:
+			quickfix.StringField.__init__(self, 2695, data)
+
+class SideCollateralFXRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2696)
+		else:
+			quickfix.DoubleField.__init__(self, 2696, data)
+
+class SideCollateralFXRateCalc(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2697)
+		else:
+			quickfix.CharField.__init__(self, 2697, data)
+
+class SideCollateralMarketPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2698)
+		else:
+			quickfix.DoubleField.__init__(self, 2698, data)
+
+class SideCollateralPercentOverage(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2699)
+		else:
+			quickfix.DoubleField.__init__(self, 2699, data)
+
+class SideCollateralPortfolioID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2700)
+		else:
+			quickfix.StringField.__init__(self, 2700, data)
+
+class SideCollateralType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2701)
+		else:
+			quickfix.StringField.__init__(self, 2701, data)
+
+class SideCurrentCollateralAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2702)
+		else:
+			quickfix.DoubleField.__init__(self, 2702, data)
+
+class SideHaircutIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2703)
+		else:
+			quickfix.BoolField.__init__(self, 2703, data)
+
+class ExDestinationType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2704)
+		else:
+			quickfix.IntField.__init__(self, 2704, data)
+
+class MarketCondition(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2705)
+		else:
+			quickfix.IntField.__init__(self, 2705, data)
+
+class NoQuoteAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2706)
+		else:
+			quickfix.IntField.__init__(self, 2706, data)
+
+class QuoteAttributeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2707)
+		else:
+			quickfix.IntField.__init__(self, 2707, data)
+
+class QuoteAttributeValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2708)
+		else:
+			quickfix.StringField.__init__(self, 2708, data)
+
+class NoPriceQualifiers(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2709)
+		else:
+			quickfix.IntField.__init__(self, 2709, data)
+
+class PriceQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2710)
+		else:
+			quickfix.IntField.__init__(self, 2710, data)
+
+class MDValueTier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2711)
+		else:
+			quickfix.IntField.__init__(self, 2711, data)
+
+class MiscFeeQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2712)
+		else:
+			quickfix.IntField.__init__(self, 2712, data)
+
+class MiscFeeDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2713)
+		else:
+			quickfix.StringField.__init__(self, 2713, data)
+
+class FinancialInstrumentFullName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2714)
+		else:
+			quickfix.StringField.__init__(self, 2714, data)
+
+class EncodedFinancialInstrumentFullNameLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2715)
+		else:
+			quickfix.IntField.__init__(self, 2715, data)
+
+class EncodedFinancialInstrumentFullName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2716)
+		else:
+			quickfix.StringField.__init__(self, 2716, data)
+
+class LegFinancialInstrumentFullName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2717)
+		else:
+			quickfix.StringField.__init__(self, 2717, data)
+
+class EncodedLegFinancialInstrumentFullNameLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2718)
+		else:
+			quickfix.IntField.__init__(self, 2718, data)
+
+class EncodedLegFinancialInstrumentFullName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2719)
+		else:
+			quickfix.StringField.__init__(self, 2719, data)
+
+class UnderlyingFinancialInstrumentFullName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2720)
+		else:
+			quickfix.StringField.__init__(self, 2720, data)
+
+class EncodedUnderlyingFinancialInstrumentFullNameLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2721)
+		else:
+			quickfix.IntField.__init__(self, 2721, data)
+
+class EncodedUnderlyingFinancialInstrumentFullName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2722)
+		else:
+			quickfix.StringField.__init__(self, 2722, data)
+
+class UnderlyingIndexCurveUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2723)
+		else:
+			quickfix.StringField.__init__(self, 2723, data)
+
+class UnderlyingIndexCurvePeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2724)
+		else:
+			quickfix.IntField.__init__(self, 2724, data)
+
+class CommissionAmountSubType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2725)
+		else:
+			quickfix.IntField.__init__(self, 2725, data)
+
+class AllocCommissionAmountSubType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2726)
+		else:
+			quickfix.IntField.__init__(self, 2726, data)
+
+class AllocLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2727)
+		else:
+			quickfix.StringField.__init__(self, 2727, data)
+
+class FloatingRateIndexCurvePeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2728)
+		else:
+			quickfix.IntField.__init__(self, 2728, data)
+
+class FloatingRateIndexCurveSpread(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2729)
+		else:
+			quickfix.DoubleField.__init__(self, 2729, data)
+
+class FloatingRateIndexCurveUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2730)
+		else:
+			quickfix.StringField.__init__(self, 2730, data)
+
+class FloatingRateIndexID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2731)
+		else:
+			quickfix.StringField.__init__(self, 2731, data)
+
+class FloatingRateIndexIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2732)
+		else:
+			quickfix.StringField.__init__(self, 2732, data)
+
+class IndexRollMonth(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2733)
+		else:
+			quickfix.StringField.__init__(self, 2733, data)
+
+class NoIndexRollMonths(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2734)
+		else:
+			quickfix.IntField.__init__(self, 2734, data)
+
+class AssetSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2735)
+		else:
+			quickfix.StringField.__init__(self, 2735, data)
+
+class CommodityFinalPriceType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2736)
+		else:
+			quickfix.IntField.__init__(self, 2736, data)
+
+class FinancialInstrumentShortName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2737)
+		else:
+			quickfix.StringField.__init__(self, 2737, data)
+
+class NextIndexRollDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2738)
+		else:
+			quickfix.StringField.__init__(self, 2738, data)
+
+class LegAssetSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2739)
+		else:
+			quickfix.StringField.__init__(self, 2739, data)
+
+class LegFinancialInstrumentShortName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2740)
+		else:
+			quickfix.StringField.__init__(self, 2740, data)
+
+class SecondaryAssetSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2741)
+		else:
+			quickfix.StringField.__init__(self, 2741, data)
+
+class UnderlyingFinancialInstrumentShortName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2742)
+		else:
+			quickfix.StringField.__init__(self, 2742, data)
+
+class LegSecondaryAssetSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2743)
+		else:
+			quickfix.StringField.__init__(self, 2743, data)
+
+class UnderlyingAssetSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2744)
+		else:
+			quickfix.StringField.__init__(self, 2744, data)
+
+class UnderlyingSecondaryAssetSubType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2745)
+		else:
+			quickfix.StringField.__init__(self, 2745, data)
+
+class NoReferenceDataDates(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2746)
+		else:
+			quickfix.IntField.__init__(self, 2746, data)
+
+class ReferenceDataDate(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2747)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2747, data)
+
+class ReferenceDataDateType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2748)
+		else:
+			quickfix.IntField.__init__(self, 2748, data)
+
+class ExecutionTimestamp(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2749)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2749, data)
+
+class ReportingPx(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2750)
+		else:
+			quickfix.DoubleField.__init__(self, 2750, data)
+
+class ReportingQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2751)
+		else:
+			quickfix.DoubleField.__init__(self, 2751, data)
+
+class DeliveryRouteOrCharter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2752)
+		else:
+			quickfix.StringField.__init__(self, 2752, data)
+
+class ReturnTrigger(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2753)
+		else:
+			quickfix.IntField.__init__(self, 2753, data)
+
+class LegDeliveryRouteOrCharter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2754)
+		else:
+			quickfix.StringField.__init__(self, 2754, data)
+
+class LegReturnTrigger(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2755)
+		else:
+			quickfix.IntField.__init__(self, 2755, data)
+
+class UnderlyingDeliveryRouteOrCharter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2756)
+		else:
+			quickfix.StringField.__init__(self, 2756, data)
+
+class UnderlyingReturnTrigger(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2757)
+		else:
+			quickfix.IntField.__init__(self, 2757, data)
+
+class AllocRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2758)
+		else:
+			quickfix.StringField.__init__(self, 2758, data)
+
+class GroupAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2759)
+		else:
+			quickfix.DoubleField.__init__(self, 2759, data)
+
+class GroupRemainingAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2760)
+		else:
+			quickfix.DoubleField.__init__(self, 2760, data)
+
+class AllocGroupAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2761)
+		else:
+			quickfix.DoubleField.__init__(self, 2761, data)
+
+class PriceMarkup(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2762)
+		else:
+			quickfix.DoubleField.__init__(self, 2762, data)
+
+class AveragePriceType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2763)
+		else:
+			quickfix.IntField.__init__(self, 2763, data)
+
+class AveragePriceStartTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2764)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2764, data)
+
+class AveragePriceEndTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2765)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2765, data)
+
+class OrderPercentOfTotalVolume(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2766)
+		else:
+			quickfix.DoubleField.__init__(self, 2766, data)
+
+class AllocGroupStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2767)
+		else:
+			quickfix.IntField.__init__(self, 2767, data)
+
+class AllocRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2768)
+		else:
+			quickfix.IntField.__init__(self, 2768, data)
+
+class AllocAvgPxIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2769)
+		else:
+			quickfix.IntField.__init__(self, 2769, data)
+
+class AllocAvgPxGroupID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2770)
+		else:
+			quickfix.StringField.__init__(self, 2770, data)
+
+class PreviousAllocGroupID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2771)
+		else:
+			quickfix.StringField.__init__(self, 2771, data)
+
+class NoMatchExceptions(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2772)
+		else:
+			quickfix.IntField.__init__(self, 2772, data)
+
+class MatchExceptionType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2773)
+		else:
+			quickfix.IntField.__init__(self, 2773, data)
+
+class MatchExceptionElementType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2774)
+		else:
+			quickfix.IntField.__init__(self, 2774, data)
+
+class MatchExceptionElementName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2775)
+		else:
+			quickfix.StringField.__init__(self, 2775, data)
+
+class MatchExceptionAllocValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2776)
+		else:
+			quickfix.StringField.__init__(self, 2776, data)
+
+class MatchExceptionConfirmValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2777)
+		else:
+			quickfix.StringField.__init__(self, 2777, data)
+
+class MatchExceptionToleranceValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2778)
+		else:
+			quickfix.DoubleField.__init__(self, 2778, data)
+
+class MatchExceptionToleranceValueType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2779)
+		else:
+			quickfix.IntField.__init__(self, 2779, data)
+
+class MatchExceptionText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2780)
+		else:
+			quickfix.StringField.__init__(self, 2780, data)
+
+class NoMatchingDataPoints(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2781)
+		else:
+			quickfix.IntField.__init__(self, 2781, data)
+
+class MatchingDataPointIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2782)
+		else:
+			quickfix.IntField.__init__(self, 2782, data)
+
+class MatchingDataPointValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2783)
+		else:
+			quickfix.StringField.__init__(self, 2783, data)
+
+class MatchingDataPointType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2784)
+		else:
+			quickfix.IntField.__init__(self, 2784, data)
+
+class MatchingDataPointName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2785)
+		else:
+			quickfix.StringField.__init__(self, 2785, data)
+
+class TradeAggregationRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2786)
+		else:
+			quickfix.StringField.__init__(self, 2786, data)
+
+class TradeAggregationRequestRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2787)
+		else:
+			quickfix.StringField.__init__(self, 2787, data)
+
+class TradeAggregationTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2788)
+		else:
+			quickfix.IntField.__init__(self, 2788, data)
+
+class AggregatedQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2789)
+		else:
+			quickfix.DoubleField.__init__(self, 2789, data)
+
+class TradeAggregationRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2790)
+		else:
+			quickfix.IntField.__init__(self, 2790, data)
+
+class TradeAggregationRejectReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2791)
+		else:
+			quickfix.IntField.__init__(self, 2791, data)
+
+class TradeAggregationReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2792)
+		else:
+			quickfix.StringField.__init__(self, 2792, data)
+
+class AvgSpotRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2793)
+		else:
+			quickfix.DoubleField.__init__(self, 2793, data)
+
+class AvgForwardPoints(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2794)
+		else:
+			quickfix.DoubleField.__init__(self, 2794, data)
+
+class OffshoreIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2795)
+		else:
+			quickfix.IntField.__init__(self, 2795, data)
+
+class FXBenchmarkRateFix(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2796)
+		else:
+			quickfix.StringField.__init__(self, 2796, data)
+
+class EncodedMatchExceptionTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2797)
+		else:
+			quickfix.IntField.__init__(self, 2797, data)
+
+class EncodedMatchExceptionText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2798)
+		else:
+			quickfix.StringField.__init__(self, 2798, data)
+
+class PayReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2799)
+		else:
+			quickfix.StringField.__init__(self, 2799, data)
+
+class PayDisputeReason(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2800)
+		else:
+			quickfix.IntField.__init__(self, 2800, data)
+
+class EncodedReplaceText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2801)
+		else:
+			quickfix.StringField.__init__(self, 2801, data)
+
+class EncodedReplaceTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2802)
+		else:
+			quickfix.IntField.__init__(self, 2802, data)
+
+class PayReportRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2803)
+		else:
+			quickfix.StringField.__init__(self, 2803, data)
+
+class PayReportTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2804)
+		else:
+			quickfix.IntField.__init__(self, 2804, data)
+
+class ReplaceText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2805)
+		else:
+			quickfix.StringField.__init__(self, 2805, data)
+
+class PayReportStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2806)
+		else:
+			quickfix.IntField.__init__(self, 2806, data)
+
+class CancelText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2807)
+		else:
+			quickfix.StringField.__init__(self, 2807, data)
+
+class EncodedCancelText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2808)
+		else:
+			quickfix.StringField.__init__(self, 2808, data)
+
+class EncodedCancelTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2809)
+		else:
+			quickfix.IntField.__init__(self, 2809, data)
+
+class PayRequestRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2810)
+		else:
+			quickfix.StringField.__init__(self, 2810, data)
+
+class PayRequestTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2811)
+		else:
+			quickfix.IntField.__init__(self, 2811, data)
+
+class PayRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2812)
+		else:
+			quickfix.StringField.__init__(self, 2812, data)
+
+class PayRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2813)
+		else:
+			quickfix.IntField.__init__(self, 2813, data)
+
+class EncodedPostTradePaymentDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2814)
+		else:
+			quickfix.StringField.__init__(self, 2814, data)
+
+class EncodedPostTradePaymentDescLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2815)
+		else:
+			quickfix.IntField.__init__(self, 2815, data)
+
+class PostTradePaymentAccount(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2816)
+		else:
+			quickfix.StringField.__init__(self, 2816, data)
+
+class PostTradePaymentAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2817)
+		else:
+			quickfix.DoubleField.__init__(self, 2817, data)
+
+class PostTradePaymentCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2818)
+		else:
+			quickfix.StringField.__init__(self, 2818, data)
+
+class PostTradePaymentDebitOrCredit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2819)
+		else:
+			quickfix.IntField.__init__(self, 2819, data)
+
+class PostTradePaymentDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2820)
+		else:
+			quickfix.StringField.__init__(self, 2820, data)
+
+class PostTradePaymentID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2821)
+		else:
+			quickfix.StringField.__init__(self, 2821, data)
+
+class PostTradePaymentLinkID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2822)
+		else:
+			quickfix.StringField.__init__(self, 2822, data)
+
+class PostTradePaymentStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2823)
+		else:
+			quickfix.IntField.__init__(self, 2823, data)
+
+class PostTradePaymentType(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2824)
+		else:
+			quickfix.StringField.__init__(self, 2824, data)
+
+class PostTradePaymentCalculationDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2825)
+		else:
+			quickfix.StringField.__init__(self, 2825, data)
+
+class PostTradePaymentValueDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2826)
+		else:
+			quickfix.StringField.__init__(self, 2826, data)
+
+class PostTradePaymentFinalValueDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2827)
+		else:
+			quickfix.StringField.__init__(self, 2827, data)
+
+class CurrentDisplayPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2828)
+		else:
+			quickfix.DoubleField.__init__(self, 2828, data)
+
+class DuplicateClOrdIDIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2829)
+		else:
+			quickfix.BoolField.__init__(self, 2829, data)
+
+class EventInitiatorType(quickfix.CharField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.CharField.__init__(self, 2830)
+		else:
+			quickfix.CharField.__init__(self, 2830, data)
+
+class NBBOEntryType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2831)
+		else:
+			quickfix.IntField.__init__(self, 2831, data)
+
+class NBBOPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2832)
+		else:
+			quickfix.DoubleField.__init__(self, 2832, data)
+
+class NBBOQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2833)
+		else:
+			quickfix.DoubleField.__init__(self, 2833, data)
+
+class NBBOSource(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2834)
+		else:
+			quickfix.IntField.__init__(self, 2834, data)
+
+class OrderOriginationFirmID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2835)
+		else:
+			quickfix.StringField.__init__(self, 2835, data)
+
+class RelatedOrderTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 2836)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 2836, data)
+
+class SingleQuoteIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2837)
+		else:
+			quickfix.BoolField.__init__(self, 2837, data)
+
+class CurrentWorkingPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2838)
+		else:
+			quickfix.DoubleField.__init__(self, 2838, data)
+
+class TrdRegTimestampManualIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2839)
+		else:
+			quickfix.BoolField.__init__(self, 2839, data)
+
+class CollateralReinvestmentRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2840)
+		else:
+			quickfix.DoubleField.__init__(self, 2840, data)
+
+class UnderlyingRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2841)
+		else:
+			quickfix.StringField.__init__(self, 2841, data)
+
+class CollateralReinvestmentAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2842)
+		else:
+			quickfix.DoubleField.__init__(self, 2842, data)
+
+class CollateralReinvestmentCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2843)
+		else:
+			quickfix.StringField.__init__(self, 2843, data)
+
+class CollateralReinvestmentType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2844)
+		else:
+			quickfix.IntField.__init__(self, 2844, data)
+
+class NoCollateralReinvestments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2845)
+		else:
+			quickfix.IntField.__init__(self, 2845, data)
+
+class FundingSource(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2846)
+		else:
+			quickfix.IntField.__init__(self, 2846, data)
+
+class FundingSourceCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2847)
+		else:
+			quickfix.StringField.__init__(self, 2847, data)
+
+class FundingSourceMarketValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2848)
+		else:
+			quickfix.DoubleField.__init__(self, 2848, data)
+
+class NoFundingSources(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2849)
+		else:
+			quickfix.IntField.__init__(self, 2849, data)
+
+class MarginDirection(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2851)
+		else:
+			quickfix.IntField.__init__(self, 2851, data)
+
+class SideCollateralReinvestmentRate(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2862)
+		else:
+			quickfix.DoubleField.__init__(self, 2862, data)
+
+class SideUnderlyingRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2863)
+		else:
+			quickfix.StringField.__init__(self, 2863, data)
+
+class NoSideCollateralReinvestments(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2864)
+		else:
+			quickfix.IntField.__init__(self, 2864, data)
+
+class SideCollateralReinvestmentAmount(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2865)
+		else:
+			quickfix.DoubleField.__init__(self, 2865, data)
+
+class SideCollateralReinvestmentCurrency(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2866)
+		else:
+			quickfix.StringField.__init__(self, 2866, data)
+
+class SideCollateralReinvestmentType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2867)
+		else:
+			quickfix.IntField.__init__(self, 2867, data)
+
+class CollateralizationValueDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2868)
+		else:
+			quickfix.StringField.__init__(self, 2868, data)
+
+class RegulatoryReportTypeBusinessDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2869)
+		else:
+			quickfix.StringField.__init__(self, 2869, data)
+
+class ClearingPortfolioID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2870)
+		else:
+			quickfix.StringField.__init__(self, 2870, data)
+
+class NoTransactionAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2871)
+		else:
+			quickfix.IntField.__init__(self, 2871, data)
+
+class TransactionAttributeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2872)
+		else:
+			quickfix.IntField.__init__(self, 2872, data)
+
+class TransactionAttributeValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2873)
+		else:
+			quickfix.StringField.__init__(self, 2873, data)
+
+class UnderlyingID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2874)
+		else:
+			quickfix.StringField.__init__(self, 2874, data)
+
+class PosAmtPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2876)
+		else:
+			quickfix.DoubleField.__init__(self, 2876, data)
+
+class PosAmtPriceType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2877)
+		else:
+			quickfix.IntField.__init__(self, 2877, data)
+
+class TerminationDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2878)
+		else:
+			quickfix.StringField.__init__(self, 2878, data)
+
+class CouponOtherDayCount(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2879)
+		else:
+			quickfix.StringField.__init__(self, 2879, data)
+
+class LegCouponOtherDayCount(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2880)
+		else:
+			quickfix.StringField.__init__(self, 2880, data)
+
+class UnderlyingCouponOtherDayCount(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2881)
+		else:
+			quickfix.StringField.__init__(self, 2881, data)
+
+class ContraOrderOrigination(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2882)
+		else:
+			quickfix.IntField.__init__(self, 2882, data)
+
+class RoutingArrangementIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2883)
+		else:
+			quickfix.IntField.__init__(self, 2883, data)
+
+class ContraRoutingArrangementIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2884)
+		else:
+			quickfix.IntField.__init__(self, 2884, data)
+
+class UnderlyingAccruedInterestAmt(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2885)
+		else:
+			quickfix.DoubleField.__init__(self, 2885, data)
+
+class UnderlyingNumDaysInterest(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2886)
+		else:
+			quickfix.IntField.__init__(self, 2886, data)
+
+class RelatedOrderID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2887)
+		else:
+			quickfix.StringField.__init__(self, 2887, data)
+
+class RelatedOrderIDSource(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2888)
+		else:
+			quickfix.IntField.__init__(self, 2888, data)
+
+class RelatedOrderQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2889)
+		else:
+			quickfix.DoubleField.__init__(self, 2889, data)
+
+class OrderRelationship(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2890)
+		else:
+			quickfix.IntField.__init__(self, 2890, data)
+
+class UPICode(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2891)
+		else:
+			quickfix.StringField.__init__(self, 2891, data)
+
+class DerivativeUPICode(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2892)
+		else:
+			quickfix.StringField.__init__(self, 2892, data)
+
+class LegUPICode(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2893)
+		else:
+			quickfix.StringField.__init__(self, 2893, data)
+
+class UnderlyingUPICode(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2894)
+		else:
+			quickfix.StringField.__init__(self, 2894, data)
+
+class InstrumentScopeUPICode(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2895)
+		else:
+			quickfix.StringField.__init__(self, 2895, data)
+
+class TertiaryTrdType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2896)
+		else:
+			quickfix.IntField.__init__(self, 2896, data)
+
+class CurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2897)
+		else:
+			quickfix.StringField.__init__(self, 2897, data)
+
+class LegCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2898)
+		else:
+			quickfix.StringField.__init__(self, 2898, data)
+
+class SettlCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2899)
+		else:
+			quickfix.StringField.__init__(self, 2899, data)
+
+class LegSettlCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2900)
+		else:
+			quickfix.StringField.__init__(self, 2900, data)
+
+class SideCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2901)
+		else:
+			quickfix.StringField.__init__(self, 2901, data)
+
+class SideSettlCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2902)
+		else:
+			quickfix.StringField.__init__(self, 2902, data)
+
+class SettlementAmountCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2903)
+		else:
+			quickfix.StringField.__init__(self, 2903, data)
+
+class StrikeCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2904)
+		else:
+			quickfix.StringField.__init__(self, 2904, data)
+
+class UnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2905)
+		else:
+			quickfix.StringField.__init__(self, 2905, data)
+
+class PriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2906)
+		else:
+			quickfix.StringField.__init__(self, 2906, data)
+
+class PriceQuoteCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2907)
+		else:
+			quickfix.StringField.__init__(self, 2907, data)
+
+class LegStrikeCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2908)
+		else:
+			quickfix.StringField.__init__(self, 2908, data)
+
+class LegUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2909)
+		else:
+			quickfix.StringField.__init__(self, 2909, data)
+
+class LegPriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2910)
+		else:
+			quickfix.StringField.__init__(self, 2910, data)
+
+class LegPriceQuoteCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2911)
+		else:
+			quickfix.StringField.__init__(self, 2911, data)
+
+class DerivativeStrikeCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2912)
+		else:
+			quickfix.StringField.__init__(self, 2912, data)
+
+class DerivativeUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2913)
+		else:
+			quickfix.StringField.__init__(self, 2913, data)
+
+class DerivativePriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2914)
+		else:
+			quickfix.StringField.__init__(self, 2914, data)
+
+class DerivativePriceQuoteCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2915)
+		else:
+			quickfix.StringField.__init__(self, 2915, data)
+
+class UnderlyingCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2916)
+		else:
+			quickfix.StringField.__init__(self, 2916, data)
+
+class UnderlyingStrikeCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2917)
+		else:
+			quickfix.StringField.__init__(self, 2917, data)
+
+class UnderlyingUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2918)
+		else:
+			quickfix.StringField.__init__(self, 2918, data)
+
+class UnderlyingPriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2919)
+		else:
+			quickfix.StringField.__init__(self, 2919, data)
+
+class UnderlyingPriceQuoteCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2920)
+		else:
+			quickfix.StringField.__init__(self, 2920, data)
+
+class UnderlyingNotionalCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2921)
+		else:
+			quickfix.StringField.__init__(self, 2921, data)
+
+class CommCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2922)
+		else:
+			quickfix.StringField.__init__(self, 2922, data)
+
+class CommissionCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2923)
+		else:
+			quickfix.StringField.__init__(self, 2923, data)
+
+class CommissionUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2924)
+		else:
+			quickfix.StringField.__init__(self, 2924, data)
+
+class AllocCommissionCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2925)
+		else:
+			quickfix.StringField.__init__(self, 2925, data)
+
+class AllocCommissionUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2926)
+		else:
+			quickfix.StringField.__init__(self, 2926, data)
+
+class AllocSettlCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2927)
+		else:
+			quickfix.StringField.__init__(self, 2927, data)
+
+class LegAllocSettlCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2928)
+		else:
+			quickfix.StringField.__init__(self, 2928, data)
+
+class CollateralCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2929)
+		else:
+			quickfix.StringField.__init__(self, 2929, data)
+
+class SideCollateralCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2930)
+		else:
+			quickfix.StringField.__init__(self, 2930, data)
+
+class CollateralReinvestmentCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2931)
+		else:
+			quickfix.StringField.__init__(self, 2931, data)
+
+class SideCollateralReinvestmentCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2932)
+		else:
+			quickfix.StringField.__init__(self, 2932, data)
+
+class TradeAllocCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2933)
+		else:
+			quickfix.StringField.__init__(self, 2933, data)
+
+class TradingCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2934)
+		else:
+			quickfix.StringField.__init__(self, 2934, data)
+
+class LimitAmtCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2935)
+		else:
+			quickfix.StringField.__init__(self, 2935, data)
+
+class PosQtyUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2936)
+		else:
+			quickfix.StringField.__init__(self, 2936, data)
+
+class PositionCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2937)
+		else:
+			quickfix.StringField.__init__(self, 2937, data)
+
+class LegPosCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2938)
+		else:
+			quickfix.StringField.__init__(self, 2938, data)
+
+class RiskLimitCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2939)
+		else:
+			quickfix.StringField.__init__(self, 2939, data)
+
+class EntitlementAttribCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2940)
+		else:
+			quickfix.StringField.__init__(self, 2940, data)
+
+class ComplexOptPayoutCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2941)
+		else:
+			quickfix.StringField.__init__(self, 2941, data)
+
+class ComplexEventCurrencyOneCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2942)
+		else:
+			quickfix.StringField.__init__(self, 2942, data)
+
+class ComplexEventCurrencyTwoCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2943)
+		else:
+			quickfix.StringField.__init__(self, 2943, data)
+
+class LegComplexOptPayoutCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2944)
+		else:
+			quickfix.StringField.__init__(self, 2944, data)
+
+class LegComplexEventCurrencyOneCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2945)
+		else:
+			quickfix.StringField.__init__(self, 2945, data)
+
+class LegComplexEventCurrencyTwoCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2946)
+		else:
+			quickfix.StringField.__init__(self, 2946, data)
+
+class UnderlyingComplexOptPayoutCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2947)
+		else:
+			quickfix.StringField.__init__(self, 2947, data)
+
+class UnderlyingComplexEventCurrencyOneCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2948)
+		else:
+			quickfix.StringField.__init__(self, 2948, data)
+
+class UnderlyingComplexEventCurrencyTwoCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2949)
+		else:
+			quickfix.StringField.__init__(self, 2949, data)
+
+class BenchmarkCurveCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2950)
+		else:
+			quickfix.StringField.__init__(self, 2950, data)
+
+class LegBenchmarkCurveCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2951)
+		else:
+			quickfix.StringField.__init__(self, 2951, data)
+
+class AgreementCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2952)
+		else:
+			quickfix.StringField.__init__(self, 2952, data)
+
+class LegAgreementCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2953)
+		else:
+			quickfix.StringField.__init__(self, 2953, data)
+
+class FundingSourceCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2954)
+		else:
+			quickfix.StringField.__init__(self, 2954, data)
+
+class PayCollectCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2955)
+		else:
+			quickfix.StringField.__init__(self, 2955, data)
+
+class PostTradePaymentCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2956)
+		else:
+			quickfix.StringField.__init__(self, 2956, data)
+
+class SymbolPositionNumber(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2957)
+		else:
+			quickfix.IntField.__init__(self, 2957, data)
+
+class LegSymbolPositionNumber(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2958)
+		else:
+			quickfix.IntField.__init__(self, 2958, data)
+
+class UnderlyingSymbolPositionNumber(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2959)
+		else:
+			quickfix.IntField.__init__(self, 2959, data)
+
+class SettlPriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2960)
+		else:
+			quickfix.StringField.__init__(self, 2960, data)
+
+class AnonymousTradeIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 2961)
+		else:
+			quickfix.BoolField.__init__(self, 2961, data)
+
+class SecurityReferenceDataSupplement(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2962)
+		else:
+			quickfix.StringField.__init__(self, 2962, data)
+
+class MultiJurisdictionReportingIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2963)
+		else:
+			quickfix.IntField.__init__(self, 2963, data)
+
+class SelfMatchPreventionInstruction(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2964)
+		else:
+			quickfix.IntField.__init__(self, 2964, data)
+
+class SettlStatusRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2965)
+		else:
+			quickfix.StringField.__init__(self, 2965, data)
+
+class SettlStatusRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2966)
+		else:
+			quickfix.IntField.__init__(self, 2966, data)
+
+class SettlStatusReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2967)
+		else:
+			quickfix.StringField.__init__(self, 2967, data)
+
+class SettlStatus(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2968)
+		else:
+			quickfix.StringField.__init__(self, 2968, data)
+
+class SettlStatusReason(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2969)
+		else:
+			quickfix.StringField.__init__(self, 2969, data)
+
+class SettlStatusReasonText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2970)
+		else:
+			quickfix.StringField.__init__(self, 2970, data)
+
+class EncodedSettlStatusReasonTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2971)
+		else:
+			quickfix.IntField.__init__(self, 2971, data)
+
+class EncodedSettlStatusReasonText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2972)
+		else:
+			quickfix.StringField.__init__(self, 2972, data)
+
+class SettlStatusReportStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2973)
+		else:
+			quickfix.IntField.__init__(self, 2973, data)
+
+class AllocGroupSubQtyID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2974)
+		else:
+			quickfix.StringField.__init__(self, 2974, data)
+
+class NoAllocGroupSubQtys(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2975)
+		else:
+			quickfix.IntField.__init__(self, 2975, data)
+
+class AllocGroupSubQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2976)
+		else:
+			quickfix.DoubleField.__init__(self, 2976, data)
+
+class AllocGroupSubQtyOffset(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2977)
+		else:
+			quickfix.DoubleField.__init__(self, 2977, data)
+
+class AllocGroupRemainingSubQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2978)
+		else:
+			quickfix.DoubleField.__init__(self, 2978, data)
+
+class NoAllocGroupSubQtyAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2979)
+		else:
+			quickfix.IntField.__init__(self, 2979, data)
+
+class AllocGroupSubQtyType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2980)
+		else:
+			quickfix.IntField.__init__(self, 2980, data)
+
+class AllocGroupSubQtyValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2981)
+		else:
+			quickfix.StringField.__init__(self, 2981, data)
+
+class MaturityFrequencyUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2982)
+		else:
+			quickfix.StringField.__init__(self, 2982, data)
+
+class MaturityFrequencyPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2983)
+		else:
+			quickfix.IntField.__init__(self, 2983, data)
+
+class UnderlyingMaturityFrequencyUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2984)
+		else:
+			quickfix.StringField.__init__(self, 2984, data)
+
+class UnderlyingMaturityFrequencyPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2985)
+		else:
+			quickfix.IntField.__init__(self, 2985, data)
+
+class LegMaturityFrequencyUnit(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2986)
+		else:
+			quickfix.StringField.__init__(self, 2986, data)
+
+class LegMaturityFrequencyPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2987)
+		else:
+			quickfix.IntField.__init__(self, 2987, data)
+
+class SecurityRiskMetricsReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2988)
+		else:
+			quickfix.StringField.__init__(self, 2988, data)
+
+class RiskMetricsSecurityGroup(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2989)
+		else:
+			quickfix.StringField.__init__(self, 2989, data)
+
+class RiskMetricsSecuritySubGroup(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 2990)
+		else:
+			quickfix.StringField.__init__(self, 2990, data)
+
+class UnderlyingBidPx(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2991)
+		else:
+			quickfix.DoubleField.__init__(self, 2991, data)
+
+class UnderlyingOfferPx(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2992)
+		else:
+			quickfix.DoubleField.__init__(self, 2992, data)
+
+class MetricsCalculationPriceSource(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2993)
+		else:
+			quickfix.IntField.__init__(self, 2993, data)
+
+class AssetValuationModel(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2994)
+		else:
+			quickfix.IntField.__init__(self, 2994, data)
+
+class NoSecurityRiskMetrics(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 2995)
+		else:
+			quickfix.IntField.__init__(self, 2995, data)
+
+class Gamma(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2996)
+		else:
+			quickfix.DoubleField.__init__(self, 2996, data)
+
+class Rho(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2997)
+		else:
+			quickfix.DoubleField.__init__(self, 2997, data)
+
+class Theta(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2998)
+		else:
+			quickfix.DoubleField.__init__(self, 2998, data)
+
+class Vega(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 2999)
+		else:
+			quickfix.DoubleField.__init__(self, 2999, data)
+
+class VolatilityTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3000)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3000, data)
+
+class BidVolatility(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3001)
+		else:
+			quickfix.DoubleField.__init__(self, 3001, data)
+
+class OfferVolatility(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3002)
+		else:
+			quickfix.DoubleField.__init__(self, 3002, data)
+
+class MidVolatility(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3003)
+		else:
+			quickfix.DoubleField.__init__(self, 3003, data)
+
+class RelativeValueTimestamp(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3004)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3004, data)
+
+class NoTradeTypes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3005)
+		else:
+			quickfix.IntField.__init__(self, 3005, data)
+
+class TradeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3006)
+		else:
+			quickfix.IntField.__init__(self, 3006, data)
+
+class TradeSubType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3007)
+		else:
+			quickfix.IntField.__init__(self, 3007, data)
+
+class NoAllocTrdRegTimestamps(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3008)
+		else:
+			quickfix.IntField.__init__(self, 3008, data)
+
+class AllocTrdRegTimestamp(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3009)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3009, data)
+
+class AllocTrdRegTimestampType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3010)
+		else:
+			quickfix.IntField.__init__(self, 3010, data)
+
+class AllocTrdRegTimestampSrc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3011)
+		else:
+			quickfix.StringField.__init__(self, 3011, data)
+
+class AlgoCertificateID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3012)
+		else:
+			quickfix.StringField.__init__(self, 3012, data)
+
+class AlgoCertificateDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3013)
+		else:
+			quickfix.StringField.__init__(self, 3013, data)
+
+class AlgoCertificateRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3014)
+		else:
+			quickfix.StringField.__init__(self, 3014, data)
+
+class AlgoCertificateRequestRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3015)
+		else:
+			quickfix.StringField.__init__(self, 3015, data)
+
+class AlgoCertificateRequestTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3016)
+		else:
+			quickfix.IntField.__init__(self, 3016, data)
+
+class AlgoCertificateRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3017)
+		else:
+			quickfix.IntField.__init__(self, 3017, data)
+
+class AlgoCertificateReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3018)
+		else:
+			quickfix.StringField.__init__(self, 3018, data)
+
+class AlgoCertificateReportRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3019)
+		else:
+			quickfix.StringField.__init__(self, 3019, data)
+
+class AlgoCertificateReportTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3020)
+		else:
+			quickfix.IntField.__init__(self, 3020, data)
+
+class AlgoCertificateReportStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3021)
+		else:
+			quickfix.IntField.__init__(self, 3021, data)
+
+class AlgoCertificateStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3022)
+		else:
+			quickfix.IntField.__init__(self, 3022, data)
+
+class ApprovalTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3023)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3023, data)
+
+class AlgoTestDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3024)
+		else:
+			quickfix.StringField.__init__(self, 3024, data)
+
+class NoAlgoSystemModules(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3025)
+		else:
+			quickfix.IntField.__init__(self, 3025, data)
+
+class AlgoSystemModuleName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3026)
+		else:
+			quickfix.StringField.__init__(self, 3026, data)
+
+class AlgoSystemModuleVersion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3027)
+		else:
+			quickfix.StringField.__init__(self, 3027, data)
+
+class NoTestScenarios(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3028)
+		else:
+			quickfix.IntField.__init__(self, 3028, data)
+
+class TestScenarioID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3029)
+		else:
+			quickfix.StringField.__init__(self, 3029, data)
+
+class TestScenarioStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3030)
+		else:
+			quickfix.IntField.__init__(self, 3030, data)
+
+class TestScenarioStartTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3031)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3031, data)
+
+class TestScenarioEndTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3032)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3032, data)
+
+class MDOriginDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3033)
+		else:
+			quickfix.StringField.__init__(self, 3033, data)
+
+class MDOriginTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3034)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3034, data)
+
+class TestStepGroupID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3035)
+		else:
+			quickfix.StringField.__init__(self, 3035, data)
+
+class NoTestSteps(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3036)
+		else:
+			quickfix.IntField.__init__(self, 3036, data)
+
+class TestStepID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3037)
+		else:
+			quickfix.StringField.__init__(self, 3037, data)
+
+class TestStepDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3038)
+		else:
+			quickfix.StringField.__init__(self, 3038, data)
+
+class TestStepStartTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3039)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3039, data)
+
+class TestStepStartOffsetPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3040)
+		else:
+			quickfix.IntField.__init__(self, 3040, data)
+
+class TestStepStartOffsetUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3041)
+		else:
+			quickfix.IntField.__init__(self, 3041, data)
+
+class TestStepEndTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3042)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3042, data)
+
+class TestStepEndOffsetPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3043)
+		else:
+			quickfix.IntField.__init__(self, 3043, data)
+
+class TestStepEndOffsetUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3044)
+		else:
+			quickfix.IntField.__init__(self, 3044, data)
+
+class NoTestStepParameters(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3045)
+		else:
+			quickfix.IntField.__init__(self, 3045, data)
+
+class TestStepParameterName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3046)
+		else:
+			quickfix.StringField.__init__(self, 3046, data)
+
+class TestStepParameterType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3047)
+		else:
+			quickfix.IntField.__init__(self, 3047, data)
+
+class TestStepParameterValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3048)
+		else:
+			quickfix.StringField.__init__(self, 3048, data)
+
+class NoTestSystemModules(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3049)
+		else:
+			quickfix.IntField.__init__(self, 3049, data)
+
+class TestSystemModuleName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3050)
+		else:
+			quickfix.StringField.__init__(self, 3050, data)
+
+class TestSystemModuleVersion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3051)
+		else:
+			quickfix.StringField.__init__(self, 3051, data)
+
+class NoTestMeasures(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3052)
+		else:
+			quickfix.IntField.__init__(self, 3052, data)
+
+class TestMeasureName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3053)
+		else:
+			quickfix.StringField.__init__(self, 3053, data)
+
+class TestMeasureDesc(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3054)
+		else:
+			quickfix.StringField.__init__(self, 3054, data)
+
+class TestMeasureType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3055)
+		else:
+			quickfix.IntField.__init__(self, 3055, data)
+
+class TestMeasurePrecision(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3056)
+		else:
+			quickfix.IntField.__init__(self, 3056, data)
+
+class TestMeasureResult(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3057)
+		else:
+			quickfix.IntField.__init__(self, 3057, data)
+
+class TestThresholdType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3058)
+		else:
+			quickfix.IntField.__init__(self, 3058, data)
+
+class TestWarningLevelValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3059)
+		else:
+			quickfix.DoubleField.__init__(self, 3059, data)
+
+class TestFailLevelValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3060)
+		else:
+			quickfix.DoubleField.__init__(self, 3060, data)
+
+class TestPeakLevelValue(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3061)
+		else:
+			quickfix.DoubleField.__init__(self, 3061, data)
+
+class TestSuiteRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3062)
+		else:
+			quickfix.StringField.__init__(self, 3062, data)
+
+class TestSuiteRequestRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3063)
+		else:
+			quickfix.StringField.__init__(self, 3063, data)
+
+class TestSuiteRequestTransType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3064)
+		else:
+			quickfix.IntField.__init__(self, 3064, data)
+
+class TestSuiteRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3065)
+		else:
+			quickfix.IntField.__init__(self, 3065, data)
+
+class TestActionRequestID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3066)
+		else:
+			quickfix.StringField.__init__(self, 3066, data)
+
+class TestActionType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3067)
+		else:
+			quickfix.IntField.__init__(self, 3067, data)
+
+class TestActionRequestStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3068)
+		else:
+			quickfix.IntField.__init__(self, 3068, data)
+
+class TestSuiteActivityState(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3069)
+		else:
+			quickfix.IntField.__init__(self, 3069, data)
+
+class TestSuiteStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3070)
+		else:
+			quickfix.IntField.__init__(self, 3070, data)
+
+class TestActionReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3071)
+		else:
+			quickfix.StringField.__init__(self, 3071, data)
+
+class RateSourceSymbol(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3072)
+		else:
+			quickfix.StringField.__init__(self, 3072, data)
+
+class FXBenchmark(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3073)
+		else:
+			quickfix.IntField.__init__(self, 3073, data)
+
+class FXBenchmarkDate(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3074)
+		else:
+			quickfix.StringField.__init__(self, 3074, data)
+
+class FXBenchmarkTime(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3075)
+		else:
+			quickfix.StringField.__init__(self, 3075, data)
+
+class FXBenchmarkBusinessCenter(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3076)
+		else:
+			quickfix.StringField.__init__(self, 3076, data)
+
+class AlgoCertificateRequestType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3077)
+		else:
+			quickfix.IntField.__init__(self, 3077, data)
+
+class AlgoCertificateReportType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3078)
+		else:
+			quickfix.IntField.__init__(self, 3078, data)
+
+class TestScenarioGroupID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3079)
+		else:
+			quickfix.StringField.__init__(self, 3079, data)
+
+class AlgoSystemModuleLastUpdateTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3080)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3080, data)
+
+class TestSystemModuleLastUpdateTime(quickfix.UtcTimeStampField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.UtcTimeStampField.__init__(self, 3081)
+		else:
+			quickfix.UtcTimeStampField.__init__(self, 3081, data)
+
+class NoTestOrders(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3082)
+		else:
+			quickfix.IntField.__init__(self, 3082, data)
+
+class TestOrderID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3083)
+		else:
+			quickfix.StringField.__init__(self, 3083, data)
+
+class TestOrderSymbol(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3084)
+		else:
+			quickfix.StringField.__init__(self, 3084, data)
+
+class TestOrderSecurityID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3085)
+		else:
+			quickfix.StringField.__init__(self, 3085, data)
+
+class TestOrderSecurityIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3086)
+		else:
+			quickfix.StringField.__init__(self, 3086, data)
+
+class TestOrderPrice(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3087)
+		else:
+			quickfix.DoubleField.__init__(self, 3087, data)
+
+class TestOrderPriceType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3088)
+		else:
+			quickfix.IntField.__init__(self, 3088, data)
+
+class TestOrderQty(quickfix.DoubleField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.DoubleField.__init__(self, 3089)
+		else:
+			quickfix.DoubleField.__init__(self, 3089, data)
+
+class TestOrderOffsetPeriod(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3090)
+		else:
+			quickfix.IntField.__init__(self, 3090, data)
+
+class TestOrderOffsetUnit(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3091)
+		else:
+			quickfix.IntField.__init__(self, 3091, data)
+
+class NoTestGatewayDetails(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3092)
+		else:
+			quickfix.IntField.__init__(self, 3092, data)
+
+class TestGatewayDetailName(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3093)
+		else:
+			quickfix.StringField.__init__(self, 3093, data)
+
+class TestGatewayDetailType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3094)
+		else:
+			quickfix.IntField.__init__(self, 3094, data)
+
+class TestGatewayDetailValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3095)
+		else:
+			quickfix.StringField.__init__(self, 3095, data)
+
+class TestGatewayMarketID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3096)
+		else:
+			quickfix.StringField.__init__(self, 3096, data)
+
+class AlgoTrialID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3097)
+		else:
+			quickfix.StringField.__init__(self, 3097, data)
+
+class LastAlgoID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3098)
+		else:
+			quickfix.StringField.__init__(self, 3098, data)
+
+class NoIndividualAllocSubQtyAttributes(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3099)
+		else:
+			quickfix.IntField.__init__(self, 3099, data)
+
+class IndividualAllocSubQtyType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3100)
+		else:
+			quickfix.IntField.__init__(self, 3100, data)
+
+class IndividualAllocSubQtyValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3101)
+		else:
+			quickfix.StringField.__init__(self, 3101, data)
+
+class MostLiquidMarketID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3102)
+		else:
+			quickfix.StringField.__init__(self, 3102, data)
+
+class MostLiquidMarketIndicator(quickfix.BoolField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.BoolField.__init__(self, 3103)
+		else:
+			quickfix.BoolField.__init__(self, 3103, data)
+
+class NumberOfTrades(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3104)
+		else:
+			quickfix.IntField.__init__(self, 3104, data)
+
+class MDQualityIndicator(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3105)
+		else:
+			quickfix.IntField.__init__(self, 3105, data)
+
+class MDEntryStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3106)
+		else:
+			quickfix.IntField.__init__(self, 3106, data)
+
+class MDEntryStatusText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3107)
+		else:
+			quickfix.StringField.__init__(self, 3107, data)
+
+class EncodedMDEntryStatusTextLen(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3108)
+		else:
+			quickfix.IntField.__init__(self, 3108, data)
+
+class EncodedMDEntryStatusText(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3109)
+		else:
+			quickfix.StringField.__init__(self, 3109, data)
+
+class MDMsgID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3110)
+		else:
+			quickfix.StringField.__init__(self, 3110, data)
+
+class SecurityStatusReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3111)
+		else:
+			quickfix.StringField.__init__(self, 3111, data)
+
+class TradingSessionStatusReportID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 3112)
+		else:
+			quickfix.StringField.__init__(self, 3112, data)
+
+class ReportStatus(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 3113)
+		else:
+			quickfix.IntField.__init__(self, 3113, data)
+
 class NoAdditionalTermBondRefs(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -14860,20 +22077,6 @@ class CashSettlValuationFirstBusinessDayOffset(quickfix.IntField):
 			quickfix.IntField.__init__(self, 40024)
 		else:
 			quickfix.IntField.__init__(self, 40024, data)
-
-class CashSettlValuationSubsequentBusinessDaysOffset(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 40916)
-		else:
-			quickfix.IntField.__init__(self, 40916, data)
-
-class CashSettlNumOfValuationDates(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 40917)
-		else:
-			quickfix.IntField.__init__(self, 40917, data)
 
 class CashSettlValuationTime(quickfix.StringField):
 	def __init__(self, data = None):
@@ -16260,6 +23463,13 @@ class PaymentDateAdjusted(quickfix.StringField):
 			quickfix.StringField.__init__(self, 40222)
 		else:
 			quickfix.StringField.__init__(self, 40222, data)
+
+class LegMarketDisruptionValue(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 40223)
+		else:
+			quickfix.StringField.__init__(self, 40223, data)
 
 class PaymentDiscountFactor(quickfix.DoubleField):
 	def __init__(self, data = None):
@@ -21105,6 +28315,27 @@ class UnderlyingSettlRateFallbackReferencePage(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 40915, data)
 
+class CashSettlValuationSubsequentBusinessDaysOffset(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 40916)
+		else:
+			quickfix.IntField.__init__(self, 40916, data)
+
+class CashSettlNumOfValuationDates(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 40917)
+		else:
+			quickfix.IntField.__init__(self, 40917, data)
+
+class UnderlyingProvisionPartyRoleQualifier(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 40918)
+		else:
+			quickfix.IntField.__init__(self, 40918, data)
+
 class PaymentPriceType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -21602,313 +28833,33 @@ class EncodedUnderlyingStreamText(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 40989, data)
 
-class ProvisionCashSettlQuoteReferencePage(quickfix.StringField):
+class LegMarketDisruptionFallbackValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 41406)
+			quickfix.StringField.__init__(self, 40990)
 		else:
-			quickfix.StringField.__init__(self, 41406, data)
+			quickfix.StringField.__init__(self, 40990, data)
 
-class LegProvisionCashSettlQuoteReferencePage(quickfix.StringField):
+class MarketDisruptionValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 41407)
+			quickfix.StringField.__init__(self, 40991)
 		else:
-			quickfix.StringField.__init__(self, 41407, data)
+			quickfix.StringField.__init__(self, 40991, data)
 
-class EventMonthYear(quickfix.StringField):
+class MarketDisruptionFallbackValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2340)
+			quickfix.StringField.__init__(self, 40992)
 		else:
-			quickfix.StringField.__init__(self, 2340, data)
+			quickfix.StringField.__init__(self, 40992, data)
 
-class LegEventMonthYear(quickfix.StringField):
+class PaymentSubType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2341)
+			quickfix.IntField.__init__(self, 40993)
 		else:
-			quickfix.StringField.__init__(self, 2341, data)
-
-class UnderlyingEventMonthYear(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2342)
-		else:
-			quickfix.StringField.__init__(self, 2342, data)
-
-class PreviousClearingBusinessDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2084)
-		else:
-			quickfix.StringField.__init__(self, 2084, data)
-
-class ValuationDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2085)
-		else:
-			quickfix.StringField.__init__(self, 2085, data)
-
-class ValuationTime(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2086)
-		else:
-			quickfix.StringField.__init__(self, 2086, data)
-
-class ValuationBusinessCenter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2087)
-		else:
-			quickfix.StringField.__init__(self, 2087, data)
-
-class MarginAmtFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2088)
-		else:
-			quickfix.DoubleField.__init__(self, 2088, data)
-
-class MarginAmtFXRateCalc(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2089)
-		else:
-			quickfix.CharField.__init__(self, 2089, data)
-
-class CollateralFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2090)
-		else:
-			quickfix.DoubleField.__init__(self, 2090, data)
-
-class CollateralFXRateCalc(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2091)
-		else:
-			quickfix.CharField.__init__(self, 2091, data)
-
-class CollateralAmountMarketSegmentID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2092)
-		else:
-			quickfix.StringField.__init__(self, 2092, data)
-
-class CollateralAmountMarketID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2093)
-		else:
-			quickfix.StringField.__init__(self, 2093, data)
-
-class PayCollectFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2094)
-		else:
-			quickfix.DoubleField.__init__(self, 2094, data)
-
-class PayCollectFXRateCalc(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2095)
-		else:
-			quickfix.CharField.__init__(self, 2095, data)
-
-class PosAmtStreamDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2096)
-		else:
-			quickfix.StringField.__init__(self, 2096, data)
-
-class PositionFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2097)
-		else:
-			quickfix.DoubleField.__init__(self, 2097, data)
-
-class PositionFXRateCalc(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2098)
-		else:
-			quickfix.CharField.__init__(self, 2098, data)
-
-class PosAmtMarketSegmentID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2099)
-		else:
-			quickfix.StringField.__init__(self, 2099, data)
-
-class PosAmtMarketID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2100)
-		else:
-			quickfix.StringField.__init__(self, 2100, data)
-
-class TerminatedIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2101)
-		else:
-			quickfix.BoolField.__init__(self, 2101, data)
-
-class ShortMarkingExemptIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2102)
-		else:
-			quickfix.BoolField.__init__(self, 2102, data)
-
-class RelatedRegulatoryTradeIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2103)
-		else:
-			quickfix.StringField.__init__(self, 2103, data)
-
-class NoAttachments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2104)
-		else:
-			quickfix.IntField.__init__(self, 2104, data)
-
-class AttachmentName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2105)
-		else:
-			quickfix.StringField.__init__(self, 2105, data)
-
-class AttachmentMediaType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2106)
-		else:
-			quickfix.StringField.__init__(self, 2106, data)
-
-class AttachmentClassification(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2107)
-		else:
-			quickfix.StringField.__init__(self, 2107, data)
-
-class AttachmentExternalURL(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2108)
-		else:
-			quickfix.StringField.__init__(self, 2108, data)
-
-class AttachmentEncodingType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2109)
-		else:
-			quickfix.IntField.__init__(self, 2109, data)
-
-class UnencodedAttachmentLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2110)
-		else:
-			quickfix.IntField.__init__(self, 2110, data)
-
-class EncodedAttachmentLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2111)
-		else:
-			quickfix.IntField.__init__(self, 2111, data)
-
-class EncodedAttachment(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2112)
-		else:
-			quickfix.StringField.__init__(self, 2112, data)
-
-class NoAttachmentKeywords(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2113)
-		else:
-			quickfix.IntField.__init__(self, 2113, data)
-
-class AttachmentKeyword(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2114)
-		else:
-			quickfix.StringField.__init__(self, 2114, data)
-
-class NegotiationMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2115)
-		else:
-			quickfix.IntField.__init__(self, 2115, data)
-
-class NextAuctionTime(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2116)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2116, data)
-
-class NoAssetAttributes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2304)
-		else:
-			quickfix.IntField.__init__(self, 2304, data)
-
-class AssetAttributeType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2305)
-		else:
-			quickfix.StringField.__init__(self, 2305, data)
-
-class AssetAttributeValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2306)
-		else:
-			quickfix.StringField.__init__(self, 2306, data)
-
-class AssetAttributeLimit(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2307)
-		else:
-			quickfix.StringField.__init__(self, 2307, data)
-
-class CommRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 1233)
-		else:
-			quickfix.DoubleField.__init__(self, 1233, data)
-
-class CommUnitOfMeasure(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1238)
-		else:
-			quickfix.StringField.__init__(self, 1238, data)
+			quickfix.IntField.__init__(self, 40993, data)
 
 class NoComplexEventAveragingObservations(quickfix.IntField):
 	def __init__(self, data = None):
@@ -22169,167 +29120,6 @@ class ComplexEventCreditEventSource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41030, data)
 
-class ComplexOptPayoutPaySide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2117)
-		else:
-			quickfix.IntField.__init__(self, 2117, data)
-
-class ComplexOptPayoutReceiveSide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2118)
-		else:
-			quickfix.IntField.__init__(self, 2118, data)
-
-class ComplexOptPayoutUnderlier(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2119)
-		else:
-			quickfix.StringField.__init__(self, 2119, data)
-
-class ComplexOptPayoutPercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2120)
-		else:
-			quickfix.DoubleField.__init__(self, 2120, data)
-
-class ComplexOptPayoutTime(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2121)
-		else:
-			quickfix.IntField.__init__(self, 2121, data)
-
-class ComplexOptPayoutCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2122)
-		else:
-			quickfix.StringField.__init__(self, 2122, data)
-
-class ComplexEventPricePercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2123)
-		else:
-			quickfix.DoubleField.__init__(self, 2123, data)
-
-class ComplexEventCurrencyOne(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2124)
-		else:
-			quickfix.StringField.__init__(self, 2124, data)
-
-class ComplexEventCurrencyTwo(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2125)
-		else:
-			quickfix.StringField.__init__(self, 2125, data)
-
-class ComplexEventQuoteBasis(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2126)
-		else:
-			quickfix.IntField.__init__(self, 2126, data)
-
-class ComplexEventFixedFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2127)
-		else:
-			quickfix.DoubleField.__init__(self, 2127, data)
-
-class ComplexEventDeterminationMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2128)
-		else:
-			quickfix.StringField.__init__(self, 2128, data)
-
-class ComplexEventCalculationAgent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2129)
-		else:
-			quickfix.IntField.__init__(self, 2129, data)
-
-class ComplexEventStrikePrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2130)
-		else:
-			quickfix.DoubleField.__init__(self, 2130, data)
-
-class ComplexEventStrikeFactor(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2131)
-		else:
-			quickfix.DoubleField.__init__(self, 2131, data)
-
-class ComplexEventStrikeNumberOfOptions(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2132)
-		else:
-			quickfix.IntField.__init__(self, 2132, data)
-
-class ComplexEventCreditEventsXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2133)
-		else:
-			quickfix.StringField.__init__(self, 2133, data)
-
-class ComplexEventCreditEventNotifyingParty(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2134)
-		else:
-			quickfix.IntField.__init__(self, 2134, data)
-
-class ComplexEventCreditEventBusinessCenter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2135)
-		else:
-			quickfix.StringField.__init__(self, 2135, data)
-
-class ComplexEventCreditEventStandardSources(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2136)
-		else:
-			quickfix.BoolField.__init__(self, 2136, data)
-
-class ComplexEventCreditEventMinimumSources(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2137)
-		else:
-			quickfix.IntField.__init__(self, 2137, data)
-
-class ComplexEventXID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2138)
-		else:
-			quickfix.StringField.__init__(self, 2138, data)
-
-class ComplexEventXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2139)
-		else:
-			quickfix.StringField.__init__(self, 2139, data)
-
 class NoComplexEventSchedules(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -22589,13 +29379,6 @@ class DeliveryStreamRiskApportionment(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41067, data)
 
-class DeliveryStreamRiskApportionmentSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41218)
-		else:
-			quickfix.StringField.__init__(self, 41218, data)
-
 class DeliveryStreamTitleTransferLocation(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -22729,615 +29512,6 @@ class DeliveryStreamCommoditySource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41086, data)
 
-class DocumentationText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1513)
-		else:
-			quickfix.StringField.__init__(self, 1513, data)
-
-class EncodedDocumentationTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1525)
-		else:
-			quickfix.IntField.__init__(self, 1525, data)
-
-class EncodedDocumentationText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1527)
-		else:
-			quickfix.StringField.__init__(self, 1527, data)
-
-class SwapSubClass(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1575)
-		else:
-			quickfix.StringField.__init__(self, 1575, data)
-
-class SettlRateIndex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1577)
-		else:
-			quickfix.StringField.__init__(self, 1577, data)
-
-class SettlRateIndexLocation(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1580)
-		else:
-			quickfix.StringField.__init__(self, 1580, data)
-
-class OptionExpirationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1581)
-		else:
-			quickfix.StringField.__init__(self, 1581, data)
-
-class EncodedOptionExpirationDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 1678)
-		else:
-			quickfix.IntField.__init__(self, 1678, data)
-
-class EncodedOptionExpirationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1697)
-		else:
-			quickfix.StringField.__init__(self, 1697, data)
-
-class StrikeUnitOfMeasure(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1698)
-		else:
-			quickfix.StringField.__init__(self, 1698, data)
-
-class StrikeIndex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 1866)
-		else:
-			quickfix.StringField.__init__(self, 1866, data)
-
-class StrikeIndexSpread(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2001)
-		else:
-			quickfix.DoubleField.__init__(self, 2001, data)
-
-class ValuationSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2002)
-		else:
-			quickfix.StringField.__init__(self, 2002, data)
-
-class ValuationReferenceModel(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2140)
-		else:
-			quickfix.StringField.__init__(self, 2140, data)
-
-class StrategyType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2141)
-		else:
-			quickfix.StringField.__init__(self, 2141, data)
-
-class CommonPricingIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2142)
-		else:
-			quickfix.BoolField.__init__(self, 2142, data)
-
-class SettlDisruptionProvision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2143)
-		else:
-			quickfix.IntField.__init__(self, 2143, data)
-
-class InstrumentRoundingDirection(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2144)
-		else:
-			quickfix.CharField.__init__(self, 2144, data)
-
-class InstrumentRoundingPrecision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2145)
-		else:
-			quickfix.IntField.__init__(self, 2145, data)
-
-class LegSettleOnOpenFlag(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2146)
-		else:
-			quickfix.StringField.__init__(self, 2146, data)
-
-class LegInstrmtAssignmentMethod(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2147)
-		else:
-			quickfix.CharField.__init__(self, 2147, data)
-
-class LegSecurityStatus(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2148)
-		else:
-			quickfix.StringField.__init__(self, 2148, data)
-
-class LegRestructuringType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2149)
-		else:
-			quickfix.StringField.__init__(self, 2149, data)
-
-class LegSeniority(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2150)
-		else:
-			quickfix.StringField.__init__(self, 2150, data)
-
-class LegNotionalPercentageOutstanding(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2151)
-		else:
-			quickfix.DoubleField.__init__(self, 2151, data)
-
-class LegOriginalNotionalPercentageOutstanding(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2152)
-		else:
-			quickfix.DoubleField.__init__(self, 2152, data)
-
-class LegAttachmentPoint(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2153)
-		else:
-			quickfix.DoubleField.__init__(self, 2153, data)
-
-class LegDetachmentPoint(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2154)
-		else:
-			quickfix.DoubleField.__init__(self, 2154, data)
-
-class LegObligationType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2155)
-		else:
-			quickfix.StringField.__init__(self, 2155, data)
-
-class LegSwapSubClass(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2156)
-		else:
-			quickfix.StringField.__init__(self, 2156, data)
-
-class LegNthToDefault(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2157)
-		else:
-			quickfix.IntField.__init__(self, 2157, data)
-
-class LegMthToDefault(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2158)
-		else:
-			quickfix.IntField.__init__(self, 2158, data)
-
-class LegSettledEntityMatrixSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2159)
-		else:
-			quickfix.StringField.__init__(self, 2159, data)
-
-class LegSettledEntityMatrixPublicationDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2160)
-		else:
-			quickfix.StringField.__init__(self, 2160, data)
-
-class LegCouponType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2161)
-		else:
-			quickfix.IntField.__init__(self, 2161, data)
-
-class LegTotalIssuedAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2162)
-		else:
-			quickfix.DoubleField.__init__(self, 2162, data)
-
-class LegCouponFrequencyPeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2163)
-		else:
-			quickfix.IntField.__init__(self, 2163, data)
-
-class LegCouponFrequencyUnit(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2164)
-		else:
-			quickfix.StringField.__init__(self, 2164, data)
-
-class LegCouponDayCount(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2165)
-		else:
-			quickfix.IntField.__init__(self, 2165, data)
-
-class LegConvertibleBondEquityID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2166)
-		else:
-			quickfix.StringField.__init__(self, 2166, data)
-
-class LegConvertibleBondEquityIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2167)
-		else:
-			quickfix.StringField.__init__(self, 2167, data)
-
-class LegContractPriceRefMonth(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2168)
-		else:
-			quickfix.StringField.__init__(self, 2168, data)
-
-class LegLienSeniority(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2169)
-		else:
-			quickfix.IntField.__init__(self, 2169, data)
-
-class LegLoanFacility(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2170)
-		else:
-			quickfix.IntField.__init__(self, 2170, data)
-
-class LegReferenceEntityType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2171)
-		else:
-			quickfix.IntField.__init__(self, 2171, data)
-
-class LegIndexSeries(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2172)
-		else:
-			quickfix.IntField.__init__(self, 2172, data)
-
-class LegIndexAnnexVersion(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2173)
-		else:
-			quickfix.IntField.__init__(self, 2173, data)
-
-class LegIndexAnnexDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2174)
-		else:
-			quickfix.StringField.__init__(self, 2174, data)
-
-class LegIndexAnnexSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2175)
-		else:
-			quickfix.StringField.__init__(self, 2175, data)
-
-class LegSettlRateIndex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2176)
-		else:
-			quickfix.StringField.__init__(self, 2176, data)
-
-class LegSettlRateIndexLocation(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2177)
-		else:
-			quickfix.StringField.__init__(self, 2177, data)
-
-class LegOptionExpirationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2178)
-		else:
-			quickfix.StringField.__init__(self, 2178, data)
-
-class EncodedLegOptionExpirationDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2179)
-		else:
-			quickfix.IntField.__init__(self, 2179, data)
-
-class EncodedLegOptionExpirationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2180)
-		else:
-			quickfix.StringField.__init__(self, 2180, data)
-
-class LegStrikeMultiplier(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2181)
-		else:
-			quickfix.DoubleField.__init__(self, 2181, data)
-
-class LegStrikeValue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2182)
-		else:
-			quickfix.DoubleField.__init__(self, 2182, data)
-
-class LegStrikeUnitOfMeasure(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2183)
-		else:
-			quickfix.StringField.__init__(self, 2183, data)
-
-class LegStrikeIndex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2184)
-		else:
-			quickfix.StringField.__init__(self, 2184, data)
-
-class LegStrikeIndexSpread(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2185)
-		else:
-			quickfix.DoubleField.__init__(self, 2185, data)
-
-class LegStrikePriceDeterminationMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2186)
-		else:
-			quickfix.IntField.__init__(self, 2186, data)
-
-class LegStrikePriceBoundaryMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2187)
-		else:
-			quickfix.IntField.__init__(self, 2187, data)
-
-class LegStrikePriceBoundaryPrecision(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2188)
-		else:
-			quickfix.DoubleField.__init__(self, 2188, data)
-
-class LegUnderlyingPriceDeterminationMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2189)
-		else:
-			quickfix.IntField.__init__(self, 2189, data)
-
-class LegMinPriceIncrement(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2190)
-		else:
-			quickfix.DoubleField.__init__(self, 2190, data)
-
-class LegMinPriceIncrementAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2191)
-		else:
-			quickfix.DoubleField.__init__(self, 2191, data)
-
-class LegSettlMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2192)
-		else:
-			quickfix.StringField.__init__(self, 2192, data)
-
-class LegOptPayoutType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2193)
-		else:
-			quickfix.IntField.__init__(self, 2193, data)
-
-class LegOptPayoutAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2194)
-		else:
-			quickfix.DoubleField.__init__(self, 2194, data)
-
-class LegPriceQuoteMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2195)
-		else:
-			quickfix.StringField.__init__(self, 2195, data)
-
-class LegValuationMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2196)
-		else:
-			quickfix.StringField.__init__(self, 2196, data)
-
-class LegValuationSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2197)
-		else:
-			quickfix.StringField.__init__(self, 2197, data)
-
-class LegValuationReferenceModel(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2198)
-		else:
-			quickfix.StringField.__init__(self, 2198, data)
-
-class LegListMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2199)
-		else:
-			quickfix.IntField.__init__(self, 2199, data)
-
-class LegCapPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2200)
-		else:
-			quickfix.DoubleField.__init__(self, 2200, data)
-
-class LegFloorPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2201)
-		else:
-			quickfix.DoubleField.__init__(self, 2201, data)
-
-class LegFlexibleIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2202)
-		else:
-			quickfix.BoolField.__init__(self, 2202, data)
-
-class LegFlexProductEligibilityIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2203)
-		else:
-			quickfix.BoolField.__init__(self, 2203, data)
-
-class LegPositionLimit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2205)
-		else:
-			quickfix.IntField.__init__(self, 2205, data)
-
-class LegNTPositionLimit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2206)
-		else:
-			quickfix.IntField.__init__(self, 2206, data)
-
-class LegCPProgram(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2207)
-		else:
-			quickfix.IntField.__init__(self, 2207, data)
-
-class LegCPRegType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2208)
-		else:
-			quickfix.StringField.__init__(self, 2208, data)
-
-class LegShortSaleRestriction(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2209)
-		else:
-			quickfix.IntField.__init__(self, 2209, data)
-
-class LegStrategyType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2211)
-		else:
-			quickfix.StringField.__init__(self, 2211, data)
-
-class LegCommonPricingIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2212)
-		else:
-			quickfix.BoolField.__init__(self, 2212, data)
-
-class LegSettlDisruptionProvision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2213)
-		else:
-			quickfix.IntField.__init__(self, 2213, data)
-
-class LegInstrumentRoundingDirection(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2214)
-		else:
-			quickfix.CharField.__init__(self, 2214, data)
-
-class LegInstrumentRoundingPrecision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2215)
-		else:
-			quickfix.IntField.__init__(self, 2215, data)
-
 class MarketDisruptionProvision(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -23470,20 +29644,6 @@ class MarketDisruptionFallbackBasketDivisor(quickfix.DoubleField):
 			quickfix.DoubleField.__init__(self, 41105)
 		else:
 			quickfix.DoubleField.__init__(self, 41105, data)
-
-class MiscFeeRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2216)
-		else:
-			quickfix.DoubleField.__init__(self, 2216, data)
-
-class MiscFeeAmountDue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2217)
-		else:
-			quickfix.DoubleField.__init__(self, 2217, data)
 
 class ExerciseDesc(quickfix.StringField):
 	def __init__(self, data = None):
@@ -24269,6 +30429,20 @@ class PaymentStreamPricingBusinessDayConvention(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 41217, data)
 
+class DeliveryStreamRiskApportionmentSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41218)
+		else:
+			quickfix.StringField.__init__(self, 41218, data)
+
+class LegDeliveryStreamRiskApportionmentSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41219)
+		else:
+			quickfix.StringField.__init__(self, 41219, data)
+
 class NoPaymentStreamPaymentDates(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -24752,13 +30926,6 @@ class StreamCommoditySettlEnd(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41288, data)
 
-class StreamCommoditySettlTimeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 41588)
-		else:
-			quickfix.IntField.__init__(self, 41588, data)
-
 class NoStreamCommoditySettlPeriods(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -24864,6 +31031,13 @@ class StreamXID(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41303, data)
 
+class PaymentLegRefID(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41304)
+		else:
+			quickfix.StringField.__init__(self, 41304, data)
+
 class StreamNotionalXIDRef(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -24927,26 +31101,19 @@ class MandatoryClearingJurisdiction(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41313, data)
 
-class LastQtyChanged(quickfix.DoubleField):
+class UnderlyingProtectionTermXIDRef(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.DoubleField.__init__(self, 2301)
+			quickfix.StringField.__init__(self, 41314)
 		else:
-			quickfix.DoubleField.__init__(self, 2301, data)
+			quickfix.StringField.__init__(self, 41314, data)
 
-class TradeVersion(quickfix.StringField):
+class UnderlyingSettlTermXIDRef(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2302)
+			quickfix.StringField.__init__(self, 41315)
 		else:
-			quickfix.StringField.__init__(self, 2302, data)
-
-class HistoricalReportIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2303)
-		else:
-			quickfix.BoolField.__init__(self, 2303, data)
+			quickfix.StringField.__init__(self, 41315, data)
 
 class NoLegAdditionalTermBondRefs(quickfix.IntField):
 	def __init__(self, data = None):
@@ -25102,33 +31269,33 @@ class LegAdditionalTermDiscrepancyClauseIndicator(quickfix.BoolField):
 		else:
 			quickfix.BoolField.__init__(self, 41337, data)
 
-class NoLegAssetAttributes(quickfix.IntField):
+class UnderlyingMarketDisruptionValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2308)
+			quickfix.StringField.__init__(self, 41338)
 		else:
-			quickfix.IntField.__init__(self, 2308, data)
+			quickfix.StringField.__init__(self, 41338, data)
 
-class LegAssetAttributeType(quickfix.StringField):
+class UnderlyingMarketDisruptionFallbackValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2309)
+			quickfix.StringField.__init__(self, 41339)
 		else:
-			quickfix.StringField.__init__(self, 2309, data)
+			quickfix.StringField.__init__(self, 41339, data)
 
-class LegAssetAttributeValue(quickfix.StringField):
+class NoUnderlyingAdditionalTermBondRefs(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2310)
+			quickfix.IntField.__init__(self, 41340)
 		else:
-			quickfix.StringField.__init__(self, 2310, data)
+			quickfix.IntField.__init__(self, 41340, data)
 
-class LegAssetAttributeLimit(quickfix.StringField):
+class UnderlyingAdditionalTermBondSecurityID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2311)
+			quickfix.StringField.__init__(self, 41341)
 		else:
-			quickfix.StringField.__init__(self, 2311, data)
+			quickfix.StringField.__init__(self, 41341, data)
 
 class NoLegCashSettlDealers(quickfix.IntField):
 	def __init__(self, data = None):
@@ -25536,265 +31703,6 @@ class LegComplexEventCreditEventSource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41399, data)
 
-class NoLegComplexEvents(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2218)
-		else:
-			quickfix.IntField.__init__(self, 2218, data)
-
-class LegComplexEventType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2219)
-		else:
-			quickfix.IntField.__init__(self, 2219, data)
-
-class LegComplexOptPayoutPaySide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2220)
-		else:
-			quickfix.IntField.__init__(self, 2220, data)
-
-class LegComplexOptPayoutReceiveSide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2221)
-		else:
-			quickfix.IntField.__init__(self, 2221, data)
-
-class LegComplexOptPayoutUnderlier(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2222)
-		else:
-			quickfix.StringField.__init__(self, 2222, data)
-
-class LegComplexOptPayoutAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2223)
-		else:
-			quickfix.DoubleField.__init__(self, 2223, data)
-
-class LegComplexOptPayoutPercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2224)
-		else:
-			quickfix.DoubleField.__init__(self, 2224, data)
-
-class LegComplexOptPayoutTime(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2225)
-		else:
-			quickfix.IntField.__init__(self, 2225, data)
-
-class LegComplexOptPayoutCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2226)
-		else:
-			quickfix.StringField.__init__(self, 2226, data)
-
-class LegComplexEventPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2227)
-		else:
-			quickfix.DoubleField.__init__(self, 2227, data)
-
-class LegComplexEventPricePercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2228)
-		else:
-			quickfix.DoubleField.__init__(self, 2228, data)
-
-class LegComplexEventPriceBoundaryMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2229)
-		else:
-			quickfix.IntField.__init__(self, 2229, data)
-
-class LegComplexEventPriceBoundaryPrecision(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2230)
-		else:
-			quickfix.DoubleField.__init__(self, 2230, data)
-
-class LegComplexEventPriceTimeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2231)
-		else:
-			quickfix.IntField.__init__(self, 2231, data)
-
-class LegComplexEventCondition(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2232)
-		else:
-			quickfix.IntField.__init__(self, 2232, data)
-
-class LegComplexEventCurrencyOne(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2233)
-		else:
-			quickfix.StringField.__init__(self, 2233, data)
-
-class LegComplexEventCurrencyTwo(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2234)
-		else:
-			quickfix.StringField.__init__(self, 2234, data)
-
-class LegComplexEventQuoteBasis(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2235)
-		else:
-			quickfix.IntField.__init__(self, 2235, data)
-
-class LegComplexEventFixedFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2236)
-		else:
-			quickfix.DoubleField.__init__(self, 2236, data)
-
-class LegComplexEventDeterminationMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2237)
-		else:
-			quickfix.StringField.__init__(self, 2237, data)
-
-class LegComplexEventCalculationAgent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2238)
-		else:
-			quickfix.IntField.__init__(self, 2238, data)
-
-class LegComplexEventStrikePrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2239)
-		else:
-			quickfix.DoubleField.__init__(self, 2239, data)
-
-class LegComplexEventStrikeFactor(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2240)
-		else:
-			quickfix.DoubleField.__init__(self, 2240, data)
-
-class LegComplexEventStrikeNumberOfOptions(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2241)
-		else:
-			quickfix.IntField.__init__(self, 2241, data)
-
-class LegComplexEventCreditEventsXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2242)
-		else:
-			quickfix.StringField.__init__(self, 2242, data)
-
-class LegComplexEventCreditEventNotifyingParty(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2243)
-		else:
-			quickfix.IntField.__init__(self, 2243, data)
-
-class LegComplexEventCreditEventBusinessCenter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2244)
-		else:
-			quickfix.StringField.__init__(self, 2244, data)
-
-class LegComplexEventCreditEventStandardSources(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2245)
-		else:
-			quickfix.BoolField.__init__(self, 2245, data)
-
-class LegComplexEventCreditEventMinimumSources(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2246)
-		else:
-			quickfix.IntField.__init__(self, 2246, data)
-
-class LegComplexEventXID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2248)
-		else:
-			quickfix.StringField.__init__(self, 2248, data)
-
-class LegComplexEventXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2249)
-		else:
-			quickfix.StringField.__init__(self, 2249, data)
-
-class NoLegComplexEventDates(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2250)
-		else:
-			quickfix.IntField.__init__(self, 2250, data)
-
-class LegComplexEventStartDate(quickfix.UtcDateField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcDateField.__init__(self, 2251)
-		else:
-			quickfix.UtcDateField.__init__(self, 2251, data)
-
-class LegComplexEventEndDate(quickfix.UtcDateField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcDateField.__init__(self, 2252)
-		else:
-			quickfix.UtcDateField.__init__(self, 2252, data)
-
-class NoLegComplexEventTimes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2253)
-		else:
-			quickfix.IntField.__init__(self, 2253, data)
-
-class LegComplexEventStartTime(quickfix.UtcTimeOnlyField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeOnlyField.__init__(self, 2204)
-		else:
-			quickfix.UtcTimeOnlyField.__init__(self, 2204, data)
-
-class LegComplexEventEndTime(quickfix.UtcTimeOnlyField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeOnlyField.__init__(self, 2247)
-		else:
-			quickfix.UtcTimeOnlyField.__init__(self, 2247, data)
-
 class NoLegComplexEventSchedules(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -25836,6 +31744,20 @@ class LegComplexEventScheduleRollConvention(quickfix.StringField):
 			quickfix.StringField.__init__(self, 41405)
 		else:
 			quickfix.StringField.__init__(self, 41405, data)
+
+class ProvisionCashSettlQuoteReferencePage(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41406)
+		else:
+			quickfix.StringField.__init__(self, 41406, data)
+
+class LegProvisionCashSettlQuoteReferencePage(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41407)
+		else:
+			quickfix.StringField.__init__(self, 41407, data)
 
 class NoLegDeliverySchedules(quickfix.IntField):
 	def __init__(self, data = None):
@@ -26054,13 +31976,6 @@ class LegDeliveryStreamRiskApportionment(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41438, data)
 
-class LegDeliveryStreamRiskApportionmentSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41219)
-		else:
-			quickfix.StringField.__init__(self, 41219, data)
-
 class LegDeliveryStreamTitleTransferLocation(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -26221,55 +32136,6 @@ class LegDeliveryStreamCommoditySource(quickfix.StringField):
 			quickfix.StringField.__init__(self, 41461)
 		else:
 			quickfix.StringField.__init__(self, 41461, data)
-
-class NoLegInstrumentParties(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2254)
-		else:
-			quickfix.IntField.__init__(self, 2254, data)
-
-class LegInstrumentPartyID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2255)
-		else:
-			quickfix.StringField.__init__(self, 2255, data)
-
-class LegInstrumentPartyIDSource(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2256)
-		else:
-			quickfix.CharField.__init__(self, 2256, data)
-
-class LegInstrumentPartyRole(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2257)
-		else:
-			quickfix.IntField.__init__(self, 2257, data)
-
-class NoLegInstrumentPartySubIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2258)
-		else:
-			quickfix.IntField.__init__(self, 2258, data)
-
-class LegInstrumentPartySubID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2259)
-		else:
-			quickfix.StringField.__init__(self, 2259, data)
-
-class LegInstrumentPartySubIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2260)
-		else:
-			quickfix.IntField.__init__(self, 2260, data)
 
 class LegMarketDisruptionProvision(quickfix.IntField):
 	def __init__(self, data = None):
@@ -27146,6 +33012,20 @@ class LegPaymentStreamPricingBusinessDayConvention(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 41586, data)
 
+class UnderlyingDeliveryStreamRiskApportionmentSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41587)
+		else:
+			quickfix.StringField.__init__(self, 41587, data)
+
+class StreamCommoditySettlTimeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 41588)
+		else:
+			quickfix.IntField.__init__(self, 41588, data)
+
 class NoLegPaymentStreamPaymentDates(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -27825,13 +33705,6 @@ class LegStreamCommoditySettlEnd(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41685, data)
 
-class LegStreamCommoditySettlTimeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 41935)
-		else:
-			quickfix.IntField.__init__(self, 41935, data)
-
 class NoLegStreamCommoditySettlPeriods(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -27937,6 +33810,13 @@ class LegStreamXID(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41700, data)
 
+class UnderlyingAdditionalTermBondSecurityIDSource(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 41701)
+		else:
+			quickfix.StringField.__init__(self, 41701, data)
+
 class LegStreamNotionalXIDRef(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -27986,33 +33866,33 @@ class LegStreamTotalNotionalUnitOfMeasure(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41708, data)
 
-class NoUnderlyingAssetAttributes(quickfix.IntField):
+class UnderlyingAdditionalTermBondDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2312)
+			quickfix.StringField.__init__(self, 41709)
 		else:
-			quickfix.IntField.__init__(self, 2312, data)
+			quickfix.StringField.__init__(self, 41709, data)
 
-class UnderlyingAssetAttributeType(quickfix.StringField):
+class EncodedUnderlyingAdditionalTermBondDescLen(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2313)
+			quickfix.IntField.__init__(self, 41710)
 		else:
-			quickfix.StringField.__init__(self, 2313, data)
+			quickfix.IntField.__init__(self, 41710, data)
 
-class UnderlyingAssetAttributeValue(quickfix.StringField):
+class EncodedUnderlyingAdditionalTermBondDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2314)
+			quickfix.StringField.__init__(self, 41711)
 		else:
-			quickfix.StringField.__init__(self, 2314, data)
+			quickfix.StringField.__init__(self, 41711, data)
 
-class UnderlyingAssetAttributeLimit(quickfix.StringField):
+class UnderlyingAdditionalTermBondCurrency(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2315)
+			quickfix.StringField.__init__(self, 41712)
 		else:
-			quickfix.StringField.__init__(self, 2315, data)
+			quickfix.StringField.__init__(self, 41712, data)
 
 class NoUnderlyingComplexEventAveragingObservations(quickfix.IntField):
 	def __init__(self, data = None):
@@ -28273,167 +34153,6 @@ class UnderlyingComplexEventCreditEventSource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 41749, data)
 
-class UnderlyingComplexOptPayoutPaySide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2261)
-		else:
-			quickfix.IntField.__init__(self, 2261, data)
-
-class UnderlyingComplexOptPayoutReceiveSide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2262)
-		else:
-			quickfix.IntField.__init__(self, 2262, data)
-
-class UnderlyingComplexOptPayoutUnderlier(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2263)
-		else:
-			quickfix.StringField.__init__(self, 2263, data)
-
-class UnderlyingComplexOptPayoutPercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2264)
-		else:
-			quickfix.DoubleField.__init__(self, 2264, data)
-
-class UnderlyingComplexOptPayoutTime(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2265)
-		else:
-			quickfix.IntField.__init__(self, 2265, data)
-
-class UnderlyingComplexOptPayoutCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2266)
-		else:
-			quickfix.StringField.__init__(self, 2266, data)
-
-class UnderlyingComplexEventPricePercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2267)
-		else:
-			quickfix.DoubleField.__init__(self, 2267, data)
-
-class UnderlyingComplexEventCurrencyOne(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2268)
-		else:
-			quickfix.StringField.__init__(self, 2268, data)
-
-class UnderlyingComplexEventCurrencyTwo(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2269)
-		else:
-			quickfix.StringField.__init__(self, 2269, data)
-
-class UnderlyingComplexEventQuoteBasis(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2270)
-		else:
-			quickfix.IntField.__init__(self, 2270, data)
-
-class UnderlyingComplexEventFixedFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2271)
-		else:
-			quickfix.DoubleField.__init__(self, 2271, data)
-
-class UnderlyingComplexEventDeterminationMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2272)
-		else:
-			quickfix.StringField.__init__(self, 2272, data)
-
-class UnderlyingComplexEventCalculationAgent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2273)
-		else:
-			quickfix.IntField.__init__(self, 2273, data)
-
-class UnderlyingComplexEventStrikePrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2274)
-		else:
-			quickfix.DoubleField.__init__(self, 2274, data)
-
-class UnderlyingComplexEventStrikeFactor(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2275)
-		else:
-			quickfix.DoubleField.__init__(self, 2275, data)
-
-class UnderlyingComplexEventStrikeNumberOfOptions(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2276)
-		else:
-			quickfix.IntField.__init__(self, 2276, data)
-
-class UnderlyingComplexEventCreditEventsXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2277)
-		else:
-			quickfix.StringField.__init__(self, 2277, data)
-
-class UnderlyingComplexEventCreditEventNotifyingParty(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2278)
-		else:
-			quickfix.IntField.__init__(self, 2278, data)
-
-class UnderlyingComplexEventCreditEventBusinessCenter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2279)
-		else:
-			quickfix.StringField.__init__(self, 2279, data)
-
-class UnderlyingComplexEventCreditEventStandardSources(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2280)
-		else:
-			quickfix.BoolField.__init__(self, 2280, data)
-
-class UnderlyingComplexEventCreditEventMinimumSources(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2281)
-		else:
-			quickfix.IntField.__init__(self, 2281, data)
-
-class UnderlyingComplexEventXID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2282)
-		else:
-			quickfix.StringField.__init__(self, 2282, data)
-
-class UnderlyingComplexEventXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2283)
-		else:
-			quickfix.StringField.__init__(self, 2283, data)
-
 class NoUnderlyingComplexEventSchedules(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -28692,13 +34411,6 @@ class UnderlyingDeliveryStreamRiskApportionment(quickfix.StringField):
 			quickfix.StringField.__init__(self, 41786)
 		else:
 			quickfix.StringField.__init__(self, 41786, data)
-
-class UnderlyingDeliveryStreamRiskApportionmentSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41587)
-		else:
-			quickfix.StringField.__init__(self, 41587, data)
 
 class UnderlyingDeliveryStreamTitleTransferLocation(quickfix.StringField):
 	def __init__(self, data = None):
@@ -29203,118 +34915,6 @@ class UnderlyingOptionExerciseExpirationDateType(quickfix.IntField):
 			quickfix.IntField.__init__(self, 41858)
 		else:
 			quickfix.IntField.__init__(self, 41858, data)
-
-class UnderlyingSettlRateIndex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2284)
-		else:
-			quickfix.StringField.__init__(self, 2284, data)
-
-class UnderlyingSettlRateIndexLocation(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2285)
-		else:
-			quickfix.StringField.__init__(self, 2285, data)
-
-class UnderlyingOptionExpirationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2286)
-		else:
-			quickfix.StringField.__init__(self, 2286, data)
-
-class EncodedUnderlyingOptionExpirationDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2287)
-		else:
-			quickfix.IntField.__init__(self, 2287, data)
-
-class EncodedUnderlyingOptionExpirationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2288)
-		else:
-			quickfix.StringField.__init__(self, 2288, data)
-
-class UnderlyingSwapSubClass(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2289)
-		else:
-			quickfix.StringField.__init__(self, 2289, data)
-
-class UnderlyingStrikeUnitOfMeasure(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2290)
-		else:
-			quickfix.StringField.__init__(self, 2290, data)
-
-class UnderlyingStrikeIndex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2291)
-		else:
-			quickfix.StringField.__init__(self, 2291, data)
-
-class UnderlyingStrikeIndexSpread(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2292)
-		else:
-			quickfix.DoubleField.__init__(self, 2292, data)
-
-class UnderlyingValuationSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2293)
-		else:
-			quickfix.StringField.__init__(self, 2293, data)
-
-class UnderlyingValuationReferenceModel(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2294)
-		else:
-			quickfix.StringField.__init__(self, 2294, data)
-
-class UnderlyingStrategyType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2295)
-		else:
-			quickfix.StringField.__init__(self, 2295, data)
-
-class UnderlyingCommonPricingIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2296)
-		else:
-			quickfix.BoolField.__init__(self, 2296, data)
-
-class UnderlyingSettlDisruptionProvision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2297)
-		else:
-			quickfix.IntField.__init__(self, 2297, data)
-
-class UnderlyingInstrumentRoundingDirection(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2298)
-		else:
-			quickfix.CharField.__init__(self, 2298, data)
-
-class UnderlyingInstrumentRoundingPrecision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2299)
-		else:
-			quickfix.IntField.__init__(self, 2299, data)
 
 class UnderlyingMarketDisruptionProvision(quickfix.IntField):
 	def __init__(self, data = None):
@@ -29848,6 +35448,20 @@ class UnderlyingPaymentStreamPricingBusinessDayConvention(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 41934, data)
 
+class LegStreamCommoditySettlTimeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 41935)
+		else:
+			quickfix.IntField.__init__(self, 41935, data)
+
+class UnderlyingStreamCommoditySettlTimeType(quickfix.IntField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.IntField.__init__(self, 41936)
+		else:
+			quickfix.IntField.__init__(self, 41936, data)
+
 class NoUnderlyingPaymentStreamPaymentDates(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -30303,13 +35917,6 @@ class UnderlyingStreamCommoditySettlEnd(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 42001, data)
 
-class UnderlyingStreamCommoditySettlTimeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 41936)
-		else:
-			quickfix.IntField.__init__(self, 41936, data)
-
 class NoUnderlyingStreamCommoditySettlPeriods(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -30415,6 +36022,13 @@ class UnderlyingStreamXID(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 42016, data)
 
+class UnderlyingAdditionalTermBondIssuer(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 42017)
+		else:
+			quickfix.StringField.__init__(self, 42017, data)
+
 class UnderlyingStreamNotionalXIDRef(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -30463,853 +36077,6 @@ class UnderlyingStreamTotalNotionalUnitOfMeasure(quickfix.StringField):
 			quickfix.StringField.__init__(self, 42024)
 		else:
 			quickfix.StringField.__init__(self, 42024, data)
-
-class AllocGrossTradeAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2300)
-		else:
-			quickfix.DoubleField.__init__(self, 2300, data)
-
-class RiskLimitReportStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2316)
-		else:
-			quickfix.IntField.__init__(self, 2316, data)
-
-class RiskLimitReportRejectReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2317)
-		else:
-			quickfix.IntField.__init__(self, 2317, data)
-
-class RiskLimitCheckRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2318)
-		else:
-			quickfix.StringField.__init__(self, 2318, data)
-
-class RiskLimitCheckID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2319)
-		else:
-			quickfix.StringField.__init__(self, 2319, data)
-
-class RiskLimitCheckTransType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2320)
-		else:
-			quickfix.IntField.__init__(self, 2320, data)
-
-class RiskLimitCheckType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2321)
-		else:
-			quickfix.IntField.__init__(self, 2321, data)
-
-class RiskLimitCheckRequestRefID(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2322)
-		else:
-			quickfix.IntField.__init__(self, 2322, data)
-
-class RiskLimitCheckRequestType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2323)
-		else:
-			quickfix.IntField.__init__(self, 2323, data)
-
-class RiskLimitCheckAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2324)
-		else:
-			quickfix.DoubleField.__init__(self, 2324, data)
-
-class RiskLimitCheckRequestStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2325)
-		else:
-			quickfix.IntField.__init__(self, 2325, data)
-
-class RiskLimitCheckRequestResult(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2326)
-		else:
-			quickfix.IntField.__init__(self, 2326, data)
-
-class RiskLimitApprovedAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2327)
-		else:
-			quickfix.DoubleField.__init__(self, 2327, data)
-
-class PartyActionRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2328)
-		else:
-			quickfix.StringField.__init__(self, 2328, data)
-
-class PartyActionType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2329)
-		else:
-			quickfix.IntField.__init__(self, 2329, data)
-
-class ApplTestMessageIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2330)
-		else:
-			quickfix.BoolField.__init__(self, 2330, data)
-
-class PartyActionReportID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2331)
-		else:
-			quickfix.StringField.__init__(self, 2331, data)
-
-class PartyActionResponse(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2332)
-		else:
-			quickfix.IntField.__init__(self, 2332, data)
-
-class PartyActionRejectReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2333)
-		else:
-			quickfix.IntField.__init__(self, 2333, data)
-
-class RefRiskLimitCheckID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2334)
-		else:
-			quickfix.StringField.__init__(self, 2334, data)
-
-class RefRiskLimitCheckIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2335)
-		else:
-			quickfix.IntField.__init__(self, 2335, data)
-
-class RiskLimitVelocityPeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2336)
-		else:
-			quickfix.IntField.__init__(self, 2336, data)
-
-class RiskLimitVelocityUnit(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2337)
-		else:
-			quickfix.StringField.__init__(self, 2337, data)
-
-class RequestingPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2338)
-		else:
-			quickfix.IntField.__init__(self, 2338, data)
-
-class RiskLimitCheckModelType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2339)
-		else:
-			quickfix.IntField.__init__(self, 2339, data)
-
-class RiskLimitCheckStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2343)
-		else:
-			quickfix.IntField.__init__(self, 2343, data)
-
-class SideRiskLimitCheckStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2344)
-		else:
-			quickfix.IntField.__init__(self, 2344, data)
-
-class NoEntitlementTypes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2345)
-		else:
-			quickfix.IntField.__init__(self, 2345, data)
-
-class LegMidPx(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2346)
-		else:
-			quickfix.DoubleField.__init__(self, 2346, data)
-
-class RegulatoryTransactionType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2347)
-		else:
-			quickfix.IntField.__init__(self, 2347, data)
-
-class BatchID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 50000)
-		else:
-			quickfix.StringField.__init__(self, 50000, data)
-
-class BatchTotalMessages(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 50001)
-		else:
-			quickfix.IntField.__init__(self, 50001, data)
-
-class BatchProcessMode(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 50002)
-		else:
-			quickfix.IntField.__init__(self, 50002, data)
-
-class CollateralPortfolioID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2350)
-		else:
-			quickfix.StringField.__init__(self, 2350, data)
-
-class DeliveryStreamDeliveryPointSource(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 42192)
-		else:
-			quickfix.IntField.__init__(self, 42192, data)
-
-class DeliveryStreamDeliveryPointDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42193)
-		else:
-			quickfix.StringField.__init__(self, 42193, data)
-
-class TradingUnitPeriodMultiplier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2353)
-		else:
-			quickfix.IntField.__init__(self, 2353, data)
-
-class LegTradingUnitPeriodMultiplier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2354)
-		else:
-			quickfix.IntField.__init__(self, 2354, data)
-
-class LegDeliveryStreamDeliveryPointDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42195)
-		else:
-			quickfix.StringField.__init__(self, 42195, data)
-
-class LegDeliveryStreamDeliveryPointSource(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 42194)
-		else:
-			quickfix.IntField.__init__(self, 42194, data)
-
-class LegTotalTradeQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2357)
-		else:
-			quickfix.DoubleField.__init__(self, 2357, data)
-
-class LegLastMultipliedQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2358)
-		else:
-			quickfix.DoubleField.__init__(self, 2358, data)
-
-class LegTotalGrossTradeAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2359)
-		else:
-			quickfix.DoubleField.__init__(self, 2359, data)
-
-class LegTotalTradeMultipliedQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2360)
-		else:
-			quickfix.DoubleField.__init__(self, 2360, data)
-
-class UnderlyingDeliveryStreamDeliveryPointDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42197)
-		else:
-			quickfix.StringField.__init__(self, 42197, data)
-
-class UnderlyingDeliveryStreamDeliveryPointSource(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 42196)
-		else:
-			quickfix.IntField.__init__(self, 42196, data)
-
-class UnderlyingTradingUnitPeriodMultiplier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2363)
-		else:
-			quickfix.IntField.__init__(self, 2363, data)
-
-class PosReportAction(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2364)
-		else:
-			quickfix.IntField.__init__(self, 2364, data)
-
-class SettlForwardPoints(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2365)
-		else:
-			quickfix.DoubleField.__init__(self, 2365, data)
-
-class SettlPriceFxRateCalc(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2366)
-		else:
-			quickfix.CharField.__init__(self, 2366, data)
-
-class TotalTradeQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2367)
-		else:
-			quickfix.DoubleField.__init__(self, 2367, data)
-
-class LastMultipliedQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2368)
-		else:
-			quickfix.DoubleField.__init__(self, 2368, data)
-
-class TotalGrossTradeAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2369)
-		else:
-			quickfix.DoubleField.__init__(self, 2369, data)
-
-class TotalTradeMultipliedQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2370)
-		else:
-			quickfix.DoubleField.__init__(self, 2370, data)
-
-class EncodedTradeContinuationText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2371)
-		else:
-			quickfix.StringField.__init__(self, 2371, data)
-
-class EncodedTradeContinuationTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2372)
-		else:
-			quickfix.IntField.__init__(self, 2372, data)
-
-class IntraFirmTradeIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2373)
-		else:
-			quickfix.BoolField.__init__(self, 2373, data)
-
-class TradeContinuationText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2374)
-		else:
-			quickfix.StringField.__init__(self, 2374, data)
-
-class TaxonomyType(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2375)
-		else:
-			quickfix.CharField.__init__(self, 2375, data)
-
-class PartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2376)
-		else:
-			quickfix.IntField.__init__(self, 2376, data)
-
-class DerivativeInstrumentPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2377)
-		else:
-			quickfix.IntField.__init__(self, 2377, data)
-
-class InstrumentPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2378)
-		else:
-			quickfix.IntField.__init__(self, 2378, data)
-
-class LegInstrumentPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2379)
-		else:
-			quickfix.IntField.__init__(self, 2379, data)
-
-class LegProvisionPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2380)
-		else:
-			quickfix.IntField.__init__(self, 2380, data)
-
-class Nested2PartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2381)
-		else:
-			quickfix.IntField.__init__(self, 2381, data)
-
-class Nested3PartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2382)
-		else:
-			quickfix.IntField.__init__(self, 2382, data)
-
-class Nested4PartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2383)
-		else:
-			quickfix.IntField.__init__(self, 2383, data)
-
-class NestedPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2384)
-		else:
-			quickfix.IntField.__init__(self, 2384, data)
-
-class ProvisionPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2385)
-		else:
-			quickfix.IntField.__init__(self, 2385, data)
-
-class RequestedPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2386)
-		else:
-			quickfix.IntField.__init__(self, 2386, data)
-
-class RootPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2388)
-		else:
-			quickfix.IntField.__init__(self, 2388, data)
-
-class SettlPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2389)
-		else:
-			quickfix.IntField.__init__(self, 2389, data)
-
-class UnderlyingInstrumentPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2391)
-		else:
-			quickfix.IntField.__init__(self, 2391, data)
-
-class AllocRefRiskLimitCheckID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2392)
-		else:
-			quickfix.StringField.__init__(self, 2392, data)
-
-class AllocRefRiskLimitCheckIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2393)
-		else:
-			quickfix.IntField.__init__(self, 2393, data)
-
-class LimitUtilizationAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2394)
-		else:
-			quickfix.DoubleField.__init__(self, 2394, data)
-
-class LimitAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2395)
-		else:
-			quickfix.DoubleField.__init__(self, 2395, data)
-
-class LimitRole(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2396)
-		else:
-			quickfix.IntField.__init__(self, 2396, data)
-
-class RegulatoryTradeIDScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2397)
-		else:
-			quickfix.IntField.__init__(self, 2397, data)
-
-class SideRegulatoryTradeIDScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2398)
-		else:
-			quickfix.IntField.__init__(self, 2398, data)
-
-class AllocRegulatoryTradeIDScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2399)
-		else:
-			quickfix.IntField.__init__(self, 2399, data)
-
-class AllocRegulatoryLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2406)
-		else:
-			quickfix.StringField.__init__(self, 2406, data)
-
-class RegulatoryLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2411)
-		else:
-			quickfix.StringField.__init__(self, 2411, data)
-
-class SideRegulatoryLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2416)
-		else:
-			quickfix.StringField.__init__(self, 2416, data)
-
-class EffectiveBusinessDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2400)
-		else:
-			quickfix.StringField.__init__(self, 2400, data)
-
-class ListManualOrderIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2401)
-		else:
-			quickfix.BoolField.__init__(self, 2401, data)
-
-class EntitlementSubType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2402)
-		else:
-			quickfix.IntField.__init__(self, 2402, data)
-
-class QuoteModelType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2403)
-		else:
-			quickfix.IntField.__init__(self, 2403, data)
-
-class ComplianceText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2404)
-		else:
-			quickfix.StringField.__init__(self, 2404, data)
-
-class EncodedComplianceTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2351)
-		else:
-			quickfix.IntField.__init__(self, 2351, data)
-
-class EncodedComplianceText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2352)
-		else:
-			quickfix.StringField.__init__(self, 2352, data)
-
-class ExecMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2405)
-		else:
-			quickfix.IntField.__init__(self, 2405, data)
-
-class PricePrecision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2349)
-		else:
-			quickfix.IntField.__init__(self, 2349, data)
-
-class TradeContingency(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2387)
-		else:
-			quickfix.IntField.__init__(self, 2387, data)
-
-class ComplexEventSpotRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2407)
-		else:
-			quickfix.DoubleField.__init__(self, 2407, data)
-
-class ComplexEventForwardPoints(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2408)
-		else:
-			quickfix.DoubleField.__init__(self, 2408, data)
-
-class LegComplexEventSpotRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2409)
-		else:
-			quickfix.DoubleField.__init__(self, 2409, data)
-
-class LegComplexEventForwardPoints(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2410)
-		else:
-			quickfix.DoubleField.__init__(self, 2410, data)
-
-class RateSourceReferemcePageHeading(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2412)
-		else:
-			quickfix.StringField.__init__(self, 2412, data)
-
-class RelatedToSecurityID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2413)
-		else:
-			quickfix.StringField.__init__(self, 2413, data)
-
-class RelatedToSecurityIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2414)
-		else:
-			quickfix.StringField.__init__(self, 2414, data)
-
-class RelatedToStreamXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2415)
-		else:
-			quickfix.StringField.__init__(self, 2415, data)
-
-class FirmTradeEventID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2418)
-		else:
-			quickfix.StringField.__init__(self, 2418, data)
-
-class UnderlyingComplexEventSpotRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2419)
-		else:
-			quickfix.DoubleField.__init__(self, 2419, data)
-
-class UnderlyingComplexEventForwardPoints(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2420)
-		else:
-			quickfix.DoubleField.__init__(self, 2420, data)
-
-class LegMarketDisruptionValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 40223)
-		else:
-			quickfix.StringField.__init__(self, 40223, data)
-
-class LegMarketDisruptionFallbackValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 40990)
-		else:
-			quickfix.StringField.__init__(self, 40990, data)
-
-class MarketDisruptionValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 40991)
-		else:
-			quickfix.StringField.__init__(self, 40991, data)
-
-class MarketDisruptionFallbackValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 40992)
-		else:
-			quickfix.StringField.__init__(self, 40992, data)
-
-class PaymentSubType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 40993)
-		else:
-			quickfix.IntField.__init__(self, 40993, data)
-
-class PaymentLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41304)
-		else:
-			quickfix.StringField.__init__(self, 41304, data)
-
-class UnderlyingMarketDisruptionValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41338)
-		else:
-			quickfix.StringField.__init__(self, 41338, data)
-
-class UnderlyingMarketDisruptionFallbackValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41339)
-		else:
-			quickfix.StringField.__init__(self, 41339, data)
-
-class NoUnderlyingAdditionalTermBondRefs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 41340)
-		else:
-			quickfix.IntField.__init__(self, 41340, data)
-
-class UnderlyingAdditionalTermBondSecurityID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41341)
-		else:
-			quickfix.StringField.__init__(self, 41341, data)
-
-class UnderlyingAdditionalTermBondSecurityIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41701)
-		else:
-			quickfix.StringField.__init__(self, 41701, data)
-
-class UnderlyingAdditionalTermBondDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41709)
-		else:
-			quickfix.StringField.__init__(self, 41709, data)
-
-class EncodedUnderlyingAdditionalTermBondDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 41710)
-		else:
-			quickfix.IntField.__init__(self, 41710, data)
-
-class EncodedUnderlyingAdditionalTermBondDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41711)
-		else:
-			quickfix.StringField.__init__(self, 41711, data)
-
-class UnderlyingAdditionalTermBondCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 41712)
-		else:
-			quickfix.StringField.__init__(self, 41712, data)
-
-class UnderlyingAdditionalTermBondIssuer(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42017)
-		else:
-			quickfix.StringField.__init__(self, 42017, data)
 
 class EncodedUnderlyingAdditionalTermBondIssuerLen(quickfix.IntField):
 	def __init__(self, data = None):
@@ -32375,13 +37142,6 @@ class UnderlyingProvisionPartyRole(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 42176, data)
 
-class UnderlyingProvisionPartyRoleQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 40918)
-		else:
-			quickfix.IntField.__init__(self, 40918, data)
-
 class NoUnderlyingProvisionPartySubIDs(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -32487,467 +37247,47 @@ class UnderlyingProvisionDateBusinessCenter(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 42191, data)
 
-class FillRefID(quickfix.StringField):
+class DeliveryStreamDeliveryPointSource(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2421)
+			quickfix.IntField.__init__(self, 42192)
 		else:
-			quickfix.StringField.__init__(self, 2421, data)
+			quickfix.IntField.__init__(self, 42192, data)
 
-class OrderRequestID(quickfix.IntField):
+class DeliveryStreamDeliveryPointDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2422)
+			quickfix.StringField.__init__(self, 42193)
 		else:
-			quickfix.IntField.__init__(self, 2422, data)
+			quickfix.StringField.__init__(self, 42193, data)
 
-class MassOrderRequestID(quickfix.StringField):
+class LegDeliveryStreamDeliveryPointSource(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2423)
+			quickfix.IntField.__init__(self, 42194)
 		else:
-			quickfix.StringField.__init__(self, 2423, data)
+			quickfix.IntField.__init__(self, 42194, data)
 
-class MassOrderReportID(quickfix.StringField):
+class LegDeliveryStreamDeliveryPointDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2424)
+			quickfix.StringField.__init__(self, 42195)
 		else:
-			quickfix.StringField.__init__(self, 2424, data)
+			quickfix.StringField.__init__(self, 42195, data)
 
-class MassOrderRequestStatus(quickfix.IntField):
+class UnderlyingDeliveryStreamDeliveryPointSource(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2425)
+			quickfix.IntField.__init__(self, 42196)
 		else:
-			quickfix.IntField.__init__(self, 2425, data)
+			quickfix.IntField.__init__(self, 42196, data)
 
-class MassOrderRequestResult(quickfix.IntField):
+class UnderlyingDeliveryStreamDeliveryPointDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2426)
+			quickfix.StringField.__init__(self, 42197)
 		else:
-			quickfix.IntField.__init__(self, 2426, data)
-
-class OrderResponseLevel(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2427)
-		else:
-			quickfix.IntField.__init__(self, 2427, data)
-
-class NoOrderEntries(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2428)
-		else:
-			quickfix.IntField.__init__(self, 2428, data)
-
-class OrderEntryAction(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2429)
-		else:
-			quickfix.CharField.__init__(self, 2429, data)
-
-class OrderEntryID(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2430)
-		else:
-			quickfix.IntField.__init__(self, 2430, data)
-
-class ExecTypeReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2431)
-		else:
-			quickfix.IntField.__init__(self, 2431, data)
-
-class TotNoOrderEntries(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2432)
-		else:
-			quickfix.IntField.__init__(self, 2432, data)
-
-class NoTargetPartySubIDs(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2433)
-		else:
-			quickfix.IntField.__init__(self, 2433, data)
-
-class TargetPartySubID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2434)
-		else:
-			quickfix.StringField.__init__(self, 2434, data)
-
-class TargetPartySubIDType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2435)
-		else:
-			quickfix.IntField.__init__(self, 2435, data)
-
-class TransferInstructionID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2436)
-		else:
-			quickfix.StringField.__init__(self, 2436, data)
-
-class TransferID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2437)
-		else:
-			quickfix.StringField.__init__(self, 2437, data)
-
-class TransferReportID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2438)
-		else:
-			quickfix.StringField.__init__(self, 2438, data)
-
-class TransferTransType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2439)
-		else:
-			quickfix.IntField.__init__(self, 2439, data)
-
-class TransferType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2440)
-		else:
-			quickfix.IntField.__init__(self, 2440, data)
-
-class TransferScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2441)
-		else:
-			quickfix.IntField.__init__(self, 2441, data)
-
-class TransferStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2442)
-		else:
-			quickfix.IntField.__init__(self, 2442, data)
-
-class TransferRejectReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2443)
-		else:
-			quickfix.IntField.__init__(self, 2443, data)
-
-class TransferReportType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2444)
-		else:
-			quickfix.IntField.__init__(self, 2444, data)
-
-class AggressorTime(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2445)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2445, data)
-
-class AggressorSide(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2446)
-		else:
-			quickfix.CharField.__init__(self, 2446, data)
-
-class FastMarketIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2447)
-		else:
-			quickfix.BoolField.__init__(self, 2447, data)
-
-class LinkageHandlingIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2448)
-		else:
-			quickfix.BoolField.__init__(self, 2448, data)
-
-class NumberOfBuyOrders(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2449)
-		else:
-			quickfix.IntField.__init__(self, 2449, data)
-
-class NumberOfSellOrders(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2450)
-		else:
-			quickfix.IntField.__init__(self, 2450, data)
-
-class SettlPriceDeterminationMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2451)
-		else:
-			quickfix.IntField.__init__(self, 2451, data)
-
-class MDStatisticReqID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2452)
-		else:
-			quickfix.StringField.__init__(self, 2452, data)
-
-class MDStatisticRptID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2453)
-		else:
-			quickfix.StringField.__init__(self, 2453, data)
-
-class MDStatisticName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2454)
-		else:
-			quickfix.StringField.__init__(self, 2454, data)
-
-class MDStatisticDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2455)
-		else:
-			quickfix.StringField.__init__(self, 2455, data)
-
-class MDStatisticType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2456)
-		else:
-			quickfix.IntField.__init__(self, 2456, data)
-
-class MDStatisticScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2457)
-		else:
-			quickfix.IntField.__init__(self, 2457, data)
-
-class MDStatisticSubScope(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2458)
-		else:
-			quickfix.IntField.__init__(self, 2458, data)
-
-class MDStatisticScopeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2459)
-		else:
-			quickfix.IntField.__init__(self, 2459, data)
-
-class MDStatisticFrequencyPeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2460)
-		else:
-			quickfix.IntField.__init__(self, 2460, data)
-
-class MDStatisticFrequencyUnit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2461)
-		else:
-			quickfix.IntField.__init__(self, 2461, data)
-
-class MDStatisticDelayPeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2462)
-		else:
-			quickfix.IntField.__init__(self, 2462, data)
-
-class MDStatisticDelayUnit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2463)
-		else:
-			quickfix.IntField.__init__(self, 2463, data)
-
-class MDStatisticIntervalType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2464)
-		else:
-			quickfix.IntField.__init__(self, 2464, data)
-
-class MDStatisticIntervalTypeUnit(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2465)
-		else:
-			quickfix.StringField.__init__(self, 2465, data)
-
-class MDStatisticIntervalPeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2466)
-		else:
-			quickfix.IntField.__init__(self, 2466, data)
-
-class MDStatisticIntervalUnit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2467)
-		else:
-			quickfix.IntField.__init__(self, 2467, data)
-
-class MDStatisticStartDate(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2468)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2468, data)
-
-class MDStatisticEndDate(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2469)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2469, data)
-
-class MDStatisticStartTime(quickfix.UtcTimeOnlyField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeOnlyField.__init__(self, 2470)
-		else:
-			quickfix.UtcTimeOnlyField.__init__(self, 2470, data)
-
-class MDStatisticEndTime(quickfix.UtcTimeOnlyField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeOnlyField.__init__(self, 2471)
-		else:
-			quickfix.UtcTimeOnlyField.__init__(self, 2471, data)
-
-class MDStatisticRatioType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2472)
-		else:
-			quickfix.IntField.__init__(self, 2472, data)
-
-class MDStatisticRequestResult(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2473)
-		else:
-			quickfix.IntField.__init__(self, 2473, data)
-
-class NoMDStatistics(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2474)
-		else:
-			quickfix.IntField.__init__(self, 2474, data)
-
-class MDStatisticID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2475)
-		else:
-			quickfix.StringField.__init__(self, 2475, data)
-
-class MDStatisticTime(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2476)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2476, data)
-
-class MDStatisticStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2477)
-		else:
-			quickfix.IntField.__init__(self, 2477, data)
-
-class MDStatisticValue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2478)
-		else:
-			quickfix.DoubleField.__init__(self, 2478, data)
-
-class MDStatisticValueType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2479)
-		else:
-			quickfix.IntField.__init__(self, 2479, data)
-
-class MDStatisticValueUnit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2480)
-		else:
-			quickfix.IntField.__init__(self, 2480, data)
-
-class EncodedMDStatisticDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2481)
-		else:
-			quickfix.IntField.__init__(self, 2481, data)
-
-class EncodedMDStatisticDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2482)
-		else:
-			quickfix.StringField.__init__(self, 2482, data)
-
-class AllocRiskLimitCheckStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2483)
-		else:
-			quickfix.IntField.__init__(self, 2483, data)
-
-class AssetGroup(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2210)
-		else:
-			quickfix.IntField.__init__(self, 2210, data)
-
-class LegAssetGroup(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2348)
-		else:
-			quickfix.IntField.__init__(self, 2348, data)
-
-class LegContractualDefinition(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42199)
-		else:
-			quickfix.StringField.__init__(self, 42199, data)
+			quickfix.StringField.__init__(self, 42197, data)
 
 class NoLegContractualDefinitions(quickfix.IntField):
 	def __init__(self, data = None):
@@ -32956,201 +37296,12 @@ class NoLegContractualDefinitions(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 42198, data)
 
-class LegContractualMatrixDate(quickfix.StringField):
+class LegContractualDefinition(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 42205)
+			quickfix.StringField.__init__(self, 42199)
 		else:
-			quickfix.StringField.__init__(self, 42205, data)
-
-class LegContractualMatrixSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42204)
-		else:
-			quickfix.StringField.__init__(self, 42204, data)
-
-class LegContractualMatrixTerm(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42206)
-		else:
-			quickfix.StringField.__init__(self, 42206, data)
-
-class NoLegContractualMatrices(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 42203)
-		else:
-			quickfix.IntField.__init__(self, 42203, data)
-
-class EncodedLegDocumentationText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2493)
-		else:
-			quickfix.StringField.__init__(self, 2493, data)
-
-class EncodedLegDocumentationTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2494)
-		else:
-			quickfix.IntField.__init__(self, 2494, data)
-
-class LegAgreementCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2495)
-		else:
-			quickfix.StringField.__init__(self, 2495, data)
-
-class LegAgreementDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2496)
-		else:
-			quickfix.StringField.__init__(self, 2496, data)
-
-class LegAgreementDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2497)
-		else:
-			quickfix.StringField.__init__(self, 2497, data)
-
-class LegAgreementID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2498)
-		else:
-			quickfix.StringField.__init__(self, 2498, data)
-
-class LegAgreementVersion(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2499)
-		else:
-			quickfix.StringField.__init__(self, 2499, data)
-
-class LegBrokerConfirmationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2500)
-		else:
-			quickfix.StringField.__init__(self, 2500, data)
-
-class LegCreditSupportAgreementDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2501)
-		else:
-			quickfix.StringField.__init__(self, 2501, data)
-
-class LegCreditSupportAgreementDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2502)
-		else:
-			quickfix.StringField.__init__(self, 2502, data)
-
-class LegCreditSupportAgreementID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2503)
-		else:
-			quickfix.StringField.__init__(self, 2503, data)
-
-class LegDeliveryType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2504)
-		else:
-			quickfix.IntField.__init__(self, 2504, data)
-
-class LegDocumentationText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2505)
-		else:
-			quickfix.StringField.__init__(self, 2505, data)
-
-class LegEndDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2506)
-		else:
-			quickfix.StringField.__init__(self, 2506, data)
-
-class LegGoverningLaw(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2507)
-		else:
-			quickfix.StringField.__init__(self, 2507, data)
-
-class LegMarginRatio(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2508)
-		else:
-			quickfix.DoubleField.__init__(self, 2508, data)
-
-class LegMasterConfirmationAnnexDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2509)
-		else:
-			quickfix.StringField.__init__(self, 2509, data)
-
-class LegMasterConfirmationDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2510)
-		else:
-			quickfix.StringField.__init__(self, 2510, data)
-
-class LegMasterConfirmationDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2511)
-		else:
-			quickfix.StringField.__init__(self, 2511, data)
-
-class LegMasterConfirmationAnnexDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2512)
-		else:
-			quickfix.StringField.__init__(self, 2512, data)
-
-class LegStartDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2513)
-		else:
-			quickfix.StringField.__init__(self, 2513, data)
-
-class LegTerminationType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2514)
-		else:
-			quickfix.IntField.__init__(self, 2514, data)
-
-class LegFinancingTermSupplementDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42202)
-		else:
-			quickfix.StringField.__init__(self, 42202, data)
-
-class LegFinancingTermSupplementDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42201)
-		else:
-			quickfix.StringField.__init__(self, 42201, data)
+			quickfix.StringField.__init__(self, 42199, data)
 
 class NoLegFinancingTermSupplements(quickfix.IntField):
 	def __init__(self, data = None):
@@ -33159,880 +37310,47 @@ class NoLegFinancingTermSupplements(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 42200, data)
 
-class UnderlyingAssetGroup(quickfix.IntField):
+class LegFinancingTermSupplementDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2491)
+			quickfix.StringField.__init__(self, 42201)
 		else:
-			quickfix.IntField.__init__(self, 2491, data)
+			quickfix.StringField.__init__(self, 42201, data)
 
-class FirmTransactionID(quickfix.StringField):
+class LegFinancingTermSupplementDate(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2484)
+			quickfix.StringField.__init__(self, 42202)
 		else:
-			quickfix.StringField.__init__(self, 2484, data)
+			quickfix.StringField.__init__(self, 42202, data)
 
-class TransactionID(quickfix.StringField):
+class NoLegContractualMatrices(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2485)
+			quickfix.IntField.__init__(self, 42203)
 		else:
-			quickfix.StringField.__init__(self, 2485, data)
+			quickfix.IntField.__init__(self, 42203, data)
 
-class WireReference(quickfix.StringField):
+class LegContractualMatrixSource(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2486)
+			quickfix.StringField.__init__(self, 42204)
 		else:
-			quickfix.StringField.__init__(self, 2486, data)
+			quickfix.StringField.__init__(self, 42204, data)
 
-class CollRptRejectReason(quickfix.IntField):
+class LegContractualMatrixDate(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2487)
+			quickfix.StringField.__init__(self, 42205)
 		else:
-			quickfix.IntField.__init__(self, 2487, data)
+			quickfix.StringField.__init__(self, 42205, data)
 
-class CollRptStatus(quickfix.IntField):
+class LegContractualMatrixTerm(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2488)
+			quickfix.StringField.__init__(self, 42206)
 		else:
-			quickfix.IntField.__init__(self, 2488, data)
-
-class PackageID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2489)
-		else:
-			quickfix.StringField.__init__(self, 2489, data)
-
-class TradeNumber(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2490)
-		else:
-			quickfix.IntField.__init__(self, 2490, data)
-
-class AllocCalculatedCcyQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2515)
-		else:
-			quickfix.DoubleField.__init__(self, 2515, data)
-
-class CollateralRequestInstruction(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2516)
-		else:
-			quickfix.StringField.__init__(self, 2516, data)
-
-class CollateralRequestLinkID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2517)
-		else:
-			quickfix.StringField.__init__(self, 2517, data)
-
-class CollateralRequestNumber(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2518)
-		else:
-			quickfix.IntField.__init__(self, 2518, data)
-
-class TotNumCollateralRequests(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2519)
-		else:
-			quickfix.IntField.__init__(self, 2519, data)
-
-class WarningText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2520)
-		else:
-			quickfix.StringField.__init__(self, 2520, data)
-
-class EncodedWarningText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2521)
-		else:
-			quickfix.StringField.__init__(self, 2521, data)
-
-class EncodedWarningTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2522)
-		else:
-			quickfix.IntField.__init__(self, 2522, data)
-
-class LegStreamCommodityDeliveryPricingRegion(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42588)
-		else:
-			quickfix.StringField.__init__(self, 42588, data)
-
-class StreamCommodityDeliveryPricingRegion(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42587)
-		else:
-			quickfix.StringField.__init__(self, 42587, data)
-
-class AffiliatedFirmsTradeIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2525)
-		else:
-			quickfix.BoolField.__init__(self, 2525, data)
-
-class InternationalSwapIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2526)
-		else:
-			quickfix.BoolField.__init__(self, 2526, data)
-
-class MultiAssetSwapIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2527)
-		else:
-			quickfix.BoolField.__init__(self, 2527, data)
-
-class UnderlyingStreamCommodityDeliveryPricingRegion(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 42589)
-		else:
-			quickfix.StringField.__init__(self, 42589, data)
-
-class NoRelativeValues(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2529)
-		else:
-			quickfix.IntField.__init__(self, 2529, data)
-
-class RelativeValueType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2530)
-		else:
-			quickfix.IntField.__init__(self, 2530, data)
-
-class RelativeValue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2531)
-		else:
-			quickfix.DoubleField.__init__(self, 2531, data)
-
-class RelativeValueSide(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2532)
-		else:
-			quickfix.IntField.__init__(self, 2532, data)
-
-class BidSpread(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2533)
-		else:
-			quickfix.DoubleField.__init__(self, 2533, data)
-
-class OfferSpread(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2534)
-		else:
-			quickfix.DoubleField.__init__(self, 2534, data)
-
-class ClearingSettlPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2528)
-		else:
-			quickfix.DoubleField.__init__(self, 2528, data)
-
-class MDReportEvent(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2535)
-		else:
-			quickfix.IntField.__init__(self, 2535, data)
-
-class MDReportCount(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2536)
-		else:
-			quickfix.IntField.__init__(self, 2536, data)
-
-class TotNoMarketSegmentReports(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2537)
-		else:
-			quickfix.IntField.__init__(self, 2537, data)
-
-class TotNoInstrumentReports(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2538)
-		else:
-			quickfix.IntField.__init__(self, 2538, data)
-
-class TotNoPartyDetailReports(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2539)
-		else:
-			quickfix.IntField.__init__(self, 2539, data)
-
-class TotNoEntitlementReports(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2540)
-		else:
-			quickfix.IntField.__init__(self, 2540, data)
-
-class TotNoRiskLimitReports(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2541)
-		else:
-			quickfix.IntField.__init__(self, 2541, data)
-
-class MarketSegmentStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2542)
-		else:
-			quickfix.IntField.__init__(self, 2542, data)
-
-class MarketSegmentType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2543)
-		else:
-			quickfix.IntField.__init__(self, 2543, data)
-
-class MarketSegmentSubType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2544)
-		else:
-			quickfix.IntField.__init__(self, 2544, data)
-
-class NoRelatedMarketSegments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2545)
-		else:
-			quickfix.IntField.__init__(self, 2545, data)
-
-class RelatedMarketSegmentID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2546)
-		else:
-			quickfix.StringField.__init__(self, 2546, data)
-
-class MarketSegmentRelationship(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2547)
-		else:
-			quickfix.IntField.__init__(self, 2547, data)
-
-class NoAuctionTypeRules(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2548)
-		else:
-			quickfix.IntField.__init__(self, 2548, data)
-
-class AuctionTypeProductComplex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2549)
-		else:
-			quickfix.StringField.__init__(self, 2549, data)
-
-class NoPriceRangeRules(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2550)
-		else:
-			quickfix.IntField.__init__(self, 2550, data)
-
-class StartPriceRange(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2551)
-		else:
-			quickfix.DoubleField.__init__(self, 2551, data)
-
-class EndPriceRange(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2552)
-		else:
-			quickfix.DoubleField.__init__(self, 2552, data)
-
-class PriceRangeValue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2553)
-		else:
-			quickfix.DoubleField.__init__(self, 2553, data)
-
-class PriceRangePercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2554)
-		else:
-			quickfix.DoubleField.__init__(self, 2554, data)
-
-class PriceRangeProductComplex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2555)
-		else:
-			quickfix.StringField.__init__(self, 2555, data)
-
-class PriceRangeRuleID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2556)
-		else:
-			quickfix.StringField.__init__(self, 2556, data)
-
-class FastMarketPercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2557)
-		else:
-			quickfix.DoubleField.__init__(self, 2557, data)
-
-class NoQuoteSizeRules(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2558)
-		else:
-			quickfix.IntField.__init__(self, 2558, data)
-
-class QuoteSideIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2559)
-		else:
-			quickfix.BoolField.__init__(self, 2559, data)
-
-class NoFlexProductEligibilities(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2560)
-		else:
-			quickfix.IntField.__init__(self, 2560, data)
-
-class FlexProductEligibilityComplex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2561)
-		else:
-			quickfix.StringField.__init__(self, 2561, data)
-
-class NumOfComplexInstruments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2562)
-		else:
-			quickfix.IntField.__init__(self, 2562, data)
-
-class MarketDepthTimeInterval(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2563)
-		else:
-			quickfix.IntField.__init__(self, 2563, data)
-
-class MarketDepthTimeIntervalUnit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2564)
-		else:
-			quickfix.IntField.__init__(self, 2564, data)
-
-class MDRecoveryTimeInterval(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2565)
-		else:
-			quickfix.IntField.__init__(self, 2565, data)
-
-class MDRecoveryTimeIntervalUnit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2566)
-		else:
-			quickfix.IntField.__init__(self, 2566, data)
-
-class PrimaryServiceLocationID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2567)
-		else:
-			quickfix.StringField.__init__(self, 2567, data)
-
-class SecondaryServiceLocationID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2568)
-		else:
-			quickfix.StringField.__init__(self, 2568, data)
-
-class MatchRuleProductComplex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2569)
-		else:
-			quickfix.StringField.__init__(self, 2569, data)
-
-class CustomerPriority(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2570)
-		else:
-			quickfix.IntField.__init__(self, 2570, data)
-
-class TickRuleProductComplex(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2571)
-		else:
-			quickfix.StringField.__init__(self, 2571, data)
-
-class PreviousAdjustedOpenInterest(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2572)
-		else:
-			quickfix.DoubleField.__init__(self, 2572, data)
-
-class PreviousUnadjustedOpenInterest(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2573)
-		else:
-			quickfix.DoubleField.__init__(self, 2573, data)
-
-class LowExercisePriceOptionIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2574)
-		else:
-			quickfix.BoolField.__init__(self, 2574, data)
-
-class BlockTradeEligibilityIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2575)
-		else:
-			quickfix.BoolField.__init__(self, 2575, data)
-
-class InstrumentPricePrecision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2576)
-		else:
-			quickfix.IntField.__init__(self, 2576, data)
-
-class StrikePricePrecision(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2577)
-		else:
-			quickfix.IntField.__init__(self, 2577, data)
-
-class OrigStrikePrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2578)
-		else:
-			quickfix.DoubleField.__init__(self, 2578, data)
-
-class SettlSubMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2579)
-		else:
-			quickfix.IntField.__init__(self, 2579, data)
-
-class NoClearingPriceParameters(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2580)
-		else:
-			quickfix.IntField.__init__(self, 2580, data)
-
-class BusinessDayType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2581)
-		else:
-			quickfix.IntField.__init__(self, 2581, data)
-
-class ClearingPriceOffset(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2582)
-		else:
-			quickfix.DoubleField.__init__(self, 2582, data)
-
-class VegaMultiplier(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2583)
-		else:
-			quickfix.DoubleField.__init__(self, 2583, data)
-
-class AnnualTradingBusinessDays(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2584)
-		else:
-			quickfix.IntField.__init__(self, 2584, data)
-
-class TotalTradingBusinessDays(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2585)
-		else:
-			quickfix.IntField.__init__(self, 2585, data)
-
-class TradingBusinessDays(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2586)
-		else:
-			quickfix.IntField.__init__(self, 2586, data)
-
-class RealizedVariance(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2587)
-		else:
-			quickfix.DoubleField.__init__(self, 2587, data)
-
-class StandardVariance(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2588)
-		else:
-			quickfix.DoubleField.__init__(self, 2588, data)
-
-class RelatedClosePrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2589)
-		else:
-			quickfix.DoubleField.__init__(self, 2589, data)
-
-class OvernightInterestRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2590)
-		else:
-			quickfix.DoubleField.__init__(self, 2590, data)
-
-class AccumulatedReturnModifiedVariationMargin(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2591)
-		else:
-			quickfix.DoubleField.__init__(self, 2591, data)
-
-class CalculationMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2592)
-		else:
-			quickfix.IntField.__init__(self, 2592, data)
-
-class NoMiscFeeSubTypes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2633)
-		else:
-			quickfix.IntField.__init__(self, 2633, data)
-
-class MiscFeeSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2634)
-		else:
-			quickfix.StringField.__init__(self, 2634, data)
-
-class MiscFeeSubTypeAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2635)
-		else:
-			quickfix.DoubleField.__init__(self, 2635, data)
-
-class MiscFeeSubTypeDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2636)
-		else:
-			quickfix.StringField.__init__(self, 2636, data)
-
-class EncodedMiscFeeSubTypeDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2637)
-		else:
-			quickfix.IntField.__init__(self, 2637, data)
-
-class EncodedMiscFeeSubTypeDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2638)
-		else:
-			quickfix.StringField.__init__(self, 2638, data)
-
-class CollateralAmountType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2632)
-		else:
-			quickfix.IntField.__init__(self, 2632, data)
-
-class PositionID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2618)
-		else:
-			quickfix.StringField.__init__(self, 2618, data)
-
-class PaymentDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 43087)
-		else:
-			quickfix.StringField.__init__(self, 43087, data)
-
-class NoCommissions(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2639)
-		else:
-			quickfix.IntField.__init__(self, 2639, data)
-
-class CommissionAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2640)
-		else:
-			quickfix.DoubleField.__init__(self, 2640, data)
-
-class CommissionAmountType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2641)
-		else:
-			quickfix.IntField.__init__(self, 2641, data)
-
-class CommissionBasis(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2642)
-		else:
-			quickfix.CharField.__init__(self, 2642, data)
-
-class CommissionCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2643)
-		else:
-			quickfix.StringField.__init__(self, 2643, data)
-
-class CommissionUnitOfMeasure(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2644)
-		else:
-			quickfix.StringField.__init__(self, 2644, data)
-
-class CommissionUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2645)
-		else:
-			quickfix.StringField.__init__(self, 2645, data)
-
-class CommissionRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2646)
-		else:
-			quickfix.DoubleField.__init__(self, 2646, data)
-
-class CommissionSharedIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2647)
-		else:
-			quickfix.BoolField.__init__(self, 2647, data)
-
-class CommissionAmountShared(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2648)
-		else:
-			quickfix.DoubleField.__init__(self, 2648, data)
-
-class CommissionLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2649)
-		else:
-			quickfix.StringField.__init__(self, 2649, data)
-
-class CommissionDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2650)
-		else:
-			quickfix.StringField.__init__(self, 2650, data)
-
-class EncodedCommissionDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2651)
-		else:
-			quickfix.IntField.__init__(self, 2651, data)
-
-class EncodedCommissionDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2652)
-		else:
-			quickfix.StringField.__init__(self, 2652, data)
-
-class NoAllocCommissions(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2653)
-		else:
-			quickfix.IntField.__init__(self, 2653, data)
-
-class AllocCommissionAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2654)
-		else:
-			quickfix.DoubleField.__init__(self, 2654, data)
-
-class AllocCommissionAmountType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2655)
-		else:
-			quickfix.IntField.__init__(self, 2655, data)
-
-class AllocCommissionBasis(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2656)
-		else:
-			quickfix.CharField.__init__(self, 2656, data)
-
-class AllocCommissionCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2657)
-		else:
-			quickfix.StringField.__init__(self, 2657, data)
-
-class AllocCommissionUnitOfMeasure(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2658)
-		else:
-			quickfix.StringField.__init__(self, 2658, data)
-
-class AllocCommissionUnitOfMeasureCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2659)
-		else:
-			quickfix.StringField.__init__(self, 2659, data)
-
-class AllocCommissionRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2660)
-		else:
-			quickfix.DoubleField.__init__(self, 2660, data)
-
-class AllocCommissionSharedIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2661)
-		else:
-			quickfix.BoolField.__init__(self, 2661, data)
-
-class AllocCommissionAmountShared(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2662)
-		else:
-			quickfix.DoubleField.__init__(self, 2662, data)
-
-class AllocCommissionLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2663)
-		else:
-			quickfix.StringField.__init__(self, 2663, data)
-
-class AllocCommissionDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2664)
-		else:
-			quickfix.StringField.__init__(self, 2664, data)
-
-class EncodedAllocCommissionDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2665)
-		else:
-			quickfix.IntField.__init__(self, 2665, data)
-
-class EncodedAllocCommissionDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2666)
-		else:
-			quickfix.StringField.__init__(self, 2666, data)
-
-class DeltaCrossed(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2596)
-		else:
-			quickfix.BoolField.__init__(self, 2596, data)
+			quickfix.StringField.__init__(self, 42206, data)
 
 class CashSettlDateUnadjusted(quickfix.StringField):
 	def __init__(self, data = None):
@@ -34110,27 +37428,6 @@ class CashSettlPriceDefault(quickfix.IntField):
 			quickfix.IntField.__init__(self, 42217)
 		else:
 			quickfix.IntField.__init__(self, 42217, data)
-
-class ComplexEventFuturesPriceValuation(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2597)
-		else:
-			quickfix.BoolField.__init__(self, 2597, data)
-
-class ComplexEventOptionsPriceValuation(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2598)
-		else:
-			quickfix.BoolField.__init__(self, 2598, data)
-
-class ComplexEventPVFinalPriceElectionFallback(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2599)
-		else:
-			quickfix.IntField.__init__(self, 2599, data)
 
 class DividendFloatingRateIndex(quickfix.StringField):
 	def __init__(self, data = None):
@@ -34699,62 +37996,6 @@ class ExtraordinaryEventValue(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 42298, data)
 
-class StrikeIndexCurvePoint(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2600)
-		else:
-			quickfix.StringField.__init__(self, 2600, data)
-
-class StrikeIndexQuote(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2601)
-		else:
-			quickfix.IntField.__init__(self, 2601, data)
-
-class ExtraordinaryEventAdjustmentMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2602)
-		else:
-			quickfix.IntField.__init__(self, 2602, data)
-
-class ExchangeLookAlike(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2603)
-		else:
-			quickfix.BoolField.__init__(self, 2603, data)
-
-class LegStrikeIndexCurvePoint(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2604)
-		else:
-			quickfix.StringField.__init__(self, 2604, data)
-
-class LegStrikeIndexQuote(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2605)
-		else:
-			quickfix.IntField.__init__(self, 2605, data)
-
-class LegExtraordinaryEventAdjustmentMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2606)
-		else:
-			quickfix.IntField.__init__(self, 2606, data)
-
-class LegExchangeLookAlike(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2607)
-		else:
-			quickfix.BoolField.__init__(self, 2607, data)
-
 class LegCashSettlDateUnadjusted(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -34831,27 +38072,6 @@ class LegCashSettlPriceDefault(quickfix.IntField):
 			quickfix.IntField.__init__(self, 42309)
 		else:
 			quickfix.IntField.__init__(self, 42309, data)
-
-class LegComplexEventFuturesPriceValuation(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2608)
-		else:
-			quickfix.BoolField.__init__(self, 2608, data)
-
-class LegComplexEventOptionsPriceValuation(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2609)
-		else:
-			quickfix.BoolField.__init__(self, 2609, data)
-
-class LegComplexEventPVFinalPriceElectionFallback(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2610)
-		else:
-			quickfix.IntField.__init__(self, 2610, data)
 
 class NoLegDividendAccrualPaymentDateBusinessCenters(quickfix.IntField):
 	def __init__(self, data = None):
@@ -36792,6 +40012,27 @@ class LegStreamNotionalAdjustments(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 42586, data)
 
+class StreamCommodityDeliveryPricingRegion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 42587)
+		else:
+			quickfix.StringField.__init__(self, 42587, data)
+
+class LegStreamCommodityDeliveryPricingRegion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 42588)
+		else:
+			quickfix.StringField.__init__(self, 42588, data)
+
+class UnderlyingStreamCommodityDeliveryPricingRegion(quickfix.StringField):
+	def __init__(self, data = None):
+		if data == None:
+			quickfix.StringField.__init__(self, 42589)
+		else:
+			quickfix.StringField.__init__(self, 42589, data)
+
 class SettlMethodElectingPartySide(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -37625,13 +40866,6 @@ class ProvisionBreakFeeRate(quickfix.DoubleField):
 		else:
 			quickfix.DoubleField.__init__(self, 42708, data)
 
-class RelatedToDividendPeriodXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2417)
-		else:
-			quickfix.StringField.__init__(self, 2417, data)
-
 class NoReturnRateDates(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -38262,27 +41496,6 @@ class UnderlyingCashSettlPriceDefault(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 42798, data)
 
-class UnderlyingComplexEventFuturesPriceValuation(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2611)
-		else:
-			quickfix.BoolField.__init__(self, 2611, data)
-
-class UnderlyingComplexEventOptionsPriceValuation(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2612)
-		else:
-			quickfix.BoolField.__init__(self, 2612, data)
-
-class UnderlyingComplexEventPVFinalPriceElectionFallback(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2613)
-		else:
-			quickfix.IntField.__init__(self, 2613, data)
-
 class NoUnderlyingDividendAccrualPaymentDateBusinessCenters(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
@@ -38898,125 +42111,6 @@ class UnderlyingExtraordinaryEventValue(quickfix.StringField):
 			quickfix.StringField.__init__(self, 42886)
 		else:
 			quickfix.StringField.__init__(self, 42886, data)
-
-class UnderlyingNotional(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2614)
-		else:
-			quickfix.DoubleField.__init__(self, 2614, data)
-
-class UnderlyingNotionalCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2615)
-		else:
-			quickfix.StringField.__init__(self, 2615, data)
-
-class UnderlyingNotionalDeterminationMethod(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2616)
-		else:
-			quickfix.StringField.__init__(self, 2616, data)
-
-class UnderlyingNotionalAdjustments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2617)
-		else:
-			quickfix.IntField.__init__(self, 2617, data)
-
-class UnderlyingNotionalXIDRef(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2619)
-		else:
-			quickfix.StringField.__init__(self, 2619, data)
-
-class UnderlyingFutureID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2620)
-		else:
-			quickfix.StringField.__init__(self, 2620, data)
-
-class UnderlyingFutureIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2621)
-		else:
-			quickfix.StringField.__init__(self, 2621, data)
-
-class UnderlyingStrikeIndexCurvePoint(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2622)
-		else:
-			quickfix.StringField.__init__(self, 2622, data)
-
-class UnderlyingStrikeIndexQuote(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2623)
-		else:
-			quickfix.IntField.__init__(self, 2623, data)
-
-class UnderlyingExtraordinaryEventAdjustmentMethod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2624)
-		else:
-			quickfix.IntField.__init__(self, 2624, data)
-
-class UnderlyingExchangeLookAlike(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2625)
-		else:
-			quickfix.BoolField.__init__(self, 2625, data)
-
-class UnderlyingAverageVolumeLimitationPercentage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2626)
-		else:
-			quickfix.DoubleField.__init__(self, 2626, data)
-
-class UnderlyingAverageVolumeLimitationPeriodDays(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2627)
-		else:
-			quickfix.IntField.__init__(self, 2627, data)
-
-class UnderlyingDepositoryReceiptIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2628)
-		else:
-			quickfix.BoolField.__init__(self, 2628, data)
-
-class UnderlyingOpenUnits(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2629)
-		else:
-			quickfix.DoubleField.__init__(self, 2629, data)
-
-class UnderlyingBasketDivisor(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2630)
-		else:
-			quickfix.DoubleField.__init__(self, 2630, data)
-
-class UnderlyingInstrumentXID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2631)
-		else:
-			quickfix.StringField.__init__(self, 2631, data)
 
 class UnderlyingSettlMethodElectingPartySide(quickfix.IntField):
 	def __init__(self, data = None):
@@ -40418,600 +43512,12 @@ class UnderlyingStreamNotionalAdjustments(quickfix.IntField):
 		else:
 			quickfix.IntField.__init__(self, 43086, data)
 
-class RemunerationIndicator(quickfix.IntField):
+class PaymentDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2356)
+			quickfix.StringField.__init__(self, 43087)
 		else:
-			quickfix.IntField.__init__(self, 2356, data)
-
-class CompressionGroupID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2361)
-		else:
-			quickfix.StringField.__init__(self, 2361, data)
-
-class SelfMatchPreventionID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2362)
-		else:
-			quickfix.StringField.__init__(self, 2362, data)
-
-class PartyRiskLimitStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2355)
-		else:
-			quickfix.IntField.__init__(self, 2355, data)
-
-class TradeConfirmationReferenceID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2390)
-		else:
-			quickfix.StringField.__init__(self, 2390, data)
-
-class AlgorithmicTradeIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2667)
-		else:
-			quickfix.IntField.__init__(self, 2667, data)
-
-class NoTrdRegPublications(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2668)
-		else:
-			quickfix.IntField.__init__(self, 2668, data)
-
-class TrdRegPublicationType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2669)
-		else:
-			quickfix.IntField.__init__(self, 2669, data)
-
-class TrdRegPublicationReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2670)
-		else:
-			quickfix.IntField.__init__(self, 2670, data)
-
-class LegDifferentialPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2492)
-		else:
-			quickfix.DoubleField.__init__(self, 2492, data)
-
-class CrossedIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2523)
-		else:
-			quickfix.IntField.__init__(self, 2523, data)
-
-class NoOrderAttributes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2593)
-		else:
-			quickfix.IntField.__init__(self, 2593, data)
-
-class OrderAttributeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2594)
-		else:
-			quickfix.IntField.__init__(self, 2594, data)
-
-class OrderAttributeValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2595)
-		else:
-			quickfix.StringField.__init__(self, 2595, data)
-
-class TradeReportingIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2524)
-		else:
-			quickfix.IntField.__init__(self, 2524, data)
-
-class SideTradeReportingIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2671)
-		else:
-			quickfix.IntField.__init__(self, 2671, data)
-
-class CrossRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2672)
-		else:
-			quickfix.StringField.__init__(self, 2672, data)
-
-class FillMatchID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2673)
-		else:
-			quickfix.StringField.__init__(self, 2673, data)
-
-class FillMatchSubID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2674)
-		else:
-			quickfix.StringField.__init__(self, 2674, data)
-
-class MassActionReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2675)
-		else:
-			quickfix.IntField.__init__(self, 2675, data)
-
-class MaximumPriceDeviation(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2676)
-		else:
-			quickfix.DoubleField.__init__(self, 2676, data)
-
-class NotAffectedReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2677)
-		else:
-			quickfix.IntField.__init__(self, 2677, data)
-
-class TotalNotAffectedOrders(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2678)
-		else:
-			quickfix.IntField.__init__(self, 2678, data)
-
-class OrderOwnershipIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2679)
-		else:
-			quickfix.IntField.__init__(self, 2679, data)
-
-class LegAccount(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2680)
-		else:
-			quickfix.StringField.__init__(self, 2680, data)
-
-class InTheMoneyCondition(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2681)
-		else:
-			quickfix.IntField.__init__(self, 2681, data)
-
-class LegInTheMoneyCondition(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2682)
-		else:
-			quickfix.IntField.__init__(self, 2682, data)
-
-class UnderlyingInTheMoneyCondition(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2683)
-		else:
-			quickfix.IntField.__init__(self, 2683, data)
-
-class DerivativeInTheMoneyCondition(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2684)
-		else:
-			quickfix.IntField.__init__(self, 2684, data)
-
-class ContraryInstructionEligibilityIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2685)
-		else:
-			quickfix.BoolField.__init__(self, 2685, data)
-
-class LegContraryInstructionEligibilityIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2686)
-		else:
-			quickfix.BoolField.__init__(self, 2686, data)
-
-class UnderlyingContraryInstructionEligibilityIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2687)
-		else:
-			quickfix.BoolField.__init__(self, 2687, data)
-
-class DerivativeContraryInstructionEligibilityIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2688)
-		else:
-			quickfix.BoolField.__init__(self, 2688, data)
-
-class CollateralMarketPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2689)
-		else:
-			quickfix.DoubleField.__init__(self, 2689, data)
-
-class CollateralPercentOverage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2690)
-		else:
-			quickfix.DoubleField.__init__(self, 2690, data)
-
-class NoSideCollateralAmounts(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2691)
-		else:
-			quickfix.IntField.__init__(self, 2691, data)
-
-class SideCollateralAmountMarketID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2692)
-		else:
-			quickfix.StringField.__init__(self, 2692, data)
-
-class SideCollateralAmountMarketSegmentID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2693)
-		else:
-			quickfix.StringField.__init__(self, 2693, data)
-
-class SideCollateralAmountType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2694)
-		else:
-			quickfix.IntField.__init__(self, 2694, data)
-
-class SideCollateralCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2695)
-		else:
-			quickfix.StringField.__init__(self, 2695, data)
-
-class SideCollateralFXRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2696)
-		else:
-			quickfix.DoubleField.__init__(self, 2696, data)
-
-class SideCollateralFXRateCalc(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2697)
-		else:
-			quickfix.CharField.__init__(self, 2697, data)
-
-class SideCollateralMarketPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2698)
-		else:
-			quickfix.DoubleField.__init__(self, 2698, data)
-
-class SideCollateralPercentOverage(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2699)
-		else:
-			quickfix.DoubleField.__init__(self, 2699, data)
-
-class SideCollateralPortfolioID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2700)
-		else:
-			quickfix.StringField.__init__(self, 2700, data)
-
-class SideCollateralType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2701)
-		else:
-			quickfix.StringField.__init__(self, 2701, data)
-
-class SideCurrentCollateralAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2702)
-		else:
-			quickfix.DoubleField.__init__(self, 2702, data)
-
-class SideHaircutIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2703)
-		else:
-			quickfix.BoolField.__init__(self, 2703, data)
-
-class ExDestinationType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2704)
-		else:
-			quickfix.IntField.__init__(self, 2704, data)
-
-class MarketCondition(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2705)
-		else:
-			quickfix.IntField.__init__(self, 2705, data)
-
-class NoQuoteAttributes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2706)
-		else:
-			quickfix.IntField.__init__(self, 2706, data)
-
-class QuoteAttributeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2707)
-		else:
-			quickfix.IntField.__init__(self, 2707, data)
-
-class QuoteAttributeValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2708)
-		else:
-			quickfix.StringField.__init__(self, 2708, data)
-
-class NoPriceQualifiers(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2709)
-		else:
-			quickfix.IntField.__init__(self, 2709, data)
-
-class PriceQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2710)
-		else:
-			quickfix.IntField.__init__(self, 2710, data)
-
-class MDValueTier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2711)
-		else:
-			quickfix.IntField.__init__(self, 2711, data)
-
-class MiscFeeQualifier(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2712)
-		else:
-			quickfix.IntField.__init__(self, 2712, data)
-
-class MiscFeeDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2713)
-		else:
-			quickfix.StringField.__init__(self, 2713, data)
-
-class FinancialInstrumentFullName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2714)
-		else:
-			quickfix.StringField.__init__(self, 2714, data)
-
-class EncodedFinancialInstrumentFullNameLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2715)
-		else:
-			quickfix.IntField.__init__(self, 2715, data)
-
-class EncodedFinancialInstrumentFullName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2716)
-		else:
-			quickfix.StringField.__init__(self, 2716, data)
-
-class LegFinancialInstrumentFullName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2717)
-		else:
-			quickfix.StringField.__init__(self, 2717, data)
-
-class EncodedLegFinancialInstrumentFullNameLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2718)
-		else:
-			quickfix.IntField.__init__(self, 2718, data)
-
-class EncodedLegFinancialInstrumentFullName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2719)
-		else:
-			quickfix.StringField.__init__(self, 2719, data)
-
-class UnderlyingFinancialInstrumentFullName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2720)
-		else:
-			quickfix.StringField.__init__(self, 2720, data)
-
-class EncodedUnderlyingFinancialInstrumentFullNameLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2721)
-		else:
-			quickfix.IntField.__init__(self, 2721, data)
-
-class EncodedUnderlyingFinancialInstrumentFullName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2722)
-		else:
-			quickfix.StringField.__init__(self, 2722, data)
-
-class UnderlyingIndexCurveUnit(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2723)
-		else:
-			quickfix.StringField.__init__(self, 2723, data)
-
-class UnderlyingIndexCurvePeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2724)
-		else:
-			quickfix.IntField.__init__(self, 2724, data)
-
-class CommissionAmountSubType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2725)
-		else:
-			quickfix.IntField.__init__(self, 2725, data)
-
-class AllocCommissionAmountSubType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2726)
-		else:
-			quickfix.IntField.__init__(self, 2726, data)
-
-class AllocLegRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2727)
-		else:
-			quickfix.StringField.__init__(self, 2727, data)
-
-class FloatingRateIndexCurvePeriod(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2728)
-		else:
-			quickfix.IntField.__init__(self, 2728, data)
-
-class FloatingRateIndexCurveSpread(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2729)
-		else:
-			quickfix.DoubleField.__init__(self, 2729, data)
-
-class FloatingRateIndexCurveUnit(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2730)
-		else:
-			quickfix.StringField.__init__(self, 2730, data)
-
-class FloatingRateIndexID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2731)
-		else:
-			quickfix.StringField.__init__(self, 2731, data)
-
-class FloatingRateIndexIDSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2732)
-		else:
-			quickfix.StringField.__init__(self, 2732, data)
-
-class IndexRollMonth(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2733)
-		else:
-			quickfix.StringField.__init__(self, 2733, data)
-
-class NoIndexRollMonths(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2734)
-		else:
-			quickfix.IntField.__init__(self, 2734, data)
-
-class AssetSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2735)
-		else:
-			quickfix.StringField.__init__(self, 2735, data)
-
-class CommodityFinalPriceType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2736)
-		else:
-			quickfix.IntField.__init__(self, 2736, data)
-
-class FinancialInstrumentShortName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2737)
-		else:
-			quickfix.StringField.__init__(self, 2737, data)
-
-class NextIndexRollDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2738)
-		else:
-			quickfix.StringField.__init__(self, 2738, data)
-
-class LegAssetSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2739)
-		else:
-			quickfix.StringField.__init__(self, 2739, data)
-
-class LegFinancialInstrumentShortName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2740)
-		else:
-			quickfix.StringField.__init__(self, 2740, data)
+			quickfix.StringField.__init__(self, 43087, data)
 
 class LegPaymentStreamRateIndexID(quickfix.StringField):
 	def __init__(self, data = None):
@@ -41027,13 +43533,6 @@ class LegPaymentStreamRateIndexIDSource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 43089, data)
 
-class LegSecondaryAssetSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2743)
-		else:
-			quickfix.StringField.__init__(self, 2743, data)
-
 class PaymentStreamRateIndexID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -41048,48 +43547,6 @@ class PaymentStreamRateIndexIDSource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 43091, data)
 
-class NoReferenceDataDates(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2746)
-		else:
-			quickfix.IntField.__init__(self, 2746, data)
-
-class ReferenceDataDate(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2747)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2747, data)
-
-class ReferenceDataDateType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2748)
-		else:
-			quickfix.IntField.__init__(self, 2748, data)
-
-class SecondaryAssetSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2741)
-		else:
-			quickfix.StringField.__init__(self, 2741, data)
-
-class UnderlyingFinancialInstrumentShortName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2742)
-		else:
-			quickfix.StringField.__init__(self, 2742, data)
-
-class UnderlyingAssetSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2744)
-		else:
-			quickfix.StringField.__init__(self, 2744, data)
-
 class UnderlyingPaymentStreamRateIndexID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -41103,13 +43560,6 @@ class UnderlyingPaymentStreamRateIndexIDSource(quickfix.StringField):
 			quickfix.StringField.__init__(self, 43093)
 		else:
 			quickfix.StringField.__init__(self, 43093, data)
-
-class UnderlyingSecondaryAssetSubType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2745)
-		else:
-			quickfix.StringField.__init__(self, 2745, data)
 
 class DeliveryStreamRouteOrCharter(quickfix.StringField):
 	def __init__(self, data = None):
@@ -41131,727 +43581,6 @@ class UnderlyingDeliveryStreamRouteOrCharter(quickfix.StringField):
 			quickfix.StringField.__init__(self, 43096)
 		else:
 			quickfix.StringField.__init__(self, 43096, data)
-
-class ExecutionTimestamp(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2749)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2749, data)
-
-class ReportingPx(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2750)
-		else:
-			quickfix.DoubleField.__init__(self, 2750, data)
-
-class ReportingQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2751)
-		else:
-			quickfix.DoubleField.__init__(self, 2751, data)
-
-class DeliveryRouteOrCharter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2752)
-		else:
-			quickfix.StringField.__init__(self, 2752, data)
-
-class ReturnTrigger(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2753)
-		else:
-			quickfix.IntField.__init__(self, 2753, data)
-
-class LegDeliveryRouteOrCharter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2754)
-		else:
-			quickfix.StringField.__init__(self, 2754, data)
-
-class LegReturnTrigger(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2755)
-		else:
-			quickfix.IntField.__init__(self, 2755, data)
-
-class UnderlyingDeliveryRouteOrCharter(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2756)
-		else:
-			quickfix.StringField.__init__(self, 2756, data)
-
-class UnderlyingReturnTrigger(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2757)
-		else:
-			quickfix.IntField.__init__(self, 2757, data)
-
-class AllocRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2758)
-		else:
-			quickfix.StringField.__init__(self, 2758, data)
-
-class GroupAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2759)
-		else:
-			quickfix.DoubleField.__init__(self, 2759, data)
-
-class GroupRemainingAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2760)
-		else:
-			quickfix.DoubleField.__init__(self, 2760, data)
-
-class AllocGroupAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2761)
-		else:
-			quickfix.DoubleField.__init__(self, 2761, data)
-
-class PriceMarkup(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2762)
-		else:
-			quickfix.DoubleField.__init__(self, 2762, data)
-
-class AveragePriceType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2763)
-		else:
-			quickfix.IntField.__init__(self, 2763, data)
-
-class AveragePriceStartTime(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2764)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2764, data)
-
-class AveragePriceEndTime(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2765)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2765, data)
-
-class OrderPercentOfTotalVolume(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2766)
-		else:
-			quickfix.DoubleField.__init__(self, 2766, data)
-
-class AllocGroupStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2767)
-		else:
-			quickfix.IntField.__init__(self, 2767, data)
-
-class AllocRequestStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2768)
-		else:
-			quickfix.IntField.__init__(self, 2768, data)
-
-class AllocAvgPxIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2769)
-		else:
-			quickfix.IntField.__init__(self, 2769, data)
-
-class AllocAvgPxGroupID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2770)
-		else:
-			quickfix.StringField.__init__(self, 2770, data)
-
-class PreviousAllocGroupID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2771)
-		else:
-			quickfix.StringField.__init__(self, 2771, data)
-
-class NoMatchExceptions(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2772)
-		else:
-			quickfix.IntField.__init__(self, 2772, data)
-
-class MatchExceptionType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2773)
-		else:
-			quickfix.IntField.__init__(self, 2773, data)
-
-class MatchExceptionElementType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2774)
-		else:
-			quickfix.IntField.__init__(self, 2774, data)
-
-class MatchExceptionElementName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2775)
-		else:
-			quickfix.StringField.__init__(self, 2775, data)
-
-class MatchExceptionAllocValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2776)
-		else:
-			quickfix.StringField.__init__(self, 2776, data)
-
-class MatchExceptionConfirmValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2777)
-		else:
-			quickfix.StringField.__init__(self, 2777, data)
-
-class MatchExceptionToleranceValue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2778)
-		else:
-			quickfix.DoubleField.__init__(self, 2778, data)
-
-class MatchExceptionToleranceValueType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2779)
-		else:
-			quickfix.IntField.__init__(self, 2779, data)
-
-class MatchExceptionText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2780)
-		else:
-			quickfix.StringField.__init__(self, 2780, data)
-
-class NoMatchingDataPoints(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2781)
-		else:
-			quickfix.IntField.__init__(self, 2781, data)
-
-class MatchingDataPointIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2782)
-		else:
-			quickfix.IntField.__init__(self, 2782, data)
-
-class MatchingDataPointValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2783)
-		else:
-			quickfix.StringField.__init__(self, 2783, data)
-
-class MatchingDataPointType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2784)
-		else:
-			quickfix.IntField.__init__(self, 2784, data)
-
-class MatchingDataPointName(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2785)
-		else:
-			quickfix.StringField.__init__(self, 2785, data)
-
-class EncodedMatchExceptionTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2797)
-		else:
-			quickfix.IntField.__init__(self, 2797, data)
-
-class EncodedMatchExceptionText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2798)
-		else:
-			quickfix.StringField.__init__(self, 2798, data)
-
-class TradeAggregationRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2786)
-		else:
-			quickfix.StringField.__init__(self, 2786, data)
-
-class TradeAggregationRequestRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2787)
-		else:
-			quickfix.StringField.__init__(self, 2787, data)
-
-class TradeAggregationTransType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2788)
-		else:
-			quickfix.IntField.__init__(self, 2788, data)
-
-class AggregatedQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2789)
-		else:
-			quickfix.DoubleField.__init__(self, 2789, data)
-
-class TradeAggregationRequestStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2790)
-		else:
-			quickfix.IntField.__init__(self, 2790, data)
-
-class TradeAggregationRejectReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2791)
-		else:
-			quickfix.IntField.__init__(self, 2791, data)
-
-class TradeAggregationReportID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2792)
-		else:
-			quickfix.StringField.__init__(self, 2792, data)
-
-class AvgSpotRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2793)
-		else:
-			quickfix.DoubleField.__init__(self, 2793, data)
-
-class AvgForwardPoints(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2794)
-		else:
-			quickfix.DoubleField.__init__(self, 2794, data)
-
-class OffshoreIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2795)
-		else:
-			quickfix.IntField.__init__(self, 2795, data)
-
-class FXBenchmarkRateFix(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2796)
-		else:
-			quickfix.StringField.__init__(self, 2796, data)
-
-class PayReportID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2799)
-		else:
-			quickfix.StringField.__init__(self, 2799, data)
-
-class PayDisputeReason(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2800)
-		else:
-			quickfix.IntField.__init__(self, 2800, data)
-
-class EncodedReplaceText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2801)
-		else:
-			quickfix.StringField.__init__(self, 2801, data)
-
-class EncodedReplaceTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2802)
-		else:
-			quickfix.IntField.__init__(self, 2802, data)
-
-class PayReportRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2803)
-		else:
-			quickfix.StringField.__init__(self, 2803, data)
-
-class PayReportTransType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2804)
-		else:
-			quickfix.IntField.__init__(self, 2804, data)
-
-class ReplaceText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2805)
-		else:
-			quickfix.StringField.__init__(self, 2805, data)
-
-class PayReportStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2806)
-		else:
-			quickfix.IntField.__init__(self, 2806, data)
-
-class CancelText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2807)
-		else:
-			quickfix.StringField.__init__(self, 2807, data)
-
-class EncodedCancelText(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2808)
-		else:
-			quickfix.StringField.__init__(self, 2808, data)
-
-class EncodedCancelTextLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2809)
-		else:
-			quickfix.IntField.__init__(self, 2809, data)
-
-class PayRequestRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2810)
-		else:
-			quickfix.StringField.__init__(self, 2810, data)
-
-class PayRequestTransType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2811)
-		else:
-			quickfix.IntField.__init__(self, 2811, data)
-
-class PayRequestID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2812)
-		else:
-			quickfix.StringField.__init__(self, 2812, data)
-
-class PayRequestStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2813)
-		else:
-			quickfix.IntField.__init__(self, 2813, data)
-
-class EncodedPostTradePaymentDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2814)
-		else:
-			quickfix.StringField.__init__(self, 2814, data)
-
-class EncodedPostTradePaymentDescLen(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2815)
-		else:
-			quickfix.IntField.__init__(self, 2815, data)
-
-class PostTradePaymentAccount(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2816)
-		else:
-			quickfix.StringField.__init__(self, 2816, data)
-
-class PostTradePaymentAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2817)
-		else:
-			quickfix.DoubleField.__init__(self, 2817, data)
-
-class PostTradePaymentCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2818)
-		else:
-			quickfix.StringField.__init__(self, 2818, data)
-
-class PostTradePaymentDebitOrCredit(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2819)
-		else:
-			quickfix.IntField.__init__(self, 2819, data)
-
-class PostTradePaymentDesc(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2820)
-		else:
-			quickfix.StringField.__init__(self, 2820, data)
-
-class PostTradePaymentID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2821)
-		else:
-			quickfix.StringField.__init__(self, 2821, data)
-
-class PostTradePaymentLinkID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2822)
-		else:
-			quickfix.StringField.__init__(self, 2822, data)
-
-class PostTradePaymentStatus(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2823)
-		else:
-			quickfix.IntField.__init__(self, 2823, data)
-
-class PostTradePaymentType(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2824)
-		else:
-			quickfix.StringField.__init__(self, 2824, data)
-
-class PostTradePaymentCalculationDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2825)
-		else:
-			quickfix.StringField.__init__(self, 2825, data)
-
-class PostTradePaymentValueDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2826)
-		else:
-			quickfix.StringField.__init__(self, 2826, data)
-
-class PostTradePaymentFinalValueDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2827)
-		else:
-			quickfix.StringField.__init__(self, 2827, data)
-
-class CurrentDisplayPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2828)
-		else:
-			quickfix.DoubleField.__init__(self, 2828, data)
-
-class DuplicateClOrdIDIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2829)
-		else:
-			quickfix.BoolField.__init__(self, 2829, data)
-
-class EventInitiatorType(quickfix.CharField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.CharField.__init__(self, 2830)
-		else:
-			quickfix.CharField.__init__(self, 2830, data)
-
-class NBBOEntryType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2831)
-		else:
-			quickfix.IntField.__init__(self, 2831, data)
-
-class NBBOPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2832)
-		else:
-			quickfix.DoubleField.__init__(self, 2832, data)
-
-class NBBOQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2833)
-		else:
-			quickfix.DoubleField.__init__(self, 2833, data)
-
-class NBBOSource(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2834)
-		else:
-			quickfix.IntField.__init__(self, 2834, data)
-
-class OrderOriginationFirmID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2835)
-		else:
-			quickfix.StringField.__init__(self, 2835, data)
-
-class RelatedOrderTime(quickfix.UtcTimeStampField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.UtcTimeStampField.__init__(self, 2836)
-		else:
-			quickfix.UtcTimeStampField.__init__(self, 2836, data)
-
-class SingleQuoteIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2837)
-		else:
-			quickfix.BoolField.__init__(self, 2837, data)
-
-class CurrentWorkingPrice(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2838)
-		else:
-			quickfix.DoubleField.__init__(self, 2838, data)
-
-class TrdRegTimestampManualIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2839)
-		else:
-			quickfix.BoolField.__init__(self, 2839, data)
-
-class CollateralReinvestmentRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2840)
-		else:
-			quickfix.DoubleField.__init__(self, 2840, data)
-
-class UnderlyingRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2841)
-		else:
-			quickfix.StringField.__init__(self, 2841, data)
-
-class CollateralReinvestmentAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2842)
-		else:
-			quickfix.DoubleField.__init__(self, 2842, data)
-
-class CollateralReinvestmentCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2843)
-		else:
-			quickfix.StringField.__init__(self, 2843, data)
-
-class CollateralReinvestmentType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2844)
-		else:
-			quickfix.IntField.__init__(self, 2844, data)
-
-class NoCollateralReinvestments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2845)
-		else:
-			quickfix.IntField.__init__(self, 2845, data)
-
-class FundingSource(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2846)
-		else:
-			quickfix.IntField.__init__(self, 2846, data)
-
-class FundingSourceCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2847)
-		else:
-			quickfix.StringField.__init__(self, 2847, data)
-
-class FundingSourceMarketValue(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2848)
-		else:
-			quickfix.DoubleField.__init__(self, 2848, data)
-
-class NoFundingSources(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2849)
-		else:
-			quickfix.IntField.__init__(self, 2849, data)
-
-class LegPaymentStreamOtherDayCount(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 43108)
-		else:
-			quickfix.StringField.__init__(self, 43108, data)
-
-class MarginDirection(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2851)
-		else:
-			quickfix.IntField.__init__(self, 2851, data)
 
 class PaymentFixedRate(quickfix.DoubleField):
 	def __init__(self, data = None):
@@ -41923,97 +43652,6 @@ class PaymentStreamOtherDayCount(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 43106, data)
 
-class SideCollateralReinvestmentRate(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2862)
-		else:
-			quickfix.DoubleField.__init__(self, 2862, data)
-
-class SideUnderlyingRefID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2863)
-		else:
-			quickfix.StringField.__init__(self, 2863, data)
-
-class NoSideCollateralReinvestments(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2864)
-		else:
-			quickfix.IntField.__init__(self, 2864, data)
-
-class SideCollateralReinvestmentAmount(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2865)
-		else:
-			quickfix.DoubleField.__init__(self, 2865, data)
-
-class SideCollateralReinvestmentCurrency(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2866)
-		else:
-			quickfix.StringField.__init__(self, 2866, data)
-
-class SideCollateralReinvestmentType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2867)
-		else:
-			quickfix.IntField.__init__(self, 2867, data)
-
-class CollateralizationValueDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2868)
-		else:
-			quickfix.StringField.__init__(self, 2868, data)
-
-class RegulatoryReportTypeBusinessDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2869)
-		else:
-			quickfix.StringField.__init__(self, 2869, data)
-
-class ClearingPortfolioID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2870)
-		else:
-			quickfix.StringField.__init__(self, 2870, data)
-
-class NoTransactionAttributes(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2871)
-		else:
-			quickfix.IntField.__init__(self, 2871, data)
-
-class TransactionAttributeType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2872)
-		else:
-			quickfix.IntField.__init__(self, 2872, data)
-
-class TransactionAttributeValue(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2873)
-		else:
-			quickfix.StringField.__init__(self, 2873, data)
-
-class UnderlyingID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2874)
-		else:
-			quickfix.StringField.__init__(self, 2874, data)
-
 class UnderlyingPaymentStreamOtherDayCount(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
@@ -42021,68 +43659,12 @@ class UnderlyingPaymentStreamOtherDayCount(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 43107, data)
 
-class PosAmtPrice(quickfix.DoubleField):
+class LegPaymentStreamOtherDayCount(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.DoubleField.__init__(self, 2876)
+			quickfix.StringField.__init__(self, 43108)
 		else:
-			quickfix.DoubleField.__init__(self, 2876, data)
-
-class PosAmtPriceType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2877)
-		else:
-			quickfix.IntField.__init__(self, 2877, data)
-
-class TerminationDate(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2878)
-		else:
-			quickfix.StringField.__init__(self, 2878, data)
-
-class CouponOtherDayCount(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2879)
-		else:
-			quickfix.StringField.__init__(self, 2879, data)
-
-class LegCouponOtherDayCount(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2880)
-		else:
-			quickfix.StringField.__init__(self, 2880, data)
-
-class UnderlyingCouponOtherDayCount(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2881)
-		else:
-			quickfix.StringField.__init__(self, 2881, data)
-
-class ContraOrderOrigination(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2882)
-		else:
-			quickfix.IntField.__init__(self, 2882, data)
-
-class RoutingArrangmentIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2883)
-		else:
-			quickfix.IntField.__init__(self, 2883, data)
-
-class ContraRoutingArrangmentIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2884)
-		else:
-			quickfix.IntField.__init__(self, 2884, data)
+			quickfix.StringField.__init__(self, 43108, data)
 
 class PaymentStreamFormulaLength(quickfix.IntField):
 	def __init__(self, data = None):
@@ -42104,90 +43686,6 @@ class UnderlyingPaymentStreamFormulaLength(quickfix.IntField):
 			quickfix.IntField.__init__(self, 43111)
 		else:
 			quickfix.IntField.__init__(self, 43111, data)
-
-class UnderlyingAccruedInterestAmt(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2885)
-		else:
-			quickfix.DoubleField.__init__(self, 2885, data)
-
-class UnderlyingNumDaysInterest(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2886)
-		else:
-			quickfix.IntField.__init__(self, 2886, data)
-
-class RelatedOrderID(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2887)
-		else:
-			quickfix.StringField.__init__(self, 2887, data)
-
-class RelatedOrderIDSource(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2888)
-		else:
-			quickfix.IntField.__init__(self, 2888, data)
-
-class RelatedOrderQty(quickfix.DoubleField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.DoubleField.__init__(self, 2889)
-		else:
-			quickfix.DoubleField.__init__(self, 2889, data)
-
-class OrderRelationship(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2890)
-		else:
-			quickfix.IntField.__init__(self, 2890, data)
-
-class UPICode(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2891)
-		else:
-			quickfix.StringField.__init__(self, 2891, data)
-
-class DerivativeUPICode(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2892)
-		else:
-			quickfix.StringField.__init__(self, 2892, data)
-
-class LegUPICode(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2893)
-		else:
-			quickfix.StringField.__init__(self, 2893, data)
-
-class UnderlyingUPICode(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2894)
-		else:
-			quickfix.StringField.__init__(self, 2894, data)
-
-class InstrumentScopeUPICode(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2895)
-		else:
-			quickfix.StringField.__init__(self, 2895, data)
-
-class TertiaryTrdType(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2896)
-		else:
-			quickfix.IntField.__init__(self, 2896, data)
 
 class PaymentStreamRateIndex2(quickfix.StringField):
 	def __init__(self, data = None):
@@ -42273,479 +43771,430 @@ class UnderlyingPaymentStreamRateIndex2IDSource(quickfix.StringField):
 		else:
 			quickfix.StringField.__init__(self, 43123, data)
 
-class CurrencyCodeSource(quickfix.StringField):
+class BatchID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2897)
+			quickfix.StringField.__init__(self, 50000)
 		else:
-			quickfix.StringField.__init__(self, 2897, data)
+			quickfix.StringField.__init__(self, 50000, data)
 
-class LegCurrencyCodeSource(quickfix.StringField):
+class BatchTotalMessages(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2898)
+			quickfix.IntField.__init__(self, 50001)
 		else:
-			quickfix.StringField.__init__(self, 2898, data)
+			quickfix.IntField.__init__(self, 50001, data)
 
-class SettlCurrencyCodeSource(quickfix.StringField):
+class BatchProcessMode(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2899)
+			quickfix.IntField.__init__(self, 50002)
 		else:
-			quickfix.StringField.__init__(self, 2899, data)
+			quickfix.IntField.__init__(self, 50002, data)
 
-class LegSettlCurrencyCodeSource(quickfix.StringField):
+class MarginPrice(quickfix.DoubleField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2900)
+			quickfix.DoubleField.__init__(self, 3114)
 		else:
-			quickfix.StringField.__init__(self, 2900, data)
+			quickfix.DoubleField.__init__(self, 3114, data)
 
-class SideCurrencyCodeSource(quickfix.StringField):
+class DividendPayoutRatio(quickfix.DoubleField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2901)
+			quickfix.DoubleField.__init__(self, 3115)
 		else:
-			quickfix.StringField.__init__(self, 2901, data)
+			quickfix.DoubleField.__init__(self, 3115, data)
 
-class SideSettlCurrencyCodeSource(quickfix.StringField):
+class NoLegRateSources(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2902)
+			quickfix.IntField.__init__(self, 3116)
 		else:
-			quickfix.StringField.__init__(self, 2902, data)
+			quickfix.IntField.__init__(self, 3116, data)
 
-class SettlementAmountCurrencyCodeSource(quickfix.StringField):
+class LegRateSource(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2903)
+			quickfix.IntField.__init__(self, 3117)
 		else:
-			quickfix.StringField.__init__(self, 2903, data)
+			quickfix.IntField.__init__(self, 3117, data)
 
-class StrikeCurrencyCodeSource(quickfix.StringField):
+class LegRateSourceType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2904)
+			quickfix.IntField.__init__(self, 3118)
 		else:
-			quickfix.StringField.__init__(self, 2904, data)
+			quickfix.IntField.__init__(self, 3118, data)
 
-class UnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class LegReferencePage(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2905)
+			quickfix.StringField.__init__(self, 3119)
 		else:
-			quickfix.StringField.__init__(self, 2905, data)
+			quickfix.StringField.__init__(self, 3119, data)
 
-class PriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class LegRateSourceReferencePageHeading(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2906)
+			quickfix.StringField.__init__(self, 3120)
 		else:
-			quickfix.StringField.__init__(self, 2906, data)
+			quickfix.StringField.__init__(self, 3120, data)
 
-class PriceQuoteCurrencyCodeSource(quickfix.StringField):
+class LegRateSourceSymbol(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2907)
+			quickfix.StringField.__init__(self, 3121)
 		else:
-			quickfix.StringField.__init__(self, 2907, data)
+			quickfix.StringField.__init__(self, 3121, data)
 
-class LegStrikeCurrencyCodeSource(quickfix.StringField):
+class LegFXBenchmark(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2908)
+			quickfix.IntField.__init__(self, 3122)
 		else:
-			quickfix.StringField.__init__(self, 2908, data)
+			quickfix.IntField.__init__(self, 3122, data)
 
-class LegUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class LegFXBenchmarkDate(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2909)
+			quickfix.StringField.__init__(self, 3123)
 		else:
-			quickfix.StringField.__init__(self, 2909, data)
+			quickfix.StringField.__init__(self, 3123, data)
 
-class LegPriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class LegFXBenchmarkTime(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2910)
+			quickfix.StringField.__init__(self, 3124)
 		else:
-			quickfix.StringField.__init__(self, 2910, data)
+			quickfix.StringField.__init__(self, 3124, data)
 
-class LegPriceQuoteCurrencyCodeSource(quickfix.StringField):
+class LegFXBenchmarkBusinessCenter(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2911)
+			quickfix.StringField.__init__(self, 3125)
 		else:
-			quickfix.StringField.__init__(self, 2911, data)
+			quickfix.StringField.__init__(self, 3125, data)
 
-class DerivativeStrikeCurrencyCodeSource(quickfix.StringField):
+class NoTestSuiteParameters(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2912)
+			quickfix.IntField.__init__(self, 3126)
 		else:
-			quickfix.StringField.__init__(self, 2912, data)
+			quickfix.IntField.__init__(self, 3126, data)
 
-class DerivativeUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class TestSuiteParameterName(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2913)
+			quickfix.StringField.__init__(self, 3127)
 		else:
-			quickfix.StringField.__init__(self, 2913, data)
+			quickfix.StringField.__init__(self, 3127, data)
 
-class DerivativePriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class TestSuiteParameterType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2914)
+			quickfix.IntField.__init__(self, 3128)
 		else:
-			quickfix.StringField.__init__(self, 2914, data)
+			quickfix.IntField.__init__(self, 3128, data)
 
-class DerivativePriceQuoteCurrencyCodeSource(quickfix.StringField):
+class TestSuiteParameterValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2915)
+			quickfix.StringField.__init__(self, 3129)
 		else:
-			quickfix.StringField.__init__(self, 2915, data)
+			quickfix.StringField.__init__(self, 3129, data)
 
-class UnderlyingCurrencyCodeSource(quickfix.StringField):
+class NoTestScenarioParameters(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2916)
+			quickfix.IntField.__init__(self, 3130)
 		else:
-			quickfix.StringField.__init__(self, 2916, data)
+			quickfix.IntField.__init__(self, 3130, data)
 
-class UnderlyingStrikeCurrencyCodeSource(quickfix.StringField):
+class TestScenarioParameterName(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2917)
+			quickfix.StringField.__init__(self, 3131)
 		else:
-			quickfix.StringField.__init__(self, 2917, data)
+			quickfix.StringField.__init__(self, 3131, data)
 
-class UnderlyingUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class TestScenarioParameterType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2918)
+			quickfix.IntField.__init__(self, 3132)
 		else:
-			quickfix.StringField.__init__(self, 2918, data)
+			quickfix.IntField.__init__(self, 3132, data)
 
-class UnderlyingPriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class TestScenarioParameterValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2919)
+			quickfix.StringField.__init__(self, 3133)
 		else:
-			quickfix.StringField.__init__(self, 2919, data)
+			quickfix.StringField.__init__(self, 3133, data)
 
-class UnderlyingPriceQuoteCurrencyCodeSource(quickfix.StringField):
+class NoTradingServices(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2920)
+			quickfix.IntField.__init__(self, 3134)
 		else:
-			quickfix.StringField.__init__(self, 2920, data)
+			quickfix.IntField.__init__(self, 3134, data)
 
-class UnderlyingNotionalCurrencyCodeSource(quickfix.StringField):
+class TradingServiceType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2921)
+			quickfix.IntField.__init__(self, 3135)
 		else:
-			quickfix.StringField.__init__(self, 2921, data)
+			quickfix.IntField.__init__(self, 3135, data)
 
-class CommCurrencyCodeSource(quickfix.StringField):
+class TradingServiceDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2922)
+			quickfix.StringField.__init__(self, 3136)
 		else:
-			quickfix.StringField.__init__(self, 2922, data)
+			quickfix.StringField.__init__(self, 3136, data)
 
-class CommissionCurrencyCodeSource(quickfix.StringField):
+class OutageReason(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2923)
+			quickfix.IntField.__init__(self, 3137)
 		else:
-			quickfix.StringField.__init__(self, 2923, data)
+			quickfix.IntField.__init__(self, 3137, data)
 
-class CommissionUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class HaltActionType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2924)
+			quickfix.IntField.__init__(self, 3138)
 		else:
-			quickfix.StringField.__init__(self, 2924, data)
+			quickfix.IntField.__init__(self, 3138, data)
 
-class AllocCommissionCurrencyCodeSource(quickfix.StringField):
+class TradingSessionEnvironment(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2925)
+			quickfix.StringField.__init__(self, 3139)
 		else:
-			quickfix.StringField.__init__(self, 2925, data)
+			quickfix.StringField.__init__(self, 3139, data)
 
-class AllocCommissionUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class UnderlyingSettlDate(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2926)
+			quickfix.StringField.__init__(self, 3167)
 		else:
-			quickfix.StringField.__init__(self, 2926, data)
+			quickfix.StringField.__init__(self, 3167, data)
 
-class AllocSettlCurrencyCodeSource(quickfix.StringField):
+class OrderSubStatus(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2927)
+			quickfix.IntField.__init__(self, 3168)
 		else:
-			quickfix.StringField.__init__(self, 2927, data)
+			quickfix.IntField.__init__(self, 3168, data)
 
-class LegAllocSettlCurrencyCodeSource(quickfix.StringField):
+class FirmTransferID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2928)
+			quickfix.StringField.__init__(self, 3140)
 		else:
-			quickfix.StringField.__init__(self, 2928, data)
+			quickfix.StringField.__init__(self, 3140, data)
 
-class CollateralCurrencyCodeSource(quickfix.StringField):
+class FirmTransferLinkID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2929)
+			quickfix.StringField.__init__(self, 3141)
 		else:
-			quickfix.StringField.__init__(self, 2929, data)
+			quickfix.StringField.__init__(self, 3141, data)
 
-class SideCollateralCurrencyCodeSource(quickfix.StringField):
+class TransferSubScope(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2930)
+			quickfix.IntField.__init__(self, 3142)
 		else:
-			quickfix.StringField.__init__(self, 2930, data)
+			quickfix.IntField.__init__(self, 3142, data)
 
-class CollateralReinvestmentCurrencyCodeSource(quickfix.StringField):
+class TradeDateQualifier(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2931)
+			quickfix.IntField.__init__(self, 3143)
 		else:
-			quickfix.StringField.__init__(self, 2931, data)
+			quickfix.IntField.__init__(self, 3143, data)
 
-class SideCollateralReinvestmentCurrencyCodeSource(quickfix.StringField):
+class ItemNumber(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2932)
+			quickfix.IntField.__init__(self, 3144)
 		else:
-			quickfix.StringField.__init__(self, 2932, data)
+			quickfix.IntField.__init__(self, 3144, data)
 
-class TradeAllocCurrencyCodeSource(quickfix.StringField):
+class TotNumItems(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2933)
+			quickfix.IntField.__init__(self, 3145)
 		else:
-			quickfix.StringField.__init__(self, 2933, data)
+			quickfix.IntField.__init__(self, 3145, data)
 
-class TradingCurrencyCodeSource(quickfix.StringField):
+class NoTransferAttributes(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2934)
+			quickfix.IntField.__init__(self, 3146)
 		else:
-			quickfix.StringField.__init__(self, 2934, data)
+			quickfix.IntField.__init__(self, 3146, data)
 
-class LimitAmtCurrencyCodeSource(quickfix.StringField):
+class TransferAttributeType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2935)
+			quickfix.IntField.__init__(self, 3147)
 		else:
-			quickfix.StringField.__init__(self, 2935, data)
+			quickfix.IntField.__init__(self, 3147, data)
 
-class PosQtyUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
+class TransferAttributeValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2936)
+			quickfix.StringField.__init__(self, 3148)
 		else:
-			quickfix.StringField.__init__(self, 2936, data)
+			quickfix.StringField.__init__(self, 3148, data)
 
-class PositionCurrencyCodeSource(quickfix.StringField):
+class MarginAmtCurrencyCodeSource(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2937)
+			quickfix.StringField.__init__(self, 3169)
 		else:
-			quickfix.StringField.__init__(self, 2937, data)
+			quickfix.StringField.__init__(self, 3169, data)
 
-class LegPosCurrencyCodeSource(quickfix.StringField):
+class ParameterSetRequestID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2938)
+			quickfix.StringField.__init__(self, 3149)
 		else:
-			quickfix.StringField.__init__(self, 2938, data)
+			quickfix.StringField.__init__(self, 3149, data)
 
-class RiskLimitCurrencyCodeSource(quickfix.StringField):
+class ParameterSetID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2939)
+			quickfix.StringField.__init__(self, 3150)
 		else:
-			quickfix.StringField.__init__(self, 2939, data)
+			quickfix.StringField.__init__(self, 3150, data)
 
-class EntitlementAttribCurrencyCodeSource(quickfix.StringField):
+class ParameterSetName(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2940)
+			quickfix.StringField.__init__(self, 3151)
 		else:
-			quickfix.StringField.__init__(self, 2940, data)
+			quickfix.StringField.__init__(self, 3151, data)
 
-class ComplexOptPayoutCurrencyCodeSource(quickfix.StringField):
+class ParameterSetType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2941)
+			quickfix.IntField.__init__(self, 3152)
 		else:
-			quickfix.StringField.__init__(self, 2941, data)
+			quickfix.IntField.__init__(self, 3152, data)
 
-class ComplexEventCurrencyOneCodeSource(quickfix.StringField):
+class ParameterSetValidityStartDate(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2942)
+			quickfix.StringField.__init__(self, 3153)
 		else:
-			quickfix.StringField.__init__(self, 2942, data)
+			quickfix.StringField.__init__(self, 3153, data)
 
-class ComplexEventCurrencyTwoCodeSource(quickfix.StringField):
+class ParameterSetValidityEndDate(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2943)
+			quickfix.StringField.__init__(self, 3154)
 		else:
-			quickfix.StringField.__init__(self, 2943, data)
+			quickfix.StringField.__init__(self, 3154, data)
 
-class LegComplexOptPayoutCurrencyCodeSource(quickfix.StringField):
+class ParameterSetRequestStatus(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2944)
+			quickfix.IntField.__init__(self, 3155)
 		else:
-			quickfix.StringField.__init__(self, 2944, data)
+			quickfix.IntField.__init__(self, 3155, data)
 
-class LegComplexEventCurrencyOneCodeSource(quickfix.StringField):
+class ParameterSetReportID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2945)
+			quickfix.StringField.__init__(self, 3165)
 		else:
-			quickfix.StringField.__init__(self, 2945, data)
+			quickfix.StringField.__init__(self, 3165, data)
 
-class LegComplexEventCurrencyTwoCodeSource(quickfix.StringField):
+class ParameterSetDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2946)
+			quickfix.StringField.__init__(self, 3166)
 		else:
-			quickfix.StringField.__init__(self, 2946, data)
+			quickfix.StringField.__init__(self, 3166, data)
 
-class UnderlyingComplexOptPayoutCurrencyCodeSource(quickfix.StringField):
+class NoParameterValues(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2947)
+			quickfix.IntField.__init__(self, 3156)
 		else:
-			quickfix.StringField.__init__(self, 2947, data)
+			quickfix.IntField.__init__(self, 3156, data)
 
-class UnderlyingComplexEventCurrencyOneCodeSource(quickfix.StringField):
+class ParameterValue(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2948)
+			quickfix.StringField.__init__(self, 3157)
 		else:
-			quickfix.StringField.__init__(self, 2948, data)
+			quickfix.StringField.__init__(self, 3157, data)
 
-class UnderlyingComplexEventCurrencyTwoCodeSource(quickfix.StringField):
+class ParameterValueUpdateAction(quickfix.CharField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2949)
+			quickfix.CharField.__init__(self, 3170)
 		else:
-			quickfix.StringField.__init__(self, 2949, data)
+			quickfix.CharField.__init__(self, 3170, data)
 
-class BenchmarkCurveCurrencyCodeSource(quickfix.StringField):
+class NoParameters(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2950)
+			quickfix.IntField.__init__(self, 3158)
 		else:
-			quickfix.StringField.__init__(self, 2950, data)
+			quickfix.IntField.__init__(self, 3158, data)
 
-class LegBenchmarkCurveCurrencyCodeSource(quickfix.StringField):
+class ParameterName(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2951)
+			quickfix.StringField.__init__(self, 3159)
 		else:
-			quickfix.StringField.__init__(self, 2951, data)
+			quickfix.StringField.__init__(self, 3159, data)
 
-class AgreementCurrencyCodeSource(quickfix.StringField):
+class ParameterType(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2952)
+			quickfix.IntField.__init__(self, 3160)
 		else:
-			quickfix.StringField.__init__(self, 2952, data)
+			quickfix.IntField.__init__(self, 3160, data)
 
-class LegAgreementCurrencyCodeSource(quickfix.StringField):
+class ParameterTagID(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2953)
+			quickfix.StringField.__init__(self, 3171)
 		else:
-			quickfix.StringField.__init__(self, 2953, data)
+			quickfix.StringField.__init__(self, 3171, data)
 
-class FundingSourceCurrencyCodeSource(quickfix.StringField):
+class StrategyIndicator(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2954)
+			quickfix.IntField.__init__(self, 3161)
 		else:
-			quickfix.StringField.__init__(self, 2954, data)
+			quickfix.IntField.__init__(self, 3161, data)
 
-class PayCollectCurrencyCodeSource(quickfix.StringField):
+class ParameterMinimumValue(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2955)
+			quickfix.IntField.__init__(self, 3162)
 		else:
-			quickfix.StringField.__init__(self, 2955, data)
+			quickfix.IntField.__init__(self, 3162, data)
 
-class PostTradePaymentCurrencyCodeSource(quickfix.StringField):
+class ParameterMaximumValue(quickfix.IntField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.StringField.__init__(self, 2956)
+			quickfix.IntField.__init__(self, 3163)
 		else:
-			quickfix.StringField.__init__(self, 2956, data)
+			quickfix.IntField.__init__(self, 3163, data)
 
-class SymbolPositionNumber(quickfix.IntField):
+class ParameterDesc(quickfix.StringField):
 	def __init__(self, data = None):
 		if data == None:
-			quickfix.IntField.__init__(self, 2957)
+			quickfix.StringField.__init__(self, 3164)
 		else:
-			quickfix.IntField.__init__(self, 2957, data)
-
-class LegSymbolPositionNumber(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2958)
-		else:
-			quickfix.IntField.__init__(self, 2958, data)
-
-class UnderlyingSymbolPositionNumber(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2959)
-		else:
-			quickfix.IntField.__init__(self, 2959, data)
-
-class SettlPriceUnitOfMeasureCurrencyCodeSource(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2960)
-		else:
-			quickfix.StringField.__init__(self, 2960, data)
-
-class AnonymousTradeIndicator(quickfix.BoolField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.BoolField.__init__(self, 2961)
-		else:
-			quickfix.BoolField.__init__(self, 2961, data)
-
-class SecurityReferenceDataSupplement(quickfix.StringField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.StringField.__init__(self, 2962)
-		else:
-			quickfix.StringField.__init__(self, 2962, data)
-
-class MultiJurisdictionReportingIndicator(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2963)
-		else:
-			quickfix.IntField.__init__(self, 2963, data)
-
-class SelfMatchPreventionInstruction(quickfix.IntField):
-	def __init__(self, data = None):
-		if data == None:
-			quickfix.IntField.__init__(self, 2964)
-		else:
-			quickfix.IntField.__init__(self, 2964, data)
+			quickfix.StringField.__init__(self, 3164, data)
 
